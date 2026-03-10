@@ -1,0 +1,362 @@
+{
+  "chapter": {
+    "index": 16,
+    "start": 4489.76,
+    "end": 4737.6,
+    "title": "Generating Real-Time and Late Events",
+    "summary": "A synthetic real-time producer is introduced to generate ride events continuously, including intentionally delayed events to demonstrate late-arrival handling.",
+    "text": "Yeah, this producer. Did I not commit it? This producer real time. So, this is what I want to do. So I want to create this producer real time. What is this? Because we stopped the job. That's why we have this text trace. So we have SRC, we have producers and we have this producer real time, What this thing is doing is it's generating writes. every half a second. then it randomly creates it randomly picks up pickup location, drop off location, trip distance, total amount. So we can pretend that this is happening in real time but it is just a data generating process and it's sending data to the same topic basically it's doing the same much the same thing we did except instead of using the parquet file we're generating this data randomly. What we also do is sometimes we send data that is late. So imagine something is wrong with my phone. I I called the car and then something is wrong with my phone and then the event of me calling the car is delayed, so it arrives on our server in our Kafka stream with a delay so we simulate this so there's 20% chance that event comes between 3 and 10 seconds late and here we will see how flink is handling that handling events that are out of order. So that's our script. And now I'm going to run the script. Models is not found. I think I changed some things here. Let me just copy models here. So right now these are the things that are being generated. So, everything is on time so far. And this event came 10 seconds late. This one came 4 seconds late. So, we have this stream of data, so people are calling taxis and this is being sent to Kafka. So now what I'm going to do is I'm going to create a consumer for this thing. So it's going to be our flink job trying to find the code for that. So this is going to be our code job aggregation aggregation job. src job aggregation job. And then I have this column that I am going to remove. so much sun today. So I'll quickly close the curtain. Normally it's good in Berlin. We don't get much done, but today is just too much. We're almost over. So I see that we have 10 minutes left. I think in 10 minutes we should manage. But if you have some questions, please feel free to ask these questions here."
+  },
+  "segments": [
+    {
+      "start": 4489.76,
+      "end": 4496.2390000000005,
+      "text": "Yeah, this producer."
+    },
+    {
+      "start": 4496.239,
+      "end": 4500.0,
+      "text": "Did I not commit it? This producer"
+    },
+    {
+      "start": 4498.4,
+      "end": 4501.839999999999,
+      "text": "real time. So, this is what I want"
+    },
+    {
+      "start": 4500.0,
+      "end": 4505.56,
+      "text": "to do. So I want to create this"
+    },
+    {
+      "start": 4501.84,
+      "end": 4505.56,
+      "text": "producer real time."
+    },
+    {
+      "start": 4507.44,
+      "end": 4511.199,
+      "text": "What is this?"
+    },
+    {
+      "start": 4509.76,
+      "end": 4513.04,
+      "text": "Because we stopped the job. That's"
+    },
+    {
+      "start": 4511.199,
+      "end": 4516.04,
+      "text": "why we have this text trace."
+    },
+    {
+      "start": 4517.199,
+      "end": 4523.12,
+      "text": "So we have SRC, we have producers"
+    },
+    {
+      "start": 4520.32,
+      "end": 4526.4,
+      "text": "and we have this producer real time,"
+    },
+    {
+      "start": 4523.12,
+      "end": 4530.48,
+      "text": "What this thing is doing is"
+    },
+    {
+      "start": 4526.4,
+      "end": 4535.96,
+      "text": "it's generating writes."
+    },
+    {
+      "start": 4530.48,
+      "end": 4535.959999999999,
+      "text": "every half a second."
+    },
+    {
+      "start": 4536.08,
+      "end": 4541.76,
+      "text": "then it randomly creates"
+    },
+    {
+      "start": 4538.32,
+      "end": 4544.48,
+      "text": "it randomly picks up pickup location,"
+    },
+    {
+      "start": 4541.76,
+      "end": 4546.719,
+      "text": "drop off location, trip distance, total"
+    },
+    {
+      "start": 4544.48,
+      "end": 4549.44,
+      "text": "amount. So we can pretend that"
+    },
+    {
+      "start": 4546.719,
+      "end": 4553.12,
+      "text": "this is happening in real time but it"
+    },
+    {
+      "start": 4549.44,
+      "end": 4556.48,
+      "text": "is just a data generating process"
+    },
+    {
+      "start": 4553.12,
+      "end": 4559.599999999999,
+      "text": "and it's sending data to the same topic"
+    },
+    {
+      "start": 4556.48,
+      "end": 4562.718999999999,
+      "text": "basically it's doing the same"
+    },
+    {
+      "start": 4559.6,
+      "end": 4564.8,
+      "text": "much the same thing we did except"
+    },
+    {
+      "start": 4562.719,
+      "end": 4566.56,
+      "text": "instead of using the parquet file"
+    },
+    {
+      "start": 4564.8,
+      "end": 4568.88,
+      "text": "we're generating this data randomly."
+    },
+    {
+      "start": 4566.56,
+      "end": 4571.360000000001,
+      "text": "What we also do is sometimes we"
+    },
+    {
+      "start": 4568.88,
+      "end": 4576.400000000001,
+      "text": "send data that is late. So imagine"
+    },
+    {
+      "start": 4571.36,
+      "end": 4578.88,
+      "text": "something is wrong with my phone. I"
+    },
+    {
+      "start": 4576.4,
+      "end": 4581.5199999999995,
+      "text": "I called the car"
+    },
+    {
+      "start": 4578.88,
+      "end": 4585.6,
+      "text": "and then something is wrong with my"
+    },
+    {
+      "start": 4581.52,
+      "end": 4587.040000000001,
+      "text": "phone and then the event of me"
+    },
+    {
+      "start": 4585.6,
+      "end": 4589.92,
+      "text": "calling the car is delayed, so it"
+    },
+    {
+      "start": 4587.04,
+      "end": 4592.88,
+      "text": "arrives on our server in our Kafka"
+    },
+    {
+      "start": 4589.92,
+      "end": 4594.64,
+      "text": "stream with a delay so we simulate"
+    },
+    {
+      "start": 4592.88,
+      "end": 4598.96,
+      "text": "this so there's 20% chance that event"
+    },
+    {
+      "start": 4594.64,
+      "end": 4602.4800000000005,
+      "text": "comes between 3 and 10 seconds late"
+    },
+    {
+      "start": 4598.96,
+      "end": 4605.52,
+      "text": "and here we will see how flink"
+    },
+    {
+      "start": 4602.48,
+      "end": 4608.959999999999,
+      "text": "is handling that"
+    },
+    {
+      "start": 4605.52,
+      "end": 4611.4400000000005,
+      "text": "handling events that are out of order."
+    },
+    {
+      "start": 4608.96,
+      "end": 4616.56,
+      "text": "So that's our script. And now I'm going"
+    },
+    {
+      "start": 4611.44,
+      "end": 4619.678999999999,
+      "text": "to run the script."
+    },
+    {
+      "start": 4616.56,
+      "end": 4624.4400000000005,
+      "text": "Models is not found."
+    },
+    {
+      "start": 4619.679,
+      "end": 4624.4400000000005,
+      "text": "I think I changed some things here."
+    },
+    {
+      "start": 4632.08,
+      "end": 4641.48,
+      "text": "Let me just copy models here."
+    },
+    {
+      "start": 4644.88,
+      "end": 4649.64,
+      "text": "So right now these are the things"
+    },
+    {
+      "start": 4649.92,
+      "end": 4654.8,
+      "text": "that are being generated. So, everything"
+    },
+    {
+      "start": 4651.6,
+      "end": 4656.8,
+      "text": "is on time so far. And this event"
+    },
+    {
+      "start": 4654.8,
+      "end": 4659.6,
+      "text": "came 10 seconds late. This one came 4"
+    },
+    {
+      "start": 4656.8,
+      "end": 4661.76,
+      "text": "seconds late. So, we have this stream of"
+    },
+    {
+      "start": 4659.6,
+      "end": 4664.0,
+      "text": "data, so people are calling taxis"
+    },
+    {
+      "start": 4661.76,
+      "end": 4666.96,
+      "text": "and this is being sent to Kafka."
+    },
+    {
+      "start": 4664.0,
+      "end": 4671.04,
+      "text": "So now what I'm going to do is I'm"
+    },
+    {
+      "start": 4666.96,
+      "end": 4674.0,
+      "text": "going to create a consumer for this"
+    },
+    {
+      "start": 4671.04,
+      "end": 4676.08,
+      "text": "thing. So it's going to be our flink job"
+    },
+    {
+      "start": 4680.159,
+      "end": 4685.599999999999,
+      "text": "trying to find the code for that."
+    },
+    {
+      "start": 4683.52,
+      "end": 4688.0,
+      "text": "So this is going to be our code"
+    },
+    {
+      "start": 4685.6,
+      "end": 4692.400000000001,
+      "text": "job aggregation"
+    },
+    {
+      "start": 4688.0,
+      "end": 4695.36,
+      "text": "aggregation job."
+    },
+    {
+      "start": 4695.36,
+      "end": 4702.08,
+      "text": "src job aggregation job."
+    },
+    {
+      "start": 4698.719,
+      "end": 4705.52,
+      "text": "And then I have this column that I am"
+    },
+    {
+      "start": 4702.08,
+      "end": 4708.0,
+      "text": "going to remove."
+    },
+    {
+      "start": 4708.0,
+      "end": 4713.199,
+      "text": "so much sun today."
+    },
+    {
+      "start": 4709.92,
+      "end": 4716.84,
+      "text": "So I'll quickly close the curtain."
+    },
+    {
+      "start": 4713.199,
+      "end": 4716.839999999999,
+      "text": "Normally it's good in Berlin. We don't"
+    },
+    {
+      "start": 4717.76,
+      "end": 4722.1990000000005,
+      "text": "get much done, but today is just too"
+    },
+    {
+      "start": 4723.04,
+      "end": 4727.84,
+      "text": "much."
+    },
+    {
+      "start": 4724.719,
+      "end": 4730.84,
+      "text": "We're almost over. So I see that"
+    },
+    {
+      "start": 4727.84,
+      "end": 4730.84,
+      "text": "we have 10 minutes left. I think in 10"
+    },
+    {
+      "start": 4731.76,
+      "end": 4735.52,
+      "text": "minutes we should manage. But if you"
+    },
+    {
+      "start": 4733.84,
+      "end": 4737.6,
+      "text": "have some questions, please feel free to"
+    },
+    {
+      "start": 4735.52,
+      "end": 4739.040000000001,
+      "text": "ask these questions here."
+    }
+  ]
+}

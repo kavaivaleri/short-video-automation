@@ -1,0 +1,1536 @@
+{
+  "original": [
+    {
+      "start": 1897.519,
+      "end": 1903.279,
+      "text": "use this"
+    },
+    {
+      "start": 1899.76,
+      "end": 1906.1589999999999,
+      "text": "and I'll going to create it. So our"
+    },
+    {
+      "start": 1903.279,
+      "end": 1910.0,
+      "text": "Kafka producer is going to be is going"
+    },
+    {
+      "start": 1906.159,
+      "end": 1913.679,
+      "text": "to use this right serializer."
+    },
+    {
+      "start": 1910.0,
+      "end": 1916.64,
+      "text": "Okay. So that's the change. And I also"
+    },
+    {
+      "start": 1913.679,
+      "end": 1919.039,
+      "text": "want to have a function that is turning"
+    },
+    {
+      "start": 1916.64,
+      "end": 1923.039,
+      "text": "um that is turning these rows that we"
+    },
+    {
+      "start": 1919.039,
+      "end": 1923.039,
+      "text": "have here. This row"
+    },
+    {
+      "start": 1924.159,
+      "end": 1931.0390000000002,
+      "text": "M doesn't work."
+    },
+    {
+      "start": 1928.08,
+      "end": 1934.72,
+      "text": "So I'll just copy it from here. So this"
+    },
+    {
+      "start": 1931.039,
+      "end": 1938.399,
+      "text": "row it turns into a proper row right"
+    },
+    {
+      "start": 1934.72,
+      "end": 1940.799,
+      "text": "into our data class. So I'm going to um"
+    },
+    {
+      "start": 1938.399,
+      "end": 1943.279,
+      "text": "now look"
+    },
+    {
+      "start": 1940.799,
+      "end": 1947.08,
+      "text": "for right"
+    },
+    {
+      "start": 1943.279,
+      "end": 1947.08,
+      "text": "I think it's somewhere here."
+    },
+    {
+      "start": 1948.08,
+      "end": 1955.6399999999999,
+      "text": "Yeah, this one right from row. So I'm"
+    },
+    {
+      "start": 1952.0,
+      "end": 1955.64,
+      "text": "going to copy it"
+    },
+    {
+      "start": 1955.919,
+      "end": 1962.72,
+      "text": "and what it's doing I think I should do"
+    },
+    {
+      "start": 1958.559,
+      "end": 1965.519,
+      "text": "put it after we define. So here we have"
+    },
+    {
+      "start": 1962.72,
+      "end": 1967.039,
+      "text": "okay go away. So we define the uh the"
+    },
+    {
+      "start": 1965.519,
+      "end": 1969.76,
+      "text": "right and then we also have a function"
+    },
+    {
+      "start": 1967.039,
+      "end": 1974.559,
+      "text": "that is turning our pandas right pandas"
+    },
+    {
+      "start": 1969.76,
+      "end": 1980.12,
+      "text": "row into uh a right. So right will be"
+    },
+    {
+      "start": 1974.559,
+      "end": 1980.12,
+      "text": "data frame I lock one"
+    },
+    {
+      "start": 1981.519,
+      "end": 1987.76,
+      "text": "right right"
+    },
+    {
+      "start": 1984.08,
+      "end": 1992.519,
+      "text": "okay this is right and I'm going to now"
+    },
+    {
+      "start": 1987.76,
+      "end": 1992.519,
+      "text": "uh use let me clean"
+    },
+    {
+      "start": 1993.36,
+      "end": 1996.4799999999998,
+      "text": "let me see if I need to clean anything"
+    },
+    {
+      "start": 1995.12,
+      "end": 1998.32,
+      "text": "because right now it's kind of messy"
+    },
+    {
+      "start": 1996.48,
+      "end": 2003.72,
+      "text": "right"
+    },
+    {
+      "start": 1998.32,
+      "end": 2003.72,
+      "text": "um so this one let me put it here."
+    },
+    {
+      "start": 2011.6,
+      "end": 2017.84,
+      "text": "Uh we have the right um maybe I'll put"
+    },
+    {
+      "start": 2014.48,
+      "end": 2019.44,
+      "text": "them on one in one cell cuz like for me"
+    },
+    {
+      "start": 2017.84,
+      "end": 2022.0,
+      "text": "uh right now the problem with Jupyter"
+    },
+    {
+      "start": 2019.44,
+      "end": 2025.039,
+      "text": "notebooks is cuz like they get um they"
+    },
+    {
+      "start": 2022.0,
+      "end": 2027.919,
+      "text": "grow and they become messy. So I want to"
+    },
+    {
+      "start": 2025.039,
+      "end": 2030.8799999999999,
+      "text": "um avoid that. So I want to put"
+    },
+    {
+      "start": 2027.919,
+      "end": 2033.039,
+      "text": "everything in one place."
+    },
+    {
+      "start": 2030.88,
+      "end": 2037.24,
+      "text": "So JSON serializer we don't need anymore"
+    },
+    {
+      "start": 2033.039,
+      "end": 2037.24,
+      "text": "because we're going to use uh"
+    },
+    {
+      "start": 2037.279,
+      "end": 2039.919,
+      "text": "we're going to use this right"
+    },
+    {
+      "start": 2038.399,
+      "end": 2041.6789999999999,
+      "text": "serializer."
+    },
+    {
+      "start": 2039.919,
+      "end": 2043.8400000000001,
+      "text": "So now in this cell I have everything"
+    },
+    {
+      "start": 2041.679,
+      "end": 2048.5190000000002,
+      "text": "that is related to that. And now I'm"
+    },
+    {
+      "start": 2043.84,
+      "end": 2048.519,
+      "text": "going to use uh write serializer."
+    },
+    {
+      "start": 2048.72,
+      "end": 2054.7999999999997,
+      "text": "Okay. And now"
+    },
+    {
+      "start": 2052.0,
+      "end": 2056.399,
+      "text": "I'm going to uh yeah I already have"
+    },
+    {
+      "start": 2054.8,
+      "end": 2058.32,
+      "text": "this."
+    },
+    {
+      "start": 2056.399,
+      "end": 2062.0,
+      "text": "And now instead of using the right"
+    },
+    {
+      "start": 2058.32,
+      "end": 2063.839,
+      "text": "dictionary I just used right."
+    },
+    {
+      "start": 2062.0,
+      "end": 2067.839,
+      "text": "Okay. So we should be successfully"
+    },
+    {
+      "start": 2063.839,
+      "end": 2070.96,
+      "text": "sending this. Let me see. Um I'm going"
+    },
+    {
+      "start": 2067.839,
+      "end": 2072.56,
+      "text": "to restart it."
+    },
+    {
+      "start": 2070.96,
+      "end": 2076.04,
+      "text": "I'm going to restart it. I don't know"
+    },
+    {
+      "start": 2072.56,
+      "end": 2076.04,
+      "text": "why it's not restarting."
+    },
+    {
+      "start": 2076.96,
+      "end": 2083.679,
+      "text": "Okay. I am I'm very confused. Maybe it's"
+    },
+    {
+      "start": 2080.24,
+      "end": 2086.839,
+      "text": "working. Okay."
+    },
+    {
+      "start": 2083.679,
+      "end": 2086.839,
+      "text": "to start."
+    },
+    {
+      "start": 2090.48,
+      "end": 2094.879,
+      "text": "Okay, I don't know. Maybe it hasn't"
+    },
+    {
+      "start": 2093.119,
+      "end": 2097.2000000000003,
+      "text": "started yet. That's why it doesn't want"
+    },
+    {
+      "start": 2094.879,
+      "end": 2099.839,
+      "text": "to."
+    },
+    {
+      "start": 2097.2,
+      "end": 2102.0,
+      "text": "And for this one, so here we have all"
+    },
+    {
+      "start": 2099.839,
+      "end": 2107.16,
+      "text": "the stuff that is related to rights. I'm"
+    },
+    {
+      "start": 2102.0,
+      "end": 2107.16,
+      "text": "going to put it inside uh models."
+    },
+    {
+      "start": 2107.52,
+      "end": 2112.56,
+      "text": "So when I have these data classes or"
+    },
+    {
+      "start": 2109.839,
+      "end": 2116.0789999999997,
+      "text": "maybe it's pendant classes anyways like"
+    },
+    {
+      "start": 2112.56,
+      "end": 2119.92,
+      "text": "all these things that are related to uh"
+    },
+    {
+      "start": 2116.079,
+      "end": 2122.7200000000003,
+      "text": "defining our data structures I typically"
+    },
+    {
+      "start": 2119.92,
+      "end": 2125.839,
+      "text": "put this inside models right so I have"
+    },
+    {
+      "start": 2122.72,
+      "end": 2128.0789999999997,
+      "text": "the them in one file right and then both"
+    },
+    {
+      "start": 2125.839,
+      "end": 2130.64,
+      "text": "producers and consumer can use these"
+    },
+    {
+      "start": 2128.079,
+      "end": 2132.48,
+      "text": "models right and then all the things"
+    },
+    {
+      "start": 2130.64,
+      "end": 2136.64,
+      "text": "that are related to models I'm going to"
+    },
+    {
+      "start": 2132.48,
+      "end": 2143.04,
+      "text": "put here like this is how we turn uh"
+    },
+    {
+      "start": 2136.64,
+      "end": 2146.56,
+      "text": "rows into rightes. Then um let's get the"
+    },
+    {
+      "start": 2143.04,
+      "end": 2151.839,
+      "text": "serializer to here"
+    },
+    {
+      "start": 2146.56,
+      "end": 2155.68,
+      "text": "and um yeah here and probably we do we"
+    },
+    {
+      "start": 2151.839,
+      "end": 2158.64,
+      "text": "need anything else here? No."
+    },
+    {
+      "start": 2155.68,
+      "end": 2161.64,
+      "text": "So I'm going to now import from models"
+    },
+    {
+      "start": 2158.64,
+      "end": 2161.64,
+      "text": "import"
+    },
+    {
+      "start": 2161.76,
+      "end": 2168.6400000000003,
+      "text": "uh write"
+    },
+    {
+      "start": 2163.76,
+      "end": 2171.76,
+      "text": "then write from row and write serializer"
+    },
+    {
+      "start": 2168.64,
+      "end": 2175.7599999999998,
+      "text": "right so now it's cleaner cuz everything"
+    },
+    {
+      "start": 2171.76,
+      "end": 2180.1600000000003,
+      "text": "now is in this models file um and these"
+    },
+    {
+      "start": 2175.76,
+      "end": 2183.119,
+      "text": "things um already work so I can check"
+    },
+    {
+      "start": 2180.16,
+      "end": 2185.68,
+      "text": "now if this still works yeah I can send"
+    },
+    {
+      "start": 2183.119,
+      "end": 2187.92,
+      "text": "this right and it works and Now in"
+    },
+    {
+      "start": 2185.68,
+      "end": 2190.0,
+      "text": "consumer uh what I want to do is I want"
+    },
+    {
+      "start": 2187.92,
+      "end": 2194.92,
+      "text": "to also use this right. So I'm going to"
+    },
+    {
+      "start": 2190.0,
+      "end": 2194.92,
+      "text": "do this from um"
+    },
+    {
+      "start": 2195.04,
+      "end": 2199.359,
+      "text": "import rice and we also need a d"
+    },
+    {
+      "start": 2197.839,
+      "end": 2202.0789999999997,
+      "text": "serializer. So we haven't created"
+    },
+    {
+      "start": 2199.359,
+      "end": 2207.2,
+      "text": "dializer yet. D serializer is doing the"
+    },
+    {
+      "start": 2202.079,
+      "end": 2210.88,
+      "text": "opposite of this. So we have serializer"
+    },
+    {
+      "start": 2207.2,
+      "end": 2214.68,
+      "text": "and we have d serializer. So we get um"
+    },
+    {
+      "start": 2210.88,
+      "end": 2214.6800000000003,
+      "text": "right row"
+    },
+    {
+      "start": 2214.72,
+      "end": 2218.56,
+      "text": "my w doesn't work. So let me just see"
+    },
+    {
+      "start": 2216.88,
+      "end": 2220.32,
+      "text": "how I implemented this so I can copy"
+    },
+    {
+      "start": 2218.56,
+      "end": 2224.88,
+      "text": "paste it."
+    },
+    {
+      "start": 2220.32,
+      "end": 2226.96,
+      "text": "So we have this serializer here."
+    },
+    {
+      "start": 2224.88,
+      "end": 2230.0,
+      "text": "So what it's what it's doing is uh"
+    },
+    {
+      "start": 2226.96,
+      "end": 2236.2400000000002,
+      "text": "opposite right. So uh here we have right"
+    },
+    {
+      "start": 2230.0,
+      "end": 2241.359,
+      "text": "JSON. So now uh let me do it maybe like"
+    },
+    {
+      "start": 2236.24,
+      "end": 2243.359,
+      "text": "that. And then we get uh"
+    },
+    {
+      "start": 2241.359,
+      "end": 2246.0,
+      "text": "okay I'm I'm not going to change it cuz"
+    },
+    {
+      "start": 2243.359,
+      "end": 2248.48,
+      "text": "like actually it's bite. Then we we take"
+    },
+    {
+      "start": 2246.0,
+      "end": 2251.119,
+      "text": "turn this into a byte string then we"
+    },
+    {
+      "start": 2248.48,
+      "end": 2253.68,
+      "text": "create it as a dictionary and then we"
+    },
+    {
+      "start": 2251.119,
+      "end": 2256.079,
+      "text": "create our right out of the dictionary."
+    },
+    {
+      "start": 2253.68,
+      "end": 2259.1189999999997,
+      "text": "So this is our serializer and I'm going"
+    },
+    {
+      "start": 2256.079,
+      "end": 2261.76,
+      "text": "to use it in our consumer."
+    },
+    {
+      "start": 2259.119,
+      "end": 2265.32,
+      "text": "Let's now going to say cannot empize"
+    },
+    {
+      "start": 2261.76,
+      "end": 2265.32,
+      "text": "from else."
+    },
+    {
+      "start": 2265.76,
+      "end": 2269.0,
+      "text": "It's right."
+    },
+    {
+      "start": 2271.04,
+      "end": 2275.8,
+      "text": "Probably I made a mistake somewhere."
+    },
+    {
+      "start": 2278.0,
+      "end": 2283.599,
+      "text": "Yeah. Uh I don't know. Maybe today is"
+    },
+    {
+      "start": 2280.079,
+      "end": 2286.8,
+      "text": "not my day from why it cannot it. Let me"
+    },
+    {
+      "start": 2283.599,
+      "end": 2288.96,
+      "text": "restart it."
+    },
+    {
+      "start": 2286.8,
+      "end": 2291.04,
+      "text": "I think something is wrong with this uh"
+    },
+    {
+      "start": 2288.96,
+      "end": 2293.119,
+      "text": "consumer. Maybe what I'll do is I'll"
+    },
+    {
+      "start": 2291.04,
+      "end": 2296.24,
+      "text": "create a copy"
+    },
+    {
+      "start": 2293.119,
+      "end": 2299.88,
+      "text": "consumer 2. Then I'm going to remove"
+    },
+    {
+      "start": 2296.24,
+      "end": 2299.8799999999997,
+      "text": "this thing."
+    },
+    {
+      "start": 2309.839,
+      "end": 2316.0789999999997,
+      "text": "Okay, now it worked. So I think"
+    },
+    {
+      "start": 2311.92,
+      "end": 2317.839,
+      "text": "something was uh wrong with that um"
+    },
+    {
+      "start": 2316.079,
+      "end": 2321.44,
+      "text": "with that thing. Okay. So now we create"
+    },
+    {
+      "start": 2317.839,
+      "end": 2323.68,
+      "text": "a cafka consumer. We say uh out of set"
+    },
+    {
+      "start": 2321.44,
+      "end": 2328.96,
+      "text": "mean earlier mean whatever is already"
+    },
+    {
+      "start": 2323.68,
+      "end": 2332.16,
+      "text": "there in the um in the in the pipe in"
+    },
+    {
+      "start": 2328.96,
+      "end": 2334.0,
+      "text": "the topic we want to um consume it."
+    },
+    {
+      "start": 2332.16,
+      "end": 2336.56,
+      "text": "Right."
+    },
+    {
+      "start": 2334.0,
+      "end": 2340.8,
+      "text": "Okay. And now let's get our next"
+    },
+    {
+      "start": 2336.56,
+      "end": 2346.44,
+      "text": "consumer or next record. So and now when"
+    },
+    {
+      "start": 2340.8,
+      "end": 2346.44,
+      "text": "we look at this uh I'll write record."
+    },
+    {
+      "start": 2347.92,
+      "end": 2352.079,
+      "text": "Okay. So when I look at this I have this"
+    },
+    {
+      "start": 2350.56,
+      "end": 2355.839,
+      "text": "value"
+    },
+    {
+      "start": 2352.079,
+      "end": 2357.6800000000003,
+      "text": "and value is what we sent."
+    },
+    {
+      "start": 2355.839,
+      "end": 2360.24,
+      "text": "And now when I send next okay there's"
+    },
+    {
+      "start": 2357.68,
+      "end": 2363.839,
+      "text": "still next one"
+    },
+    {
+      "start": 2360.24,
+      "end": 2366.8799999999997,
+      "text": "but okay another next one at some point"
+    },
+    {
+      "start": 2363.839,
+      "end": 2370.0,
+      "text": "it yeah okay"
+    },
+    {
+      "start": 2366.88,
+      "end": 2371.839,
+      "text": "more we have more okay right now you see"
+    },
+    {
+      "start": 2370.0,
+      "end": 2374.32,
+      "text": "it's waiting right it's not returning"
+    },
+    {
+      "start": 2371.839,
+      "end": 2377.119,
+      "text": "anything because there is nothing else"
+    },
+    {
+      "start": 2374.32,
+      "end": 2379.599,
+      "text": "in the stream right so it's waiting okay"
+    },
+    {
+      "start": 2377.119,
+      "end": 2382.56,
+      "text": "I process everything that I have now I'm"
+    },
+    {
+      "start": 2379.599,
+      "end": 2386.48,
+      "text": "waiting for the next one"
+    },
+    {
+      "start": 2382.56,
+      "end": 2389.68,
+      "text": "so until I send it it will wait. So now"
+    },
+    {
+      "start": 2386.48,
+      "end": 2392.0,
+      "text": "I can send it and we can see that it"
+    },
+    {
+      "start": 2389.68,
+      "end": 2395.839,
+      "text": "stopped waiting and then there is a new"
+    },
+    {
+      "start": 2392.0,
+      "end": 2398.64,
+      "text": "record. So we have this. Now how about"
+    },
+    {
+      "start": 2395.839,
+      "end": 2402.64,
+      "text": "we send a bunch of data. We send all the"
+    },
+    {
+      "start": 2398.64,
+      "end": 2407.839,
+      "text": "data we already have and uh this is uh"
+    }
+  ],
+  "cleaned": [
+    {
+      "start": 1897.519,
+      "end": 1903.279,
+      "text": "use this"
+    },
+    {
+      "start": 1899.76,
+      "end": 1906.1589999999999,
+      "text": "I'm going to create it. So our"
+    },
+    {
+      "start": 1903.279,
+      "end": 1910.0,
+      "text": "Kafka producer is going to be"
+    },
+    {
+      "start": 1906.159,
+      "end": 1913.679,
+      "text": "to use this right serializer."
+    },
+    {
+      "start": 1910.0,
+      "end": 1916.64,
+      "text": "So that's the change. I also"
+    },
+    {
+      "start": 1913.679,
+      "end": 1919.039,
+      "text": "want to have a function that turns"
+    },
+    {
+      "start": 1916.64,
+      "end": 1923.039,
+      "text": "that turns these rows that we"
+    },
+    {
+      "start": 1919.039,
+      "end": 1923.039,
+      "text": "have here. This row"
+    },
+    {
+      "start": 1924.159,
+      "end": 1931.0390000000002,
+      "text": "M doesn't work."
+    },
+    {
+      "start": 1928.08,
+      "end": 1934.72,
+      "text": "I'll just copy it from here. This"
+    },
+    {
+      "start": 1931.039,
+      "end": 1938.399,
+      "text": "This row turns into a proper row."
+    },
+    {
+      "start": 1934.72,
+      "end": 1940.799,
+      "text": "into our data class. So I'm going to"
+    },
+    {
+      "start": 1938.399,
+      "end": 1943.279,
+      "text": "now look"
+    },
+    {
+      "start": 1940.799,
+      "end": 1947.08,
+      "text": "for right"
+    },
+    {
+      "start": 1943.279,
+      "end": 1947.08,
+      "text": "I think it's somewhere here."
+    },
+    {
+      "start": 1948.08,
+      "end": 1955.6399999999999,
+      "text": "Yeah, this one from row. So I'm"
+    },
+    {
+      "start": 1952.0,
+      "end": 1955.64,
+      "text": "going to copy it"
+    },
+    {
+      "start": 1955.919,
+      "end": 1962.72,
+      "text": "and what it's doing I think I should do"
+    },
+    {
+      "start": 1958.559,
+      "end": 1965.519,
+      "text": "put it after we define. So here we have"
+    },
+    {
+      "start": 1962.72,
+      "end": 1967.039,
+      "text": "Okay. So we define the"
+    },
+    {
+      "start": 1965.519,
+      "end": 1969.76,
+      "text": "right and then we also have a function"
+    },
+    {
+      "start": 1967.039,
+      "end": 1974.559,
+      "text": "that is turning our pandas right"
+    },
+    {
+      "start": 1969.76,
+      "end": 1980.12,
+      "text": "row into a right. So right will be"
+    },
+    {
+      "start": 1974.559,
+      "end": 1980.12,
+      "text": "data frame I lock one"
+    },
+    {
+      "start": 1981.519,
+      "end": 1987.76,
+      "text": ""
+    },
+    {
+      "start": 1984.08,
+      "end": 1992.519,
+      "text": "okay this is right and I'm going to now"
+    },
+    {
+      "start": 1987.76,
+      "end": 1992.519,
+      "text": "let me clean"
+    },
+    {
+      "start": 1993.36,
+      "end": 1996.4799999999998,
+      "text": "let me see if I need to clean anything"
+    },
+    {
+      "start": 1995.12,
+      "end": 1998.32,
+      "text": "because right now it's kind of messy"
+    },
+    {
+      "start": 1996.48,
+      "end": 2003.72,
+      "text": ""
+    },
+    {
+      "start": 1998.32,
+      "end": 2003.72,
+      "text": "so this one let me put it here."
+    },
+    {
+      "start": 2011.6,
+      "end": 2017.84,
+      "text": "We have the right, maybe I'll put"
+    },
+    {
+      "start": 2014.48,
+      "end": 2019.44,
+      "text": "them in one cell because for me"
+    },
+    {
+      "start": 2017.84,
+      "end": 2022.0,
+      "text": "right now the problem with Jupyter"
+    },
+    {
+      "start": 2019.44,
+      "end": 2025.039,
+      "text": "notebooks is because they get"
+    },
+    {
+      "start": 2022.0,
+      "end": 2027.919,
+      "text": "grow and become messy. So I want to"
+    },
+    {
+      "start": 2025.039,
+      "end": 2030.8799999999999,
+      "text": "avoid that. So I want to put"
+    },
+    {
+      "start": 2027.919,
+      "end": 2033.039,
+      "text": "everything in one place."
+    },
+    {
+      "start": 2030.88,
+      "end": 2037.24,
+      "text": "So JSON serializer we don't need anymore"
+    },
+    {
+      "start": 2033.039,
+      "end": 2037.24,
+      "text": "because we're going to use"
+    },
+    {
+      "start": 2037.279,
+      "end": 2039.919,
+      "text": "we're going to use this right"
+    },
+    {
+      "start": 2038.399,
+      "end": 2041.6789999999999,
+      "text": "serializer."
+    },
+    {
+      "start": 2039.919,
+      "end": 2043.8400000000001,
+      "text": "So now in this cell I have everything"
+    },
+    {
+      "start": 2041.679,
+      "end": 2048.5190000000002,
+      "text": "that is related to that. Now I'm"
+    },
+    {
+      "start": 2043.84,
+      "end": 2048.519,
+      "text": "going to use write serializer."
+    },
+    {
+      "start": 2048.72,
+      "end": 2054.7999999999997,
+      "text": "And now"
+    },
+    {
+      "start": 2052.0,
+      "end": 2056.399,
+      "text": "I already have this."
+    },
+    {
+      "start": 2054.8,
+      "end": 2058.32,
+      "text": "this."
+    },
+    {
+      "start": 2056.399,
+      "end": 2062.0,
+      "text": "And now instead of using the right"
+    },
+    {
+      "start": 2058.32,
+      "end": 2063.839,
+      "text": "dictionary I just used right."
+    },
+    {
+      "start": 2062.0,
+      "end": 2067.839,
+      "text": "So we should be successfully"
+    },
+    {
+      "start": 2063.839,
+      "end": 2070.96,
+      "text": "sending this. Let me see. I'm going"
+    },
+    {
+      "start": 2067.839,
+      "end": 2072.56,
+      "text": "to restart it."
+    },
+    {
+      "start": 2070.96,
+      "end": 2076.04,
+      "text": "I don't know"
+    },
+    {
+      "start": 2072.56,
+      "end": 2076.04,
+      "text": "why it's not restarting."
+    },
+    {
+      "start": 2076.96,
+      "end": 2083.679,
+      "text": "Okay. I'm very confused. Maybe it's"
+    },
+    {
+      "start": 2080.24,
+      "end": 2086.839,
+      "text": "working. Okay."
+    },
+    {
+      "start": 2083.679,
+      "end": 2086.839,
+      "text": "to start."
+    },
+    {
+      "start": 2090.48,
+      "end": 2094.879,
+      "text": "Okay, I don't know. Maybe it hasn't"
+    },
+    {
+      "start": 2093.119,
+      "end": 2097.2000000000003,
+      "text": "started yet. That's why it doesn't want"
+    },
+    {
+      "start": 2094.879,
+      "end": 2099.839,
+      "text": "to."
+    },
+    {
+      "start": 2097.2,
+      "end": 2102.0,
+      "text": "And for this one, here we have all"
+    },
+    {
+      "start": 2099.839,
+      "end": 2107.16,
+      "text": "the stuff that is related to rights. I'm"
+    },
+    {
+      "start": 2102.0,
+      "end": 2107.16,
+      "text": "going to put it inside models."
+    },
+    {
+      "start": 2107.52,
+      "end": 2112.56,
+      "text": "So when I have these data classes or"
+    },
+    {
+      "start": 2109.839,
+      "end": 2116.0789999999997,
+      "text": "maybe it's pendant classes anyway"
+    },
+    {
+      "start": 2112.56,
+      "end": 2119.92,
+      "text": "all these things that are related to"
+    },
+    {
+      "start": 2116.079,
+      "end": 2122.7200000000003,
+      "text": "defining our data structures I typically"
+    },
+    {
+      "start": 2119.92,
+      "end": 2125.839,
+      "text": "put this inside models so I have"
+    },
+    {
+      "start": 2122.72,
+      "end": 2128.0789999999997,
+      "text": "them in one file and then both"
+    },
+    {
+      "start": 2125.839,
+      "end": 2130.64,
+      "text": "producers and consumers can use these"
+    },
+    {
+      "start": 2128.079,
+      "end": 2132.48,
+      "text": "models and then all the things"
+    },
+    {
+      "start": 2130.64,
+      "end": 2136.64,
+      "text": "that are related to models I'm going to"
+    },
+    {
+      "start": 2132.48,
+      "end": 2143.04,
+      "text": "put here like this is how we turn"
+    },
+    {
+      "start": 2136.64,
+      "end": 2146.56,
+      "text": "rows into rightes. Then let's get the"
+    },
+    {
+      "start": 2143.04,
+      "end": 2151.839,
+      "text": "serializer to here"
+    },
+    {
+      "start": 2146.56,
+      "end": 2155.68,
+      "text": "and here"
+    },
+    {
+      "start": 2151.839,
+      "end": 2158.64,
+      "text": "need anything else here? No."
+    },
+    {
+      "start": 2155.68,
+      "end": 2161.64,
+      "text": "So I'm going to now import from models"
+    },
+    {
+      "start": 2158.64,
+      "end": 2161.64,
+      "text": "import"
+    },
+    {
+      "start": 2161.76,
+      "end": 2168.6400000000003,
+      "text": "write"
+    },
+    {
+      "start": 2163.76,
+      "end": 2171.76,
+      "text": "then write from row and write serializer"
+    },
+    {
+      "start": 2168.64,
+      "end": 2175.7599999999998,
+      "text": "so now it's cleaner because everything"
+    },
+    {
+      "start": 2171.76,
+      "end": 2180.1600000000003,
+      "text": "now is in this models file and these"
+    },
+    {
+      "start": 2175.76,
+      "end": 2183.119,
+      "text": "things already work so I can check"
+    },
+    {
+      "start": 2180.16,
+      "end": 2185.68,
+      "text": "now if this still works I can send"
+    },
+    {
+      "start": 2183.119,
+      "end": 2187.92,
+      "text": "this right and it works and Now in"
+    },
+    {
+      "start": 2185.68,
+      "end": 2190.0,
+      "text": "consumer, what I want to do is I want"
+    },
+    {
+      "start": 2187.92,
+      "end": 2194.92,
+      "text": "to also use this right. So I'm going to"
+    },
+    {
+      "start": 2190.0,
+      "end": 2194.92,
+      "text": "do this from"
+    },
+    {
+      "start": 2195.04,
+      "end": 2199.359,
+      "text": "import rice and we also need a d"
+    },
+    {
+      "start": 2197.839,
+      "end": 2202.0789999999997,
+      "text": "serializer. So we haven't created"
+    },
+    {
+      "start": 2199.359,
+      "end": 2207.2,
+      "text": "deserializer yet. Deserializer is doing the"
+    },
+    {
+      "start": 2202.079,
+      "end": 2210.88,
+      "text": "opposite of this. So we have serializer"
+    },
+    {
+      "start": 2207.2,
+      "end": 2214.68,
+      "text": "and we have d serializer. So we get"
+    },
+    {
+      "start": 2210.88,
+      "end": 2214.6800000000003,
+      "text": "right row"
+    },
+    {
+      "start": 2214.72,
+      "end": 2218.56,
+      "text": "my w doesn't work. So let me just see"
+    },
+    {
+      "start": 2216.88,
+      "end": 2220.32,
+      "text": "how I implemented this so I can copy"
+    },
+    {
+      "start": 2218.56,
+      "end": 2224.88,
+      "text": "paste it."
+    },
+    {
+      "start": 2220.32,
+      "end": 2226.96,
+      "text": "So we have this serializer here."
+    },
+    {
+      "start": 2224.88,
+      "end": 2230.0,
+      "text": "So what it's doing is"
+    },
+    {
+      "start": 2226.96,
+      "end": 2236.2400000000002,
+      "text": "opposite. So here we have right"
+    },
+    {
+      "start": 2230.0,
+      "end": 2241.359,
+      "text": "JSON. So now let me do it maybe like"
+    },
+    {
+      "start": 2236.24,
+      "end": 2243.359,
+      "text": "that. And then we get"
+    },
+    {
+      "start": 2241.359,
+      "end": 2246.0,
+      "text": "okay I'm not going to change it because"
+    },
+    {
+      "start": 2243.359,
+      "end": 2248.48,
+      "text": "like actually it's bytes. Then we take"
+    },
+    {
+      "start": 2246.0,
+      "end": 2251.119,
+      "text": "turn this into a byte string then we"
+    },
+    {
+      "start": 2248.48,
+      "end": 2253.68,
+      "text": "create it as a dictionary and then we"
+    },
+    {
+      "start": 2251.119,
+      "end": 2256.079,
+      "text": "create our right out of the dictionary."
+    },
+    {
+      "start": 2253.68,
+      "end": 2259.1189999999997,
+      "text": "So this is our serializer and I'm going"
+    },
+    {
+      "start": 2256.079,
+      "end": 2261.76,
+      "text": "to use it in our consumer."
+    },
+    {
+      "start": 2259.119,
+      "end": 2265.32,
+      "text": "Let's now say cannot import from else."
+    },
+    {
+      "start": 2261.76,
+      "end": 2265.32,
+      "text": "from else."
+    },
+    {
+      "start": 2265.76,
+      "end": 2269.0,
+      "text": "It's right."
+    },
+    {
+      "start": 2271.04,
+      "end": 2275.8,
+      "text": "Probably I made a mistake somewhere."
+    },
+    {
+      "start": 2278.0,
+      "end": 2283.599,
+      "text": "Yeah. I don't know. Maybe today is"
+    },
+    {
+      "start": 2280.079,
+      "end": 2286.8,
+      "text": "not my day. Let me"
+    },
+    {
+      "start": 2283.599,
+      "end": 2288.96,
+      "text": "restart it."
+    },
+    {
+      "start": 2286.8,
+      "end": 2291.04,
+      "text": "I think something is wrong with this"
+    },
+    {
+      "start": 2288.96,
+      "end": 2293.119,
+      "text": "consumer. Maybe what I'll do is I'll"
+    },
+    {
+      "start": 2291.04,
+      "end": 2296.24,
+      "text": "create a copy"
+    },
+    {
+      "start": 2293.119,
+      "end": 2299.88,
+      "text": "consumer 2. Then I'm going to remove"
+    },
+    {
+      "start": 2296.24,
+      "end": 2299.8799999999997,
+      "text": "this thing."
+    },
+    {
+      "start": 2309.839,
+      "end": 2316.0789999999997,
+      "text": "Okay, now it worked. So I think"
+    },
+    {
+      "start": 2311.92,
+      "end": 2317.839,
+      "text": "something was wrong with that"
+    },
+    {
+      "start": 2316.079,
+      "end": 2321.44,
+      "text": "with that thing. Okay. So now we create"
+    },
+    {
+      "start": 2317.839,
+      "end": 2323.68,
+      "text": "a cafka consumer. We say out of set"
+    },
+    {
+      "start": 2321.44,
+      "end": 2328.96,
+      "text": "mean earlier, whatever is already"
+    },
+    {
+      "start": 2323.68,
+      "end": 2332.16,
+      "text": "there in the pipe in"
+    },
+    {
+      "start": 2328.96,
+      "end": 2334.0,
+      "text": "the topic we want to consume it."
+    },
+    {
+      "start": 2332.16,
+      "end": 2336.56,
+      "text": "Right."
+    },
+    {
+      "start": 2334.0,
+      "end": 2340.8,
+      "text": "Okay. And now let's get our next"
+    },
+    {
+      "start": 2336.56,
+      "end": 2346.44,
+      "text": "consumer or next record. And now when"
+    },
+    {
+      "start": 2340.8,
+      "end": 2346.44,
+      "text": "we look at this I'll write record."
+    },
+    {
+      "start": 2347.92,
+      "end": 2352.079,
+      "text": "Okay. So when I look at this I have this"
+    },
+    {
+      "start": 2350.56,
+      "end": 2355.839,
+      "text": "value"
+    },
+    {
+      "start": 2352.079,
+      "end": 2357.6800000000003,
+      "text": "and value is what we sent."
+    },
+    {
+      "start": 2355.839,
+      "end": 2360.24,
+      "text": "And now when I send next there's"
+    },
+    {
+      "start": 2357.68,
+      "end": 2363.839,
+      "text": "still next one"
+    },
+    {
+      "start": 2360.24,
+      "end": 2366.8799999999997,
+      "text": "another next one at some point"
+    },
+    {
+      "start": 2363.839,
+      "end": 2370.0,
+      "text": ""
+    },
+    {
+      "start": 2366.88,
+      "end": 2371.839,
+      "text": "The more we have, now you see"
+    },
+    {
+      "start": 2370.0,
+      "end": 2374.32,
+      "text": "it's waiting, it's not returning"
+    },
+    {
+      "start": 2371.839,
+      "end": 2377.119,
+      "text": "anything because there is nothing else"
+    },
+    {
+      "start": 2374.32,
+      "end": 2379.599,
+      "text": "in the stream, so it's waiting"
+    },
+    {
+      "start": 2377.119,
+      "end": 2382.56,
+      "text": "I processed everything I have. Now I'm"
+    },
+    {
+      "start": 2379.599,
+      "end": 2386.48,
+      "text": "waiting for the next one"
+    },
+    {
+      "start": 2382.56,
+      "end": 2389.68,
+      "text": "so until I send it, it will wait. Now"
+    },
+    {
+      "start": 2386.48,
+      "end": 2392.0,
+      "text": "I can send it and we can see that it"
+    },
+    {
+      "start": 2389.68,
+      "end": 2395.839,
+      "text": "stopped waiting and then there is a new"
+    },
+    {
+      "start": 2392.0,
+      "end": 2398.64,
+      "text": "record. So we have this. Now how about"
+    },
+    {
+      "start": 2395.839,
+      "end": 2402.64,
+      "text": "we send a bunch of data. We send all the"
+    },
+    {
+      "start": 2398.64,
+      "end": 2407.839,
+      "text": "data we already have and this is"
+    }
+  ]
+}

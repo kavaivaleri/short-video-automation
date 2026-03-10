@@ -1,0 +1,372 @@
+{
+  "chapter": {
+    "index": 15,
+    "start": 4290.159,
+    "end": 4489.76,
+    "title": "From Pass-Through to Real-Time Aggregations",
+    "summary": "The session transitions from simple ingestion to more advanced stream analytics, motivating windowed aggregations and discussing Flink features like joins and real-time grouped metrics.",
+    "text": "did with with just plain Python. Now we replicated with think by adding this extra complexity we added some fall tolerance. So now if things break can safely retry them. There are more features to flink than just getting data from event and putting from the source and putting this to sync. It can do more, and one of the things that flink is really good at is this event aggregations like realtime aggregations for that. It has many things. Also there is temporal, not temporal, streaming joins and so on about this if you go to flink documentation. So we will use the simple case but then there's much more that you can learn about flink. For example you have two incoming two streams, right? Two incoming streams, one with one event another one with other events and then you want to do a join between them So how do you do this can help with that so now we are going to do some sort of aggregation. So we are going to do window aggregation. Window aggregation means that we have a certain time window and we want to calculate the amount of events that were there in this window. I'm going to stop. It's here. I'm going to stop running our job. My zoom doesn't let me click on cancel job. So now nothing is working. We can confirm that nothing is working because it drops to zero. It wouldn't be a problem if it didn't stop this job. Because we're going to write to a different destination. So it's not a problem. I'm going to create a new table. So this will be processed events aggregated. So window start is going to be our window and we are going to aggregate on So we're going to aggregate on both the window start and pick application ID. So what we are interested in is how many trips happened there in this time window for this location ID, right? And how many trips and how much money we earned, right? So this is going to be our example So as the event comes we want to immediately increase the number So we have some sort of counting and then let's say if we have a if we have a dashboard we can present this and hey this is how for our most important districts big application ids, this is how it looks and then instead of sending data from this parquet file what what we have is a process that is generating data so we have it somewhere here. Where is it?"
+  },
+  "segments": [
+    {
+      "start": 4290.159,
+      "end": 4294.639999999999,
+      "text": "did with"
+    },
+    {
+      "start": 4292.88,
+      "end": 4298.2390000000005,
+      "text": "with just plain Python. Now we"
+    },
+    {
+      "start": 4294.64,
+      "end": 4300.400000000001,
+      "text": "replicated with think by adding"
+    },
+    {
+      "start": 4298.239,
+      "end": 4303.44,
+      "text": "this extra complexity we added some fall"
+    },
+    {
+      "start": 4300.4,
+      "end": 4306.4,
+      "text": "tolerance. So now if things break can"
+    },
+    {
+      "start": 4303.44,
+      "end": 4308.239,
+      "text": "safely retry them. There are more"
+    },
+    {
+      "start": 4306.4,
+      "end": 4310.5599999999995,
+      "text": "features to flink than just"
+    },
+    {
+      "start": 4308.239,
+      "end": 4313.5199999999995,
+      "text": "getting data from event and putting"
+    },
+    {
+      "start": 4310.56,
+      "end": 4317.6,
+      "text": "from the source"
+    },
+    {
+      "start": 4313.52,
+      "end": 4320.159000000001,
+      "text": "and putting this to sync. It can"
+    },
+    {
+      "start": 4317.6,
+      "end": 4323.360000000001,
+      "text": "do more, and one of the things that flink is really good at is"
+    },
+    {
+      "start": 4320.159,
+      "end": 4325.44,
+      "text": "this event"
+    },
+    {
+      "start": 4323.36,
+      "end": 4328.88,
+      "text": "aggregations like realtime"
+    },
+    {
+      "start": 4325.44,
+      "end": 4331.04,
+      "text": "aggregations for that. It has many"
+    },
+    {
+      "start": 4328.88,
+      "end": 4333.36,
+      "text": "things. Also there is"
+    },
+    {
+      "start": 4331.04,
+      "end": 4335.76,
+      "text": "temporal, not temporal, streaming"
+    },
+    {
+      "start": 4333.36,
+      "end": 4337.599999999999,
+      "text": "joins and so on"
+    },
+    {
+      "start": 4335.76,
+      "end": 4341.280000000001,
+      "text": "about this if you go to flink"
+    },
+    {
+      "start": 4337.6,
+      "end": 4343.120000000001,
+      "text": "documentation. So we will"
+    },
+    {
+      "start": 4341.28,
+      "end": 4344.88,
+      "text": "use the simple case but then there's"
+    },
+    {
+      "start": 4343.12,
+      "end": 4346.5599999999995,
+      "text": "much more that you can learn about"
+    },
+    {
+      "start": 4344.88,
+      "end": 4349.36,
+      "text": "flink. For example you have two"
+    },
+    {
+      "start": 4346.56,
+      "end": 4351.4400000000005,
+      "text": "incoming two streams, right? Two"
+    },
+    {
+      "start": 4349.36,
+      "end": 4354.5599999999995,
+      "text": "incoming streams, one with one event"
+    },
+    {
+      "start": 4351.44,
+      "end": 4356.639999999999,
+      "text": "another one with other events and"
+    },
+    {
+      "start": 4354.56,
+      "end": 4359.76,
+      "text": "then you want to do a join between them"
+    },
+    {
+      "start": 4356.64,
+      "end": 4362.88,
+      "text": "So how do you do this"
+    },
+    {
+      "start": 4359.76,
+      "end": 4367.6,
+      "text": "can help with that"
+    },
+    {
+      "start": 4362.88,
+      "end": 4370.56,
+      "text": "so now we are going to do some sort"
+    },
+    {
+      "start": 4367.6,
+      "end": 4372.64,
+      "text": "of aggregation. So we are going to"
+    },
+    {
+      "start": 4370.56,
+      "end": 4374.719,
+      "text": "do window aggregation. Window aggregation"
+    },
+    {
+      "start": 4372.64,
+      "end": 4376.719,
+      "text": "means that we have a certain time window"
+    },
+    {
+      "start": 4374.719,
+      "end": 4378.96,
+      "text": "and we want to calculate the amount"
+    },
+    {
+      "start": 4376.719,
+      "end": 4380.719,
+      "text": "of events that were there in this"
+    },
+    {
+      "start": 4378.96,
+      "end": 4384.32,
+      "text": "window."
+    },
+    {
+      "start": 4380.719,
+      "end": 4387.199,
+      "text": "I'm going to stop."
+    },
+    {
+      "start": 4384.32,
+      "end": 4390.84,
+      "text": "It's here. I'm going to stop"
+    },
+    {
+      "start": 4387.199,
+      "end": 4390.839999999999,
+      "text": "running our job."
+    },
+    {
+      "start": 4392.4,
+      "end": 4397.28,
+      "text": "My zoom doesn't let me click on cancel"
+    },
+    {
+      "start": 4395.28,
+      "end": 4400.5599999999995,
+      "text": "job."
+    },
+    {
+      "start": 4397.28,
+      "end": 4402.159,
+      "text": "So now nothing is working."
+    },
+    {
+      "start": 4400.56,
+      "end": 4406.0,
+      "text": "We can confirm that"
+    },
+    {
+      "start": 4402.159,
+      "end": 4407.839999999999,
+      "text": "nothing is working because it drops to"
+    },
+    {
+      "start": 4406.0,
+      "end": 4410.0,
+      "text": "zero. It wouldn't be a problem if it"
+    },
+    {
+      "start": 4407.84,
+      "end": 4412.64,
+      "text": "didn't stop this job. Because"
+    },
+    {
+      "start": 4410.0,
+      "end": 4416.0,
+      "text": "we're going to write to a different"
+    },
+    {
+      "start": 4412.64,
+      "end": 4418.08,
+      "text": "destination. So it's not a problem."
+    },
+    {
+      "start": 4416.0,
+      "end": 4420.64,
+      "text": "I'm going to create a new table. So this"
+    },
+    {
+      "start": 4418.08,
+      "end": 4423.6,
+      "text": "will be processed events aggregated. So"
+    },
+    {
+      "start": 4420.64,
+      "end": 4428.4800000000005,
+      "text": "window start is going to be our window"
+    },
+    {
+      "start": 4423.6,
+      "end": 4431.76,
+      "text": "and we are going to aggregate on"
+    },
+    {
+      "start": 4428.48,
+      "end": 4434.08,
+      "text": "So we're going to aggregate on both the"
+    },
+    {
+      "start": 4431.76,
+      "end": 4437.360000000001,
+      "text": "window start and pick application ID. So"
+    },
+    {
+      "start": 4434.08,
+      "end": 4440.5599999999995,
+      "text": "what we are interested in is how many"
+    },
+    {
+      "start": 4437.36,
+      "end": 4443.759999999999,
+      "text": "trips happened there in this time window"
+    },
+    {
+      "start": 4440.56,
+      "end": 4446.2390000000005,
+      "text": "for this location ID, right? And how"
+    },
+    {
+      "start": 4443.76,
+      "end": 4448.08,
+      "text": "many trips and how much money"
+    },
+    {
+      "start": 4446.239,
+      "end": 4450.879999999999,
+      "text": "we earned, right? So this is going to be"
+    },
+    {
+      "start": 4448.08,
+      "end": 4454.32,
+      "text": "our example"
+    },
+    {
+      "start": 4450.88,
+      "end": 4456.56,
+      "text": "So as the event comes we want to"
+    },
+    {
+      "start": 4454.32,
+      "end": 4458.48,
+      "text": "immediately increase the number"
+    },
+    {
+      "start": 4456.56,
+      "end": 4459.679,
+      "text": "So we have some sort of counting"
+    },
+    {
+      "start": 4458.48,
+      "end": 4461.599999999999,
+      "text": "and then let's say if we have a"
+    },
+    {
+      "start": 4459.679,
+      "end": 4464.159,
+      "text": "if we have a dashboard we can"
+    },
+    {
+      "start": 4461.6,
+      "end": 4466.2390000000005,
+      "text": "present this and hey this is how"
+    },
+    {
+      "start": 4464.159,
+      "end": 4468.159,
+      "text": "for our most important districts"
+    },
+    {
+      "start": 4466.239,
+      "end": 4472.239,
+      "text": "big application ids, this is how it looks"
+    },
+    {
+      "start": 4468.159,
+      "end": 4476.799999999999,
+      "text": "and then instead of"
+    },
+    {
+      "start": 4472.239,
+      "end": 4482.0,
+      "text": "sending data from this parquet file what"
+    },
+    {
+      "start": 4476.8,
+      "end": 4486.159000000001,
+      "text": "what we have is a process"
+    },
+    {
+      "start": 4482.0,
+      "end": 4489.76,
+      "text": "that is generating data so we have it"
+    },
+    {
+      "start": 4486.159,
+      "end": 4493.28,
+      "text": "somewhere here. Where is it?"
+    }
+  ]
+}

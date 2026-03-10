@@ -1,0 +1,312 @@
+{
+  "chapter": {
+    "index": 6,
+    "start": 617.68,
+    "end": 789.12,
+    "title": "Python Project Setup with UV",
+    "summary": "The environment is configured using UV, including Python version selection and installation of key dependencies like kafka-python, pandas, and pyarrow.",
+    "text": "You don't have to use Codespaces, You can use your local environment. It's totally fine. Because Codespaces is just convenient because it has everything we need. then it's going to be 100% reproducible for you too. The The first thing I do is this PS1. I don't have this very long thing here. Actually this is something I should add to to .bashrc. So I go all the way down. Oh, there are so many things, and add it here. When I start a new terminal, it's also just this thing. otherwise it just takes so much space. It's not convenient for me. January 2027. That's correct. But all the materials are available. So you can take the course at any point of time, except you will not get a certificate. That's the only difference between a live cohort and taking the course at your own base. Okay. So we don't have anything here. The first thing I want to do is install UV. So this is the package manager we are going to use. And I'm going to create a new a new UV project. I'll do uv init. we need Python of version 3.12, Flink does not work with 3.13 as far as I know. So 3.12 is a safer option for us because we can actually use it. It actually works. So, I confirmed that it works. So with 3.13 you can try but in my experiments I didn't manage to make it work. Okay. And we need to install a few things. pandas, we need to add pandas. We need to add what do we actually need to add? Let me check. So I think the setup is somewhere here. But okay, I feel a bit lost here. But somewhere here it says what we need to install. Maybe I do uv here. Cool. Kafka Python, pandas, and pi error. So, these are the things we need to do to install. So, Kafka Python is the client that we're going to use to connect to Kafka or Kafka protocol because we are going to use Redpanda. Then pandas we are going to use for reading data and pi error because we are going to read parquet data. We need pi arrow"
+  },
+  "segments": [
+    {
+      "start": 617.68,
+      "end": 620.64,
+      "text": "You don't have to use Codespaces,"
+    },
+    {
+      "start": 619.519,
+      "end": 621.92,
+      "text": "You can use your local"
+    },
+    {
+      "start": 620.64,
+      "end": 623.519,
+      "text": "environment. It's totally fine."
+    },
+    {
+      "start": 621.92,
+      "end": 625.5999999999999,
+      "text": "Because Codespaces is just convenient"
+    },
+    {
+      "start": 623.519,
+      "end": 628.32,
+      "text": "because it has everything we need."
+    },
+    {
+      "start": 625.6,
+      "end": 632.32,
+      "text": "then it's going to be 100%"
+    },
+    {
+      "start": 628.32,
+      "end": 635.519,
+      "text": "reproducible for you too. The"
+    },
+    {
+      "start": 632.32,
+      "end": 638.399,
+      "text": "The first thing I do is this PS1."
+    },
+    {
+      "start": 635.519,
+      "end": 640.48,
+      "text": "I don't have this very long thing"
+    },
+    {
+      "start": 638.399,
+      "end": 642.48,
+      "text": "here. Actually this is something I"
+    },
+    {
+      "start": 640.48,
+      "end": 644.32,
+      "text": "should add to"
+    },
+    {
+      "start": 644.32,
+      "end": 651.399,
+      "text": "to .bashrc. So I go all the way down."
+    },
+    {
+      "start": 652.16,
+      "end": 656.399,
+      "text": "Oh, there are so many things, and add it"
+    },
+    {
+      "start": 654.64,
+      "end": 659.4399999999999,
+      "text": "here."
+    },
+    {
+      "start": 656.399,
+      "end": 662.16,
+      "text": "When I start a new terminal,"
+    },
+    {
+      "start": 659.44,
+      "end": 663.9200000000001,
+      "text": "it's also just this thing."
+    },
+    {
+      "start": 662.16,
+      "end": 666.959,
+      "text": "otherwise it just takes so much space."
+    },
+    {
+      "start": 663.92,
+      "end": 670.16,
+      "text": "It's not convenient for me."
+    },
+    {
+      "start": 666.959,
+      "end": 673.1199999999999,
+      "text": "January 2027. That's correct."
+    },
+    {
+      "start": 670.16,
+      "end": 675.92,
+      "text": "But all the materials are available."
+    },
+    {
+      "start": 673.12,
+      "end": 677.44,
+      "text": "So you can take the course at any point"
+    },
+    {
+      "start": 675.92,
+      "end": 679.4399999999999,
+      "text": "of time, except you will not get a"
+    },
+    {
+      "start": 677.44,
+      "end": 682.48,
+      "text": "certificate. That's the only difference"
+    },
+    {
+      "start": 679.44,
+      "end": 684.9590000000001,
+      "text": "between a live cohort and taking"
+    },
+    {
+      "start": 682.48,
+      "end": 686.88,
+      "text": "the course at your own base. Okay. So we"
+    },
+    {
+      "start": 684.959,
+      "end": 689.92,
+      "text": "don't have anything here. The first"
+    },
+    {
+      "start": 686.88,
+      "end": 691.4399999999999,
+      "text": "thing I want to do is install UV. So"
+    },
+    {
+      "start": 689.92,
+      "end": 696.079,
+      "text": "this is the package manager we are going"
+    },
+    {
+      "start": 691.44,
+      "end": 697.6800000000001,
+      "text": "to use. And I'm going to create a new"
+    },
+    {
+      "start": 697.68,
+      "end": 705.519,
+      "text": "a new UV project. I'll do uv init."
+    },
+    {
+      "start": 701.92,
+      "end": 708.8,
+      "text": "we need Python of version 3.12,"
+    },
+    {
+      "start": 705.519,
+      "end": 713.2,
+      "text": "Flink does not work with"
+    },
+    {
+      "start": 708.8,
+      "end": 716.8,
+      "text": "3.13 as far as I know. So 3.12 is a"
+    },
+    {
+      "start": 713.2,
+      "end": 720.0,
+      "text": "safer option for us because we can"
+    },
+    {
+      "start": 716.8,
+      "end": 721.8389999999999,
+      "text": "actually use it. It actually"
+    },
+    {
+      "start": 720.0,
+      "end": 726.24,
+      "text": "works. So, I confirmed that it works."
+    },
+    {
+      "start": 721.839,
+      "end": 727.7600000000001,
+      "text": "So with 3.13 you can try but in"
+    },
+    {
+      "start": 726.24,
+      "end": 729.839,
+      "text": "my experiments I didn't manage to make"
+    },
+    {
+      "start": 727.76,
+      "end": 733.2,
+      "text": "it work."
+    },
+    {
+      "start": 729.839,
+      "end": 736.0,
+      "text": "Okay. And we need to install a few"
+    },
+    {
+      "start": 733.2,
+      "end": 739.9200000000001,
+      "text": "things. pandas, we need to add"
+    },
+    {
+      "start": 736.0,
+      "end": 741.6,
+      "text": "pandas. We need to add"
+    },
+    {
+      "start": 739.92,
+      "end": 744.5999999999999,
+      "text": "what do we actually need to add? Let me"
+    },
+    {
+      "start": 741.6,
+      "end": 744.6,
+      "text": "check."
+    },
+    {
+      "start": 745.279,
+      "end": 753.8389999999999,
+      "text": "So I think the setup is somewhere here."
+    },
+    {
+      "start": 749.12,
+      "end": 755.76,
+      "text": "But okay, I feel a bit lost here. But"
+    },
+    {
+      "start": 753.839,
+      "end": 758.5600000000001,
+      "text": "somewhere here it says what we need"
+    },
+    {
+      "start": 755.76,
+      "end": 761.519,
+      "text": "to install. Maybe I do uv"
+    },
+    {
+      "start": 758.56,
+      "end": 764.2399999999999,
+      "text": "here. Cool."
+    },
+    {
+      "start": 761.519,
+      "end": 766.639,
+      "text": "Kafka Python, pandas, and pi error."
+    },
+    {
+      "start": 764.24,
+      "end": 769.519,
+      "text": "So, these are the things we need to do"
+    },
+    {
+      "start": 766.639,
+      "end": 772.48,
+      "text": "to install."
+    },
+    {
+      "start": 769.519,
+      "end": 774.0,
+      "text": "So, Kafka Python is the client"
+    },
+    {
+      "start": 772.48,
+      "end": 776.32,
+      "text": "that we're going to use to connect to"
+    },
+    {
+      "start": 774.0,
+      "end": 779.92,
+      "text": "Kafka or Kafka protocol because we are going"
+    },
+    {
+      "start": 776.32,
+      "end": 781.6800000000001,
+      "text": "to use Redpanda. Then"
+    },
+    {
+      "start": 779.92,
+      "end": 783.1999999999999,
+      "text": "pandas we are going to use for reading"
+    },
+    {
+      "start": 781.68,
+      "end": 785.3599999999999,
+      "text": "data and pi error because we are going"
+    },
+    {
+      "start": 783.2,
+      "end": 789.12,
+      "text": "to read parquet"
+    },
+    {
+      "start": 785.36,
+      "end": 791.6800000000001,
+      "text": "data. We need pi arrow"
+    }
+  ]
+}

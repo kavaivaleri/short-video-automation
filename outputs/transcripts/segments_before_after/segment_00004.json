@@ -1,0 +1,1566 @@
+{
+  "original": [
+    {
+      "start": 1400.08,
+      "end": 1407.039,
+      "text": "um yeah, right now I am in this location"
+    },
+    {
+      "start": 1403.36,
+      "end": 1409.9189999999999,
+      "text": "ID number one. I want to go to location"
+    },
+    {
+      "start": 1407.039,
+      "end": 1413.44,
+      "text": "with ID10. The distance is 10. I think"
+    },
+    {
+      "start": 1409.919,
+      "end": 1415.3600000000001,
+      "text": "it's miles and I'm going to pay $20."
+    },
+    {
+      "start": 1413.44,
+      "end": 1417.52,
+      "text": "Right? So, and then this is when the"
+    },
+    {
+      "start": 1415.36,
+      "end": 1419.4399999999998,
+      "text": "time stamp of the event, right? So,"
+    },
+    {
+      "start": 1417.52,
+      "end": 1423.76,
+      "text": "let's say this event occurred. Now, I"
+    },
+    {
+      "start": 1419.44,
+      "end": 1427.0,
+      "text": "want to um send this event to our stream"
+    },
+    {
+      "start": 1423.76,
+      "end": 1427.0,
+      "text": "for processing."
+    },
+    {
+      "start": 1427.84,
+      "end": 1435.84,
+      "text": "So, let's see how I do this. So, first"
+    },
+    {
+      "start": 1430.799,
+      "end": 1439.84,
+      "text": "of all, I need to import a few things."
+    },
+    {
+      "start": 1435.84,
+      "end": 1445.9189999999999,
+      "text": "So this the first thing is um yeah how"
+    },
+    {
+      "start": 1439.84,
+      "end": 1448.32,
+      "text": "we are going to turn our data into um"
+    },
+    {
+      "start": 1445.919,
+      "end": 1451.6000000000001,
+      "text": "well we need to have some data in a"
+    },
+    {
+      "start": 1448.32,
+      "end": 1453.4399999999998,
+      "text": "string form that we send to Kafka so"
+    },
+    {
+      "start": 1451.6,
+      "end": 1455.6789999999999,
+      "text": "Kafka can process it right so we need to"
+    },
+    {
+      "start": 1453.44,
+      "end": 1458.24,
+      "text": "turn our Python object into something"
+    },
+    {
+      "start": 1455.679,
+      "end": 1459.76,
+      "text": "that we can send right and then uh"
+    },
+    {
+      "start": 1458.24,
+      "end": 1462.48,
+      "text": "another thing is we need to create a"
+    },
+    {
+      "start": 1459.76,
+      "end": 1462.48,
+      "text": "Kafka producer"
+    },
+    {
+      "start": 1464.88,
+      "end": 1471.44,
+      "text": "And then the server is uh it lives on"
+    },
+    {
+      "start": 1467.84,
+      "end": 1475.9189999999999,
+      "text": "this port 1992. So we can see that this"
+    },
+    {
+      "start": 1471.44,
+      "end": 1479.679,
+      "text": "is one of the ports that we expose in um"
+    },
+    {
+      "start": 1475.919,
+      "end": 1482.96,
+      "text": "in red pandas in red panda. Um and then"
+    },
+    {
+      "start": 1479.679,
+      "end": 1486.96,
+      "text": "this um internally I think it uses"
+    },
+    {
+      "start": 1482.96,
+      "end": 1489.52,
+      "text": "somehow these addresses to"
+    },
+    {
+      "start": 1486.96,
+      "end": 1491.279,
+      "text": "um yeah I I don't really remember how"
+    },
+    {
+      "start": 1489.52,
+      "end": 1493.6,
+      "text": "these things work that they are"
+    },
+    {
+      "start": 1491.279,
+      "end": 1495.76,
+      "text": "described in the workshop document but"
+    },
+    {
+      "start": 1493.6,
+      "end": 1499.12,
+      "text": "for us the important address is this one"
+    },
+    {
+      "start": 1495.76,
+      "end": 1502.48,
+      "text": "and this is what we sorry the other one"
+    },
+    {
+      "start": 1499.12,
+      "end": 1504.4799999999998,
+      "text": "yeah this is how we use our Kafka"
+    },
+    {
+      "start": 1502.48,
+      "end": 1507.52,
+      "text": "producer to connect to our Kafka stream"
+    },
+    {
+      "start": 1504.48,
+      "end": 1509.76,
+      "text": "right and then we say that um this is"
+    },
+    {
+      "start": 1507.52,
+      "end": 1513.12,
+      "text": "what we use to serialize ize to turn our"
+    },
+    {
+      "start": 1509.76,
+      "end": 1516.48,
+      "text": "data into a string, right? And this is a"
+    },
+    {
+      "start": 1513.12,
+      "end": 1518.8799999999999,
+      "text": "simple JSON serializer. So we turn our"
+    },
+    {
+      "start": 1516.48,
+      "end": 1522.72,
+      "text": "data in JSON"
+    },
+    {
+      "start": 1518.88,
+      "end": 1525.3600000000001,
+      "text": "and this is how we send the data. So we"
+    },
+    {
+      "start": 1522.72,
+      "end": 1526.96,
+      "text": "need to define the topic and we use"
+    },
+    {
+      "start": 1525.36,
+      "end": 1529.12,
+      "text": "producer."
+    },
+    {
+      "start": 1526.96,
+      "end": 1531.279,
+      "text": "To say that this is the topic topic"
+    },
+    {
+      "start": 1529.12,
+      "end": 1533.1999999999998,
+      "text": "name, right? So each topic topic is a"
+    },
+    {
+      "start": 1531.279,
+      "end": 1535.44,
+      "text": "synonym for stream. So this is a place"
+    },
+    {
+      "start": 1533.2,
+      "end": 1538.88,
+      "text": "where we send data. So you can think of"
+    },
+    {
+      "start": 1535.44,
+      "end": 1540.88,
+      "text": "this as like a pipe and you can put one"
+    },
+    {
+      "start": 1538.88,
+      "end": 1543.279,
+      "text": "thing inside this pipe and then from the"
+    },
+    {
+      "start": 1540.88,
+      "end": 1545.279,
+      "text": "other side somebody is pulling these"
+    },
+    {
+      "start": 1543.279,
+      "end": 1547.76,
+      "text": "things right. So this is our topic or"
+    },
+    {
+      "start": 1545.279,
+      "end": 1550.08,
+      "text": "this is our stream right and the streams"
+    },
+    {
+      "start": 1547.76,
+      "end": 1553.44,
+      "text": "have names. So our stream has name"
+    },
+    {
+      "start": 1550.08,
+      "end": 1558.52,
+      "text": "rights right and then uh what this thing"
+    },
+    {
+      "start": 1553.44,
+      "end": 1558.52,
+      "text": "is doing let me put it uh separately."
+    },
+    {
+      "start": 1558.64,
+      "end": 1563.279,
+      "text": "So what this thing is doing is it's"
+    },
+    {
+      "start": 1561.039,
+      "end": 1566.32,
+      "text": "turning our right"
+    },
+    {
+      "start": 1563.279,
+      "end": 1569.919,
+      "text": "that we created with uh as a data class"
+    },
+    {
+      "start": 1566.32,
+      "end": 1572.6399999999999,
+      "text": "it's turning it into a Python dictionary"
+    },
+    {
+      "start": 1569.919,
+      "end": 1576.24,
+      "text": "and then later this Python dictionary is"
+    },
+    {
+      "start": 1572.64,
+      "end": 1580.679,
+      "text": "turned into sorry it's turned into like"
+    },
+    {
+      "start": 1576.24,
+      "end": 1580.679,
+      "text": "if I execute this now here"
+    },
+    {
+      "start": 1584.96,
+      "end": 1590.44,
+      "text": "dictionary. So now if I execute this"
+    },
+    {
+      "start": 1590.96,
+      "end": 1595.52,
+      "text": "we get um h it's actually a sequence of"
+    },
+    {
+      "start": 1593.679,
+      "end": 1597.8400000000001,
+      "text": "bytes it's not even a string it's bytes"
+    },
+    {
+      "start": 1595.52,
+      "end": 1603.12,
+      "text": "right so and then we send this row bytes"
+    },
+    {
+      "start": 1597.84,
+      "end": 1605.9189999999999,
+      "text": "to um to our cafka topic right so Kafka"
+    },
+    {
+      "start": 1603.12,
+      "end": 1610.0,
+      "text": "topics they accept bytes right they"
+    },
+    {
+      "start": 1605.919,
+      "end": 1611.6000000000001,
+      "text": "don't really care uh how this object"
+    },
+    {
+      "start": 1610.0,
+      "end": 1615.12,
+      "text": "looks like they just okay these are the"
+    },
+    {
+      "start": 1611.6,
+      "end": 1617.6789999999999,
+      "text": "bytes and that's all they care about"
+    },
+    {
+      "start": 1615.12,
+      "end": 1621.279,
+      "text": "so the value So in this case would be uh"
+    },
+    {
+      "start": 1617.679,
+      "end": 1623.279,
+      "text": "we're going to send um this dictionary"
+    },
+    {
+      "start": 1621.279,
+      "end": 1626.96,
+      "text": "and this dictionary will be turned into"
+    },
+    {
+      "start": 1623.279,
+      "end": 1630.4,
+      "text": "JSON and then sent to Kafka."
+    },
+    {
+      "start": 1626.96,
+      "end": 1634.919,
+      "text": "Okay. So now we successfully sent it and"
+    },
+    {
+      "start": 1630.4,
+      "end": 1634.919,
+      "text": "I'm going to create a consumer now."
+    },
+    {
+      "start": 1636.159,
+      "end": 1641.3600000000001,
+      "text": "The consumer is something that is"
+    },
+    {
+      "start": 1638.159,
+      "end": 1644.159,
+      "text": "waiting on the other end and pulling"
+    },
+    {
+      "start": 1641.36,
+      "end": 1646.4799999999998,
+      "text": "data from this uh pipe as I mentioned"
+    },
+    {
+      "start": 1644.159,
+      "end": 1648.159,
+      "text": "and uh processing doing is doing"
+    },
+    {
+      "start": 1646.48,
+      "end": 1649.919,
+      "text": "something. So in practice it could be"
+    },
+    {
+      "start": 1648.159,
+      "end": 1652.24,
+      "text": "like putting these events to a data"
+    },
+    {
+      "start": 1649.919,
+      "end": 1655.44,
+      "text": "lake. In our case right now I'm just"
+    },
+    {
+      "start": 1652.24,
+      "end": 1661.159,
+      "text": "going to print these events right u"
+    },
+    {
+      "start": 1655.44,
+      "end": 1661.159,
+      "text": "print them and um yeah show them"
+    },
+    {
+      "start": 1661.44,
+      "end": 1668.4,
+      "text": "if so I'm here with the consumer. So I'm"
+    },
+    {
+      "start": 1664.799,
+      "end": 1671.12,
+      "text": "going to uh import these things."
+    },
+    {
+      "start": 1668.4,
+      "end": 1672.64,
+      "text": "We have Kafka consumer, we have server,"
+    },
+    {
+      "start": 1671.12,
+      "end": 1674.6399999999999,
+      "text": "the same server and the same topic."
+    },
+    {
+      "start": 1672.64,
+      "end": 1676.7990000000002,
+      "text": "Right? So this is important that this is"
+    },
+    {
+      "start": 1674.64,
+      "end": 1679.039,
+      "text": "the same exactly the same as we have"
+    },
+    {
+      "start": 1676.799,
+      "end": 1681.52,
+      "text": "here. So we have rights here. We have"
+    },
+    {
+      "start": 1679.039,
+      "end": 1683.2,
+      "text": "local host. So it has to match right and"
+    },
+    {
+      "start": 1681.52,
+      "end": 1685.76,
+      "text": "then but instead of producer we are"
+    },
+    {
+      "start": 1683.2,
+      "end": 1688.72,
+      "text": "getting consumer"
+    },
+    {
+      "start": 1685.76,
+      "end": 1692.64,
+      "text": "and"
+    },
+    {
+      "start": 1688.72,
+      "end": 1695.039,
+      "text": "we say okay we need the d serializer."
+    },
+    {
+      "start": 1692.64,
+      "end": 1699.279,
+      "text": "So decalizer is something that turns"
+    },
+    {
+      "start": 1695.039,
+      "end": 1703.2,
+      "text": "data back. So here what we did is we"
+    },
+    {
+      "start": 1699.279,
+      "end": 1705.76,
+      "text": "turn data into um"
+    },
+    {
+      "start": 1703.2,
+      "end": 1709.279,
+      "text": "a sequence of bytes. Right? So now we"
+    },
+    {
+      "start": 1705.76,
+      "end": 1712.96,
+      "text": "need to turn these bytes back into uh a"
+    },
+    {
+      "start": 1709.279,
+      "end": 1717.6,
+      "text": "proper object. Right? U maybe what I"
+    },
+    {
+      "start": 1712.96,
+      "end": 1720.24,
+      "text": "will do now is I'll just say it's uh"
+    },
+    {
+      "start": 1717.6,
+      "end": 1723.6,
+      "text": "it just returns whatever whatever is"
+    },
+    {
+      "start": 1720.24,
+      "end": 1726.3990000000001,
+      "text": "there. Right? So when I do consumer what"
+    },
+    {
+      "start": 1723.6,
+      "end": 1729.4399999999998,
+      "text": "I can do now is next consumer."
+    },
+    {
+      "start": 1726.399,
+      "end": 1732.2399999999998,
+      "text": "So then we will be our object"
+    },
+    {
+      "start": 1729.44,
+      "end": 1735.919,
+      "text": "and since we already have something here"
+    },
+    {
+      "start": 1732.24,
+      "end": 1740.08,
+      "text": "then this is what we consumed and we get"
+    },
+    {
+      "start": 1735.919,
+      "end": 1743.039,
+      "text": "row JSON right it's a byte string there"
+    },
+    {
+      "start": 1740.08,
+      "end": 1745.76,
+      "text": "is nothing else cuz our D serializer is"
+    },
+    {
+      "start": 1743.039,
+      "end": 1747.84,
+      "text": "not doing anything we can of course uh"
+    },
+    {
+      "start": 1745.76,
+      "end": 1752.559,
+      "text": "turn this into JSON let's say if I do"
+    },
+    {
+      "start": 1747.84,
+      "end": 1755.76,
+      "text": "this here import JSON"
+    },
+    {
+      "start": 1752.559,
+      "end": 1759.08,
+      "text": "here would be JSON"
+    },
+    {
+      "start": 1755.76,
+      "end": 1759.08,
+      "text": "for s."
+    },
+    {
+      "start": 1759.36,
+      "end": 1763.76,
+      "text": "So let's see right now when I do next"
+    },
+    {
+      "start": 1761.84,
+      "end": 1765.84,
+      "text": "consumer we're waiting. So cuz we"
+    },
+    {
+      "start": 1763.76,
+      "end": 1768.24,
+      "text": "already processed one event there is"
+    },
+    {
+      "start": 1765.84,
+      "end": 1771.4399999999998,
+      "text": "nothing else there right? So we need to"
+    },
+    {
+      "start": 1768.24,
+      "end": 1775.48,
+      "text": "send more things there. So let me send"
+    },
+    {
+      "start": 1771.44,
+      "end": 1775.48,
+      "text": "uh the same thing one more time."
+    },
+    {
+      "start": 1779.84,
+      "end": 1783.1589999999999,
+      "text": "one more time."
+    },
+    {
+      "start": 1784.72,
+      "end": 1788.2,
+      "text": "Maybe try"
+    },
+    {
+      "start": 1791.76,
+      "end": 1800.8799999999999,
+      "text": "I don't know why it's not uh receiving"
+    },
+    {
+      "start": 1794.559,
+      "end": 1804.399,
+      "text": "anything. So, let me try to just um"
+    },
+    {
+      "start": 1800.88,
+      "end": 1806.24,
+      "text": "do this this"
+    },
+    {
+      "start": 1804.399,
+      "end": 1810.799,
+      "text": "send."
+    },
+    {
+      "start": 1806.24,
+      "end": 1810.799,
+      "text": "And now I do this this this"
+    },
+    {
+      "start": 1811.12,
+      "end": 1816.32,
+      "text": "Did I break it? So, let me actually put"
+    },
+    {
+      "start": 1813.2,
+      "end": 1820.44,
+      "text": "it back to this one. So, I don't know"
+    },
+    {
+      "start": 1816.32,
+      "end": 1820.4399999999998,
+      "text": "why it's not receiving things."
+    },
+    {
+      "start": 1822.48,
+      "end": 1828.32,
+      "text": "I I don't know how I broke it, but let's"
+    },
+    {
+      "start": 1825.12,
+      "end": 1831.279,
+      "text": "hope that I'll manage to to recover. I"
+    },
+    {
+      "start": 1828.32,
+      "end": 1832.72,
+      "text": "will not stop on this right now. So,"
+    },
+    {
+      "start": 1831.279,
+      "end": 1836.24,
+      "text": "practice it should work. I hope not."
+    },
+    {
+      "start": 1832.72,
+      "end": 1840.159,
+      "text": "Yeah, let's hope it it works. So what I"
+    },
+    {
+      "start": 1836.24,
+      "end": 1843.039,
+      "text": "want to do now is I want to um look like"
+    },
+    {
+      "start": 1840.159,
+      "end": 1846.48,
+      "text": "it's kind of messy now. So we have our"
+    },
+    {
+      "start": 1843.039,
+      "end": 1850.399,
+      "text": "right then we turn this right into"
+    },
+    {
+      "start": 1846.48,
+      "end": 1853.279,
+      "text": "uh we turn this right into uh a Python"
+    },
+    {
+      "start": 1850.399,
+      "end": 1855.9189999999999,
+      "text": "dictionary then we do this stuff. So how"
+    },
+    {
+      "start": 1853.279,
+      "end": 1857.76,
+      "text": "about we put everything inside one"
+    },
+    {
+      "start": 1855.919,
+      "end": 1860.3200000000002,
+      "text": "function. So I'm going to call this"
+    },
+    {
+      "start": 1857.76,
+      "end": 1862.559,
+      "text": "function uh how did I actually call it?"
+    },
+    {
+      "start": 1860.32,
+      "end": 1866.1589999999999,
+      "text": "Write serializer."
+    },
+    {
+      "start": 1862.559,
+      "end": 1870.6789999999999,
+      "text": "right serializer."
+    },
+    {
+      "start": 1866.159,
+      "end": 1870.679,
+      "text": "So we get in a right"
+    },
+    {
+      "start": 1871.76,
+      "end": 1879.32,
+      "text": "and then uh write JSON and then we"
+    },
+    {
+      "start": 1876.32,
+      "end": 1879.32,
+      "text": "return"
+    },
+    {
+      "start": 1879.679,
+      "end": 1884.3200000000002,
+      "text": "the right JSON."
+    },
+    {
+      "start": 1882.24,
+      "end": 1886.799,
+      "text": "Right? So this is the thing that we are"
+    },
+    {
+      "start": 1884.32,
+      "end": 1890.24,
+      "text": "going to"
+    },
+    {
+      "start": 1886.799,
+      "end": 1892.799,
+      "text": "use to turn our rightes into a sequence"
+    },
+    {
+      "start": 1890.24,
+      "end": 1897.3990000000001,
+      "text": "of um bytes. Right?"
+    },
+    {
+      "start": 1892.799,
+      "end": 1897.399,
+      "text": "And I'm going to uh now"
+    }
+  ],
+  "cleaned": [
+    {
+      "start": 1400.08,
+      "end": 1407.039,
+      "text": "Right now I am in this location"
+    },
+    {
+      "start": 1403.36,
+      "end": 1409.9189999999999,
+      "text": "ID number one. I want to go to location"
+    },
+    {
+      "start": 1407.039,
+      "end": 1413.44,
+      "text": "with ID10. The distance is 10."
+    },
+    {
+      "start": 1409.919,
+      "end": 1415.3600000000001,
+      "text": "It's miles and I'm going to pay $20."
+    },
+    {
+      "start": 1413.44,
+      "end": 1417.52,
+      "text": "This is when the"
+    },
+    {
+      "start": 1415.36,
+      "end": 1419.4399999999998,
+      "text": "time stamp of the event, right?"
+    },
+    {
+      "start": 1417.52,
+      "end": 1423.76,
+      "text": "Let's say this event occurred. Now I"
+    },
+    {
+      "start": 1419.44,
+      "end": 1427.0,
+      "text": "want to send this event to our stream"
+    },
+    {
+      "start": 1423.76,
+      "end": 1427.0,
+      "text": "for processing."
+    },
+    {
+      "start": 1427.84,
+      "end": 1435.84,
+      "text": "Let's see how I do this. First"
+    },
+    {
+      "start": 1430.799,
+      "end": 1439.84,
+      "text": "of all, I need to import a few things."
+    },
+    {
+      "start": 1435.84,
+      "end": 1445.9189999999999,
+      "text": "So the first thing is how"
+    },
+    {
+      "start": 1439.84,
+      "end": 1448.32,
+      "text": "we are going to turn our data into"
+    },
+    {
+      "start": 1445.919,
+      "end": 1451.6000000000001,
+      "text": "Well, we need to have some data in a"
+    },
+    {
+      "start": 1448.32,
+      "end": 1453.4399999999998,
+      "text": "string form that we send to Kafka so"
+    },
+    {
+      "start": 1451.6,
+      "end": 1455.6789999999999,
+      "text": "Kafka can process it, so we need to"
+    },
+    {
+      "start": 1453.44,
+      "end": 1458.24,
+      "text": "turn our Python object into something"
+    },
+    {
+      "start": 1455.679,
+      "end": 1459.76,
+      "text": "that we can send, and then"
+    },
+    {
+      "start": 1458.24,
+      "end": 1462.48,
+      "text": "Another thing is we need to create a"
+    },
+    {
+      "start": 1459.76,
+      "end": 1462.48,
+      "text": "Kafka producer"
+    },
+    {
+      "start": 1464.88,
+      "end": 1471.44,
+      "text": "And then the server lives on"
+    },
+    {
+      "start": 1467.84,
+      "end": 1475.9189999999999,
+      "text": "this port 1992. So we can see that this"
+    },
+    {
+      "start": 1471.44,
+      "end": 1479.679,
+      "text": "is one of the ports that we expose in"
+    },
+    {
+      "start": 1475.919,
+      "end": 1482.96,
+      "text": "in red panda, and then"
+    },
+    {
+      "start": 1479.679,
+      "end": 1486.96,
+      "text": "Internally, I think it uses"
+    },
+    {
+      "start": 1482.96,
+      "end": 1489.52,
+      "text": "somehow these addresses to"
+    },
+    {
+      "start": 1486.96,
+      "end": 1491.279,
+      "text": "I don't really remember how"
+    },
+    {
+      "start": 1489.52,
+      "end": 1493.6,
+      "text": "these things work that they are"
+    },
+    {
+      "start": 1491.279,
+      "end": 1495.76,
+      "text": "described in the workshop document, but"
+    },
+    {
+      "start": 1493.6,
+      "end": 1499.12,
+      "text": "for us the important address is this one"
+    },
+    {
+      "start": 1495.76,
+      "end": 1502.48,
+      "text": "and this is the other one"
+    },
+    {
+      "start": 1499.12,
+      "end": 1504.4799999999998,
+      "text": "This is how we use our Kafka"
+    },
+    {
+      "start": 1502.48,
+      "end": 1507.52,
+      "text": "producer to connect to our Kafka stream"
+    },
+    {
+      "start": 1504.48,
+      "end": 1509.76,
+      "text": "And then we say that this is"
+    },
+    {
+      "start": 1507.52,
+      "end": 1513.12,
+      "text": "what we use to serialize to turn our"
+    },
+    {
+      "start": 1509.76,
+      "end": 1516.48,
+      "text": "data into a string. And this is a"
+    },
+    {
+      "start": 1513.12,
+      "end": 1518.8799999999999,
+      "text": "simple JSON serializer. So we turn our"
+    },
+    {
+      "start": 1516.48,
+      "end": 1522.72,
+      "text": "data into JSON"
+    },
+    {
+      "start": 1518.88,
+      "end": 1525.3600000000001,
+      "text": "and this is how we send the data. So we"
+    },
+    {
+      "start": 1522.72,
+      "end": 1526.96,
+      "text": "need to define the topic and we use"
+    },
+    {
+      "start": 1525.36,
+      "end": 1529.12,
+      "text": "producer."
+    },
+    {
+      "start": 1526.96,
+      "end": 1531.279,
+      "text": "To say that this is the topic name"
+    },
+    {
+      "start": 1529.12,
+      "end": 1533.1999999999998,
+      "text": "So each topic is a"
+    },
+    {
+      "start": 1531.279,
+      "end": 1535.44,
+      "text": "synonym for stream. So this is a place"
+    },
+    {
+      "start": 1533.2,
+      "end": 1538.88,
+      "text": "where we send data. You can think of"
+    },
+    {
+      "start": 1535.44,
+      "end": 1540.88,
+      "text": "this as a pipe and you can put one"
+    },
+    {
+      "start": 1538.88,
+      "end": 1543.279,
+      "text": "thing inside this pipe and then from the"
+    },
+    {
+      "start": 1540.88,
+      "end": 1545.279,
+      "text": "other side somebody is pulling these"
+    },
+    {
+      "start": 1543.279,
+      "end": 1547.76,
+      "text": "things. This is our topic or"
+    },
+    {
+      "start": 1545.279,
+      "end": 1550.08,
+      "text": "this is our stream, and the streams"
+    },
+    {
+      "start": 1547.76,
+      "end": 1553.44,
+      "text": "have names. Our stream has name"
+    },
+    {
+      "start": 1550.08,
+      "end": 1558.52,
+      "text": "rights, and then what this thing"
+    },
+    {
+      "start": 1553.44,
+      "end": 1558.52,
+      "text": "is doing. Let me put it separately."
+    },
+    {
+      "start": 1558.64,
+      "end": 1563.279,
+      "text": "What this thing is doing is it's"
+    },
+    {
+      "start": 1561.039,
+      "end": 1566.32,
+      "text": "turning our right"
+    },
+    {
+      "start": 1563.279,
+      "end": 1569.919,
+      "text": "that we created as a data class"
+    },
+    {
+      "start": 1566.32,
+      "end": 1572.6399999999999,
+      "text": "it's turning it into a Python dictionary"
+    },
+    {
+      "start": 1569.919,
+      "end": 1576.24,
+      "text": "and then later this Python dictionary is"
+    },
+    {
+      "start": 1572.64,
+      "end": 1580.679,
+      "text": "turned into, it's turned into"
+    },
+    {
+      "start": 1576.24,
+      "end": 1580.679,
+      "text": "If I execute this now"
+    },
+    {
+      "start": 1584.96,
+      "end": 1590.44,
+      "text": "dictionary. So now if I execute this"
+    },
+    {
+      "start": 1590.96,
+      "end": 1595.52,
+      "text": "we get it's actually a sequence of"
+    },
+    {
+      "start": 1593.679,
+      "end": 1597.8400000000001,
+      "text": "bytes; it's not even a string, it's bytes."
+    },
+    {
+      "start": 1595.52,
+      "end": 1603.12,
+      "text": "so we send these raw bytes"
+    },
+    {
+      "start": 1597.84,
+      "end": 1605.9189999999999,
+      "text": "to our Kafka topic. Kafka"
+    },
+    {
+      "start": 1603.12,
+      "end": 1610.0,
+      "text": "topics accept bytes; they"
+    },
+    {
+      "start": 1605.919,
+      "end": 1611.6000000000001,
+      "text": "don't really care how this object"
+    },
+    {
+      "start": 1610.0,
+      "end": 1615.12,
+      "text": "looks like; they just see these as the"
+    },
+    {
+      "start": 1611.6,
+      "end": 1617.6789999999999,
+      "text": "bytes and that's all they care about"
+    },
+    {
+      "start": 1615.12,
+      "end": 1621.279,
+      "text": "So, the value in this case would be"
+    },
+    {
+      "start": 1617.679,
+      "end": 1623.279,
+      "text": "we're going to send this dictionary"
+    },
+    {
+      "start": 1621.279,
+      "end": 1626.96,
+      "text": "and this dictionary will be turned into"
+    },
+    {
+      "start": 1623.279,
+      "end": 1630.4,
+      "text": "JSON and then sent to Kafka."
+    },
+    {
+      "start": 1626.96,
+      "end": 1634.919,
+      "text": "Okay. Now we successfully sent it, and"
+    },
+    {
+      "start": 1630.4,
+      "end": 1634.919,
+      "text": "I'm going to create a consumer now."
+    },
+    {
+      "start": 1636.159,
+      "end": 1641.3600000000001,
+      "text": "The consumer is something that is"
+    },
+    {
+      "start": 1638.159,
+      "end": 1644.159,
+      "text": "waiting on the other end and pulling"
+    },
+    {
+      "start": 1641.36,
+      "end": 1646.4799999999998,
+      "text": "data from this pipe, as I mentioned"
+    },
+    {
+      "start": 1644.159,
+      "end": 1648.159,
+      "text": "and processing"
+    },
+    {
+      "start": 1646.48,
+      "end": 1649.919,
+      "text": "something. In practice it could be"
+    },
+    {
+      "start": 1648.159,
+      "end": 1652.24,
+      "text": "putting these events into a data"
+    },
+    {
+      "start": 1649.919,
+      "end": 1655.44,
+      "text": "lake. In our case, I'm just"
+    },
+    {
+      "start": 1652.24,
+      "end": 1661.159,
+      "text": "going to print these events"
+    },
+    {
+      "start": 1655.44,
+      "end": 1661.159,
+      "text": "print them and show them"
+    },
+    {
+      "start": 1661.44,
+      "end": 1668.4,
+      "text": "I'm here with the consumer."
+    },
+    {
+      "start": 1664.799,
+      "end": 1671.12,
+      "text": "going to import these things."
+    },
+    {
+      "start": 1668.4,
+      "end": 1672.64,
+      "text": "We have Kafka consumer, we have server,"
+    },
+    {
+      "start": 1671.12,
+      "end": 1674.6399999999999,
+      "text": "the same server and the same topic."
+    },
+    {
+      "start": 1672.64,
+      "end": 1676.7990000000002,
+      "text": "This is important: this is"
+    },
+    {
+      "start": 1674.64,
+      "end": 1679.039,
+      "text": "exactly the same as we have"
+    },
+    {
+      "start": 1676.799,
+      "end": 1681.52,
+      "text": "here. So we have rights here. We have"
+    },
+    {
+      "start": 1679.039,
+      "end": 1683.2,
+      "text": "localhost. It has to match, and"
+    },
+    {
+      "start": 1681.52,
+      "end": 1685.76,
+      "text": "but instead of producer we are"
+    },
+    {
+      "start": 1683.2,
+      "end": 1688.72,
+      "text": "getting consumer"
+    },
+    {
+      "start": 1685.76,
+      "end": 1692.64,
+      "text": ""
+    },
+    {
+      "start": 1688.72,
+      "end": 1695.039,
+      "text": "we say we need the deserializer."
+    },
+    {
+      "start": 1692.64,
+      "end": 1699.279,
+      "text": "So deserializer is something that turns"
+    },
+    {
+      "start": 1695.039,
+      "end": 1703.2,
+      "text": "data back. Here what we did is we"
+    },
+    {
+      "start": 1699.279,
+      "end": 1705.76,
+      "text": "turn data into"
+    },
+    {
+      "start": 1703.2,
+      "end": 1709.279,
+      "text": "a sequence of bytes. So now we"
+    },
+    {
+      "start": 1705.76,
+      "end": 1712.96,
+      "text": "need to turn these bytes back into a"
+    },
+    {
+      "start": 1709.279,
+      "end": 1717.6,
+      "text": "proper object. Maybe what I"
+    },
+    {
+      "start": 1712.96,
+      "end": 1720.24,
+      "text": "will do now is I'll just say it"
+    },
+    {
+      "start": 1717.6,
+      "end": 1723.6,
+      "text": "it just returns whatever is"
+    },
+    {
+      "start": 1720.24,
+      "end": 1726.3990000000001,
+      "text": "there. So when I do consumer what"
+    },
+    {
+      "start": 1723.6,
+      "end": 1729.4399999999998,
+      "text": "I can do now is next consumer."
+    },
+    {
+      "start": 1726.399,
+      "end": 1732.2399999999998,
+      "text": "So then we will get our object"
+    },
+    {
+      "start": 1729.44,
+      "end": 1735.919,
+      "text": "and since we already have something here"
+    },
+    {
+      "start": 1732.24,
+      "end": 1740.08,
+      "text": "then this is what we consumed and we get"
+    },
+    {
+      "start": 1735.919,
+      "end": 1743.039,
+      "text": "raw JSON; it's a byte string there"
+    },
+    {
+      "start": 1740.08,
+      "end": 1745.76,
+      "text": "is nothing else because our deserializer is"
+    },
+    {
+      "start": 1743.039,
+      "end": 1747.84,
+      "text": "not doing anything. We can, of course,"
+    },
+    {
+      "start": 1745.76,
+      "end": 1752.559,
+      "text": "turn this into JSON. Let's say if I do"
+    },
+    {
+      "start": 1747.84,
+      "end": 1755.76,
+      "text": "Here I import JSON"
+    },
+    {
+      "start": 1752.559,
+      "end": 1759.08,
+      "text": "here would be JSON"
+    },
+    {
+      "start": 1755.76,
+      "end": 1759.08,
+      "text": "for s."
+    },
+    {
+      "start": 1759.36,
+      "end": 1763.76,
+      "text": "So let's see when I do next"
+    },
+    {
+      "start": 1761.84,
+      "end": 1765.84,
+      "text": "consumer we're waiting, because we"
+    },
+    {
+      "start": 1763.76,
+      "end": 1768.24,
+      "text": "already processed one event; there is"
+    },
+    {
+      "start": 1765.84,
+      "end": 1771.4399999999998,
+      "text": "nothing else there. We need to"
+    },
+    {
+      "start": 1768.24,
+      "end": 1775.48,
+      "text": "send more things there. Let me send"
+    },
+    {
+      "start": 1771.44,
+      "end": 1775.48,
+      "text": "the same thing one more time."
+    },
+    {
+      "start": 1779.84,
+      "end": 1783.1589999999999,
+      "text": ""
+    },
+    {
+      "start": 1784.72,
+      "end": 1788.2,
+      "text": "Maybe try"
+    },
+    {
+      "start": 1791.76,
+      "end": 1800.8799999999999,
+      "text": "I don't know why it's not receiving"
+    },
+    {
+      "start": 1794.559,
+      "end": 1804.399,
+      "text": "anything. Let me try to just"
+    },
+    {
+      "start": 1800.88,
+      "end": 1806.24,
+      "text": "do this"
+    },
+    {
+      "start": 1804.399,
+      "end": 1810.799,
+      "text": "send."
+    },
+    {
+      "start": 1806.24,
+      "end": 1810.799,
+      "text": "Now I do this"
+    },
+    {
+      "start": 1811.12,
+      "end": 1816.32,
+      "text": "Did I break it? Let me actually put"
+    },
+    {
+      "start": 1813.2,
+      "end": 1820.44,
+      "text": "it back to this one. I don't know"
+    },
+    {
+      "start": 1816.32,
+      "end": 1820.4399999999998,
+      "text": "why it's not receiving things."
+    },
+    {
+      "start": 1822.48,
+      "end": 1828.32,
+      "text": "I don't know how I broke it, but let's"
+    },
+    {
+      "start": 1825.12,
+      "end": 1831.279,
+      "text": "hope that I'll manage to recover."
+    },
+    {
+      "start": 1828.32,
+      "end": 1832.72,
+      "text": "I will not stop on this right now."
+    },
+    {
+      "start": 1831.279,
+      "end": 1836.24,
+      "text": "In practice it should work. I hope not."
+    },
+    {
+      "start": 1832.72,
+      "end": 1840.159,
+      "text": "Let's hope it works. So what I"
+    },
+    {
+      "start": 1836.24,
+      "end": 1843.039,
+      "text": "What I want to do now is make it look like"
+    },
+    {
+      "start": 1840.159,
+      "end": 1846.48,
+      "text": "it's kind of messy now. We have our"
+    },
+    {
+      "start": 1843.039,
+      "end": 1850.399,
+      "text": "then we turn this right into"
+    },
+    {
+      "start": 1846.48,
+      "end": 1853.279,
+      "text": "we turn this right into a Python"
+    },
+    {
+      "start": 1850.399,
+      "end": 1855.9189999999999,
+      "text": "dictionary, then we do this stuff. How"
+    },
+    {
+      "start": 1853.279,
+      "end": 1857.76,
+      "text": "about we put everything inside one"
+    },
+    {
+      "start": 1855.919,
+      "end": 1860.3200000000002,
+      "text": "function. I'm going to call this"
+    },
+    {
+      "start": 1857.76,
+      "end": 1862.559,
+      "text": "function. How did I actually call it?"
+    },
+    {
+      "start": 1860.32,
+      "end": 1866.1589999999999,
+      "text": "Write serializer."
+    },
+    {
+      "start": 1862.559,
+      "end": 1870.6789999999999,
+      "text": ""
+    },
+    {
+      "start": 1866.159,
+      "end": 1870.679,
+      "text": "So we get a right"
+    },
+    {
+      "start": 1871.76,
+      "end": 1879.32,
+      "text": "and then write JSON and then we"
+    },
+    {
+      "start": 1876.32,
+      "end": 1879.32,
+      "text": "return"
+    },
+    {
+      "start": 1879.679,
+      "end": 1884.3200000000002,
+      "text": "the right JSON."
+    },
+    {
+      "start": 1882.24,
+      "end": 1886.799,
+      "text": "This is the thing that we are"
+    },
+    {
+      "start": 1884.32,
+      "end": 1890.24,
+      "text": "going to"
+    },
+    {
+      "start": 1886.799,
+      "end": 1892.799,
+      "text": "use to turn our rightes into a sequence"
+    },
+    {
+      "start": 1890.24,
+      "end": 1897.3990000000001,
+      "text": "of bytes."
+    },
+    {
+      "start": 1892.799,
+      "end": 1897.399,
+      "text": "And I'm going to now"
+    }
+  ]
+}

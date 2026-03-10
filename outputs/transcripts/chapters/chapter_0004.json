@@ -1,0 +1,197 @@
+{
+  "chapter": {
+    "index": 4,
+    "start": 296.32,
+    "end": 391.52,
+    "title": "Credits, Workshop Changes, and Environment Setup Plan",
+    "summary": "The speaker credits the original workshop author, explains how this year's workshop was updated, and introduces GitHub Codespaces as the development environment.",
+    "text": "So I also need to add that this workshop is based on the workshop that was done last year. So this workshop was done by Zach Wilson. Zach is a data engineer who worked in many different companies, including Netflix. As far as I remember, probably Airbnb. He used to work on Airflow at Airbnb, I think. So I'm not really sure about his biography. But he's a very knowledgeable data engineer. I hope I didn't offend Zach by saying he's a data scientist; he's a very knowledgeable data engineer. Last year for the course he prepared this content. What I'm going to do today is I'm going to take this workshop and I'm going to restructure it a little bit, yeah. For example we didn't do this reading with just plain Python; we jumped to Flink, so I'm going to restructure it a little bit. I also updated the versions so we are going to use the latest version of Flink. We're going to use the latest version of Redpanda, and we're going to use the latest version of Postgres, but all the credits go to Zach, because Zach prepared his materials. I just adjusted this a little bit for this year's edition, Right. Thank you for saying that he works at Netflix and Airbnb, but he's a very knowledgeable person. So all the credits for the materials go to Zach. Okay, so for today I'm going to use Codespaces for the environment, right? So Codespaces is from GitHub. So anyone who has a GitHub account can create a remote machine that we can use for the course."
+  },
+  "segments": [
+    {
+      "start": 296.32,
+      "end": 301.84,
+      "text": "So I also need to add that this"
+    },
+    {
+      "start": 298.56,
+      "end": 303.6,
+      "text": "workshop is based on the workshop that"
+    },
+    {
+      "start": 301.84,
+      "end": 306.32,
+      "text": "was done last year. So this workshop"
+    },
+    {
+      "start": 303.6,
+      "end": 308.16,
+      "text": "was done by Zach Wilson. Zach is"
+    },
+    {
+      "start": 306.32,
+      "end": 310.639,
+      "text": "a data engineer who worked in many"
+    },
+    {
+      "start": 308.16,
+      "end": 313.84000000000003,
+      "text": "different companies, including Netflix."
+    },
+    {
+      "start": 310.639,
+      "end": 316.639,
+      "text": "As far as I remember, probably Airbnb."
+    },
+    {
+      "start": 313.84,
+      "end": 319.039,
+      "text": "He used to work on Airflow at Airbnb, I think."
+    },
+    {
+      "start": 316.639,
+      "end": 322.639,
+      "text": "So I'm not really sure about his biography."
+    },
+    {
+      "start": 319.039,
+      "end": 325.12,
+      "text": "But he's a very knowledgeable data"
+    },
+    {
+      "start": 322.639,
+      "end": 328.32,
+      "text": "engineer. I hope I didn't offend Zach by saying he's a data scientist;"
+    },
+    {
+      "start": 325.12,
+      "end": 331.36,
+      "text": "he's a very knowledgeable data engineer."
+    },
+    {
+      "start": 328.32,
+      "end": 333.759,
+      "text": "Last year for the course he prepared this content."
+    },
+    {
+      "start": 331.36,
+      "end": 336.24,
+      "text": "What I'm going to do today is I'm going"
+    },
+    {
+      "start": 333.759,
+      "end": 338.0,
+      "text": "to take this workshop and I'm going to"
+    },
+    {
+      "start": 336.24,
+      "end": 339.52,
+      "text": "restructure it a little bit, yeah."
+    },
+    {
+      "start": 338.0,
+      "end": 343.36,
+      "text": "For example we didn't do this reading"
+    },
+    {
+      "start": 339.52,
+      "end": 346.32,
+      "text": "with just plain Python; we jumped to"
+    },
+    {
+      "start": 343.36,
+      "end": 348.72,
+      "text": "Flink, so I'm going to restructure it"
+    },
+    {
+      "start": 346.32,
+      "end": 351.039,
+      "text": "a little bit. I also updated the versions"
+    },
+    {
+      "start": 348.72,
+      "end": 354.8,
+      "text": "so we are going to use the latest"
+    },
+    {
+      "start": 351.039,
+      "end": 357.759,
+      "text": "version of Flink. We're going to use the"
+    },
+    {
+      "start": 354.8,
+      "end": 360.32,
+      "text": "latest version of Redpanda, and we're going to use the latest"
+    },
+    {
+      "start": 357.759,
+      "end": 362.88,
+      "text": "version of Postgres, but all the"
+    },
+    {
+      "start": 360.32,
+      "end": 365.12,
+      "text": "credits go to Zach, because Zach prepared"
+    },
+    {
+      "start": 362.88,
+      "end": 367.52,
+      "text": "his materials. I just adjusted this a"
+    },
+    {
+      "start": 365.12,
+      "end": 369.039,
+      "text": "little bit for this year's edition,"
+    },
+    {
+      "start": 367.52,
+      "end": 371.039,
+      "text": "Right. Thank you for saying"
+    },
+    {
+      "start": 369.039,
+      "end": 373.199,
+      "text": "that he works at Netflix and Airbnb, but"
+    },
+    {
+      "start": 371.039,
+      "end": 375.28,
+      "text": "he's a very knowledgeable person. So all"
+    },
+    {
+      "start": 373.199,
+      "end": 377.68,
+      "text": "the credits for the materials"
+    },
+    {
+      "start": 375.28,
+      "end": 380.08,
+      "text": "go to Zach. Okay, so for today I'm"
+    },
+    {
+      "start": 377.68,
+      "end": 383.039,
+      "text": "going to use Codespaces for the"
+    },
+    {
+      "start": 380.08,
+      "end": 386.88,
+      "text": "environment, right? So Codespaces is"
+    },
+    {
+      "start": 383.039,
+      "end": 389.199,
+      "text": "from GitHub. So anyone who has"
+    },
+    {
+      "start": 386.88,
+      "end": 391.52,
+      "text": "a GitHub account can create a remote"
+    },
+    {
+      "start": 389.199,
+      "end": 394.24,
+      "text": "machine that we can use for the course."
+    }
+  ]
+}

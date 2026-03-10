@@ -1,0 +1,7456 @@
+1
+00:00:00,080 --> 00:00:06,000
+Hi everyone, welcome to this event.
+
+2
+00:00:03,279 --> 00:00:09,119
+So today we are going to talk
+
+3
+00:00:06,000 --> 00:00:11,199
+about streaming and Apache Flink.
+
+4
+00:00:09,119 --> 00:00:15,199
+This workshop is part of the
+
+5
+00:00:11,199 --> 00:00:18,000
+course that we are hosting right now.
+
+6
+00:00:15,199 --> 00:00:21,358
+It's called Data Engineering Zoom Camp.
+
+7
+00:00:18,000 --> 00:00:23,679
+As I asked you to tell
+
+8
+00:00:21,359 --> 00:00:26,240
+me about yourself and write if you're a
+
+9
+00:00:23,679 --> 00:00:29,118
+part of the course or not. I already
+
+10
+00:00:26,239 --> 00:00:32,159
+three people said that they are not a
+
+11
+00:00:29,118 --> 00:00:34,479
+part of the course. It's okay.
+
+12
+00:00:32,159 --> 00:00:37,439
+What I say today is going to make sense.
+
+13
+00:00:34,479 --> 00:00:39,119
+without the course too. But for
+
+14
+00:00:37,439 --> 00:00:40,479
+For you, I want to introduce the course so
+
+15
+00:00:39,119 --> 00:00:43,199
+you know what I'm talking about. So this
+
+16
+00:00:40,479 --> 00:00:45,919
+This is the course, a
+
+17
+00:00:43,200 --> 00:00:47,760
+free course about data engineering and
+
+18
+00:00:45,920 --> 00:00:49,840
+These are the modules. So we start
+
+19
+00:00:47,759 --> 00:00:51,519
+with Docker, then we talk about workflow
+
+20
+00:00:49,840 --> 00:00:54,079
+orchestration. Then we talk about data
+
+21
+00:00:51,520 --> 00:00:55,840
+warehousing, then we talk about dbt and
+
+22
+00:00:54,079 --> 00:00:58,079
+analytics engineering. Then we talk about
+
+23
+00:00:55,840 --> 00:01:00,000
+how to put this all together in a
+
+24
+00:00:58,079 --> 00:01:03,039
+single data platform. Then we talk about
+
+25
+00:01:00,000 --> 00:01:05,599
+batch, which is where we use Spark
+
+26
+00:01:03,039 --> 00:01:07,359
+and now we talk about streaming, which is
+
+27
+00:01:05,599 --> 00:01:11,039
+We're going to use Flink for that.
+
+28
+00:01:07,359 --> 00:01:14,478
+Right, so this is the last module
+
+29
+00:01:11,040 --> 00:01:16,719
+module of the course, but I made it
+
+30
+00:01:14,478 --> 00:01:19,039
+created in such a way that if you have
+
+31
+00:01:16,719 --> 00:01:20,959
+not taken the previous parts,
+
+32
+00:01:19,040 --> 00:01:24,719
+everything I say here will still make
+
+33
+00:01:20,959 --> 00:01:26,639
+sense, right? So don't worry if
+
+34
+00:01:24,719 --> 00:01:28,640
+you're not a part of the course, it's
+
+35
+00:01:26,640 --> 00:01:31,439
+still going to be valuable for you. But
+
+36
+00:01:28,640 --> 00:01:33,680
+If you're a part of the course, yeah,
+
+37
+00:01:31,438 --> 00:01:38,319
+So this is going to be module number seven.
+
+38
+00:01:33,680 --> 00:01:39,920
+And the document I
+
+39
+00:01:38,319 --> 00:01:42,639
+shared with you with the workshop
+
+40
+00:01:39,920 --> 00:01:44,799
+content is in the course repo. So this
+
+41
+00:01:42,640 --> 00:01:47,840
+is what we are going to use today.
+
+42
+00:01:44,799 --> 00:01:49,840
+This workshop document, and I can show
+
+43
+00:01:47,840 --> 00:01:52,799
+you how to find it. So this is the
+
+44
+00:01:49,840 --> 00:01:55,799
+YouTube video. Let me just refresh
+
+45
+00:01:52,799 --> 00:01:55,799
+it.
+
+46
+00:01:56,319 --> 00:02:02,718
+So here you go to the description and
+
+47
+00:02:00,718 --> 00:02:04,718
+you see two links. The first link is the
+
+48
+00:02:02,718 --> 00:02:06,478
+link to the course, and the second link
+
+49
+00:02:04,718 --> 00:02:08,560
+is the link to the workshop. We are
+
+50
+00:02:06,478 --> 00:02:12,239
+interested in the second link. The first
+
+51
+00:02:08,560 --> 00:02:14,479
+one you can sign up for, but since right
+
+52
+00:02:12,239 --> 00:02:16,080
+now the course is almost over. If you're
+
+53
+00:02:14,479 --> 00:02:18,959
+interested in data engineering, you can
+
+54
+00:02:16,080 --> 00:02:21,520
+sign up. But since, as I said, it's
+
+55
+00:02:18,959 --> 00:02:23,598
+almost over, you will not be able to
+
+56
+00:02:21,520 --> 00:02:26,400
+be a part of the current cohort. The
+
+57
+00:02:23,598 --> 00:02:29,359
+next cohort starts in January. But what
+
+58
+00:02:26,400 --> 00:02:31,439
+you can do is learn everything
+
+59
+00:02:29,360 --> 00:02:33,200
+at your own pace. So you don't have to
+
+60
+00:02:31,439 --> 00:02:35,439
+be a part of the cohort to actually take
+
+61
+00:02:33,199 --> 00:02:38,318
+advantage of all the materials we
+
+62
+00:02:35,439 --> 00:02:41,120
+have here. So everything is free.
+
+63
+00:02:38,318 --> 00:02:44,238
+You can take this content; you can
+
+64
+00:02:41,120 --> 00:02:46,560
+learn from this content at any time.
+
+65
+00:02:44,239 --> 00:02:48,959
+time. But the next official cohort will
+
+66
+00:02:46,560 --> 00:02:50,878
+start in January. So you can also sign
+
+67
+00:02:48,959 --> 00:02:53,039
+up and then you will receive
+
+68
+00:02:50,878 --> 00:02:54,719
+notifications about that in the future.
+
+69
+00:02:53,039 --> 00:02:56,318
+Because at the end we have
+
+70
+00:02:54,719 --> 00:02:58,000
+certificates, and if you want to get a
+
+71
+00:02:56,318 --> 00:03:01,919
+certificate, you need to be a part of the
+
+72
+00:02:58,000 --> 00:03:04,318
+cohort. That said, we have the module
+
+73
+00:03:01,919 --> 00:03:07,759
+about streaming. So today we are going
+
+74
+00:03:04,318 --> 00:03:11,119
+to focus on that, and for that we are
+
+75
+00:03:07,759 --> 00:03:16,479
+going to use Kafka and Flink.
+
+76
+00:03:11,120 --> 00:03:18,400
+So Kafka is a streaming platform.
+
+77
+00:03:18,400 --> 00:03:24,879
+If I Google Kafka, this one:
+
+78
+00:03:22,719 --> 00:03:26,239
+Apache Kafka is an open
+
+79
+00:03:24,878 --> 00:03:27,919
+source distributed event streaming
+
+80
+00:03:26,239 --> 00:03:30,878
+platform used by thousands of companies.
+
+81
+00:03:27,919 --> 00:03:33,598
+So this is a streaming platform
+
+82
+00:03:30,878 --> 00:03:36,318
+and Apache Kafka also provides an
+
+83
+00:03:33,598 --> 00:03:38,079
+interface, a protocol for how exactly
+
+84
+00:03:36,318 --> 00:03:40,238
+events should be put in the stream and
+
+85
+00:03:38,080 --> 00:03:42,959
+how they should be read from a stream
+
+86
+00:03:40,239 --> 00:03:45,920
+and Apache Kafka is actually a pretty
+
+87
+00:03:42,959 --> 00:03:47,759
+heavy application. So if you want to
+
+88
+00:03:45,919 --> 00:03:50,639
+just learn Kafka, if you want to learn
+
+89
+00:03:47,759 --> 00:03:53,120
+streaming, it's not
+
+90
+00:03:50,639 --> 00:03:56,158
+super easy to have it running
+
+91
+00:03:53,120 --> 00:03:58,080
+locally, right? That's why we are going
+
+92
+00:03:56,158 --> 00:03:59,919
+to use a drop-in Kafka replacement that
+
+93
+00:03:58,080 --> 00:04:02,400
+also implements the Kafka protocol. It's
+
+94
+00:03:59,919 --> 00:04:04,238
+called Redpanda.
+
+95
+00:04:02,400 --> 00:04:07,519
+Both of these projects are open
+
+96
+00:04:04,239 --> 00:04:10,158
+source. So Redpanda is compatible with
+
+97
+00:04:07,519 --> 00:04:12,480
+Apache Kafka. So they say it's an efficient
+
+98
+00:04:10,158 --> 00:04:15,359
+Apache alternative.
+
+99
+00:04:12,479 --> 00:04:17,918
+Kafka is implemented in Java. Redpanda is
+
+100
+00:04:15,360 --> 00:04:21,040
+implemented in C++. They have
+
+101
+00:04:17,918 --> 00:04:23,839
+different approaches to how they keep
+
+102
+00:04:21,040 --> 00:04:26,319
+track of things. So that said, it
+
+103
+00:04:23,839 --> 00:04:29,039
+doesn't really matter from our point of view.
+
+104
+00:04:26,319 --> 00:04:31,040
+We don't really care what is under the hood in the stream, how exactly the stream is implemented, so we will be able to
+
+105
+00:04:29,040 --> 00:04:32,400
+produce some events and put them to the
+
+106
+00:04:31,040 --> 00:04:36,240
+Kafka stream and read some events, so
+
+107
+00:04:32,399 --> 00:04:38,079
+consume from the stream, right? And then
+
+108
+00:04:36,240 --> 00:04:41,360
+Under the hood it's going to be Redpanda.
+
+109
+00:04:38,079 --> 00:04:43,758
+And then when it comes to
+
+110
+00:04:41,360 --> 00:04:45,199
+consuming, first we will learn how to
+
+111
+00:04:43,759 --> 00:04:47,439
+consume it using Python and
+
+112
+00:04:45,199 --> 00:04:50,800
+libraries in Python. But then we will
+
+113
+00:04:47,439 --> 00:04:53,918
+also take a look at Apache Flink as a
+
+114
+00:04:50,800 --> 00:04:56,319
+more advanced way of doing stream
+
+115
+00:04:53,918 --> 00:04:58,560
+processing.
+
+116
+00:04:56,319 --> 00:05:01,839
+So I also need to add that this
+
+117
+00:04:58,560 --> 00:05:03,600
+workshop is based on the workshop that
+
+118
+00:05:01,839 --> 00:05:06,319
+was done last year. So this workshop
+
+119
+00:05:03,600 --> 00:05:08,160
+was done by Zach Wilson. Zach is
+
+120
+00:05:06,319 --> 00:05:10,639
+a data engineer who worked in many
+
+121
+00:05:08,160 --> 00:05:13,840
+different companies, including Netflix.
+
+122
+00:05:10,639 --> 00:05:16,639
+As far as I remember, probably Airbnb.
+
+123
+00:05:13,839 --> 00:05:19,038
+He used to work on Airflow at Airbnb, I think.
+
+124
+00:05:16,639 --> 00:05:22,639
+So I'm not really sure about his biography.
+
+125
+00:05:19,038 --> 00:05:25,120
+But he's a very knowledgeable data
+
+126
+00:05:22,639 --> 00:05:28,319
+engineer. I hope I didn't offend Zach by saying he's a data scientist;
+
+127
+00:05:25,120 --> 00:05:31,360
+he's a very knowledgeable data engineer.
+
+128
+00:05:28,319 --> 00:05:33,759
+Last year for the course he prepared this content.
+
+129
+00:05:31,360 --> 00:05:36,240
+What I'm going to do today is I'm going
+
+130
+00:05:33,759 --> 00:05:38,000
+to take this workshop and I'm going to
+
+131
+00:05:36,240 --> 00:05:39,519
+restructure it a little bit, yeah.
+
+132
+00:05:38,000 --> 00:05:43,360
+For example we didn't do this reading
+
+133
+00:05:39,519 --> 00:05:46,319
+with just plain Python; we jumped to
+
+134
+00:05:43,360 --> 00:05:48,720
+Flink, so I'm going to restructure it
+
+135
+00:05:46,319 --> 00:05:51,038
+a little bit. I also updated the versions
+
+136
+00:05:48,720 --> 00:05:54,800
+so we are going to use the latest
+
+137
+00:05:51,038 --> 00:05:57,759
+version of Flink. We're going to use the
+
+138
+00:05:54,800 --> 00:06:00,319
+latest version of Redpanda, and we're going to use the latest
+
+139
+00:05:57,759 --> 00:06:02,879
+version of Postgres, but all the
+
+140
+00:06:00,319 --> 00:06:05,120
+credits go to Zach, because Zach prepared
+
+141
+00:06:02,879 --> 00:06:07,519
+his materials. I just adjusted this a
+
+142
+00:06:05,120 --> 00:06:09,038
+little bit for this year's edition,
+
+143
+00:06:07,519 --> 00:06:11,038
+Right. Thank you for saying
+
+144
+00:06:09,038 --> 00:06:13,199
+that he works at Netflix and Airbnb, but
+
+145
+00:06:11,038 --> 00:06:15,279
+he's a very knowledgeable person. So all
+
+146
+00:06:13,199 --> 00:06:17,680
+the credits for the materials
+
+147
+00:06:15,279 --> 00:06:20,079
+go to Zach. Okay, so for today I'm
+
+148
+00:06:17,680 --> 00:06:23,038
+going to use Codespaces for the
+
+149
+00:06:20,079 --> 00:06:26,879
+environment, right? So Codespaces is
+
+150
+00:06:23,038 --> 00:06:29,199
+from GitHub. So anyone who has
+
+151
+00:06:26,879 --> 00:06:31,519
+a GitHub account can create a remote
+
+152
+00:06:29,199 --> 00:06:34,240
+machine that we can use for the course.
+
+153
+00:06:31,519 --> 00:06:39,038
+So it is a Linux machine. I think it's
+
+154
+00:06:34,240 --> 00:06:42,800
+Ubuntu. It has Python and Docker. So
+
+155
+00:06:39,038 --> 00:06:46,318
+everything we need for this course is
+
+156
+00:06:42,800 --> 00:06:48,720
+there for this workshop. So I'm going to
+
+157
+00:06:46,319 --> 00:06:53,439
+create. I'm going to
+
+158
+00:06:48,720 --> 00:06:56,080
+start a new repo
+
+159
+00:06:53,439 --> 00:06:57,918
+and I'll call it
+
+160
+00:06:56,079 --> 00:07:01,439
+streaming workshop.
+
+161
+00:06:57,918 --> 00:07:03,439
+And I am going to, after the workshop,
+
+162
+00:07:01,439 --> 00:07:05,680
+I'm going to delete all the data from
+
+163
+00:07:03,439 --> 00:07:10,000
+here, and I'm going to put it back to
+
+164
+00:07:05,680 --> 00:07:12,639
+our workshop. So if you want
+
+165
+00:07:10,000 --> 00:07:15,598
+to find the code that we created
+
+166
+00:07:32,560 --> 00:07:37,280
+that I wrote during this workshop today
+
+167
+00:07:35,279 --> 00:07:40,159
+you'll need to go to this data
+
+168
+00:07:37,279 --> 00:07:44,000
+engineer camp 04 streaming workshop
+
+169
+00:07:40,160 --> 00:07:47,199
+and then I'll create a folder, maybe 'code'.
+
+170
+00:07:44,000 --> 00:07:49,038
+where you can find it. So this
+
+171
+00:07:47,199 --> 00:07:50,400
+this repository will be gone. So the
+
+172
+00:07:49,038 --> 00:07:52,079
+reason I'm creating it because I want to
+
+173
+00:07:50,399 --> 00:07:54,239
+start from scratch and this is probably
+
+174
+00:07:52,079 --> 00:07:57,198
+what you will also do. So then you have
+
+175
+00:07:54,240 --> 00:07:58,478
+the environment for this. If you're
+
+176
+00:07:57,199 --> 00:08:00,478
+doing the course you probably already
+
+177
+00:07:58,478 --> 00:08:02,399
+have the environment. You are free to
+
+178
+00:08:00,478 --> 00:08:04,878
+use that or create a new Codespace, up to you.
+
+179
+00:08:02,399 --> 00:08:07,359
+I'm going to add
+
+180
+00:08:04,879 --> 00:08:11,039
+README. I'm also going to add .gitignore
+
+181
+00:08:07,360 --> 00:08:16,598
+with python and
+
+182
+00:08:11,038 --> 00:08:16,598
+set visibility to public and create repository
+
+183
+00:08:18,240 --> 00:08:23,280
+and in this repository I'm going to
+
+184
+00:08:20,879 --> 00:08:28,199
+click on Code. I have this Codespaces
+
+185
+00:08:23,279 --> 00:08:28,198
+tab. I'm creating a Codespace on main
+
+186
+00:08:28,800 --> 00:08:32,320
+I see a question: when is the next
+
+187
+00:08:30,560 --> 00:08:35,120
+cohort of the course starting? It's going
+
+188
+00:08:32,320 --> 00:08:38,479
+to start in January.
+
+189
+00:08:35,120 --> 00:08:40,639
+That's quite a while. We have
+
+190
+00:08:38,479 --> 00:08:43,200
+many free courses. If you're interested
+
+191
+00:08:40,639 --> 00:08:45,439
+in learning about our courses, go to
+
+192
+00:08:43,200 --> 00:08:47,759
+data talks club
+
+193
+00:08:45,440 --> 00:08:51,680
+here, tab courses. I'm going to share
+
+194
+00:08:47,759 --> 00:08:53,600
+the link with you.
+
+195
+00:08:51,679 --> 00:08:57,199
+Since we have multiple
+
+196
+00:08:53,600 --> 00:08:59,120
+courses, we are doing one course per
+
+197
+00:08:57,200 --> 00:09:01,519
+one
+
+198
+00:08:59,120 --> 00:09:03,278
+kind of course per year. For example,
+
+199
+00:09:01,519 --> 00:09:06,159
+the next course we'll have is going
+
+200
+00:09:03,278 --> 00:09:07,360
+to be about LM. Then we'll have a course
+
+201
+00:09:06,159 --> 00:09:10,480
+about machine learning. Then we'll have
+
+202
+00:09:07,360 --> 00:09:13,919
+a course about AI development tools. So
+
+203
+00:09:10,480 --> 00:09:15,759
+that's why we cannot offer
+
+204
+00:09:13,919 --> 00:09:18,719
+the same course multiple times
+
+205
+00:09:15,759 --> 00:09:21,919
+per year because we have many courses.
+
+206
+00:09:18,720 --> 00:09:23,920
+Anyway, I shared the link.
+
+207
+00:09:21,919 --> 00:09:26,879
+Did it start?
+
+208
+00:09:23,919 --> 00:09:29,278
+It started. So now I use Visual
+
+209
+00:09:26,879 --> 00:09:30,799
+Studio Code desktop. That's why I
+
+210
+00:09:29,278 --> 00:09:32,720
+want to open it. You are free to
+
+211
+00:09:30,799 --> 00:09:34,799
+continue working in the browser if you
+
+212
+00:09:32,720 --> 00:09:36,399
+want but I'm going to use my Visual
+
+213
+00:09:34,799 --> 00:09:39,838
+Studio Code Desktop. I just click on
+
+214
+00:09:36,399 --> 00:09:44,679
+this thing in the bottom left corner and
+
+215
+00:09:39,839 --> 00:09:44,680
+I click open Visual Studio Code Desktop.
+
+216
+00:09:46,480 --> 00:09:53,560
+It's this one.
+
+217
+00:09:49,679 --> 00:09:53,559
+I'll keep it open for now.
+
+218
+00:09:54,639 --> 00:09:59,838
+I'll add a link to courses in
+
+219
+00:09:56,799 --> 00:10:03,039
+case you're watching this in
+
+220
+00:09:59,839 --> 00:10:05,360
+recording so later you can find
+
+221
+00:10:03,039 --> 00:10:06,958
+this.
+
+222
+00:10:06,958 --> 00:10:11,479
+Did it open? It's still opening.
+
+223
+00:10:11,839 --> 00:10:15,320
+Let's wait.
+
+224
+00:10:17,679 --> 00:10:20,639
+You don't have to use Codespaces,
+
+225
+00:10:19,519 --> 00:10:21,919
+You can use your local
+
+226
+00:10:20,639 --> 00:10:23,519
+environment. It's totally fine.
+
+227
+00:10:21,919 --> 00:10:25,599
+Because Codespaces is just convenient
+
+228
+00:10:23,519 --> 00:10:28,320
+because it has everything we need.
+
+229
+00:10:25,600 --> 00:10:32,320
+then it's going to be 100%
+
+230
+00:10:28,320 --> 00:10:35,519
+reproducible for you too. The
+
+231
+00:10:32,320 --> 00:10:38,399
+The first thing I do is this PS1.
+
+232
+00:10:35,519 --> 00:10:40,480
+I don't have this very long thing
+
+233
+00:10:38,399 --> 00:10:42,480
+here. Actually this is something I
+
+234
+00:10:40,480 --> 00:10:44,320
+should add to
+
+235
+00:10:44,320 --> 00:10:51,399
+to .bashrc. So I go all the way down.
+
+236
+00:10:52,159 --> 00:10:56,399
+Oh, there are so many things, and add it
+
+237
+00:10:54,639 --> 00:10:59,439
+here.
+
+238
+00:10:56,399 --> 00:11:02,159
+When I start a new terminal,
+
+239
+00:10:59,440 --> 00:11:03,920
+it's also just this thing.
+
+240
+00:11:02,159 --> 00:11:06,958
+otherwise it just takes so much space.
+
+241
+00:11:03,919 --> 00:11:10,159
+It's not convenient for me.
+
+242
+00:11:06,958 --> 00:11:13,119
+January 2027. That's correct.
+
+243
+00:11:10,159 --> 00:11:15,919
+But all the materials are available.
+
+244
+00:11:13,120 --> 00:11:17,440
+So you can take the course at any point
+
+245
+00:11:15,919 --> 00:11:19,439
+of time, except you will not get a
+
+246
+00:11:17,440 --> 00:11:22,480
+certificate. That's the only difference
+
+247
+00:11:19,440 --> 00:11:24,959
+between a live cohort and taking
+
+248
+00:11:22,480 --> 00:11:26,879
+the course at your own base. Okay. So we
+
+249
+00:11:24,958 --> 00:11:29,919
+don't have anything here. The first
+
+250
+00:11:26,879 --> 00:11:31,439
+thing I want to do is install UV. So
+
+251
+00:11:29,919 --> 00:11:36,078
+this is the package manager we are going
+
+252
+00:11:31,440 --> 00:11:37,680
+to use. And I'm going to create a new
+
+253
+00:11:37,679 --> 00:11:45,519
+a new UV project. I'll do uv init.
+
+254
+00:11:41,919 --> 00:11:48,799
+we need Python of version 3.12,
+
+255
+00:11:45,519 --> 00:11:53,200
+Flink does not work with
+
+256
+00:11:48,799 --> 00:11:56,799
+3.13 as far as I know. So 3.12 is a
+
+257
+00:11:53,200 --> 00:12:00,000
+safer option for us because we can
+
+258
+00:11:56,799 --> 00:12:01,838
+actually use it. It actually
+
+259
+00:12:00,000 --> 00:12:06,240
+works. So, I confirmed that it works.
+
+260
+00:12:01,839 --> 00:12:07,760
+So with 3.13 you can try but in
+
+261
+00:12:06,240 --> 00:12:09,839
+my experiments I didn't manage to make
+
+262
+00:12:07,759 --> 00:12:13,200
+it work.
+
+263
+00:12:09,839 --> 00:12:16,000
+Okay. And we need to install a few
+
+264
+00:12:13,200 --> 00:12:19,920
+things. pandas, we need to add
+
+265
+00:12:16,000 --> 00:12:21,600
+pandas. We need to add
+
+266
+00:12:19,919 --> 00:12:24,599
+what do we actually need to add? Let me
+
+267
+00:12:21,600 --> 00:12:24,600
+check.
+
+268
+00:12:25,278 --> 00:12:33,838
+So I think the setup is somewhere here.
+
+269
+00:12:29,120 --> 00:12:35,759
+But okay, I feel a bit lost here. But
+
+270
+00:12:33,839 --> 00:12:38,560
+somewhere here it says what we need
+
+271
+00:12:35,759 --> 00:12:41,519
+to install. Maybe I do uv
+
+272
+00:12:38,559 --> 00:12:44,239
+here. Cool.
+
+273
+00:12:41,519 --> 00:12:46,639
+Kafka Python, pandas, and pi error.
+
+274
+00:12:44,240 --> 00:12:49,519
+So, these are the things we need to do
+
+275
+00:12:46,639 --> 00:12:52,480
+to install.
+
+276
+00:12:49,519 --> 00:12:54,000
+So, Kafka Python is the client
+
+277
+00:12:52,480 --> 00:12:56,320
+that we're going to use to connect to
+
+278
+00:12:54,000 --> 00:12:59,919
+Kafka or Kafka protocol because we are going
+
+279
+00:12:56,320 --> 00:13:01,680
+to use Redpanda. Then
+
+280
+00:12:59,919 --> 00:13:03,199
+pandas we are going to use for reading
+
+281
+00:13:01,679 --> 00:13:05,359
+data and pi error because we are going
+
+282
+00:13:03,200 --> 00:13:09,120
+to read parquet
+
+283
+00:13:05,360 --> 00:13:11,680
+data. We need pi arrow
+
+284
+00:13:09,120 --> 00:13:16,560
+and now I'm going to create docker
+
+285
+00:13:11,679 --> 00:13:18,239
+compose because here we will put our Redpanda
+
+286
+00:13:16,559 --> 00:13:20,399
+and I think it's a bit earlier.
+
+287
+00:13:18,240 --> 00:13:22,399
+here is the definition for Redpanda
+
+288
+00:13:20,399 --> 00:13:25,039
+Redpanda. This is the latest version of
+
+289
+00:13:22,399 --> 00:13:28,078
+Redpanda at least it was yesterday, and
+
+290
+00:13:25,039 --> 00:13:31,039
+this command is fairly complicated so
+
+291
+00:13:28,078 --> 00:13:33,679
+I don't want to spend time going
+
+292
+00:13:31,039 --> 00:13:36,240
+through this right now. We are
+
+293
+00:13:33,679 --> 00:13:38,399
+interested in these ports.
+
+294
+00:13:36,240 --> 00:13:42,720
+this is how our system, our
+
+295
+00:13:38,399 --> 00:13:44,399
+producers and our consumers will
+
+296
+00:13:42,720 --> 00:13:47,600
+interact with Redpanda or through the
+
+297
+00:13:44,399 --> 00:13:49,360
+Kafka protocol. There's some
+
+298
+00:13:47,600 --> 00:13:51,360
+explanation of what these things are. So
+
+299
+00:13:49,360 --> 00:13:54,240
+if you're interested, you can check
+
+300
+00:13:51,360 --> 00:13:58,320
+and now I can start Redpanda
+
+301
+00:13:54,240 --> 00:14:00,799
+using docker compose.
+
+302
+00:13:58,320 --> 00:14:03,600
+So I'll probably do it here.
+
+303
+00:14:00,799 --> 00:14:06,958
+docker compose redpanda and
+
+304
+00:14:03,600 --> 00:14:09,680
+minusd means detached. So we will start
+
+305
+00:14:06,958 --> 00:14:11,439
+Redpanda and then we get back our
+
+306
+00:14:09,679 --> 00:14:15,519
+terminal and I can also follow the logs
+
+307
+00:14:11,440 --> 00:14:18,639
+from Redpanda from the container.
+
+308
+00:14:15,519 --> 00:14:21,759
+we might want to know
+
+309
+00:14:18,639 --> 00:14:24,720
+what exactly is happening here. So I'll
+
+310
+00:14:21,759 --> 00:14:26,480
+do logs
+
+311
+00:14:24,720 --> 00:14:31,278
+Redpanda -f, meaning follow. Okay.
+
+312
+00:14:26,480 --> 00:14:32,399
+So these are the logs from the
+
+313
+00:14:31,278 --> 00:14:34,958
+container. So there's nothing special
+
+314
+00:14:32,399 --> 00:14:37,360
+here, it's just for us to know
+
+315
+00:14:34,958 --> 00:14:39,599
+that it's there.
+
+316
+00:14:37,360 --> 00:14:41,919
+it's there.
+
+317
+00:14:39,600 --> 00:14:43,839
+and the next thing I'm going to do is
+
+318
+00:14:41,919 --> 00:14:46,479
+I'm going to create a producer and a
+
+319
+00:14:43,839 --> 00:14:48,480
+consumer. So producer is something that
+
+320
+00:14:46,480 --> 00:14:50,720
+writes to this Kafka stream and consumer
+
+321
+00:14:48,480 --> 00:14:52,000
+is something that is reading from this
+
+322
+00:14:50,720 --> 00:14:54,879
+Kafka stream. And for
+
+323
+00:14:52,000 --> 00:14:58,159
+that I'm going to create a folder
+
+324
+00:14:54,879 --> 00:15:00,720
+which I'll call
+
+325
+00:14:58,159 --> 00:15:02,958
+So here we are not going to use Pythink
+
+326
+00:15:00,720 --> 00:15:05,440
+yet. So we are just going to use
+
+327
+00:15:02,958 --> 00:15:08,319
+plain Kafka, plain Python libraries.
+
+328
+00:15:05,440 --> 00:15:11,040
+So for that let me call it notebooks or
+
+329
+00:15:08,320 --> 00:15:14,959
+notebooks. Everything we do here
+
+330
+00:15:11,039 --> 00:15:16,480
+you can actually create scripts and this
+
+331
+00:15:14,958 --> 00:15:18,719
+workshop assumes that we are using
+
+332
+00:15:16,480 --> 00:15:20,800
+scripts. We are creating scripts; it will
+
+333
+00:15:20,799 --> 00:15:30,000
+I'll tell you: create a script with
+
+334
+00:15:24,639 --> 00:15:34,639
+this name here doesn't
+
+335
+00:15:30,000 --> 00:15:37,198
+First, I'm
+
+336
+00:15:34,639 --> 00:15:39,919
+I'm going to create a Jupyter notebook.
+
+337
+00:15:37,198 --> 00:15:42,159
+I'm going to create a producer.
+
+338
+00:15:39,919 --> 00:15:44,399
+a Python notebook
+
+339
+00:15:42,159 --> 00:15:46,879
+But you can create a script if you want.
+
+340
+00:15:44,399 --> 00:15:50,480
+For this to work, I need to install
+
+341
+00:15:46,879 --> 00:15:52,559
+Jupyter. I'm going
+
+342
+00:15:50,480 --> 00:15:54,879
+to add it as a dev dependency. So
+
+343
+00:15:52,559 --> 00:15:56,319
+Dev dependencies are not included when we deploy.
+
+344
+00:15:54,879 --> 00:15:58,320
+something to production.
+
+345
+00:15:56,320 --> 00:15:59,839
+dependencies are not included in the
+
+346
+00:15:58,320 --> 00:16:02,480
+package that we're going to deploy. So
+
+347
+00:15:59,839 --> 00:16:04,959
+this is just for us to do experiments
+
+348
+00:16:02,480 --> 00:16:06,959
+locally, and that's why I make it a
+
+349
+00:16:04,958 --> 00:16:09,758
+dev dependency. For this project for
+
+350
+00:16:06,958 --> 00:16:11,119
+this course project doesn't
+
+351
+00:16:09,759 --> 00:16:14,399
+workshop, it doesn't really matter how
+
+352
+00:16:11,120 --> 00:16:17,198
+you include it, but yeah, I want to
+
+353
+00:16:14,399 --> 00:16:20,078
+add it as a dev dependency, and now when
+
+354
+00:16:17,198 --> 00:16:22,078
+I add code, so at the beginning I
+
+355
+00:16:20,078 --> 00:16:23,838
+just want to make sure I can execute
+
+356
+00:16:22,078 --> 00:16:28,000
+things.
+
+357
+00:16:23,839 --> 00:16:30,160
+and then it asks me to enable stuff.
+
+358
+00:16:28,000 --> 00:16:32,559
+The first time when you run it,
+
+359
+00:16:30,159 --> 00:16:34,159
+no matter if you are running it
+
+360
+00:16:32,559 --> 00:16:36,239
+locally and you already have Jupyter
+
+361
+00:16:34,159 --> 00:16:39,679
+configured in your Visual Studio Code
+
+362
+00:16:36,240 --> 00:16:41,759
+then it should work already; it will
+
+363
+00:16:39,679 --> 00:16:43,519
+probably ask you to select the
+
+364
+00:16:41,759 --> 00:16:45,199
+interpreter. Okay, it's taking some
+
+365
+00:16:43,519 --> 00:16:48,159
+time.
+
+366
+00:16:45,198 --> 00:16:50,078
+Okay, now I select the Python environment.
+
+367
+00:16:48,159 --> 00:16:51,439
+and then this teaming workshop because this
+
+368
+00:16:50,078 --> 00:16:54,638
+is what we already have an
+
+369
+00:16:51,440 --> 00:16:58,000
+environment that we created with UV.
+
+370
+00:16:54,639 --> 00:17:01,120
+So now when I execute it or when I
+
+371
+00:16:58,000 --> 00:17:05,559
+execute it.
+
+372
+00:17:01,120 --> 00:17:05,559
+maybe I should restart it.
+
+373
+00:17:06,720 --> 00:17:12,759
+I want to see. Okay, restart.
+
+374
+00:17:13,359 --> 00:17:19,279
+Oh, cool. Works. So now I do
+
+375
+00:17:16,880 --> 00:17:23,280
+import pandas as pd
+
+376
+00:17:19,279 --> 00:17:26,639
+and I want to get, for this course,
+
+377
+00:17:23,279 --> 00:17:31,200
+we use taxi data.
+
+378
+00:17:26,640 --> 00:17:32,799
+So this one is the New York taxi dataset.
+
+379
+00:17:31,200 --> 00:17:36,240
+All the links are here, by the way.
+
+380
+00:17:32,798 --> 00:17:38,480
+you don't have to really look
+
+381
+00:17:36,240 --> 00:17:41,839
+from the screen and try to remember the
+
+382
+00:17:38,480 --> 00:17:44,400
+URLs I write. So the URL we need is this
+
+383
+00:17:41,839 --> 00:17:47,119
+one. Right? But I want to show you how
+
+384
+00:17:44,400 --> 00:17:49,840
+exactly how I found this dataset. Right? So
+
+385
+00:17:47,119 --> 00:17:54,159
+this is a New York taxi data set.
+
+386
+00:17:49,839 --> 00:17:56,159
+then we scroll down to 2025
+
+387
+00:17:54,160 --> 00:17:58,320
+November yellow dataset. So they
+
+388
+00:17:56,160 --> 00:18:01,279
+haven't published it for December
+
+389
+00:17:58,319 --> 00:18:04,079
+yellow dataset. So I'm
+
+390
+00:18:01,279 --> 00:18:06,480
+going to use it from November. So
+
+391
+00:18:04,079 --> 00:18:08,798
+this is going to be our
+
+392
+00:18:06,480 --> 00:18:13,279
+URL.
+
+393
+00:18:08,798 --> 00:18:15,519
+And now I'll do pandas.read(
+
+394
+00:18:13,279 --> 00:18:18,480
+bracket. So probably I'm going to
+
+395
+00:18:15,519 --> 00:18:21,279
+I'll just copy this; it's going to be a
+
+396
+00:18:18,480 --> 00:18:23,759
+bit faster. So what we have here
+
+397
+00:18:21,279 --> 00:18:28,200
+quite a few columns. I'm only interested
+
+398
+00:18:23,759 --> 00:18:28,200
+in a few of them.
+
+399
+00:18:29,440 --> 00:18:36,400
+And we have some data here. So that's
+
+400
+00:18:33,679 --> 00:18:39,038
+what we have. And now we will imagine
+
+401
+00:18:36,400 --> 00:18:42,400
+that this is happening in
+
+402
+00:18:39,038 --> 00:18:46,240
+real time. So somewhere in New York
+
+403
+00:18:42,400 --> 00:18:47,919
+City, a passenger is
+
+404
+00:18:46,240 --> 00:18:53,200
+calling a taxi, right? The taxi is
+
+405
+00:18:47,919 --> 00:18:55,919
+the taxi stops and we
+
+406
+00:18:53,200 --> 00:19:00,640
+want to generate an event saying that a
+
+407
+00:18:55,919 --> 00:19:02,799
+taxi stopped at this time, right?
+
+408
+00:19:00,640 --> 00:19:06,320
+And we know the pickup location where
+
+409
+00:19:02,798 --> 00:19:08,400
+the passenger was picked up,
+
+410
+00:19:06,319 --> 00:19:10,639
+let's say the taxi driver already knows
+
+411
+00:19:08,400 --> 00:19:13,120
+where the person is going. So we also
+
+412
+00:19:10,640 --> 00:19:15,280
+have the drop-off location, right? We have
+
+413
+00:19:13,119 --> 00:19:17,918
+the trip distance. Okay, this is kind of
+
+414
+00:19:15,279 --> 00:19:19,839
+a strange total amount, but yeah let's
+
+415
+00:19:17,919 --> 00:19:22,799
+say this is pre-calculated like you know
+
+416
+00:19:19,839 --> 00:19:25,678
+kind of Uber scenario where we say that
+
+417
+00:19:22,798 --> 00:19:27,599
+this is where we are, this is where we
+
+418
+00:19:25,679 --> 00:19:30,880
+go; it already calculates the distance
+
+419
+00:19:27,599 --> 00:19:34,000
+and calculates the amount of money we
+
+420
+00:19:30,880 --> 00:19:36,160
+pay and we know when we are
+
+421
+00:19:34,000 --> 00:19:38,720
+picked up, right? So let's say this
+
+422
+00:19:36,160 --> 00:19:43,120
+is the scenario and we want to send this
+
+423
+00:19:38,720 --> 00:19:45,120
+events to somewhere later for
+
+424
+00:19:43,119 --> 00:19:46,639
+processing. Right? So this is a live
+
+425
+00:19:45,119 --> 00:19:49,199
+system. It generates some events. We
+
+426
+00:19:46,640 --> 00:19:50,880
+want to capture these events and do
+
+427
+00:19:49,200 --> 00:19:52,160
+whatever we later want with these
+
+428
+00:19:50,880 --> 00:19:55,520
+events, display on the
+
+429
+00:19:52,160 --> 00:19:58,240
+dashboard, whatever; it can be anything.
+
+430
+00:19:55,519 --> 00:20:00,879
+So typically in this scenario what you
+
+431
+00:19:58,240 --> 00:20:03,200
+do is you put these events somewhere on
+
+432
+00:20:00,880 --> 00:20:04,799
+in your data lake, right? And then
+
+433
+00:20:03,200 --> 00:20:06,880
+there are some other jobs that are
+
+434
+00:20:04,798 --> 00:20:08,960
+picking up these events, processing them,
+
+435
+00:20:06,880 --> 00:20:11,840
+transforming them and putting them to
+
+436
+00:20:08,960 --> 00:20:14,319
+your data warehouse and then from
+
+437
+00:20:11,839 --> 00:20:17,439
+this data warehouse there are
+
+438
+00:20:14,319 --> 00:20:19,038
+analysts; they write some code to
+
+439
+00:20:17,440 --> 00:20:20,880
+create dashboards, so this is
+
+440
+00:20:19,038 --> 00:20:23,119
+typically the flow, so we're going
+
+441
+00:20:20,880 --> 00:20:25,520
+to focus only on the first step
+
+442
+00:20:23,119 --> 00:20:27,279
+we're getting some raw data and we
+
+443
+00:20:25,519 --> 00:20:29,519
+are putting this data to the stream and
+
+444
+00:20:27,279 --> 00:20:31,038
+later we are consuming from this stream
+
+445
+00:20:29,519 --> 00:20:34,879
+so this is what we are going to
+
+446
+00:20:31,038 --> 00:20:40,000
+focus on today.
+
+447
+00:20:34,880 --> 00:20:42,960
+So let's think of our event. So
+
+448
+00:20:40,000 --> 00:20:47,480
+This is how our event looks like, so this
+
+449
+00:20:42,960 --> 00:20:47,480
+I'll call it a row
+
+450
+00:20:48,079 --> 00:20:54,639
+By the way, my 'W' key on the keyboard
+
+451
+00:20:51,919 --> 00:20:57,200
+doesn't always work, so sometimes I'll
+
+452
+00:20:54,640 --> 00:21:00,240
+have to use something else instead of W.
+
+453
+00:20:57,200 --> 00:21:02,960
+Anyway, we have this row and I
+
+454
+00:21:00,240 --> 00:21:05,440
+want to create a data class, a data
+
+455
+00:21:02,960 --> 00:21:09,038
+class that we are going to use for
+
+456
+00:21:05,440 --> 00:21:10,960
+representing our events. So it's
+
+457
+00:21:09,038 --> 00:21:15,359
+going to be just a simple class that
+
+458
+00:21:10,960 --> 00:21:17,919
+I'll call row or write, and then we will
+
+459
+00:21:15,359 --> 00:21:19,599
+have pickup location ID and drop-off
+
+460
+00:21:17,919 --> 00:21:22,240
+basically all these things, but it will
+
+461
+00:21:19,599 --> 00:21:25,839
+be a nice Python class that we can deal
+
+462
+00:21:22,240 --> 00:21:29,919
+with. So instead of using
+
+463
+00:21:25,839 --> 00:21:32,000
+data in pandas or technically
+
+464
+00:21:29,919 --> 00:21:34,799
+this is an event that is generated by
+
+465
+00:21:32,000 --> 00:21:37,200
+let's say a customer's phone
+
+466
+00:21:34,798 --> 00:21:40,240
+client, so then we get this data in
+
+467
+00:21:37,200 --> 00:21:42,319
+JSON. It's not really pandas in
+
+468
+00:21:40,240 --> 00:21:45,279
+reality, but we want to represent
+
+469
+00:21:42,319 --> 00:21:47,759
+it as a nice Python class so then for
+
+470
+00:21:45,279 --> 00:21:49,678
+us it's just more convenient to use
+
+471
+00:21:47,759 --> 00:21:51,519
+it
+
+472
+00:21:49,679 --> 00:21:55,759
+and then I'm going to copy
+
+473
+00:21:51,519 --> 00:21:59,200
+I think it's just simpler to copy this.
+
+474
+00:21:55,759 --> 00:22:01,599
+I think I can press this thing.
+
+475
+00:21:59,200 --> 00:22:02,720
+So this is going to be our ride. Right.
+
+476
+00:22:01,599 --> 00:22:06,798
+So this is basically the same
+
+477
+00:22:02,720 --> 00:22:10,558
+information, but we have types. Right.
+
+478
+00:22:06,798 --> 00:22:13,279
+And then if we want to create it
+
+479
+00:22:10,558 --> 00:22:16,759
+would be, I don't know, pick up
+
+480
+00:22:13,279 --> 00:22:16,759
+location ID
+
+481
+00:22:17,919 --> 00:22:23,360
+one drop off location ID
+
+482
+00:22:21,679 --> 00:22:26,000
+10
+
+483
+00:22:23,359 --> 00:22:29,519
+distance
+
+484
+00:22:26,000 --> 00:22:35,359
+I don't know, 10
+
+485
+00:22:29,519 --> 00:22:37,359
+total amount 20, and then what we have
+
+486
+00:22:35,359 --> 00:22:42,439
+date time.
+
+487
+00:22:37,359 --> 00:22:42,439
+Let me take it from here.
+
+488
+00:22:53,759 --> 00:22:59,079
+Okay, I'm looking for the timestamp.
+
+489
+00:22:59,919 --> 00:23:06,640
+So, this is our timestamp
+
+490
+00:23:03,440 --> 00:23:08,480
+and I think it has to be
+
+491
+00:23:06,640 --> 00:23:11,759
+with zeros
+
+492
+00:23:08,480 --> 00:23:13,839
+because it's in epoch
+
+493
+00:23:11,759 --> 00:23:17,440
+milliseconds.
+
+494
+00:23:13,839 --> 00:23:20,079
+Okay, this is all right. And now let's
+
+495
+00:23:17,440 --> 00:23:23,360
+say this is the ride we want to send to
+
+496
+00:23:20,079 --> 00:23:27,038
+Right now I am in this location
+
+497
+00:23:23,359 --> 00:23:29,918
+ID number one. I want to go to location
+
+498
+00:23:27,038 --> 00:23:33,440
+with ID10. The distance is 10.
+
+499
+00:23:29,919 --> 00:23:35,360
+It's miles and I'm going to pay $20.
+
+500
+00:23:33,440 --> 00:23:37,519
+This is when the
+
+501
+00:23:35,359 --> 00:23:39,439
+time stamp of the event, right?
+
+502
+00:23:37,519 --> 00:23:43,759
+Let's say this event occurred. Now I
+
+503
+00:23:39,440 --> 00:23:47,000
+want to send this event to our stream
+
+504
+00:23:43,759 --> 00:23:47,000
+for processing.
+
+505
+00:23:47,839 --> 00:23:55,839
+Let's see how I do this. First
+
+506
+00:23:50,798 --> 00:23:59,839
+of all, I need to import a few things.
+
+507
+00:23:55,839 --> 00:24:05,918
+So the first thing is how
+
+508
+00:23:59,839 --> 00:24:08,319
+we are going to turn our data into
+
+509
+00:24:05,919 --> 00:24:11,600
+Well, we need to have some data in a
+
+510
+00:24:08,319 --> 00:24:13,439
+string form that we send to Kafka so
+
+511
+00:24:11,599 --> 00:24:15,678
+Kafka can process it, so we need to
+
+512
+00:24:13,440 --> 00:24:18,240
+turn our Python object into something
+
+513
+00:24:15,679 --> 00:24:19,759
+that we can send, and then
+
+514
+00:24:18,240 --> 00:24:22,480
+Another thing is we need to create a
+
+515
+00:24:19,759 --> 00:24:22,480
+Kafka producer
+
+516
+00:24:24,880 --> 00:24:31,440
+And then the server lives on
+
+517
+00:24:27,839 --> 00:24:35,918
+this port 1992. So we can see that this
+
+518
+00:24:31,440 --> 00:24:39,679
+is one of the ports that we expose in
+
+519
+00:24:35,919 --> 00:24:42,960
+in red panda, and then
+
+520
+00:24:39,679 --> 00:24:46,960
+Internally, I think it uses
+
+521
+00:24:42,960 --> 00:24:49,519
+somehow these addresses to
+
+522
+00:24:46,960 --> 00:24:51,278
+I don't really remember how
+
+523
+00:24:49,519 --> 00:24:53,599
+these things work that they are
+
+524
+00:24:51,278 --> 00:24:55,759
+described in the workshop document, but
+
+525
+00:24:53,599 --> 00:24:59,119
+for us the important address is this one
+
+526
+00:24:55,759 --> 00:25:02,480
+and this is the other one
+
+527
+00:24:59,119 --> 00:25:04,479
+This is how we use our Kafka
+
+528
+00:25:02,480 --> 00:25:07,519
+producer to connect to our Kafka stream
+
+529
+00:25:04,480 --> 00:25:09,759
+And then we say that this is
+
+530
+00:25:07,519 --> 00:25:13,119
+what we use to serialize to turn our
+
+531
+00:25:09,759 --> 00:25:16,480
+data into a string. And this is a
+
+532
+00:25:13,119 --> 00:25:18,879
+simple JSON serializer. So we turn our
+
+533
+00:25:16,480 --> 00:25:22,720
+data into JSON
+
+534
+00:25:18,880 --> 00:25:25,360
+and this is how we send the data. So we
+
+535
+00:25:22,720 --> 00:25:26,960
+need to define the topic and we use
+
+536
+00:25:25,359 --> 00:25:29,119
+producer.
+
+537
+00:25:26,960 --> 00:25:31,278
+To say that this is the topic name
+
+538
+00:25:29,119 --> 00:25:33,199
+So each topic is a
+
+539
+00:25:31,278 --> 00:25:35,440
+synonym for stream. So this is a place
+
+540
+00:25:33,200 --> 00:25:38,880
+where we send data. You can think of
+
+541
+00:25:35,440 --> 00:25:40,880
+this as a pipe and you can put one
+
+542
+00:25:38,880 --> 00:25:43,278
+thing inside this pipe and then from the
+
+543
+00:25:40,880 --> 00:25:45,278
+other side somebody is pulling these
+
+544
+00:25:43,278 --> 00:25:47,759
+things. This is our topic or
+
+545
+00:25:45,278 --> 00:25:50,079
+this is our stream, and the streams
+
+546
+00:25:47,759 --> 00:25:53,440
+have names. Our stream has name
+
+547
+00:25:50,079 --> 00:25:58,519
+rights, and then what this thing
+
+548
+00:25:53,440 --> 00:25:58,519
+is doing. Let me put it separately.
+
+549
+00:25:58,640 --> 00:26:03,278
+What this thing is doing is it's
+
+550
+00:26:01,038 --> 00:26:06,319
+turning our right
+
+551
+00:26:03,278 --> 00:26:09,919
+that we created as a data class
+
+552
+00:26:06,319 --> 00:26:12,639
+it's turning it into a Python dictionary
+
+553
+00:26:09,919 --> 00:26:16,240
+and then later this Python dictionary is
+
+554
+00:26:12,640 --> 00:26:20,679
+turned into, it's turned into
+
+555
+00:26:16,240 --> 00:26:20,679
+If I execute this now
+
+556
+00:26:24,960 --> 00:26:30,440
+dictionary. So now if I execute this
+
+557
+00:26:30,960 --> 00:26:35,519
+we get it's actually a sequence of
+
+558
+00:26:33,679 --> 00:26:37,840
+bytes; it's not even a string, it's bytes.
+
+559
+00:26:35,519 --> 00:26:43,119
+so we send these raw bytes
+
+560
+00:26:37,839 --> 00:26:45,918
+to our Kafka topic. Kafka
+
+561
+00:26:43,119 --> 00:26:50,000
+topics accept bytes; they
+
+562
+00:26:45,919 --> 00:26:51,600
+don't really care how this object
+
+563
+00:26:50,000 --> 00:26:55,119
+looks like; they just see these as the
+
+564
+00:26:51,599 --> 00:26:57,678
+bytes and that's all they care about
+
+565
+00:26:55,119 --> 00:27:01,278
+So, the value in this case would be
+
+566
+00:26:57,679 --> 00:27:03,278
+we're going to send this dictionary
+
+567
+00:27:01,278 --> 00:27:06,960
+and this dictionary will be turned into
+
+568
+00:27:03,278 --> 00:27:10,400
+JSON and then sent to Kafka.
+
+569
+00:27:06,960 --> 00:27:14,919
+Okay. Now we successfully sent it, and
+
+570
+00:27:10,400 --> 00:27:14,919
+I'm going to create a consumer now.
+
+571
+00:27:16,159 --> 00:27:21,360
+The consumer is something that is
+
+572
+00:27:18,159 --> 00:27:24,159
+waiting on the other end and pulling
+
+573
+00:27:21,359 --> 00:27:26,479
+data from this pipe, as I mentioned
+
+574
+00:27:24,159 --> 00:27:28,159
+and processing
+
+575
+00:27:26,480 --> 00:27:29,919
+something. In practice it could be
+
+576
+00:27:28,159 --> 00:27:32,240
+putting these events into a data
+
+577
+00:27:29,919 --> 00:27:35,440
+lake. In our case, I'm just
+
+578
+00:27:32,240 --> 00:27:41,159
+going to print these events
+
+579
+00:27:35,440 --> 00:27:41,159
+print them and show them
+
+580
+00:27:41,440 --> 00:27:48,400
+I'm here with the consumer.
+
+581
+00:27:44,798 --> 00:27:51,119
+going to import these things.
+
+582
+00:27:48,400 --> 00:27:52,640
+We have Kafka consumer, we have server,
+
+583
+00:27:51,119 --> 00:27:54,639
+the same server and the same topic.
+
+584
+00:27:52,640 --> 00:27:56,799
+This is important: this is
+
+585
+00:27:54,640 --> 00:27:59,038
+exactly the same as we have
+
+586
+00:27:56,798 --> 00:28:01,519
+here. So we have rights here. We have
+
+587
+00:27:59,038 --> 00:28:03,200
+localhost. It has to match, and
+
+588
+00:28:01,519 --> 00:28:05,759
+but instead of producer we are
+
+589
+00:28:03,200 --> 00:28:08,720
+getting consumer
+
+590
+00:28:08,720 --> 00:28:15,038
+we say we need the deserializer.
+
+591
+00:28:12,640 --> 00:28:19,278
+So deserializer is something that turns
+
+592
+00:28:15,038 --> 00:28:23,200
+data back. Here what we did is we
+
+593
+00:28:19,278 --> 00:28:25,759
+turn data into
+
+594
+00:28:23,200 --> 00:28:29,278
+a sequence of bytes. So now we
+
+595
+00:28:25,759 --> 00:28:32,960
+need to turn these bytes back into a
+
+596
+00:28:29,278 --> 00:28:37,599
+proper object. Maybe what I
+
+597
+00:28:32,960 --> 00:28:40,240
+will do now is I'll just say it
+
+598
+00:28:37,599 --> 00:28:43,599
+it just returns whatever is
+
+599
+00:28:40,240 --> 00:28:46,399
+there. So when I do consumer what
+
+600
+00:28:43,599 --> 00:28:49,439
+I can do now is next consumer.
+
+601
+00:28:46,398 --> 00:28:52,239
+So then we will get our object
+
+602
+00:28:49,440 --> 00:28:55,919
+and since we already have something here
+
+603
+00:28:52,240 --> 00:29:00,079
+then this is what we consumed and we get
+
+604
+00:28:55,919 --> 00:29:03,038
+raw JSON; it's a byte string there
+
+605
+00:29:00,079 --> 00:29:05,759
+is nothing else because our deserializer is
+
+606
+00:29:03,038 --> 00:29:07,839
+not doing anything. We can, of course,
+
+607
+00:29:05,759 --> 00:29:12,558
+turn this into JSON. Let's say if I do
+
+608
+00:29:07,839 --> 00:29:15,759
+Here I import JSON
+
+609
+00:29:12,558 --> 00:29:19,079
+here would be JSON
+
+610
+00:29:15,759 --> 00:29:19,079
+for s.
+
+611
+00:29:19,359 --> 00:29:23,759
+So let's see when I do next
+
+612
+00:29:21,839 --> 00:29:25,839
+consumer we're waiting, because we
+
+613
+00:29:23,759 --> 00:29:28,240
+already processed one event; there is
+
+614
+00:29:25,839 --> 00:29:31,439
+nothing else there. We need to
+
+615
+00:29:28,240 --> 00:29:35,480
+send more things there. Let me send
+
+616
+00:29:31,440 --> 00:29:35,480
+the same thing one more time.
+
+617
+00:29:44,720 --> 00:29:48,200
+Maybe try
+
+618
+00:29:51,759 --> 00:30:00,879
+I don't know why it's not receiving
+
+619
+00:29:54,558 --> 00:30:04,398
+anything. Let me try to just
+
+620
+00:30:00,880 --> 00:30:06,240
+do this
+
+621
+00:30:04,398 --> 00:30:10,798
+send.
+
+622
+00:30:06,240 --> 00:30:10,798
+Now I do this
+
+623
+00:30:11,119 --> 00:30:16,319
+Did I break it? Let me actually put
+
+624
+00:30:13,200 --> 00:30:20,440
+it back to this one. I don't know
+
+625
+00:30:16,319 --> 00:30:20,439
+why it's not receiving things.
+
+626
+00:30:22,480 --> 00:30:28,319
+I don't know how I broke it, but let's
+
+627
+00:30:25,119 --> 00:30:31,278
+hope that I'll manage to recover.
+
+628
+00:30:28,319 --> 00:30:32,720
+I will not stop on this right now.
+
+629
+00:30:31,278 --> 00:30:36,240
+In practice it should work. I hope not.
+
+630
+00:30:32,720 --> 00:30:40,159
+Let's hope it works. So what I
+
+631
+00:30:36,240 --> 00:30:43,038
+What I want to do now is make it look like
+
+632
+00:30:40,159 --> 00:30:46,480
+it's kind of messy now. We have our
+
+633
+00:30:43,038 --> 00:30:50,398
+then we turn this right into
+
+634
+00:30:46,480 --> 00:30:53,278
+we turn this right into a Python
+
+635
+00:30:50,398 --> 00:30:55,918
+dictionary, then we do this stuff. How
+
+636
+00:30:53,278 --> 00:30:57,759
+about we put everything inside one
+
+637
+00:30:55,919 --> 00:31:00,320
+function. I'm going to call this
+
+638
+00:30:57,759 --> 00:31:02,558
+function. How did I actually call it?
+
+639
+00:31:00,319 --> 00:31:06,158
+Write serializer.
+
+640
+00:31:06,159 --> 00:31:10,679
+So we get a right
+
+641
+00:31:11,759 --> 00:31:19,319
+and then write JSON and then we
+
+642
+00:31:16,319 --> 00:31:19,319
+return
+
+643
+00:31:19,679 --> 00:31:24,320
+the right JSON.
+
+644
+00:31:22,240 --> 00:31:26,798
+This is the thing that we are
+
+645
+00:31:24,319 --> 00:31:30,240
+going to
+
+646
+00:31:26,798 --> 00:31:32,798
+use to turn our rightes into a sequence
+
+647
+00:31:30,240 --> 00:31:37,399
+of bytes.
+
+648
+00:31:32,798 --> 00:31:37,398
+And I'm going to now
+
+649
+00:31:37,519 --> 00:31:43,278
+use this
+
+650
+00:31:39,759 --> 00:31:46,158
+I'm going to create it. So our
+
+651
+00:31:43,278 --> 00:31:50,000
+Kafka producer is going to be
+
+652
+00:31:46,159 --> 00:31:53,679
+to use this right serializer.
+
+653
+00:31:50,000 --> 00:31:56,640
+So that's the change. I also
+
+654
+00:31:53,679 --> 00:31:59,038
+want to have a function that turns
+
+655
+00:31:56,640 --> 00:32:03,038
+that turns these rows that we
+
+656
+00:31:59,038 --> 00:32:03,038
+have here. This row
+
+657
+00:32:04,159 --> 00:32:11,039
+M doesn't work.
+
+658
+00:32:08,079 --> 00:32:14,720
+I'll just copy it from here. This
+
+659
+00:32:11,038 --> 00:32:18,398
+This row turns into a proper row.
+
+660
+00:32:14,720 --> 00:32:20,798
+into our data class. So I'm going to
+
+661
+00:32:18,398 --> 00:32:23,278
+now look
+
+662
+00:32:20,798 --> 00:32:27,079
+for right
+
+663
+00:32:23,278 --> 00:32:27,079
+I think it's somewhere here.
+
+664
+00:32:28,079 --> 00:32:35,639
+Yeah, this one from row. So I'm
+
+665
+00:32:32,000 --> 00:32:35,640
+going to copy it
+
+666
+00:32:35,919 --> 00:32:42,720
+and what it's doing I think I should do
+
+667
+00:32:38,558 --> 00:32:45,519
+put it after we define. So here we have
+
+668
+00:32:42,720 --> 00:32:47,038
+Okay. So we define the
+
+669
+00:32:45,519 --> 00:32:49,759
+right and then we also have a function
+
+670
+00:32:47,038 --> 00:32:54,558
+that is turning our pandas right
+
+671
+00:32:49,759 --> 00:33:00,119
+row into a right. So right will be
+
+672
+00:32:54,558 --> 00:33:00,119
+data frame I lock one
+
+673
+00:33:04,079 --> 00:33:12,519
+okay this is right and I'm going to now
+
+674
+00:33:07,759 --> 00:33:12,519
+let me clean
+
+675
+00:33:13,359 --> 00:33:16,479
+let me see if I need to clean anything
+
+676
+00:33:15,119 --> 00:33:18,319
+because right now it's kind of messy
+
+677
+00:33:18,319 --> 00:33:23,720
+so this one let me put it here.
+
+678
+00:33:31,599 --> 00:33:37,839
+We have the right, maybe I'll put
+
+679
+00:33:34,480 --> 00:33:39,440
+them in one cell because for me
+
+680
+00:33:37,839 --> 00:33:42,000
+right now the problem with Jupyter
+
+681
+00:33:39,440 --> 00:33:45,038
+notebooks is because they get
+
+682
+00:33:42,000 --> 00:33:47,919
+grow and become messy. So I want to
+
+683
+00:33:45,038 --> 00:33:50,879
+avoid that. So I want to put
+
+684
+00:33:47,919 --> 00:33:53,038
+everything in one place.
+
+685
+00:33:50,880 --> 00:33:57,240
+So JSON serializer we don't need anymore
+
+686
+00:33:53,038 --> 00:33:57,240
+because we're going to use
+
+687
+00:33:57,278 --> 00:33:59,919
+we're going to use this right
+
+688
+00:33:58,398 --> 00:34:01,678
+serializer.
+
+689
+00:33:59,919 --> 00:34:03,840
+So now in this cell I have everything
+
+690
+00:34:01,679 --> 00:34:08,519
+that is related to that. Now I'm
+
+691
+00:34:03,839 --> 00:34:08,518
+going to use write serializer.
+
+692
+00:34:08,719 --> 00:34:14,799
+And now
+
+693
+00:34:12,000 --> 00:34:16,398
+I already have this.
+
+694
+00:34:14,800 --> 00:34:18,320
+this.
+
+695
+00:34:16,398 --> 00:34:22,000
+And now instead of using the right
+
+696
+00:34:18,320 --> 00:34:23,838
+dictionary I just used right.
+
+697
+00:34:22,000 --> 00:34:27,838
+So we should be successfully
+
+698
+00:34:23,838 --> 00:34:30,960
+sending this. Let me see. I'm going
+
+699
+00:34:27,838 --> 00:34:32,559
+to restart it.
+
+700
+00:34:30,960 --> 00:34:36,039
+I don't know
+
+701
+00:34:32,559 --> 00:34:36,039
+why it's not restarting.
+
+702
+00:34:36,960 --> 00:34:43,679
+Okay. I'm very confused. Maybe it's
+
+703
+00:34:40,239 --> 00:34:46,838
+working. Okay.
+
+704
+00:34:43,679 --> 00:34:46,838
+to start.
+
+705
+00:34:50,480 --> 00:34:54,878
+Okay, I don't know. Maybe it hasn't
+
+706
+00:34:53,119 --> 00:34:57,200
+started yet. That's why it doesn't want
+
+707
+00:34:54,878 --> 00:34:59,838
+to.
+
+708
+00:34:57,199 --> 00:35:02,000
+And for this one, here we have all
+
+709
+00:34:59,838 --> 00:35:07,159
+the stuff that is related to rights. I'm
+
+710
+00:35:02,000 --> 00:35:07,159
+going to put it inside models.
+
+711
+00:35:07,519 --> 00:35:12,559
+So when I have these data classes or
+
+712
+00:35:09,838 --> 00:35:16,078
+maybe it's pendant classes anyway
+
+713
+00:35:12,559 --> 00:35:19,920
+all these things that are related to
+
+714
+00:35:16,079 --> 00:35:22,720
+defining our data structures I typically
+
+715
+00:35:19,920 --> 00:35:25,838
+put this inside models so I have
+
+716
+00:35:22,719 --> 00:35:28,078
+them in one file and then both
+
+717
+00:35:25,838 --> 00:35:30,639
+producers and consumers can use these
+
+718
+00:35:28,079 --> 00:35:32,480
+models and then all the things
+
+719
+00:35:30,639 --> 00:35:36,639
+that are related to models I'm going to
+
+720
+00:35:32,480 --> 00:35:43,039
+put here like this is how we turn
+
+721
+00:35:36,639 --> 00:35:46,559
+rows into rightes. Then let's get the
+
+722
+00:35:43,039 --> 00:35:51,838
+serializer to here
+
+723
+00:35:46,559 --> 00:35:55,679
+and here
+
+724
+00:35:51,838 --> 00:35:58,639
+need anything else here? No.
+
+725
+00:35:55,679 --> 00:36:01,639
+So I'm going to now import from models
+
+726
+00:35:58,639 --> 00:36:01,639
+import
+
+727
+00:36:01,760 --> 00:36:08,640
+write
+
+728
+00:36:03,760 --> 00:36:11,760
+then write from row and write serializer
+
+729
+00:36:08,639 --> 00:36:15,759
+so now it's cleaner because everything
+
+730
+00:36:11,760 --> 00:36:20,160
+now is in this models file and these
+
+731
+00:36:15,760 --> 00:36:23,119
+things already work so I can check
+
+732
+00:36:20,159 --> 00:36:25,679
+now if this still works I can send
+
+733
+00:36:23,119 --> 00:36:27,920
+this right and it works and Now in
+
+734
+00:36:25,679 --> 00:36:30,000
+consumer, what I want to do is I want
+
+735
+00:36:27,920 --> 00:36:34,920
+to also use this right. So I'm going to
+
+736
+00:36:30,000 --> 00:36:34,920
+do this from
+
+737
+00:36:35,039 --> 00:36:39,358
+import rice and we also need a d
+
+738
+00:36:37,838 --> 00:36:42,078
+serializer. So we haven't created
+
+739
+00:36:39,358 --> 00:36:47,199
+deserializer yet. Deserializer is doing the
+
+740
+00:36:42,079 --> 00:36:50,880
+opposite of this. So we have serializer
+
+741
+00:36:47,199 --> 00:36:54,679
+and we have d serializer. So we get
+
+742
+00:36:50,880 --> 00:36:54,680
+right row
+
+743
+00:36:54,719 --> 00:36:58,559
+my w doesn't work. So let me just see
+
+744
+00:36:56,880 --> 00:37:00,320
+how I implemented this so I can copy
+
+745
+00:36:58,559 --> 00:37:04,880
+paste it.
+
+746
+00:37:00,320 --> 00:37:06,960
+So we have this serializer here.
+
+747
+00:37:04,880 --> 00:37:10,000
+So what it's doing is
+
+748
+00:37:06,960 --> 00:37:16,240
+opposite. So here we have right
+
+749
+00:37:10,000 --> 00:37:21,358
+JSON. So now let me do it maybe like
+
+750
+00:37:16,239 --> 00:37:23,358
+that. And then we get
+
+751
+00:37:21,358 --> 00:37:26,000
+okay I'm not going to change it because
+
+752
+00:37:23,358 --> 00:37:28,480
+like actually it's bytes. Then we take
+
+753
+00:37:26,000 --> 00:37:31,119
+turn this into a byte string then we
+
+754
+00:37:28,480 --> 00:37:33,679
+create it as a dictionary and then we
+
+755
+00:37:31,119 --> 00:37:36,079
+create our right out of the dictionary.
+
+756
+00:37:33,679 --> 00:37:39,118
+So this is our serializer and I'm going
+
+757
+00:37:36,079 --> 00:37:41,760
+to use it in our consumer.
+
+758
+00:37:39,119 --> 00:37:45,320
+Let's now say cannot import from else.
+
+759
+00:37:41,760 --> 00:37:45,320
+from else.
+
+760
+00:37:45,760 --> 00:37:49,000
+It's right.
+
+761
+00:37:51,039 --> 00:37:55,800
+Probably I made a mistake somewhere.
+
+762
+00:37:58,000 --> 00:38:03,599
+Yeah. I don't know. Maybe today is
+
+763
+00:38:00,079 --> 00:38:06,800
+not my day. Let me
+
+764
+00:38:03,599 --> 00:38:08,960
+restart it.
+
+765
+00:38:06,800 --> 00:38:11,039
+I think something is wrong with this
+
+766
+00:38:08,960 --> 00:38:13,119
+consumer. Maybe what I'll do is I'll
+
+767
+00:38:11,039 --> 00:38:16,239
+create a copy
+
+768
+00:38:13,119 --> 00:38:19,880
+consumer 2. Then I'm going to remove
+
+769
+00:38:16,239 --> 00:38:19,879
+this thing.
+
+770
+00:38:29,838 --> 00:38:36,078
+Okay, now it worked. So I think
+
+771
+00:38:31,920 --> 00:38:37,838
+something was wrong with that
+
+772
+00:38:36,079 --> 00:38:41,440
+with that thing. Okay. So now we create
+
+773
+00:38:37,838 --> 00:38:43,679
+a cafka consumer. We say out of set
+
+774
+00:38:41,440 --> 00:38:48,960
+mean earlier, whatever is already
+
+775
+00:38:43,679 --> 00:38:52,159
+there in the pipe in
+
+776
+00:38:48,960 --> 00:38:54,000
+the topic we want to consume it.
+
+777
+00:38:52,159 --> 00:38:56,559
+Right.
+
+778
+00:38:54,000 --> 00:39:00,800
+Okay. And now let's get our next
+
+779
+00:38:56,559 --> 00:39:06,440
+consumer or next record. And now when
+
+780
+00:39:00,800 --> 00:39:06,440
+we look at this I'll write record.
+
+781
+00:39:07,920 --> 00:39:12,079
+Okay. So when I look at this I have this
+
+782
+00:39:10,559 --> 00:39:15,838
+value
+
+783
+00:39:12,079 --> 00:39:17,680
+and value is what we sent.
+
+784
+00:39:15,838 --> 00:39:20,239
+And now when I send next there's
+
+785
+00:39:17,679 --> 00:39:23,838
+still next one
+
+786
+00:39:20,239 --> 00:39:26,879
+another next one at some point
+
+787
+00:39:26,880 --> 00:39:31,838
+The more we have, now you see
+
+788
+00:39:30,000 --> 00:39:34,320
+it's waiting, it's not returning
+
+789
+00:39:31,838 --> 00:39:37,119
+anything because there is nothing else
+
+790
+00:39:34,320 --> 00:39:39,599
+in the stream, so it's waiting
+
+791
+00:39:37,119 --> 00:39:42,559
+I processed everything I have. Now I'm
+
+792
+00:39:39,599 --> 00:39:46,480
+waiting for the next one
+
+793
+00:39:42,559 --> 00:39:49,679
+so until I send it, it will wait. Now
+
+794
+00:39:46,480 --> 00:39:52,000
+I can send it and we can see that it
+
+795
+00:39:49,679 --> 00:39:55,838
+stopped waiting and then there is a new
+
+796
+00:39:52,000 --> 00:39:58,639
+record. So we have this. Now how about
+
+797
+00:39:55,838 --> 00:40:02,639
+we send a bunch of data. We send all the
+
+798
+00:39:58,639 --> 00:40:07,838
+data we already have and this is
+
+799
+00:40:02,639 --> 00:40:10,799
+in our producer we have 1,000 tips.
+
+800
+00:40:07,838 --> 00:40:13,440
+Now I will send all
+
+801
+00:40:10,800 --> 00:40:16,240
+this 1,00 tips to our consumer and
+
+802
+00:40:13,440 --> 00:40:19,358
+in the consumer we will see
+
+803
+00:40:16,239 --> 00:40:24,000
+will look at this data.
+
+804
+00:40:19,358 --> 00:40:27,440
+I think this is the
+
+805
+00:40:24,000 --> 00:40:29,679
+code I need for that. We iterate over
+
+806
+00:40:27,440 --> 00:40:32,880
+the rows of our data frame. We turn them
+
+807
+00:40:29,679 --> 00:40:35,759
+each row we turn into a right. Then
+
+808
+00:40:32,880 --> 00:40:38,160
+we send it to our topic. the
+
+809
+00:40:35,760 --> 00:40:40,880
+topic name is rights. Basically it's
+
+810
+00:40:38,159 --> 00:40:42,960
+the same thing but in a loop and then
+
+811
+00:40:40,880 --> 00:40:45,760
+we flash it and flash means we're
+
+812
+00:40:42,960 --> 00:40:48,880
+done with sending. Now you can actually
+
+813
+00:40:45,760 --> 00:40:51,520
+process it.
+
+814
+00:40:48,880 --> 00:40:55,200
+Everything is sent
+
+815
+00:40:51,519 --> 00:40:58,400
+Not yet. I added a bit of delay here
+
+816
+00:40:55,199 --> 00:41:01,919
+to simulate real data
+
+817
+00:40:58,400 --> 00:41:04,880
+being sent. It took 10 seconds.
+
+818
+00:41:01,920 --> 00:41:07,599
+Now in consumer. What I can do is
+
+819
+00:41:04,880 --> 00:41:12,599
+I can iterate over
+
+820
+00:41:07,599 --> 00:41:12,599
+record in consumer.
+
+821
+00:41:12,639 --> 00:41:18,000
+This is an iterable that's why
+
+822
+00:41:15,119 --> 00:41:22,119
+next works, next returns something.
+
+823
+00:41:18,000 --> 00:41:22,119
+Let me just print it.
+
+824
+00:41:23,920 --> 00:41:29,838
+It was able to get all the data from
+
+825
+00:41:26,480 --> 00:41:33,199
+the stream. But now you can see that
+
+826
+00:41:29,838 --> 00:41:36,318
+it's still waiting, because
+
+827
+00:41:33,199 --> 00:41:37,679
+now it's doing next on consumer and next
+
+828
+00:41:36,318 --> 00:41:41,039
+is not returning anything. That's why
+
+829
+00:41:37,679 --> 00:41:44,239
+it's waiting. If I now send more.
+
+830
+00:41:41,039 --> 00:41:46,000
+let's say the last one was this one. I
+
+831
+00:41:44,239 --> 00:41:50,000
+want to send more but I want to send
+
+832
+00:41:46,000 --> 00:41:52,800
+only one record. This is
+
+833
+00:41:50,000 --> 00:41:56,679
+10779.
+
+834
+00:41:52,800 --> 00:41:56,680
+I will send this one.
+
+835
+00:41:58,000 --> 00:42:02,960
+It's the same one but it was
+
+836
+00:42:00,800 --> 00:42:06,318
+different. Let me check. Let me
+
+837
+00:42:02,960 --> 00:42:09,039
+let me send it one more time.
+
+838
+00:42:06,318 --> 00:42:11,679
+Now we have three. We can see
+
+839
+00:42:09,039 --> 00:42:14,559
+that this is what we actually want
+
+840
+00:42:11,679 --> 00:42:17,358
+to have in our consumers. There is
+
+841
+00:42:14,559 --> 00:42:19,199
+a loop that runs forever until
+
+842
+00:42:17,358 --> 00:42:21,679
+we stop. I can stop now. I can
+
+843
+00:42:19,199 --> 00:42:24,159
+interrupt and then we stop.
+
+844
+00:42:21,679 --> 00:42:26,719
+this is a loop that is working forever
+
+845
+00:42:24,159 --> 00:42:31,559
+and whatever ends up in the stream, it
+
+846
+00:42:26,719 --> 00:42:31,559
+pulls it from there and processes it.
+
+847
+00:42:31,760 --> 00:42:36,560
+Right now it's kind of boring,
+
+848
+00:42:34,480 --> 00:42:38,800
+we're just printing it. How
+
+849
+00:42:36,559 --> 00:42:41,279
+about we put this data inside the
+
+850
+00:42:38,800 --> 00:42:43,039
+posgress instance? That's the
+
+851
+00:42:41,280 --> 00:42:47,280
+next step we're going to do. I'm
+
+852
+00:42:43,039 --> 00:42:49,679
+going to add posgress here.
+
+853
+00:42:47,280 --> 00:42:51,680
+I think I have the definition we need
+
+854
+00:42:49,679 --> 00:42:54,159
+here.
+
+855
+00:42:51,679 --> 00:42:57,358
+So this is our posgress.
+
+856
+00:42:54,159 --> 00:42:59,440
+Our database is posgress. Our user
+
+857
+00:42:57,358 --> 00:43:02,159
+is posgress and password is posgress.
+
+858
+00:42:59,440 --> 00:43:06,800
+Very secure. Now what I'm going to do
+
+859
+00:43:02,159 --> 00:43:10,719
+I'm going to start a new terminal.
+
+860
+00:43:06,800 --> 00:43:13,280
+In this terminal I'm going to do
+
+861
+00:43:10,719 --> 00:43:14,879
+docker compos
+
+862
+00:43:13,280 --> 00:43:16,560
+up
+
+863
+00:43:14,880 --> 00:43:19,559
+postgress
+
+864
+00:43:16,559 --> 00:43:19,559
+detach.
+
+865
+00:43:22,079 --> 00:43:26,480
+Now I run it in detach mode, but I
+
+866
+00:43:24,318 --> 00:43:30,159
+want to do the same thing as here. I
+
+867
+00:43:26,480 --> 00:43:31,920
+want to. Here I don't see the
+
+868
+00:43:30,159 --> 00:43:33,679
+locks anymore. Did they stop it?
+
+869
+00:43:33,679 --> 00:43:41,559
+I will docker
+
+870
+00:43:37,039 --> 00:43:41,559
+compos locks Postgress.
+
+871
+00:43:42,480 --> 00:43:47,280
+We have some logs. The database
+
+872
+00:43:45,119 --> 00:43:48,480
+system is ready to accept connections.
+
+873
+00:43:48,480 --> 00:43:53,519
+Since we want to put something inside
+
+874
+00:43:51,119 --> 00:43:55,119
+our posgress we need a table for
+
+875
+00:43:53,519 --> 00:43:57,358
+doing this. Right now our
+
+876
+00:43:55,119 --> 00:43:59,599
+database is empty we need to create a
+
+877
+00:43:57,358 --> 00:44:01,279
+table there in this database so
+
+878
+00:43:59,599 --> 00:44:04,400
+that's what we are going to do now and
+
+879
+00:44:01,280 --> 00:44:06,480
+for that I'm going to use pgi but we
+
+880
+00:44:04,400 --> 00:44:12,480
+don't need to. One thing we can do is
+
+881
+00:44:06,480 --> 00:44:13,838
+we can just use uv dev pgg cla
+
+882
+00:44:12,480 --> 00:44:16,960
+and this is what we did in our first
+
+883
+00:44:13,838 --> 00:44:19,599
+module but I don't feel like installing
+
+884
+00:44:16,960 --> 00:44:24,318
+pgli as a dev tool. What I can also
+
+885
+00:44:19,599 --> 00:44:26,800
+I can do uvx pg cla. This is
+
+886
+00:44:24,318 --> 00:44:28,880
+running pgli without installing it.
+
+887
+00:44:26,800 --> 00:44:30,800
+This is very convenient.
+
+888
+00:44:28,880 --> 00:44:34,160
+this won't work right now cuz I need to
+
+889
+00:44:30,800 --> 00:44:37,680
+specify things. But this is also
+
+890
+00:44:34,159 --> 00:44:41,279
+a part of the uv tool set. It lets you
+
+891
+00:44:37,679 --> 00:44:44,719
+run any library from the python
+
+892
+00:44:41,280 --> 00:44:48,040
+index without installing it.
+
+893
+00:44:44,719 --> 00:44:48,039
+really convenient.
+
+894
+00:44:48,639 --> 00:44:56,879
+password is post address.
+
+895
+00:44:53,838 --> 00:44:59,358
+Now I'm going to create a database.
+
+896
+00:44:56,880 --> 00:45:01,920
+This one
+
+897
+00:44:59,358 --> 00:45:03,920
+a table. Not database. The table
+
+898
+00:45:01,920 --> 00:45:05,760
+is going to be the same thing,
+
+899
+00:45:03,920 --> 00:45:07,760
+it's processed events. This
+
+900
+00:45:05,760 --> 00:45:09,520
+is going to be a pickup location, drop
+
+901
+00:45:07,760 --> 00:45:11,200
+drop off location, trip distance, total
+
+902
+00:45:09,519 --> 00:45:14,800
+amount, pick up time. This is
+
+903
+00:45:11,199 --> 00:45:17,598
+what we are going to now write to our
+
+904
+00:45:14,800 --> 00:45:17,599
+database.
+
+905
+00:45:18,639 --> 00:45:24,239
+Producer stays the same.
+
+906
+00:45:22,239 --> 00:45:26,479
+Producer is just producing. It's
+
+907
+00:45:24,239 --> 00:45:28,078
+Let's imagine that this is the phones of
+
+908
+00:45:26,480 --> 00:45:30,480
+our users. They just keep
+
+909
+00:45:28,079 --> 00:45:33,920
+sending the events. But our consumer
+
+910
+00:45:30,480 --> 00:45:37,519
+will change. Let me maybe rename it
+
+911
+00:45:33,920 --> 00:45:41,920
+to consumer DB.
+
+912
+00:45:37,519 --> 00:45:46,400
+Here, I'll remove that.
+
+913
+00:45:41,920 --> 00:45:50,159
+what I want to do now is here
+
+914
+00:45:46,400 --> 00:45:52,720
+where, after we create the
+
+915
+00:45:50,159 --> 00:45:55,440
+consumer. I want to connect to our
+
+916
+00:45:52,719 --> 00:45:58,799
+database. Our Postgress database for
+
+917
+00:45:55,440 --> 00:46:04,240
+that I need to install
+
+918
+00:45:58,800 --> 00:46:07,760
+install PG like the drivers EV at
+
+919
+00:46:04,239 --> 00:46:09,439
+has such a weird name
+
+920
+00:46:07,760 --> 00:46:12,440
+PG2
+
+921
+00:46:09,440 --> 00:46:12,440
+binary.
+
+922
+00:46:14,239 --> 00:46:20,399
+I probably made a
+
+923
+00:46:18,480 --> 00:46:23,519
+PG.
+
+924
+00:46:20,400 --> 00:46:29,039
+There's no way I would remember how to
+
+925
+00:46:23,519 --> 00:46:30,719
+cycle and I think I had extra h.
+
+926
+00:46:29,039 --> 00:46:35,279
+So, we installed this library. This
+
+927
+00:46:30,719 --> 00:46:39,118
+is the our drivers to connect to
+
+928
+00:46:35,280 --> 00:46:42,560
+the database. And then we already
+
+929
+00:46:39,119 --> 00:46:46,358
+have our consumer. And here is how we
+
+930
+00:46:42,559 --> 00:46:46,358
+connect to our database.
+
+931
+00:46:48,880 --> 00:46:56,318
+here we should be connected now. I
+
+932
+00:46:53,039 --> 00:46:58,239
+need to start again cuz I renamed the
+
+933
+00:46:56,318 --> 00:47:00,480
+notebook. Maybe I should have
+
+934
+00:46:58,239 --> 00:47:04,719
+created a copy but anyways I renamed
+
+935
+00:47:00,480 --> 00:47:07,838
+the notebook. I now need to
+
+936
+00:47:04,719 --> 00:47:10,159
+restart all things. We have the
+
+937
+00:47:07,838 --> 00:47:13,199
+consumer, we have the connection to the
+
+938
+00:47:10,159 --> 00:47:15,519
+database. This is our connection.
+
+939
+00:47:13,199 --> 00:47:20,719
+Now instead of just iterating over
+
+940
+00:47:15,519 --> 00:47:24,318
+whatever we have, I will do this.
+
+941
+00:47:20,719 --> 00:47:25,919
+Let me find this copy button. What
+
+942
+00:47:24,318 --> 00:47:28,239
+exactly is happening? We pull the next
+
+943
+00:47:25,920 --> 00:47:31,039
+message. This is our right. And
+
+944
+00:47:28,239 --> 00:47:32,959
+then we issue an insert statement. We
+
+945
+00:47:31,039 --> 00:47:36,079
+say I want to insert this into our
+
+946
+00:47:32,960 --> 00:47:40,440
+process events. These are the values,
+
+947
+00:47:36,079 --> 00:47:40,440
+Simple, very simple.
+
+948
+00:47:46,960 --> 00:47:52,559
+Is something happening
+
+949
+00:47:49,838 --> 00:47:54,480
+listening? Okay, yeah. We
+
+950
+00:47:52,559 --> 00:47:57,119
+haven't sent anything. Now I want
+
+951
+00:47:54,480 --> 00:48:00,079
+where is our
+
+952
+00:47:57,119 --> 00:48:03,760
+when I do select count
+
+953
+00:48:00,079 --> 00:48:06,160
+one from this processed events
+
+954
+00:48:03,760 --> 00:48:07,920
+there's nothing. Now let's send some
+
+955
+00:48:06,159 --> 00:48:10,239
+data.
+
+956
+00:48:07,920 --> 00:48:13,119
+I start sending data.
+
+957
+00:48:10,239 --> 00:48:15,519
+We can see that this is being
+
+958
+00:48:13,119 --> 00:48:18,720
+populated. The producer on the other
+
+959
+00:48:15,519 --> 00:48:20,960
+side, or the consumer; the producer
+
+960
+00:48:18,719 --> 00:48:23,439
+is sending data, but the consumer is
+
+961
+00:48:20,960 --> 00:48:27,119
+processing the data immediately.
+
+962
+00:48:23,440 --> 00:48:30,519
+Now our data is in what
+
+963
+00:48:27,119 --> 00:48:30,519
+did I do?
+
+964
+00:48:31,358 --> 00:48:37,159
+Now our data is in the database
+
+965
+00:48:33,119 --> 00:48:37,160
+immediately after we send it.
+
+966
+00:48:41,199 --> 00:48:49,199
+Okay. So now we've seen how we
+
+967
+00:48:44,719 --> 00:48:52,558
+We saw how we can send our data with
+
+968
+00:48:49,199 --> 00:48:54,480
+a producer. We saw how to consume the
+
+969
+00:48:52,559 --> 00:48:56,559
+data with a consumer. We saw
+
+970
+00:48:54,480 --> 00:48:58,318
+how to establish this connection with a
+
+971
+00:48:56,559 --> 00:49:01,040
+Kafka stream, how to send it, how to
+
+972
+00:48:58,318 --> 00:49:04,239
+pull from there. Then
+
+973
+00:49:01,039 --> 00:49:07,599
+we can have two things
+
+974
+00:49:04,239 --> 00:49:09,679
+pulling in parallel. One could be
+
+975
+00:49:07,599 --> 00:49:11,760
+saving data to a database. Another could
+
+976
+00:49:09,679 --> 00:49:13,358
+be saving data to S3 for our data
+
+977
+00:49:11,760 --> 00:49:16,720
+lakeink. So we can have multiple
+
+978
+00:49:13,358 --> 00:49:18,318
+consumers that consume from the same
+
+979
+00:49:16,719 --> 00:49:20,480
+from the same stream from the same
+
+980
+00:49:18,318 --> 00:49:22,239
+topic. We would just need to have a
+
+981
+00:49:20,480 --> 00:49:25,358
+different group ID for them.
+
+982
+00:49:22,239 --> 00:49:27,279
+for example, this one is write
+
+983
+00:49:25,358 --> 00:49:30,799
+database,
+
+984
+00:49:27,280 --> 00:49:34,000
+This would be the ones that
+
+985
+00:49:30,800 --> 00:49:36,480
+put to the database. Maybe we can have
+
+986
+00:49:34,000 --> 00:49:39,199
+blocks consumer that is putting data to
+
+987
+00:49:36,480 --> 00:49:41,920
+S3 or whatever. So then we can
+
+988
+00:49:39,199 --> 00:49:44,239
+have multiple of them.
+
+989
+00:49:41,920 --> 00:49:46,000
+This is cool, but this is a bit
+
+990
+00:49:44,239 --> 00:49:49,439
+low level. Sometimes we want
+
+991
+00:49:46,000 --> 00:49:51,199
+to do more things with our streams.
+
+992
+00:49:49,440 --> 00:49:55,200
+What if we want to do some sort of group
+
+993
+00:49:51,199 --> 00:49:59,519
+by? What if we are interested in
+
+994
+00:49:55,199 --> 00:50:02,159
+seeing how many events are
+
+995
+00:49:59,519 --> 00:50:03,838
+pickups were there in this
+
+996
+00:50:02,159 --> 00:50:06,399
+particular location in this particular
+
+997
+00:50:03,838 --> 00:50:08,960
+hour and we want our data to be
+
+998
+00:50:06,400 --> 00:50:11,440
+updated in real time. This is a bit of
+
+999
+00:50:08,960 --> 00:50:13,119
+far-fetched example, but
+
+1000
+00:50:11,440 --> 00:50:15,519
+let's imagine that there is a scenario
+
+1001
+00:50:13,119 --> 00:50:18,400
+like that. Maybe we are dealing with
+
+1002
+00:50:15,519 --> 00:50:21,119
+fraud and we want to have a
+
+1003
+00:50:18,400 --> 00:50:24,160
+realtime analytics with potentially
+
+1004
+00:50:21,119 --> 00:50:25,599
+fraudulent cases, or maybe
+
+1005
+00:50:24,159 --> 00:50:27,598
+there could be some other scenario in
+
+1006
+00:50:25,599 --> 00:50:30,880
+which we want to have some sort of
+
+1007
+00:50:27,599 --> 00:50:33,039
+analytics, aggregated analytics, but
+
+1008
+00:50:30,880 --> 00:50:35,920
+we want this to be on streams.
+
+1009
+00:50:33,039 --> 00:50:37,920
+One way of doing this would be to
+
+1010
+00:50:35,920 --> 00:50:40,960
+actually process these things. We put
+
+1011
+00:50:37,920 --> 00:50:44,639
+them to some sort of warehouse and then
+
+1012
+00:50:40,960 --> 00:50:46,159
+there we already do aggregations, but
+
+1013
+00:50:44,639 --> 00:50:49,039
+what we can also do is we can
+
+1014
+00:50:46,159 --> 00:50:51,039
+pre-aggregate this
+
+1015
+00:50:49,039 --> 00:50:54,880
+potentially it's also possible to do it
+
+1016
+00:50:51,039 --> 00:50:56,719
+with our consumer, but it would be a
+
+1017
+00:50:54,880 --> 00:50:58,960
+lot of code; we would need to write a lot
+
+1018
+00:50:56,719 --> 00:51:02,078
+we would also need to deal with
+
+1019
+00:50:58,960 --> 00:51:03,519
+retries. What if, for some reason,
+
+1020
+00:51:02,079 --> 00:51:05,599
+something fails and we would need to
+
+1021
+00:51:03,519 --> 00:51:07,838
+retry and reprocess it. What if some
+
+1022
+00:51:05,599 --> 00:51:10,160
+events are late? How do we deal with this
+
+1023
+00:51:07,838 --> 00:51:11,920
+I enter into a tunnel
+
+1024
+00:51:10,159 --> 00:51:14,000
+and my phone can no longer send events
+
+1025
+00:51:11,920 --> 00:51:15,920
+and then I'm out of the tunnel and
+
+1026
+00:51:14,000 --> 00:51:17,838
+my phone sends a bunch of events
+
+1027
+00:51:15,920 --> 00:51:19,680
+How do I process these out of
+
+1028
+00:51:17,838 --> 00:51:22,000
+order events, deal with these out of
+
+1029
+00:51:19,679 --> 00:51:24,719
+order events. So for that we need a
+
+1030
+00:51:22,000 --> 00:51:26,559
+special system.
+
+1031
+00:51:24,719 --> 00:51:28,639
+that deals with
+
+1032
+00:51:26,559 --> 00:51:31,359
+these sorts of situations, and this is
+
+1033
+00:51:28,639 --> 00:51:33,759
+exactly what Flink is. So Flink is a
+
+1034
+00:51:31,358 --> 00:51:36,960
+stream processing framework or
+
+1035
+00:51:33,760 --> 00:51:38,480
+library or tool, platform, whatever
+
+1036
+00:51:36,960 --> 00:51:41,358
+platform is probably better because
+
+1037
+00:51:38,480 --> 00:51:43,119
+it's a fairly complicated, big thing,
+
+1038
+00:51:41,358 --> 00:51:45,039
+That can take care of all these
+
+1039
+00:51:43,119 --> 00:51:47,358
+things. It can take care of making sure
+
+1040
+00:51:45,039 --> 00:51:49,838
+that we are always processing something,
+
+1041
+00:51:47,358 --> 00:51:53,119
+that we are reliably retrying things on
+
+1042
+00:51:49,838 --> 00:51:55,119
+failure, that we are aggregating; we are
+
+1043
+00:51:53,119 --> 00:51:56,880
+able to process late events, things like
+
+1044
+00:51:55,119 --> 00:51:59,838
+that. Flink is a very powerful
+
+1045
+00:51:56,880 --> 00:52:02,079
+thing, and you typically have a Flink
+
+1046
+00:51:59,838 --> 00:52:03,920
+cluster or a set of Flink machines that
+
+1047
+00:52:02,079 --> 00:52:05,760
+are running somewhere and they are
+
+1048
+00:52:03,920 --> 00:52:08,159
+always listening to Kafka streams or
+
+1049
+00:52:05,760 --> 00:52:11,040
+whatever event source you have, and
+
+1050
+00:52:08,159 --> 00:52:13,598
+then they are doing something with this
+
+1051
+00:52:11,039 --> 00:52:16,318
+events as they arrive, so
+
+1052
+00:52:13,599 --> 00:52:18,318
+Right now our consumer was a
+
+1053
+00:52:16,318 --> 00:52:21,119
+Jupyter notebook, and we stopped it
+
+1054
+00:52:18,318 --> 00:52:24,719
+manually. But when we deploy our consumer
+
+1055
+00:52:21,119 --> 00:52:26,480
+our job to Flink, then it would be
+
+1056
+00:52:24,719 --> 00:52:29,358
+running there in the Flink cluster.
+
+1057
+00:52:26,480 --> 00:52:31,199
+Now we're going to set this up
+
+1058
+00:52:29,358 --> 00:52:32,719
+and Flink is only taking care of the
+
+1059
+00:52:31,199 --> 00:52:35,118
+consumption part.
+
+1060
+00:52:32,719 --> 00:52:39,439
+Producer is still going to stay the same.
+
+1061
+00:52:35,119 --> 00:52:41,680
+In our case, we just pretend
+
+1062
+00:52:39,440 --> 00:52:43,679
+that these are mobile phones sending
+
+1063
+00:52:41,679 --> 00:52:46,000
+data. In reality, it's a repeater
+
+1064
+00:52:43,679 --> 00:52:49,199
+notebook, but it can be anything.
+
+1065
+00:52:46,000 --> 00:52:52,480
+We are going to move our consumer to
+
+1066
+00:52:49,199 --> 00:52:56,318
+Flink. And for that, I want to
+
+1067
+00:52:52,480 --> 00:52:58,079
+Flink needs two parts.
+
+1068
+00:52:56,318 --> 00:53:00,719
+It needs a job manager and a task
+
+1069
+00:52:58,079 --> 00:53:03,680
+manager. The task manager is something
+
+1070
+00:53:00,719 --> 00:53:05,838
+that is executing, that is actually
+
+1071
+00:53:03,679 --> 00:53:08,799
+doing the processing. These
+
+1072
+00:53:05,838 --> 00:53:13,039
+are the machines that are executing
+
+1073
+00:53:08,800 --> 00:53:16,160
+things. What do we have here?
+
+1074
+00:53:13,039 --> 00:53:18,000
+For this particular task manager,
+
+1075
+00:53:16,159 --> 00:53:20,879
+the number of task slots that it can
+
+1076
+00:53:18,000 --> 00:53:24,559
+process is 15. It means that it can run
+
+1077
+00:53:20,880 --> 00:53:27,838
+15 jobs at the same time, or
+
+1078
+00:53:24,559 --> 00:53:31,200
+there could be 15 tasks or 15 jobs on
+
+1079
+00:53:27,838 --> 00:53:33,679
+this particular machine.
+
+1080
+00:53:31,199 --> 00:53:38,399
+The job manager is a thing that is
+
+1081
+00:53:33,679 --> 00:53:41,838
+deciding which job
+
+1082
+00:53:38,400 --> 00:53:44,079
+like on which task manager
+
+1083
+00:53:41,838 --> 00:53:46,400
+it goes, where it's executed. So we
+
+1084
+00:53:44,079 --> 00:53:48,720
+need these two things and as I said
+
+1085
+00:53:46,400 --> 00:53:50,880
+Flink is more like a platform
+
+1086
+00:53:48,719 --> 00:53:53,598
+because you have all these things
+
+1087
+00:53:50,880 --> 00:53:56,240
+and if you did the batch module,
+
+1088
+00:53:53,599 --> 00:53:59,039
+you are taking the course and if you did
+
+1089
+00:53:56,239 --> 00:54:01,679
+the module number six which is about
+
+1090
+00:53:59,039 --> 00:54:03,679
+spark you saw something similar
+
+1091
+00:54:01,679 --> 00:54:08,159
+In Spark we have a job manager and
+
+1092
+00:54:03,679 --> 00:54:10,318
+we have executors. This is similar
+
+1093
+00:54:08,159 --> 00:54:12,480
+And Flink and Spark were developed
+
+1094
+00:54:10,318 --> 00:54:14,159
+at approximately the same time, so they
+
+1095
+00:54:12,480 --> 00:54:17,159
+borrow some concepts from each other
+
+1096
+00:54:14,159 --> 00:54:17,159
+other.
+
+1097
+00:54:18,960 --> 00:54:23,760
+We have these two things. Now,
+
+1098
+00:54:23,760 --> 00:54:29,520
+Okay, here we have our Postgres.
+
+1099
+00:54:26,318 --> 00:54:32,079
+since here we don't need the screen
+
+1100
+00:54:29,519 --> 00:54:35,519
+with thread panda anymore.
+
+1101
+00:54:32,079 --> 00:54:37,599
+I'm going to
+
+1102
+00:54:35,519 --> 00:54:39,838
+execute
+
+1103
+00:54:37,599 --> 00:54:43,039
+job manager
+
+1104
+00:54:39,838 --> 00:54:45,519
+and I'm going to execute
+
+1105
+00:54:43,039 --> 00:54:47,759
+task manager.
+
+1106
+00:54:45,519 --> 00:54:52,480
+I'm not going to do this in detach mode.
+
+1107
+00:54:47,760 --> 00:54:55,359
+Okay. Here the job manager
+
+1108
+00:54:52,480 --> 00:54:57,920
+says I need to build it based
+
+1109
+00:54:55,358 --> 00:55:00,880
+on this docker image. Docker
+
+1110
+00:54:57,920 --> 00:55:02,800
+file.flink link but I have not
+
+1111
+00:55:00,880 --> 00:55:06,000
+created it yet, so we don't have
+
+1112
+00:55:02,800 --> 00:55:08,720
+these things yet. So what I need to do
+
+1113
+00:55:06,000 --> 00:55:10,719
+now is I need to download it, so these
+
+1114
+00:55:08,719 --> 00:55:12,799
+things are already in the workshop, so if
+
+1115
+00:55:10,719 --> 00:55:15,679
+If I scroll all the way up I will
+
+1116
+00:55:12,800 --> 00:55:19,200
+see this docker file link I will see
+
+1117
+00:55:15,679 --> 00:55:21,759
+this flink config and pi project link to
+
+1118
+00:55:19,199 --> 00:55:25,439
+but I'm going to download this
+
+1119
+00:55:21,760 --> 00:55:27,760
+now in this repo, and I'm going to look
+
+1120
+00:55:25,440 --> 00:55:30,000
+at these files together with you.
+
+1121
+00:55:27,760 --> 00:55:32,319
+First let's start with project flink
+
+1122
+00:55:30,000 --> 00:55:36,079
+toml. So these are the dependencies that
+
+1123
+00:55:32,318 --> 00:55:37,920
+our Flink cluster will have.
+
+1124
+00:55:36,079 --> 00:55:39,119
+Meaning that, let's say we want to do
+
+1125
+00:55:37,920 --> 00:55:41,440
+something special, like
+
+1126
+00:55:39,119 --> 00:55:42,559
+maybe our job is fraud detection and
+
+1127
+00:55:41,440 --> 00:55:44,720
+we want to do some machine learning
+
+1128
+00:55:42,559 --> 00:55:46,160
+there. Then we would add a
+
+1129
+00:55:44,719 --> 00:55:48,399
+machine learning library here in the project.
+
+1130
+00:55:46,159 --> 00:55:52,480
+dependencies.
+
+1131
+00:55:48,400 --> 00:55:55,760
+So that our dependencies for Flink
+
+1132
+00:55:52,480 --> 00:55:57,679
+and then Flink config is just a
+
+1133
+00:55:55,760 --> 00:56:01,760
+config for the Flink cluster. There's
+
+1134
+00:55:57,679 --> 00:56:03,919
+nothing special here. And then docker
+
+1135
+00:56:01,760 --> 00:56:06,559
+file is where we put everything
+
+1136
+00:56:03,920 --> 00:56:10,480
+together. So what I do in this docker
+
+1137
+00:56:06,559 --> 00:56:12,240
+file is first of all I install UV,
+
+1138
+00:56:10,480 --> 00:56:14,159
+So I'm going to use UV for
+
+1139
+00:56:12,239 --> 00:56:16,798
+managing dependencies
+
+1140
+00:56:14,159 --> 00:56:19,118
+and then I need to turn this so you
+
+1141
+00:56:16,798 --> 00:56:21,199
+can see that this is link
+
+1142
+00:56:19,119 --> 00:56:24,960
+actually the latest version of link
+
+1143
+00:56:21,199 --> 00:56:28,159
+it runs on Java 17 so based on
+
+1144
+00:56:24,960 --> 00:56:31,358
+that image I start my docker file
+
+1145
+00:56:28,159 --> 00:56:34,000
+and the first thing I do is I add
+
+1146
+00:56:31,358 --> 00:56:38,558
+UV then the second thing and this is
+
+1147
+00:56:34,000 --> 00:56:42,400
+from the docs: how do you add py link to this docker image.
+
+1148
+00:56:38,559 --> 00:56:46,798
+add py link to this docker image. So
+
+1149
+00:56:42,400 --> 00:56:50,559
+then this is how you do this. You
+
+1150
+00:56:46,798 --> 00:56:52,880
+not exactly what they recommend but
+
+1151
+00:56:50,559 --> 00:56:55,839
+you can check it. So they say okay
+
+1152
+00:56:52,880 --> 00:56:59,280
+this is how you install Python. I
+
+1153
+00:56:55,838 --> 00:57:01,599
+don't like that cuz here we use UV and
+
+1154
+00:56:59,280 --> 00:57:02,960
+with UV I can install Python just like
+
+1155
+00:57:01,599 --> 00:57:04,720
+that. So I don't need to do
+
+1156
+00:57:02,960 --> 00:57:08,240
+anything special. I just write UV python
+
+1157
+00:57:04,719 --> 00:57:11,919
+install 3.12 without all this
+
+1158
+00:57:08,239 --> 00:57:13,358
+abomination. And then I have pip
+
+1159
+00:57:11,920 --> 00:57:16,480
+out of the box I have all the
+
+1160
+00:57:13,358 --> 00:57:18,558
+things I need. And then also
+
+1161
+00:57:16,480 --> 00:57:21,760
+when it comes to installing I don't do
+
+1162
+00:57:18,559 --> 00:57:24,880
+it like that. I just use UV sync cuz
+
+1163
+00:57:21,760 --> 00:57:28,319
+I have this pi project to right this
+
+1164
+00:57:24,880 --> 00:57:32,720
+link. It has a link there. So when I do
+
+1165
+00:57:28,318 --> 00:57:36,318
+sync it just installs u but because I
+
+1166
+00:57:32,719 --> 00:57:41,039
+use uv I will need to execute that.
+
+1167
+00:57:36,318 --> 00:57:44,719
+So the Python executable that I
+
+1168
+00:57:41,039 --> 00:57:46,719
+installed with UV actually lives here,
+
+1169
+00:57:44,719 --> 00:57:49,279
+So then I want to be able to
+
+1170
+00:57:46,719 --> 00:57:51,199
+access it later.
+
+1171
+00:57:49,280 --> 00:57:53,599
+And so this is the first part. We
+
+1172
+00:57:51,199 --> 00:57:57,039
+configure PyLink. So we install at
+
+1173
+00:57:53,599 --> 00:58:00,880
+Python and we add Pyink dependencies.
+
+1174
+00:57:57,039 --> 00:58:02,239
+And then the second part is we as
+
+1175
+00:58:00,880 --> 00:58:04,798
+you can see the comment download
+
+1176
+00:58:02,239 --> 00:58:07,519
+connector libraries. So there are some
+
+1177
+00:58:04,798 --> 00:58:09,838
+things that we need to install. So these
+
+1178
+00:58:07,519 --> 00:58:13,119
+are JAR files. So these are the
+
+1179
+00:58:09,838 --> 00:58:15,440
+libraries for Java. So flick JSON
+
+1180
+00:58:13,119 --> 00:58:19,039
+link SQL connector to Kafka because
+
+1181
+00:58:15,440 --> 00:58:21,679
+we're going to connect to Kafka. GDPC
+
+1182
+00:58:19,039 --> 00:58:24,798
+is the interface for connecting to
+
+1183
+00:58:21,679 --> 00:58:26,558
+different databases. And then we also
+
+1184
+00:58:24,798 --> 00:58:28,079
+want to connect to posgress
+
+1185
+00:58:26,559 --> 00:58:30,160
+That's why we need these
+
+1186
+00:58:28,079 --> 00:58:33,440
+dependencies. So first of all for flink
+
+1187
+00:58:30,159 --> 00:58:35,358
+to be able to communicate with GDBC, with posgress and the actual
+
+1188
+00:58:33,440 --> 00:58:37,280
+posgress driver so we all need
+
+1189
+00:58:35,358 --> 00:58:40,239
+that. So in your case if you want to
+
+1190
+00:58:37,280 --> 00:58:43,680
+write to let's say data link to S3
+
+1191
+00:58:40,239 --> 00:58:44,959
+then you will need to change these
+
+1192
+00:58:43,679 --> 00:58:47,118
+dependencies to have something else
+
+1193
+00:58:44,960 --> 00:58:48,960
+there.
+
+1194
+00:58:47,119 --> 00:58:52,880
+So these are connectors and all
+
+1195
+00:58:48,960 --> 00:58:55,280
+we need to do now is this is the
+
+1196
+00:58:52,880 --> 00:58:58,480
+config in the config I didn't change
+
+1197
+00:58:55,280 --> 00:59:01,920
+much so I think there is a comment so
+
+1198
+00:58:58,480 --> 00:59:04,480
+there was one option here that
+
+1199
+00:59:01,920 --> 00:59:06,880
+I removed because it was creating some
+
+1200
+00:59:04,480 --> 00:59:08,240
+warnings I didn't like to see these
+
+1201
+00:59:06,880 --> 00:59:10,400
+warnings and the warnings were that
+
+1202
+00:59:08,239 --> 00:59:13,039
+the new version of Java that we
+
+1203
+00:59:10,400 --> 00:59:16,318
+have, I think it's this
+
+1204
+00:59:13,039 --> 00:59:19,838
+exactly we changed. So the
+
+1205
+00:59:16,318 --> 00:59:21,838
+newer version of Java was complaining
+
+1206
+00:59:19,838 --> 00:59:24,480
+about these instructions. And
+
+1207
+00:59:21,838 --> 00:59:26,159
+then the other thing was increasing
+
+1208
+00:59:24,480 --> 00:59:28,639
+memory
+
+1209
+00:59:26,159 --> 00:59:30,798
+and because for Pyink we are going to
+
+1210
+00:59:28,639 --> 00:59:33,519
+use Pyink. It needs a little bit more memory in order
+
+1211
+00:59:30,798 --> 00:59:35,280
+to run these things.
+
+1212
+00:59:33,519 --> 00:59:38,639
+This part.
+
+1213
+00:59:35,280 --> 00:59:42,319
+And this was for the task
+
+1214
+00:59:38,639 --> 00:59:44,078
+manager for the job manager. We didn't
+
+1215
+00:59:42,318 --> 00:59:45,519
+change anything.
+
+1216
+00:59:44,079 --> 00:59:47,920
+Okay. So this is our docker file
+
+1217
+00:59:45,519 --> 00:59:51,039
+flink. And now when I execute this you
+
+1218
+00:59:47,920 --> 00:59:54,798
+see we have this mapping. So we have
+
+1219
+00:59:51,039 --> 00:59:56,960
+this folder src that we are going to map
+
+1220
+00:59:54,798 --> 01:00:00,079
+to /op/ src. I don't have this folder
+
+1221
+00:59:56,960 --> 01:00:04,400
+now. So if I now run docker compose it
+
+1222
+01:00:00,079 --> 01:00:08,880
+will create this folder. But this folder
+
+1223
+01:00:04,400 --> 01:00:11,039
+is going to be owned by the root user.
+
+1224
+01:00:08,880 --> 01:00:13,280
+And then I'll have to do something
+
+1225
+01:00:11,039 --> 01:00:15,519
+like change owner and then W
+
+1226
+01:00:13,280 --> 01:00:20,559
+doesn't work. So I'll have to figure out
+
+1227
+01:00:15,519 --> 01:00:22,400
+where I get W from. So I would need to
+
+1228
+01:00:20,559 --> 01:00:24,798
+write change owner and then write my
+
+1229
+01:00:22,400 --> 01:00:27,039
+name and then write own. So let's
+
+1230
+01:00:24,798 --> 01:00:29,679
+pretend W is here. Then I'll write
+
+1231
+01:00:27,039 --> 01:00:33,920
+who am I? There's W here and then
+
+1232
+01:00:29,679 --> 01:00:38,480
+SRC. So if you run into this
+
+1233
+01:00:33,920 --> 01:00:40,240
+problem later, you know what to do. But
+
+1234
+01:00:38,480 --> 01:00:43,358
+cuz I know about this problem I'm
+
+1235
+01:00:40,239 --> 01:00:46,159
+going to create src in advance. So now
+
+1236
+01:00:43,358 --> 01:00:49,279
+docker will not create this library when
+
+1237
+01:00:46,159 --> 01:00:51,519
+when it will try to map src
+
+1238
+01:00:49,280 --> 01:00:53,920
+to opt src it will already be
+
+1239
+01:00:51,519 --> 01:00:56,639
+created and owned by me that's why I
+
+1240
+01:00:53,920 --> 01:00:59,838
+can create whatever I want here.
+
+1241
+01:00:56,639 --> 01:01:04,598
+So now let's do this.
+
+1242
+01:00:59,838 --> 01:01:04,599
+Now it discovered it was able to
+
+1243
+01:01:05,280 --> 01:01:10,160
+find docker file.flink. link and
+
+1244
+01:01:07,920 --> 01:01:14,159
+now it's building it. So it's building
+
+1245
+01:01:10,159 --> 01:01:16,159
+it for
+
+1246
+01:01:14,159 --> 01:01:18,000
+this job manager
+
+1247
+01:01:16,159 --> 01:01:22,239
+building it says image pipelink workshop
+
+1248
+01:01:18,000 --> 01:01:24,798
+and then here is simply reusing this
+
+1249
+01:01:22,239 --> 01:01:26,959
+pipelink workshop
+
+1250
+01:01:24,798 --> 01:01:30,440
+so both of them actually have this thing
+
+1251
+01:01:26,960 --> 01:01:30,440
+it's going to take a bit of time
+
+1252
+01:01:30,639 --> 01:01:35,480
+let me check the questions that
+
+1253
+01:01:35,838 --> 01:01:42,719
+you have
+
+1254
+01:01:40,000 --> 01:01:44,559
+justice says suggestion might help in
+
+1255
+01:01:42,719 --> 01:01:46,239
+future. I use Kafka native docker with
+
+1256
+01:01:44,559 --> 01:01:48,400
+red panda console
+
+1257
+01:01:46,239 --> 01:01:50,719
+this docker compose. Okay, what is
+
+1258
+01:01:48,400 --> 01:01:53,599
+kafka native docker?
+
+1259
+01:01:50,719 --> 01:01:56,318
+I have not heard about this Kafka native
+
+1260
+01:01:53,599 --> 01:02:01,680
+docker
+
+1261
+01:01:56,318 --> 01:02:03,358
+red.
+
+1262
+01:02:01,679 --> 01:02:06,358
+Okay, I'll check what it is.
+
+1263
+01:02:03,358 --> 01:02:06,358
+now I don't think I have the
+
+1264
+01:02:15,599 --> 01:02:19,760
+mental capacity to actually read and
+
+1265
+01:02:17,440 --> 01:02:22,480
+send that. But thank you for the
+
+1266
+01:02:19,760 --> 01:02:24,000
+suggestion.
+
+1267
+01:02:22,480 --> 01:02:27,000
+Maybe you can mention what's the
+
+1268
+01:02:24,000 --> 01:02:27,000
+advantage of using Kafka native
+
+1269
+01:02:30,159 --> 01:02:34,318
+docker
+
+1270
+01:02:31,920 --> 01:02:35,838
+in docker compos instead of the way
+
+1271
+01:02:34,318 --> 01:02:37,920
+I'm doing it. I'm just curious.
+
+1272
+01:02:35,838 --> 01:02:41,960
+I'm trying to use usually for
+
+1273
+01:02:37,920 --> 01:02:41,960
+closing tabs I use control W,
+
+1274
+01:02:46,239 --> 01:02:51,838
+I'm out of luck today.
+
+1275
+01:02:48,639 --> 01:02:56,078
+Well, it seems like it started. We can
+
+1276
+01:02:51,838 --> 01:02:56,078
+check. Now I go here. We can check
+
+1277
+01:02:58,639 --> 01:03:03,519
+that things work by going to this
+
+1278
+01:03:00,639 --> 01:03:06,400
+address.
+
+1279
+01:03:03,519 --> 01:03:09,400
+And we see Flink. Yay. And this is
+
+1280
+01:03:06,400 --> 01:03:09,400
+one of the most recent versions.
+
+1281
+01:03:10,079 --> 01:03:15,839
+Guess fairly recent. It's from
+
+1282
+01:03:13,440 --> 01:03:19,358
+November.
+
+1283
+01:03:15,838 --> 01:03:21,920
+We see that we have 15 slots, one
+
+1284
+01:03:19,358 --> 01:03:24,400
+task manager,
+
+1285
+01:03:21,920 --> 01:03:26,400
+nothing is running yet.
+
+1286
+01:03:24,400 --> 01:03:28,798
+So how about we actually create a job
+
+1287
+01:03:26,400 --> 01:03:31,358
+and run it.
+
+1288
+01:03:28,798 --> 01:03:34,400
+So that's what we are going to do. The
+
+1289
+01:03:31,358 --> 01:03:35,920
+first thing we are going to do is we're
+
+1290
+01:03:34,400 --> 01:03:37,358
+going to reproduce what we already did.
+
+1291
+01:03:35,920 --> 01:03:39,440
+So we are going to send the data on
+
+1292
+01:03:37,358 --> 01:03:44,639
+one hand as a producer and the consumer
+
+1293
+01:03:47,199 --> 01:03:53,439
+will pull this data and put it inside
+
+1294
+01:03:49,599 --> 01:03:56,640
+posgress. So that's the plan
+
+1295
+01:03:53,440 --> 01:03:58,798
+for that. We will need to create a
+
+1296
+01:03:56,639 --> 01:04:01,598
+flop. So that's what we're going to
+
+1297
+01:03:58,798 --> 01:04:03,759
+do. So this is the file pass through
+
+1298
+01:04:01,599 --> 01:04:05,599
+job. Pass through is cuz it's not really
+
+1299
+01:04:03,760 --> 01:04:08,960
+changing anything. That's why the name
+
+1300
+01:04:05,599 --> 01:04:13,318
+pass through. So it's kind of just copy
+
+1301
+01:04:08,960 --> 01:04:13,318
+thing from one place to another.
+
+1302
+01:04:14,318 --> 01:04:20,159
+So I created a new file
+
+1303
+01:04:16,960 --> 01:04:23,440
+src job pass through
+
+1304
+01:04:20,159 --> 01:04:28,558
+and I'm going to first create our
+
+1305
+01:04:23,440 --> 01:04:31,838
+source. The source is we describe
+
+1306
+01:04:28,559 --> 01:04:35,039
+how our source looks like and in case of
+
+1307
+01:04:31,838 --> 01:04:38,159
+caf in case of link there is a special
+
+1308
+01:04:35,039 --> 01:04:41,839
+definition language I don't know
+
+1309
+01:04:41,838 --> 01:04:48,719
+so there is a special data
+
+1310
+01:04:44,719 --> 01:04:51,358
+definition language and it says okay
+
+1311
+01:04:48,719 --> 01:04:55,519
+this is our table and this is internal
+
+1312
+01:04:51,358 --> 01:04:57,920
+to flink right so this our table the
+
+1313
+01:04:55,519 --> 01:05:00,239
+connector is Kapka. So this is how I
+
+1314
+01:04:57,920 --> 01:05:02,639
+connect to it. You see that we use red
+
+1315
+01:05:00,239 --> 01:05:06,399
+panda here. The reason we use red panda
+
+1316
+01:05:02,639 --> 01:05:10,159
+here is because in our docker compose we
+
+1317
+01:05:06,400 --> 01:05:14,160
+it's called red panda and then
+
+1318
+01:05:10,159 --> 01:05:17,358
+for outside we use this or this one I
+
+1319
+01:05:14,159 --> 01:05:20,000
+I guess, but actually inside it is
+
+1320
+01:05:17,358 --> 01:05:22,000
+this one red panda. It actually
+
+1321
+01:05:20,000 --> 01:05:24,000
+says outside and that this is thing for
+
+1322
+01:05:22,000 --> 01:05:25,440
+the outside.
+
+1323
+01:05:24,000 --> 01:05:28,400
+And so this is actually what we are
+
+1324
+01:05:25,440 --> 01:05:31,760
+going to connect to when we run inside
+
+1325
+01:05:28,400 --> 01:05:33,280
+docker compose. Cuz both these things
+
+1326
+01:05:31,760 --> 01:05:36,240
+they are running within the same
+
+1327
+01:05:33,280 --> 01:05:38,640
+compos file. That's why we
+
+1328
+01:05:36,239 --> 01:05:40,558
+want to refer to this particular port
+
+1329
+01:05:38,639 --> 01:05:47,838
+because this is the port on the
+
+1330
+01:05:40,559 --> 01:05:51,920
+container and this one is the port
+
+1331
+01:05:47,838 --> 01:05:54,239
+I don't actually know why it
+
+1332
+01:05:51,920 --> 01:05:58,240
+for outside is this one for
+
+1333
+01:05:54,239 --> 01:06:01,519
+inside is this one but it is what it is.
+
+1334
+01:05:58,239 --> 01:06:03,759
+So this is how we configure it
+
+1335
+01:06:01,519 --> 01:06:07,038
+and then we say topic remember this is
+
+1336
+01:06:03,760 --> 01:06:09,920
+the topic we defined latest offset
+
+1337
+01:06:07,039 --> 01:06:12,640
+means that we will not consume
+
+1338
+01:06:09,920 --> 01:06:14,559
+everything before our job has started.
+
+1339
+01:06:12,639 --> 01:06:16,558
+So we start a job and things start
+
+1340
+01:06:14,559 --> 01:06:18,798
+arriving and then we will consume
+
+1341
+01:06:16,559 --> 01:06:22,640
+these things and format is JSON because
+
+1342
+01:06:18,798 --> 01:06:24,239
+we are actually sending it as JSON.
+
+1343
+01:06:22,639 --> 01:06:27,519
+So this is how it looks like. So this is
+
+1344
+01:06:24,239 --> 01:06:29,919
+our source and then we also need
+
+1345
+01:06:27,519 --> 01:06:32,318
+destination. So source is where we are
+
+1346
+01:06:29,920 --> 01:06:34,880
+pulling data from and so destination is
+
+1347
+01:06:32,318 --> 01:06:37,599
+where we are putting it.
+
+1348
+01:06:34,880 --> 01:06:40,838
+It's called target whatever
+
+1349
+01:06:37,599 --> 01:06:40,838
+called stink.
+
+1350
+01:06:41,358 --> 01:06:45,078
+Let this sink in.
+
+1351
+01:06:50,480 --> 01:06:55,920
+It looks the same.
+
+1352
+01:06:52,559 --> 01:06:58,798
+Okay. So in one case it's
+
+1353
+01:06:55,920 --> 01:07:02,000
+again it's two flink tables, right?
+
+1354
+01:06:58,798 --> 01:07:04,960
+In one case this is a
+
+1355
+01:07:02,000 --> 01:07:07,679
+event source and another case this is a
+
+1356
+01:07:04,960 --> 01:07:10,798
+event sync, right? And then the event
+
+1357
+01:07:07,679 --> 01:07:12,719
+sync is the same as event source,
+
+1358
+01:07:10,798 --> 01:07:14,159
+right? And this is the reason it's
+
+1359
+01:07:12,719 --> 01:07:16,159
+called pass through cuz we're not really
+
+1360
+01:07:14,159 --> 01:07:19,199
+doing much, right? It's just we're
+
+1361
+01:07:16,159 --> 01:07:21,440
+getting data from the source. We're
+
+1362
+01:07:19,199 --> 01:07:25,358
+putting it to the sync and we're saying
+
+1363
+01:07:21,440 --> 01:07:27,440
+the sync is going to be using this
+
+1364
+01:07:25,358 --> 01:07:31,038
+GDPC connection string. So, it's
+
+1365
+01:07:27,440 --> 01:07:32,720
+posgress on this URL.
+
+1366
+01:07:31,039 --> 01:07:34,160
+Then this is the table name. This is the
+
+1367
+01:07:32,719 --> 01:07:37,118
+username. This is the password. And this
+
+1368
+01:07:34,159 --> 01:07:39,358
+is the driver GBC driver. Right? So
+
+1369
+01:07:37,119 --> 01:07:41,280
+here we don't need to on the Python side
+
+1370
+01:07:39,358 --> 01:07:43,759
+we don't need to worry about installing
+
+1371
+01:07:41,280 --> 01:07:46,798
+psychopg and things like that cuz these
+
+1372
+01:07:43,760 --> 01:07:49,440
+are already installed inside link
+
+1373
+01:07:46,798 --> 01:07:53,519
+right. So this when we were creating our
+
+1374
+01:07:49,440 --> 01:07:56,639
+image here we installed those things.
+
+1375
+01:07:53,519 --> 01:07:59,199
+Okay. So this is our job and now we need
+
+1376
+01:07:56,639 --> 01:08:02,000
+We created our event source. We
+
+1377
+01:07:59,199 --> 01:08:03,439
+created our event sync. And now we
+
+1378
+01:08:02,000 --> 01:08:06,239
+need another thing that is putting
+
+1379
+01:08:03,440 --> 01:08:11,798
+everything together.
+
+1380
+01:08:06,239 --> 01:08:11,798
+So let me put the imports up.
+
+1381
+01:08:12,798 --> 01:08:18,880
+Okay. So event sync, event source and
+
+1382
+01:08:16,238 --> 01:08:22,238
+log processing. So here we say that this
+
+1383
+01:08:18,880 --> 01:08:26,079
+is our source. This is our posgress
+
+1384
+01:08:22,238 --> 01:08:28,158
+and this is how we actually insert
+
+1385
+01:08:26,079 --> 01:08:32,318
+data
+
+1386
+01:08:28,158 --> 01:08:34,318
+right. So that's it. So now what we can
+
+1387
+01:08:32,319 --> 01:08:37,520
+do is we can take this and we can submit
+
+1388
+01:08:34,319 --> 01:08:40,640
+it to our
+
+1389
+01:08:37,520 --> 01:08:42,480
+our link cluster
+
+1390
+01:08:40,640 --> 01:08:45,600
+and this is how we do this. So we
+
+1391
+01:08:42,479 --> 01:08:47,759
+actually execute this link run on the
+
+1392
+01:08:45,600 --> 01:08:51,199
+job manager. So the job manager
+
+1393
+01:08:47,759 --> 01:08:52,960
+has access to this Python file and by
+
+1394
+01:08:51,198 --> 01:08:54,879
+files or since we don't really have any
+
+1395
+01:08:52,960 --> 01:08:59,039
+dependencies we say everything
+
+1396
+01:08:54,880 --> 01:09:01,119
+that we have inside this src send it
+
+1397
+01:08:59,039 --> 01:09:05,759
+along the way so this could
+
+1398
+01:09:01,119 --> 01:09:07,198
+also be important so in our case
+
+1399
+01:09:05,759 --> 01:09:09,600
+we don't really have anything else
+
+1400
+01:09:07,198 --> 01:09:12,479
+there but could be
+
+1401
+01:09:09,600 --> 01:09:13,920
+important
+
+1402
+01:09:12,479 --> 01:09:18,238
+like in case you have maybe something
+
+1403
+01:09:13,920 --> 01:09:20,719
+like models.py pi or some extra logic
+
+1404
+01:09:18,238 --> 01:09:23,599
+that you maybe here you just define the
+
+1405
+01:09:20,719 --> 01:09:28,158
+job but all the processing logic lives
+
+1406
+01:09:23,600 --> 01:09:31,199
+somewhere else. Okay, let me find a
+
+1407
+01:09:28,158 --> 01:09:33,759
+terminal that I can use to execute that
+
+1408
+01:09:31,198 --> 01:09:35,519
+docker compose execute job manager. So
+
+1409
+01:09:33,759 --> 01:09:37,838
+what we will do is we will execute this
+
+1410
+01:09:35,520 --> 01:09:41,359
+command on the job manager container.
+
+1411
+01:09:37,838 --> 01:09:45,559
+The command is bin flink run. And then
+
+1412
+01:09:41,359 --> 01:09:45,560
+we are going to run this job.
+
+1413
+01:09:50,479 --> 01:09:56,639
+It should tell us that the job is
+
+1414
+01:09:52,000 --> 01:09:59,279
+submitted if everything is fine.
+
+1415
+01:09:56,640 --> 01:10:03,360
+And in the meantime, I can go here and
+
+1416
+01:09:59,279 --> 01:10:06,000
+again see if we have a job.
+
+1417
+01:10:03,359 --> 01:10:08,960
+Now the job is running. So it says
+
+1418
+01:10:06,000 --> 01:10:11,920
+job has been submitted with job ID.
+
+1419
+01:10:08,960 --> 01:10:14,560
+Okay. So this is our job.
+
+1420
+01:10:11,920 --> 01:10:19,239
+It just started. It hasn't processed
+
+1421
+01:10:14,560 --> 01:10:19,239
+anything. So we can actually check.
+
+1422
+01:10:19,439 --> 01:10:26,238
+So how about we truncate it?
+
+1423
+01:10:23,920 --> 01:10:30,279
+Truncate. What's the name of this
+
+1424
+01:10:26,238 --> 01:10:30,279
+database? Processed events.
+
+1425
+01:10:30,560 --> 01:10:34,880
+So now when we truncate it there is
+
+1426
+01:10:32,719 --> 01:10:36,960
+nothing, right?
+
+1427
+01:10:34,880 --> 01:10:40,159
+And what I want to do now is I want
+
+1428
+01:10:36,960 --> 01:10:43,880
+to start sending data there again. So
+
+1429
+01:10:40,158 --> 01:10:43,879
+where is my producer?
+
+1430
+01:10:43,920 --> 01:10:50,719
+I have my producer here. And I'll just
+
+1431
+01:10:47,198 --> 01:10:54,479
+send all this data now. And I keep
+
+1432
+01:10:50,719 --> 01:10:57,600
+refreshing this counter to see that
+
+1433
+01:10:54,479 --> 01:11:00,599
+blink the blink job is taking care of
+
+1434
+01:10:57,600 --> 01:11:00,600
+that.
+
+1435
+01:11:02,000 --> 01:11:07,679
+So our consumer is stopped, right?
+
+1436
+01:11:05,439 --> 01:11:10,319
+our consumer is not running because if
+
+1437
+01:11:07,679 --> 01:11:11,840
+our consumer was still running, then we
+
+1438
+01:11:10,319 --> 01:11:14,719
+would see the double of this amount. So
+
+1439
+01:11:11,840 --> 01:11:16,480
+in your case, if you see that it's 2,00
+
+1440
+01:11:14,719 --> 01:11:17,920
+maybe you didn't stop your consumer,
+
+1441
+01:11:16,479 --> 01:11:21,039
+right? Because in this case, you would
+
+1442
+01:11:17,920 --> 01:11:25,440
+have two consumers. One consumer this
+
+1443
+01:11:21,039 --> 01:11:27,519
+one and another consumer is Flink.
+
+1444
+01:11:25,439 --> 01:11:30,158
+Okay. So this is a fairly simple use
+
+1445
+01:11:27,520 --> 01:11:32,880
+case but we basically replicated what we
+
+1446
+01:11:30,158 --> 01:11:34,639
+did with
+
+1447
+01:11:32,880 --> 01:11:38,239
+with just plain Python. Now we
+
+1448
+01:11:34,640 --> 01:11:40,400
+replicated with think by adding
+
+1449
+01:11:38,238 --> 01:11:43,439
+this extra complexity we added some fall
+
+1450
+01:11:40,399 --> 01:11:46,399
+tolerance. So now if things break can
+
+1451
+01:11:43,439 --> 01:11:48,238
+safely retry them. There are more
+
+1452
+01:11:46,399 --> 01:11:50,559
+features to flink than just
+
+1453
+01:11:48,238 --> 01:11:53,519
+getting data from event and putting
+
+1454
+01:11:50,560 --> 01:11:57,600
+from the source
+
+1455
+01:11:53,520 --> 01:12:00,159
+and putting this to sync. It can
+
+1456
+01:11:57,600 --> 01:12:03,360
+do more, and one of the things that flink is really good at is
+
+1457
+01:12:00,158 --> 01:12:05,439
+this event
+
+1458
+01:12:03,359 --> 01:12:08,880
+aggregations like realtime
+
+1459
+01:12:05,439 --> 01:12:11,039
+aggregations for that. It has many
+
+1460
+01:12:08,880 --> 01:12:13,359
+things. Also there is
+
+1461
+01:12:11,039 --> 01:12:15,760
+temporal, not temporal, streaming
+
+1462
+01:12:13,359 --> 01:12:17,599
+joins and so on
+
+1463
+01:12:15,760 --> 01:12:21,280
+about this if you go to flink
+
+1464
+01:12:17,600 --> 01:12:23,120
+documentation. So we will
+
+1465
+01:12:21,279 --> 01:12:24,880
+use the simple case but then there's
+
+1466
+01:12:23,119 --> 01:12:26,559
+much more that you can learn about
+
+1467
+01:12:24,880 --> 01:12:29,359
+flink. For example you have two
+
+1468
+01:12:26,560 --> 01:12:31,440
+incoming two streams, right? Two
+
+1469
+01:12:29,359 --> 01:12:34,559
+incoming streams, one with one event
+
+1470
+01:12:31,439 --> 01:12:36,639
+another one with other events and
+
+1471
+01:12:34,560 --> 01:12:39,760
+then you want to do a join between them
+
+1472
+01:12:36,640 --> 01:12:42,880
+So how do you do this
+
+1473
+01:12:39,760 --> 01:12:47,600
+can help with that
+
+1474
+01:12:42,880 --> 01:12:50,560
+so now we are going to do some sort
+
+1475
+01:12:47,600 --> 01:12:52,640
+of aggregation. So we are going to
+
+1476
+01:12:50,560 --> 01:12:54,719
+do window aggregation. Window aggregation
+
+1477
+01:12:52,640 --> 01:12:56,719
+means that we have a certain time window
+
+1478
+01:12:54,719 --> 01:12:58,960
+and we want to calculate the amount
+
+1479
+01:12:56,719 --> 01:13:00,719
+of events that were there in this
+
+1480
+01:12:58,960 --> 01:13:04,319
+window.
+
+1481
+01:13:00,719 --> 01:13:07,198
+I'm going to stop.
+
+1482
+01:13:04,319 --> 01:13:10,840
+It's here. I'm going to stop
+
+1483
+01:13:07,198 --> 01:13:10,839
+running our job.
+
+1484
+01:13:12,399 --> 01:13:17,279
+My zoom doesn't let me click on cancel
+
+1485
+01:13:15,279 --> 01:13:20,559
+job.
+
+1486
+01:13:17,279 --> 01:13:22,158
+So now nothing is working.
+
+1487
+01:13:20,560 --> 01:13:26,000
+We can confirm that
+
+1488
+01:13:22,158 --> 01:13:27,839
+nothing is working because it drops to
+
+1489
+01:13:26,000 --> 01:13:30,000
+zero. It wouldn't be a problem if it
+
+1490
+01:13:27,840 --> 01:13:32,640
+didn't stop this job. Because
+
+1491
+01:13:30,000 --> 01:13:36,000
+we're going to write to a different
+
+1492
+01:13:32,640 --> 01:13:38,079
+destination. So it's not a problem.
+
+1493
+01:13:36,000 --> 01:13:40,640
+I'm going to create a new table. So this
+
+1494
+01:13:38,079 --> 01:13:43,600
+will be processed events aggregated. So
+
+1495
+01:13:40,640 --> 01:13:48,480
+window start is going to be our window
+
+1496
+01:13:43,600 --> 01:13:51,760
+and we are going to aggregate on
+
+1497
+01:13:48,479 --> 01:13:54,079
+So we're going to aggregate on both the
+
+1498
+01:13:51,760 --> 01:13:57,360
+window start and pick application ID. So
+
+1499
+01:13:54,079 --> 01:14:00,559
+what we are interested in is how many
+
+1500
+01:13:57,359 --> 01:14:03,759
+trips happened there in this time window
+
+1501
+01:14:00,560 --> 01:14:06,239
+for this location ID, right? And how
+
+1502
+01:14:03,760 --> 01:14:08,079
+many trips and how much money
+
+1503
+01:14:06,238 --> 01:14:10,879
+we earned, right? So this is going to be
+
+1504
+01:14:08,079 --> 01:14:14,319
+our example
+
+1505
+01:14:10,880 --> 01:14:16,560
+So as the event comes we want to
+
+1506
+01:14:14,319 --> 01:14:18,479
+immediately increase the number
+
+1507
+01:14:16,560 --> 01:14:19,679
+So we have some sort of counting
+
+1508
+01:14:18,479 --> 01:14:21,599
+and then let's say if we have a
+
+1509
+01:14:19,679 --> 01:14:24,158
+if we have a dashboard we can
+
+1510
+01:14:21,600 --> 01:14:26,239
+present this and hey this is how
+
+1511
+01:14:24,158 --> 01:14:28,158
+for our most important districts
+
+1512
+01:14:26,238 --> 01:14:32,238
+big application ids, this is how it looks
+
+1513
+01:14:28,158 --> 01:14:36,799
+and then instead of
+
+1514
+01:14:32,238 --> 01:14:42,000
+sending data from this parquet file what
+
+1515
+01:14:36,800 --> 01:14:46,159
+what we have is a process
+
+1516
+01:14:42,000 --> 01:14:49,760
+that is generating data so we have it
+
+1517
+01:14:46,158 --> 01:14:53,279
+somewhere here. Where is it?
+
+1518
+01:14:49,760 --> 01:14:56,239
+Yeah, this producer.
+
+1519
+01:14:56,238 --> 01:15:00,000
+Did I not commit it? This producer
+
+1520
+01:14:58,399 --> 01:15:01,839
+real time. So, this is what I want
+
+1521
+01:15:00,000 --> 01:15:05,560
+to do. So I want to create this
+
+1522
+01:15:01,840 --> 01:15:05,560
+producer real time.
+
+1523
+01:15:07,439 --> 01:15:11,198
+What is this?
+
+1524
+01:15:09,760 --> 01:15:13,039
+Because we stopped the job. That's
+
+1525
+01:15:11,198 --> 01:15:16,039
+why we have this text trace.
+
+1526
+01:15:17,198 --> 01:15:23,119
+So we have SRC, we have producers
+
+1527
+01:15:20,319 --> 01:15:26,399
+and we have this producer real time,
+
+1528
+01:15:23,119 --> 01:15:30,479
+What this thing is doing is
+
+1529
+01:15:26,399 --> 01:15:35,960
+it's generating writes.
+
+1530
+01:15:30,479 --> 01:15:35,959
+every half a second.
+
+1531
+01:15:36,079 --> 01:15:41,760
+then it randomly creates
+
+1532
+01:15:38,319 --> 01:15:44,479
+it randomly picks up pickup location,
+
+1533
+01:15:41,760 --> 01:15:46,719
+drop off location, trip distance, total
+
+1534
+01:15:44,479 --> 01:15:49,439
+amount. So we can pretend that
+
+1535
+01:15:46,719 --> 01:15:53,119
+this is happening in real time but it
+
+1536
+01:15:49,439 --> 01:15:56,479
+is just a data generating process
+
+1537
+01:15:53,119 --> 01:15:59,599
+and it's sending data to the same topic
+
+1538
+01:15:56,479 --> 01:16:02,718
+basically it's doing the same
+
+1539
+01:15:59,600 --> 01:16:04,800
+much the same thing we did except
+
+1540
+01:16:02,719 --> 01:16:06,560
+instead of using the parquet file
+
+1541
+01:16:04,800 --> 01:16:08,880
+we're generating this data randomly.
+
+1542
+01:16:06,560 --> 01:16:11,360
+What we also do is sometimes we
+
+1543
+01:16:08,880 --> 01:16:16,400
+send data that is late. So imagine
+
+1544
+01:16:11,359 --> 01:16:18,880
+something is wrong with my phone. I
+
+1545
+01:16:16,399 --> 01:16:21,519
+I called the car
+
+1546
+01:16:18,880 --> 01:16:25,600
+and then something is wrong with my
+
+1547
+01:16:21,520 --> 01:16:27,040
+phone and then the event of me
+
+1548
+01:16:25,600 --> 01:16:29,920
+calling the car is delayed, so it
+
+1549
+01:16:27,039 --> 01:16:32,880
+arrives on our server in our Kafka
+
+1550
+01:16:29,920 --> 01:16:34,640
+stream with a delay so we simulate
+
+1551
+01:16:32,880 --> 01:16:38,960
+this so there's 20% chance that event
+
+1552
+01:16:34,640 --> 01:16:42,480
+comes between 3 and 10 seconds late
+
+1553
+01:16:38,960 --> 01:16:45,520
+and here we will see how flink
+
+1554
+01:16:42,479 --> 01:16:48,959
+is handling that
+
+1555
+01:16:45,520 --> 01:16:51,440
+handling events that are out of order.
+
+1556
+01:16:48,960 --> 01:16:56,560
+So that's our script. And now I'm going
+
+1557
+01:16:51,439 --> 01:16:59,678
+to run the script.
+
+1558
+01:16:56,560 --> 01:17:04,440
+Models is not found.
+
+1559
+01:16:59,679 --> 01:17:04,440
+I think I changed some things here.
+
+1560
+01:17:12,079 --> 01:17:21,479
+Let me just copy models here.
+
+1561
+01:17:24,880 --> 01:17:29,640
+So right now these are the things
+
+1562
+01:17:29,920 --> 01:17:34,800
+that are being generated. So, everything
+
+1563
+01:17:31,600 --> 01:17:36,800
+is on time so far. And this event
+
+1564
+01:17:34,800 --> 01:17:39,600
+came 10 seconds late. This one came 4
+
+1565
+01:17:36,800 --> 01:17:41,760
+seconds late. So, we have this stream of
+
+1566
+01:17:39,600 --> 01:17:44,000
+data, so people are calling taxis
+
+1567
+01:17:41,760 --> 01:17:46,960
+and this is being sent to Kafka.
+
+1568
+01:17:44,000 --> 01:17:51,039
+So now what I'm going to do is I'm
+
+1569
+01:17:46,960 --> 01:17:54,000
+going to create a consumer for this
+
+1570
+01:17:51,039 --> 01:17:56,079
+thing. So it's going to be our flink job
+
+1571
+01:18:00,158 --> 01:18:05,599
+trying to find the code for that.
+
+1572
+01:18:03,520 --> 01:18:08,000
+So this is going to be our code
+
+1573
+01:18:05,600 --> 01:18:12,400
+job aggregation
+
+1574
+01:18:08,000 --> 01:18:15,359
+aggregation job.
+
+1575
+01:18:15,359 --> 01:18:22,079
+src job aggregation job.
+
+1576
+01:18:18,719 --> 01:18:25,520
+And then I have this column that I am
+
+1577
+01:18:22,079 --> 01:18:28,000
+going to remove.
+
+1578
+01:18:28,000 --> 01:18:33,198
+so much sun today.
+
+1579
+01:18:29,920 --> 01:18:36,840
+So I'll quickly close the curtain.
+
+1580
+01:18:33,198 --> 01:18:36,839
+Normally it's good in Berlin. We don't
+
+1581
+01:18:37,760 --> 01:18:42,199
+get much done, but today is just too
+
+1582
+01:18:43,039 --> 01:18:47,840
+much.
+
+1583
+01:18:44,719 --> 01:18:50,840
+We're almost over. So I see that
+
+1584
+01:18:47,840 --> 01:18:50,840
+we have 10 minutes left. I think in 10
+
+1585
+01:18:51,760 --> 01:18:55,520
+minutes we should manage. But if you
+
+1586
+01:18:53,840 --> 01:18:57,600
+have some questions, please feel free to
+
+1587
+01:18:55,520 --> 01:18:59,040
+ask these questions here.
+
+1588
+01:18:57,600 --> 01:19:02,000
+After I finish I can answer these
+
+1589
+01:18:59,039 --> 01:19:04,800
+questions. So what we do here is again
+
+1590
+01:19:02,000 --> 01:19:08,079
+we get our source and this is very
+
+1591
+01:19:04,800 --> 01:19:12,239
+similar except we have this new thing
+
+1592
+01:19:08,079 --> 01:19:14,000
+called watermark. I'll explain what this
+
+1593
+01:19:12,238 --> 01:19:16,799
+is. Then this is aggregated sync. So
+
+1594
+01:19:14,000 --> 01:19:19,920
+this is a source. This is sync. In
+
+1595
+01:19:16,800 --> 01:19:22,079
+aggregated sync
+
+1596
+01:19:19,920 --> 01:19:24,880
+this is very similar, so we have
+
+1597
+01:19:22,079 --> 01:19:26,640
+this window start pick application ID
+
+1598
+01:19:24,880 --> 01:19:29,520
+it's our primary key. So we are
+
+1599
+01:19:26,640 --> 01:19:32,640
+aggregating on top of that.
+
+1600
+01:19:29,520 --> 01:19:37,040
+So what is this watermark? So watermark
+
+1601
+01:19:32,640 --> 01:19:39,760
+says how much tolerance we have for late
+
+1602
+01:19:37,039 --> 01:19:42,238
+events.
+
+1603
+01:19:44,079 --> 01:19:51,439
+This event arrived six seconds late.
+
+1604
+01:19:48,800 --> 01:19:53,840
+It means that we will probably
+
+1605
+01:19:51,439 --> 01:19:56,879
+not process it immediately.
+
+1606
+01:19:53,840 --> 01:19:59,360
+This one was eight seconds late. We will
+
+1607
+01:19:56,880 --> 01:20:02,480
+also not process it. But this one was
+
+1608
+01:19:59,359 --> 01:20:05,279
+three seconds late. It was okay. So the
+
+1609
+01:20:02,479 --> 01:20:07,119
+The analogy Zach used last year was
+
+1610
+01:20:07,119 --> 01:20:11,119
+Let's say you're late for a Zoom meeting.
+
+1611
+01:20:09,359 --> 01:20:12,479
+If you're one minute late, you're
+
+1612
+01:20:11,119 --> 01:20:15,119
+not really late. It's an
+
+1613
+01:20:12,479 --> 01:20:16,559
+acceptable lateness period. But if
+
+1614
+01:20:15,119 --> 01:20:18,960
+you're ten minutes late, you're
+
+1615
+01:20:16,560 --> 01:20:21,039
+kind of late. So this is
+
+1616
+01:20:18,960 --> 01:20:23,679
+less acceptable. Here
+
+1617
+01:20:21,039 --> 01:20:25,279
+The watermark is exactly that.
+
+1618
+01:20:23,679 --> 01:20:27,840
+I was trying to figure out where this
+
+1619
+01:20:25,279 --> 01:20:30,719
+The analogy is you have
+
+1620
+01:20:27,840 --> 01:20:33,520
+a river with walls.
+
+1621
+01:20:30,719 --> 01:20:36,000
+The river flows
+
+1622
+01:20:33,520 --> 01:20:38,640
+within these walls in the city, and then
+
+1623
+01:20:36,000 --> 01:20:40,800
+when the river rises, when there is
+
+1624
+01:20:38,640 --> 01:20:43,280
+more water, it leaves a watermark
+
+1625
+01:20:40,800 --> 01:20:46,079
+mark, and you can see because
+
+1626
+01:20:43,279 --> 01:20:48,399
+you can see what the
+
+1627
+01:20:46,079 --> 01:20:52,079
+highest level of the river was
+
+1628
+01:20:48,399 --> 01:20:53,920
+because it leaves a mark on the
+
+1629
+01:20:52,079 --> 01:20:57,039
+wall, but I failed to understand
+
+1630
+01:20:53,920 --> 01:21:01,679
+the relationship between this and
+
+1631
+01:20:57,039 --> 01:21:04,640
+this tolerance period
+
+1632
+01:21:01,679 --> 01:21:06,640
+If you figure this out
+
+1633
+01:21:04,640 --> 01:21:09,520
+you can let me know. I had a
+
+1634
+01:21:06,640 --> 01:21:12,239
+10-minute discussion with clo about
+
+1635
+01:21:09,520 --> 01:21:14,719
+that and still didn't understand
+
+1636
+01:21:12,238 --> 01:21:19,119
+the metaphor between watermark and
+
+1637
+01:21:14,719 --> 01:21:20,560
+why it's called this way, but
+
+1638
+01:21:19,119 --> 01:21:23,198
+Basically, it's a tolerance
+
+1639
+01:21:20,560 --> 01:21:26,239
+period: how
+
+1640
+01:21:23,198 --> 01:21:28,639
+long you can tolerate late events.
+
+1641
+01:21:26,238 --> 01:21:32,158
+And so what happens when an
+
+1642
+01:21:28,640 --> 01:21:35,119
+event is late? Let's say there's
+
+1643
+01:21:32,158 --> 01:21:37,198
+you can read these
+
+1644
+01:21:35,119 --> 01:21:40,479
+things here; they are described in
+
+1645
+01:21:37,198 --> 01:21:43,359
+details: two scenarios when an event
+
+1646
+01:21:40,479 --> 01:21:45,759
+is a little late and when the event
+
+1647
+01:21:43,359 --> 01:21:48,479
+is too late. Let's say we
+
+1648
+01:21:45,760 --> 01:21:52,079
+have this pickup application ID 10 and
+
+1649
+01:21:48,479 --> 01:21:57,678
+time 12:00:00, so this is
+
+1650
+01:21:52,079 --> 01:21:59,920
+our window start, and this is pickup
+
+1651
+01:21:57,679 --> 01:22:04,880
+application ID window.
+
+1652
+01:21:59,920 --> 01:22:08,880
+Okay, I'll use the usual
+
+1653
+01:22:04,880 --> 01:22:11,679
+window
+
+1654
+01:22:08,880 --> 01:22:14,560
+This is going to be the pickup
+
+1655
+01:22:11,679 --> 01:22:17,279
+pickup location. And then
+
+1656
+01:22:14,560 --> 01:22:20,800
+Let's say we have events
+
+1657
+01:22:17,279 --> 01:22:23,679
+that we received in order. So what
+
+1658
+01:22:20,800 --> 01:22:25,520
+is it doing? Let's say
+
+1659
+01:22:23,679 --> 01:22:29,679
+Now it's 12:00, and we receive
+
+1660
+01:22:25,520 --> 01:22:32,400
+an event. When we add, we add
+
+1661
+01:22:29,679 --> 01:22:36,399
+a one. These are events that we
+
+1662
+01:22:32,399 --> 01:22:38,399
+receive in this window.
+
+1663
+01:22:36,399 --> 01:22:40,960
+flink is keeping state of how many
+
+1664
+01:22:38,399 --> 01:22:42,960
+things we have for this window and for
+
+1665
+01:22:40,960 --> 01:22:45,679
+this pickup ID, and then let's say
+
+1666
+01:22:42,960 --> 01:22:49,520
+Okay, now I have five. I waited, so the
+
+1667
+01:22:45,679 --> 01:22:53,279
+The window is five seconds long, so
+
+1668
+01:22:49,520 --> 01:22:57,120
+This is the end of the window.
+
+1669
+01:22:53,279 --> 01:23:01,439
+this pickup ID. So it waited four or
+
+1670
+01:22:57,119 --> 01:23:04,399
+five seconds after that, and it's
+
+1671
+01:23:01,439 --> 01:23:07,439
+it collected, so I see five
+
+1672
+01:23:04,399 --> 01:23:12,479
+events that came between 12:00
+
+1673
+01:23:07,439 --> 01:23:16,479
+and basically the end of the
+
+1674
+01:23:12,479 --> 01:23:20,319
+window plus five, between this
+
+1675
+01:23:16,479 --> 01:23:23,198
+so they came.
+
+1676
+01:23:20,319 --> 01:23:25,920
+in this window, but they could arrive
+
+1677
+01:23:23,198 --> 01:23:28,879
+they could arrive with a delay.
+
+1678
+01:23:25,920 --> 01:23:31,279
+So then it just says, 'Okay, I saw'
+
+1679
+01:23:28,880 --> 01:23:33,920
+five events, so it saves these to
+
+1680
+01:23:31,279 --> 01:23:36,000
+Postgres. It says, 'Okay, I'm done'
+
+1681
+01:23:33,920 --> 01:23:39,520
+waiting. Let's save it, and then
+
+1682
+01:23:36,000 --> 01:23:40,880
+Let's say an event
+
+1683
+01:23:39,520 --> 01:23:44,239
+that was generated at
+
+1684
+01:23:40,880 --> 01:23:47,039
+at second three, but it
+
+1685
+01:23:44,238 --> 01:23:51,599
+arrived, let's say, ten seconds later
+
+1686
+01:23:47,039 --> 01:23:54,719
+later. Because we already
+
+1687
+01:23:51,600 --> 01:23:56,880
+have it in the database already
+
+1688
+01:23:54,719 --> 01:24:00,520
+So this is our flink
+
+1689
+01:23:56,880 --> 01:24:00,520
+and this is our database.
+
+1690
+01:24:00,560 --> 01:24:08,719
+So we flush here; we put this into
+
+1691
+01:24:05,679 --> 01:24:12,239
+the database. We say, 'Okay, my patience
+
+1692
+01:24:08,719 --> 01:24:14,158
+patience is over. I'm not waiting for
+
+1693
+01:24:12,238 --> 01:24:16,559
+late events anymore. Let's save it to
+
+1694
+01:24:14,158 --> 01:24:19,119
+the database. But then something
+
+1695
+01:24:16,560 --> 01:24:21,039
+comes later.
+
+1696
+01:24:19,119 --> 01:24:23,359
+Because we already have this
+
+1697
+01:24:21,039 --> 01:24:25,679
+thing in the database. What flink is
+
+1698
+01:24:23,359 --> 01:24:28,679
+doing.
+
+1699
+01:24:25,679 --> 01:24:28,679
+is: 'Okay, I know that this event is
+
+1700
+01:24:28,880 --> 01:24:35,440
+late, but what I can do is go
+
+1701
+01:24:31,359 --> 01:24:37,839
+and increase it. So this is kind of
+
+1702
+01:24:35,439 --> 01:24:41,919
+lateral — I think it's called absertion
+
+1703
+01:24:37,840 --> 01:24:43,920
+but basically flink can
+
+1704
+01:24:41,920 --> 01:24:46,880
+figure out that this event is late, but I
+
+1705
+01:24:43,920 --> 01:24:48,639
+know the key for this event: the key for
+
+1706
+01:24:46,880 --> 01:24:50,719
+this event is the beginning of the
+
+1707
+01:24:48,639 --> 01:24:53,679
+window and pickup ID. So then what I can
+
+1708
+01:24:50,719 --> 01:24:55,198
+do for this late event:
+
+1709
+01:24:53,679 --> 01:24:58,319
+I can actually find it and I
+
+1710
+01:24:55,198 --> 01:25:00,399
+can increase the counter. So this
+
+1711
+01:24:58,319 --> 01:25:02,719
+is what flink is doing. For this one,
+
+1712
+01:25:00,399 --> 01:25:06,079
+it waits, and there is some
+
+1713
+01:25:02,719 --> 01:25:09,119
+the watermark tells us how long it waits.
+
+1714
+01:25:06,079 --> 01:25:10,880
+But when it doesn't wait
+
+1715
+01:25:09,119 --> 01:25:13,359
+anymore, and something arrives late, it
+
+1716
+01:25:10,880 --> 01:25:15,279
+still processes it. This is all
+
+1717
+01:25:13,359 --> 01:25:17,359
+configurable. But this is the main idea
+
+1718
+01:25:15,279 --> 01:25:20,960
+behind this watermarking.
+
+1719
+01:25:17,359 --> 01:25:23,359
+If what I said is still confusing,
+
+1720
+01:25:20,960 --> 01:25:26,319
+there are some other
+
+1721
+01:25:23,359 --> 01:25:30,000
+examples and diagrams here. Okay. So
+
+1722
+01:25:26,319 --> 01:25:32,319
+Back to what we were doing: we have this
+
+1723
+01:25:30,000 --> 01:25:34,719
+producer. It's still producing
+
+1724
+01:25:32,319 --> 01:25:36,479
+it has already produced quite a
+
+1725
+01:25:34,719 --> 01:25:38,239
+few things, and we still don't have our
+
+1726
+01:25:36,479 --> 01:25:40,238
+consumer. So let's actually create our
+
+1727
+01:25:38,238 --> 01:25:41,839
+consumer.
+
+1728
+01:25:40,238 --> 01:25:44,638
+So this is the watermark. This is
+
+1729
+01:25:44,639 --> 01:25:50,079
+This is our data. We also have this
+
+1730
+01:25:48,000 --> 01:25:54,000
+event timestamp. This is where
+
+1731
+01:25:50,079 --> 01:25:56,719
+we need to say that event timestamp is
+
+1732
+01:25:54,000 --> 01:26:00,719
+based on our pickup date time, and
+
+1733
+01:25:56,719 --> 01:26:03,920
+then for this timestamp we add
+
+1734
+01:26:00,719 --> 01:26:06,800
+a watermark of five seconds, and this
+
+1735
+01:26:03,920 --> 01:26:08,560
+is our tolerance.
+
+1736
+01:26:06,800 --> 01:26:10,239
+The rest is the same as before.
+
+1737
+01:26:08,560 --> 01:26:13,840
+Here we have this primary key
+
+1738
+01:26:10,238 --> 01:26:17,039
+So this is how it knows how
+
+1739
+01:26:13,840 --> 01:26:21,760
+for which key to run aggregations
+
+1740
+01:26:21,760 --> 01:26:26,800
+Here we have this select into
+
+1741
+01:26:23,520 --> 01:26:30,639
+insert into select this. So this
+
+1742
+01:26:26,800 --> 01:26:32,880
+is what it's doing.
+
+1743
+01:26:30,639 --> 01:26:35,920
+Here is interval: 1 hour. It could be
+
+1744
+01:26:32,880 --> 01:26:39,520
+anything. So let's say if for us we
+
+1745
+01:26:35,920 --> 01:26:42,399
+want to know
+
+1746
+01:26:39,520 --> 01:26:44,320
+super real-time, on 5-second
+
+1747
+01:26:42,399 --> 01:26:48,079
+granularity, then our window could be
+
+1748
+01:26:44,319 --> 01:26:50,880
+5 seconds. For us, 1
+
+1749
+01:26:48,079 --> 01:26:52,719
+hour is enough, so we just want to
+
+1750
+01:26:50,880 --> 01:26:56,319
+know
+
+1751
+01:26:52,719 --> 01:26:58,399
+how many events are there per
+
+1752
+01:26:56,319 --> 01:27:02,158
+hour. So that's what we do.
+
+1753
+01:26:58,399 --> 01:27:04,879
+Okay, so that's our job. How about we
+
+1754
+01:27:02,158 --> 01:27:08,198
+submit it.
+
+1755
+01:27:04,880 --> 01:27:08,199
+Where is the code for submitting
+
+1756
+01:27:11,039 --> 01:27:17,439
+it. It should be a bit earlier
+
+1757
+01:27:14,399 --> 01:27:22,319
+aggregation job. That's the job.
+
+1758
+01:27:22,319 --> 01:27:29,920
+Okay, I will create a new terminal
+
+1759
+01:27:26,800 --> 01:27:33,600
+for submitting it. So here we
+
+1760
+01:27:29,920 --> 01:27:36,480
+Here we have our producer.
+
+1761
+01:27:36,479 --> 01:27:41,799
+process event aggregator.
+
+1762
+01:27:45,279 --> 01:27:50,639
+Okay, right now it's empty.
+
+1763
+01:27:48,158 --> 01:27:52,638
+Events are being generated and the job
+
+1764
+01:27:50,639 --> 01:27:57,440
+has been submitted. Now we should be
+
+1765
+01:27:52,639 --> 01:27:59,359
+able to start seeing things. Okay.
+
+1766
+01:27:57,439 --> 01:28:02,079
+They are being updated
+
+1767
+01:27:59,359 --> 01:28:04,079
+because our window is 1 hour long.
+
+1768
+01:28:02,079 --> 01:28:06,319
+That's why we keep updating
+
+1769
+01:28:06,319 --> 01:28:11,198
+I don't know why. Maybe it's some old
+
+1770
+01:28:08,560 --> 01:28:13,840
+data. I see some data from
+
+1771
+01:28:11,198 --> 01:28:16,839
+2025.
+
+1772
+01:28:13,840 --> 01:28:16,840
+Okay, whatever. I don't want to
+
+1773
+01:28:16,960 --> 01:28:22,000
+spend time on that now. Technically
+
+1774
+01:28:19,279 --> 01:28:24,800
+I probably should have used a new
+
+1775
+01:28:22,000 --> 01:28:26,880
+new stream. So then this job wouldn't
+
+1776
+01:28:24,800 --> 01:28:29,279
+wouldn't go back and process all
+
+1777
+01:28:26,880 --> 01:28:31,840
+data, right? Because I'm interested in the
+
+1778
+01:28:29,279 --> 01:28:34,399
+data that we are generating right now
+
+1779
+01:28:34,399 --> 01:28:42,279
+How about I do count
+
+1780
+01:28:37,119 --> 01:28:42,279
+things are being processed there.
+
+1781
+01:28:45,359 --> 01:28:50,880
+Okay. Now we can do whatever we
+
+1782
+01:28:48,960 --> 01:28:53,198
+want. We can create a dashboard with
+
+1783
+01:28:50,880 --> 01:28:55,199
+real-time analytics. We can show, in
+
+1784
+01:28:53,198 --> 01:28:57,359
+this hour, this is what is happening
+
+1785
+01:28:55,198 --> 01:29:00,799
+We can do whatever we want.
+
+1786
+01:28:57,359 --> 01:29:04,079
+With that, that's enough for now.
+
+1787
+01:29:00,800 --> 01:29:07,520
+So, all the code as I said is already
+
+1788
+01:29:04,079 --> 01:29:10,238
+There. You can find it if you go in
+
+1789
+01:29:07,520 --> 01:29:13,040
+the description. Click on this
+
+1790
+01:29:10,238 --> 01:29:14,479
+you'll find all the code if you're
+
+1791
+01:29:13,039 --> 01:29:16,639
+interested in the course, it's here
+
+1792
+01:29:14,479 --> 01:29:18,079
+let me take a look if there are
+
+1793
+01:29:16,639 --> 01:29:19,600
+questions here in the chat and then
+
+1794
+01:29:18,079 --> 01:29:22,920
+we'll finish
+
+1795
+01:29:23,920 --> 01:29:29,679
+Oh, hi Marina. Marina says watermark
+
+1796
+01:29:27,520 --> 01:29:31,920
+x in Flink means I've seen all the
+
+1797
+01:29:29,679 --> 01:29:34,000
+events older than x, so Flink thinks it's
+
+1798
+01:29:31,920 --> 01:29:36,079
+processed all the events older than and
+
+1799
+01:29:34,000 --> 01:29:39,119
+it's making a mark on the wall to
+
+1800
+01:29:36,079 --> 01:29:42,079
+show the current water level. Okay, like
+
+1801
+01:29:39,119 --> 01:29:46,158
+this metaphor, with the
+
+1802
+01:29:42,079 --> 01:29:48,639
+water levels, I'm still kind of
+
+1803
+01:29:46,158 --> 01:29:50,559
+not really sure. For me, the other
+
+1804
+01:29:48,639 --> 01:29:54,960
+metaphor with toilet runs period is kind of nicer, right?
+
+1805
+01:29:50,560 --> 01:29:58,560
+So let's say I'm waiting
+
+1806
+01:29:54,960 --> 01:30:03,198
+for people to submit the homework
+
+1807
+01:29:58,560 --> 01:30:06,159
+and my tolerance is one hour, so
+
+1808
+01:30:03,198 --> 01:30:08,559
+I'm waiting for one hour and people
+
+1809
+01:30:06,158 --> 01:30:11,039
+bringing in work
+
+1810
+01:30:08,560 --> 01:30:13,840
+homeworks and then people are
+
+1811
+01:30:11,039 --> 01:30:15,920
+still bringing, I can wait, so every time
+
+1812
+01:30:13,840 --> 01:30:18,239
+somebody brings a homework I can wait
+
+1813
+01:30:15,920 --> 01:30:20,158
+for, let's say, 1 hour, and then 1 hour
+
+1814
+01:30:18,238 --> 01:30:22,079
+passes and nobody brings in the homework
+
+1815
+01:30:20,158 --> 01:30:24,079
+I'm thinking, okay, probably everyone is
+
+1816
+01:30:22,079 --> 01:30:25,920
+done, so now let me grade all the
+
+1817
+01:30:24,079 --> 01:30:29,920
+homework, and then I start, I flash
+
+1818
+01:30:25,920 --> 01:30:31,760
+my, all my, I
+
+1819
+01:30:29,920 --> 01:30:33,440
+process the homeworks and then save the
+
+1820
+01:30:31,760 --> 01:30:36,480
+results somewhere, and if somebody is
+
+1821
+01:30:33,439 --> 01:30:38,559
+late I can say, sorry, I'm kind of
+
+1822
+01:30:36,479 --> 01:30:41,678
+processed all the homeworks already. So
+
+1823
+01:30:38,560 --> 01:30:44,560
+This is how I understand it. Well, then
+
+1824
+01:30:41,679 --> 01:30:48,359
+Also maybe my understanding is wrong, so
+
+1825
+01:30:44,560 --> 01:30:48,360
+Feel free to correct me.
+
+1826
+01:30:49,359 --> 01:30:54,238
+A lot of lateness.
+
+1827
+01:30:52,000 --> 01:30:58,079
+Yeah. Thank you, Marina. A lot
+
+1828
+01:30:54,238 --> 01:31:01,919
+lateness is a very good description
+
+1829
+01:30:58,079 --> 01:31:04,639
+too. Okay. So that's actually it for
+
+1830
+01:31:01,920 --> 01:31:07,039
+today. I don't see any questions and I
+
+1831
+01:31:04,639 --> 01:31:09,520
+I'm a bit tired of talking.
+
+1832
+01:31:07,039 --> 01:31:12,560
+It's been 90 minutes. I hope you
+
+1833
+01:31:09,520 --> 01:31:14,639
+like it. Then, as I said, this is
+
+1834
+01:31:12,560 --> 01:31:17,199
+actually based on the workshop with Zach
+
+1835
+01:31:14,639 --> 01:31:20,480
+that we did one year ago. You are
+
+1836
+01:31:17,198 --> 01:31:23,439
+also free to check the stream that we
+
+1837
+01:31:20,479 --> 01:31:25,359
+had with him last year. Maybe his
+
+1838
+01:31:23,439 --> 01:31:28,079
+explanation in some cases will make more
+
+1839
+01:31:25,359 --> 01:31:31,519
+sense. Who knows? But yeah, so what
+
+1840
+01:31:28,079 --> 01:31:34,158
+I did is I just adjusted this a
+
+1841
+01:31:31,520 --> 01:31:38,239
+little bit, rearranged things and
+
+1842
+01:31:34,158 --> 01:31:41,279
+adjusted it to the newest version. So
+
+1843
+01:31:38,238 --> 01:31:42,959
+yeah, you can check it. Well, apart
+
+1844
+01:31:41,279 --> 01:31:46,639
+from that, that's it. I hope you
+
+1845
+01:31:42,960 --> 01:31:48,480
+enjoyed it and yeah, well if you
+
+1846
+01:31:46,639 --> 01:31:50,480
+are taking the course, then this is
+
+1847
+01:31:48,479 --> 01:31:52,079
+something you'll do next week. I still
+
+1848
+01:31:50,479 --> 01:31:53,759
+need to think about the homework that
+
+1849
+01:31:52,079 --> 01:31:56,238
+you'll have to do. If you're not taking
+
+1850
+01:31:53,760 --> 01:31:58,560
+the course and you're interested in data
+
+1851
+01:31:56,238 --> 01:32:00,559
+engineering, you can check it out.
+
+1852
+01:31:58,560 --> 01:32:03,199
+Otherwise, we have a very cool community
+
+1853
+01:32:00,560 --> 01:32:06,239
+called Data Talks Club.
+
+1854
+01:32:03,198 --> 01:32:08,238
+Here you leave your
+
+1855
+01:32:06,238 --> 01:32:11,198
+email, you get invited to our Slack and
+
+1856
+01:32:08,238 --> 01:32:13,279
+you can get a chance to
+
+1857
+01:32:11,198 --> 01:32:15,439
+hang out with other data enthusiasts
+
+1858
+01:32:13,279 --> 01:32:17,599
+so you can do that and don't
+
+1859
+01:32:15,439 --> 01:32:19,599
+forget to like the video, subscribe to
+
+1860
+01:32:17,600 --> 01:32:22,960
+YouTube channel, do all the usual
+
+1861
+01:32:19,600 --> 01:32:25,280
+important things. With that, I want
+
+1862
+01:32:22,960 --> 01:32:28,319
+to thank you for joining me today and I
+
+1863
+01:32:25,279 --> 01:32:31,759
+want to wish you a great rest of the
+
+1864
+01:32:28,319 --> 01:32:31,759
+week. Bye everyone
+

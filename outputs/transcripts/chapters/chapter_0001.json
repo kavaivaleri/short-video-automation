@@ -1,0 +1,197 @@
+{
+  "chapter": {
+    "index": 1,
+    "start": 0.08,
+    "end": 93.68,
+    "title": "Workshop Introduction and Course Context",
+    "summary": "The speaker introduces the event, explains that the session is about streaming with Apache Flink, and places it within the Data Engineering Zoom Camp curriculum.",
+    "text": "Hi everyone, welcome to this event. So today we are going to talk about streaming and Apache Flink. This workshop is part of the course that we are hosting right now. It's called Data Engineering Zoom Camp. As I asked you to tell me about yourself and write if you're a part of the course or not. I already three people said that they are not a part of the course. It's okay. What I say today is going to make sense. without the course too. But for For you, I want to introduce the course so you know what I'm talking about. So this This is the course, a free course about data engineering and These are the modules. So we start with Docker, then we talk about workflow orchestration. Then we talk about data warehousing, then we talk about dbt and analytics engineering. Then we talk about how to put this all together in a single data platform. Then we talk about batch, which is where we use Spark and now we talk about streaming, which is We're going to use Flink for that. Right, so this is the last module module of the course, but I made it created in such a way that if you have not taken the previous parts, everything I say here will still make sense, right? So don't worry if you're not a part of the course, it's still going to be valuable for you. But If you're a part of the course, yeah, So this is going to be module number seven."
+  },
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 6.0,
+      "text": "Hi everyone, welcome to this event."
+    },
+    {
+      "start": 3.28,
+      "end": 9.12,
+      "text": "So today we are going to talk"
+    },
+    {
+      "start": 6.0,
+      "end": 11.2,
+      "text": "about streaming and Apache Flink."
+    },
+    {
+      "start": 9.12,
+      "end": 15.2,
+      "text": "This workshop is part of the"
+    },
+    {
+      "start": 11.2,
+      "end": 18.0,
+      "text": "course that we are hosting right now."
+    },
+    {
+      "start": 15.2,
+      "end": 21.358999999999998,
+      "text": "It's called Data Engineering Zoom Camp."
+    },
+    {
+      "start": 18.0,
+      "end": 23.68,
+      "text": "As I asked you to tell"
+    },
+    {
+      "start": 21.359,
+      "end": 26.240000000000002,
+      "text": "me about yourself and write if you're a"
+    },
+    {
+      "start": 23.68,
+      "end": 29.119,
+      "text": "part of the course or not. I already"
+    },
+    {
+      "start": 26.24,
+      "end": 32.16,
+      "text": "three people said that they are not a"
+    },
+    {
+      "start": 29.119,
+      "end": 34.48,
+      "text": "part of the course. It's okay."
+    },
+    {
+      "start": 32.16,
+      "end": 37.44,
+      "text": "What I say today is going to make sense."
+    },
+    {
+      "start": 34.48,
+      "end": 39.12,
+      "text": "without the course too. But for"
+    },
+    {
+      "start": 37.44,
+      "end": 40.48,
+      "text": "For you, I want to introduce the course so"
+    },
+    {
+      "start": 39.12,
+      "end": 43.199999999999996,
+      "text": "you know what I'm talking about. So this"
+    },
+    {
+      "start": 40.48,
+      "end": 45.919999999999995,
+      "text": "This is the course, a"
+    },
+    {
+      "start": 43.2,
+      "end": 47.760000000000005,
+      "text": "free course about data engineering and"
+    },
+    {
+      "start": 45.92,
+      "end": 49.84,
+      "text": "These are the modules. So we start"
+    },
+    {
+      "start": 47.76,
+      "end": 51.519999999999996,
+      "text": "with Docker, then we talk about workflow"
+    },
+    {
+      "start": 49.84,
+      "end": 54.079,
+      "text": "orchestration. Then we talk about data"
+    },
+    {
+      "start": 51.52,
+      "end": 55.84,
+      "text": "warehousing, then we talk about dbt and"
+    },
+    {
+      "start": 54.079,
+      "end": 58.079,
+      "text": "analytics engineering. Then we talk about"
+    },
+    {
+      "start": 55.84,
+      "end": 60.0,
+      "text": "how to put this all together in a"
+    },
+    {
+      "start": 58.079,
+      "end": 63.039,
+      "text": "single data platform. Then we talk about"
+    },
+    {
+      "start": 60.0,
+      "end": 65.6,
+      "text": "batch, which is where we use Spark"
+    },
+    {
+      "start": 63.039,
+      "end": 67.36,
+      "text": "and now we talk about streaming, which is"
+    },
+    {
+      "start": 65.6,
+      "end": 71.03999999999999,
+      "text": "We're going to use Flink for that."
+    },
+    {
+      "start": 67.36,
+      "end": 74.479,
+      "text": "Right, so this is the last module"
+    },
+    {
+      "start": 71.04,
+      "end": 76.72,
+      "text": "module of the course, but I made it"
+    },
+    {
+      "start": 74.479,
+      "end": 79.03999999999999,
+      "text": "created in such a way that if you have"
+    },
+    {
+      "start": 76.72,
+      "end": 80.96,
+      "text": "not taken the previous parts,"
+    },
+    {
+      "start": 79.04,
+      "end": 84.72,
+      "text": "everything I say here will still make"
+    },
+    {
+      "start": 80.96,
+      "end": 86.63999999999999,
+      "text": "sense, right? So don't worry if"
+    },
+    {
+      "start": 84.72,
+      "end": 88.64,
+      "text": "you're not a part of the course, it's"
+    },
+    {
+      "start": 86.64,
+      "end": 91.43900000000001,
+      "text": "still going to be valuable for you. But"
+    },
+    {
+      "start": 88.64,
+      "end": 93.68,
+      "text": "If you're a part of the course, yeah,"
+    },
+    {
+      "start": 91.439,
+      "end": 98.32,
+      "text": "So this is going to be module number seven."
+    }
+  ]
+}
