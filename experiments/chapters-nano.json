@@ -1,0 +1,49 @@
+{
+  "chapters": [
+    {
+      "start": 0.08,
+      "title": "Welcome and Workshop Overview",
+      "summary": "Opening remarks, apology for the late start, and an introduction to the 90‑minute workshop on DT's AI‑assisted data ingestion. Overview of the session goals, repository links, and how the audience can follow along."
+    },
+    {
+      "start": 53.199,
+      "title": "What DT Is and the Three‑Step Data Pipeline",
+      "summary": "Ashish introduces DT’s goal to democratize data engineering with the Python library. He outlines the three basic steps—define the source, define the pipeline, and run the pipeline—and explains the breath‑over‑depth approach for the audience."
+    },
+    {
+      "start": 141.68,
+      "title": "Open Library Use Case and API Challenges",
+      "summary": "The use case centers on the Open Library search API. Discussion covers API structure, required and optional parameters, pagination, rate limits, retries, and the need to plan data extraction to capture all pages and data."
+    },
+    {
+      "start": 171.68,
+      "title": "DT Normalize: Flattening and Metadata",
+      "summary": "Explanation of how DT normalizes nested JSON into flat tables, creating child/parent relationships and adding DT‑generated metadata (like DT ID, load ID, and version). This section also explains how normalization makes data compatible with destinations such as DuckDB."
+    },
+    {
+      "start": 383.6,
+      "title": "DT Hub Workspace and Scaffolds",
+      "summary": "Introduction to DT Hub workflows, templates (scaffolds) that guide setup and prompts, and how these scaffolds help you run DT pipelines with minimal debugging. Mention of the MCP server and metadata scaffolding."
+    },
+    {
+      "start": 501.919,
+      "title": "Prompting, Scaffolds, and REST API Demo",
+      "summary": "Demo flow shows prompts and REST API scaffolds for Open Library. The narrator demonstrates building a pipeline script from prompts, modifying prompts to target the Open Library API, and generating a runnable pipeline."
+    },
+    {
+      "start": 607.519,
+      "title": "API Configuration and MCP Server Setup",
+      "summary": "Discussion on configuring API clients, API keys if needed, and setting up the MCP server. Explains how scaffolds translate prompts into runnable configurations and where credentials would go if authentication were required."
+    },
+    {
+      "start": 643.04,
+      "title": "Dashboard vs MCP Server for Inspection",
+      "summary": "Comparison of inspecting pipeline runs via the DT dashboard and via the MCP server. Both approaches provide visibility into data, schema, metadata, and run details, with each offering different workflows for users."
+    },
+    {
+      "start": 706.079,
+      "title": "Homework, Community, and Final Takeaways",
+      "summary": "Wrap‑up with reminders about the homework: replicating the demo with a custom API, following scaffold instructions, and engaging with the DT community. Final thoughts emphasize responsible use of AI tools and the value of hands‑on practice."
+    }
+  ]
+}

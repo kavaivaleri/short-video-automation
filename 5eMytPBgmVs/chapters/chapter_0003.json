@@ -1,0 +1,442 @@
+{
+  "chapter": {
+    "index": 3,
+    "start": 269.68,
+    "end": 501.919,
+    "title": "What dlt is and how pipelines work",
+    "summary": "The presenter explains dlt's purpose, how it helps Python developers build data pipelines, and introduces the basic three-step pattern: define the source, define the pipeline, and run it.",
+    "text": "um and that is what is DT? So, DT um hub the company has the goal of democratizing data engineering uh by basically making it accessible to Python developers. So, with that in mind, it has created the DT open- source library which is entirely written in Python and it basically uh facilitates the main logic that you apply when you're building and running pipelines. things like ski evolution and normalization that you would normally have to you know uh do uh do by yourself from scratch. So this is a good alternatives to you know basically solutions that you have develop from scratch because uh a lot of the a lot of the uh burden is taken off of your shoulders and it's also um still allows you to customize uh which some no code solutions may not you know uh allow you to do. So DT kind of um gives you the best of both worlds. And if you're familiar with you know um building and maintaining your pipelines you respect the amount of nuance that comes with working with different sources of different types and also you know working with various destinations. So with the DT, the main uh perk is, and you'll see this later on, is that a lot of um the actual operations are uh handled on your behalf. And all you have to really do is tell them what you want, which um we'll go over in demo one. But uh for now though, I just want to uh introduce you, if you haven't already, to DT code and just show you what that looks like. So um we can basically in basic English we can split this in three steps. So the first step is we're defining our source and in our source uh for example in the snippet we it's the source is an object which basically contains all the information relevant to the um well the source of our interest. So you'll notice that DT uses a config driven approach for you know defining a source. So all we do is you know we provide information on what we want and um where we can get this information and then you know just store that info in the source. So it's really handy because it almost serves like as like a single source of truth. So all of the information for a certain source is just all stored in one location. Um so that's the first step. The second is building the pipeline. So in DT the pipeline is an object that actually facilitates the extraction uh the transformation and the loading of the data. So defining it is super simple as you can see here. Um it's just DT pipeline and then you specify the destination and as well as the name of the pipeline. So uh in DT you know every pipeline needs a name and it needs to be unique. So once you've created those two things, all that's left is to run set pipeline with a simple oneliner called pipeline.run. So um if this is your first time, I'm coming at you with a lot pretty quickly, but it's in short, it's just a three-step process. Define the source, define the pipeline, run the pipeline. Um and I'm going to like repeat this throughout the workshop, so it'll hopefully eventually stick. But yeah, so let's move on. Okay, now enough of slides for now. I'm going to basically kind of expand on um what I just talked about by showing uh a more a real life example of you know using DT for pipeline and I'm going to head over to our um our use case first. So let me switch over"
+  },
+  "segments": [
+    {
+      "start": 269.68,
+      "end": 277.44,
+      "text": "um and that is what is DT? So, DT um hub"
+    },
+    {
+      "start": 275.199,
+      "end": 280.32,
+      "text": "the company has the goal of"
+    },
+    {
+      "start": 277.44,
+      "end": 283.28,
+      "text": "democratizing data engineering uh by"
+    },
+    {
+      "start": 280.32,
+      "end": 285.44,
+      "text": "basically making it accessible to Python"
+    },
+    {
+      "start": 283.28,
+      "end": 288.55999999999995,
+      "text": "developers. So, with that in mind, it"
+    },
+    {
+      "start": 285.44,
+      "end": 291.12,
+      "text": "has created the DT open- source library"
+    },
+    {
+      "start": 288.56,
+      "end": 294.4,
+      "text": "which is entirely written in Python and"
+    },
+    {
+      "start": 291.12,
+      "end": 295.759,
+      "text": "it basically uh facilitates the main"
+    },
+    {
+      "start": 294.4,
+      "end": 297.52,
+      "text": "logic that you apply when you're"
+    },
+    {
+      "start": 295.759,
+      "end": 300.32,
+      "text": "building and running pipelines. things"
+    },
+    {
+      "start": 297.52,
+      "end": 303.19899999999996,
+      "text": "like ski evolution and normalization"
+    },
+    {
+      "start": 300.32,
+      "end": 307.039,
+      "text": "that you would normally have to you know"
+    },
+    {
+      "start": 303.199,
+      "end": 310.24,
+      "text": "uh do uh do by yourself from scratch. So"
+    },
+    {
+      "start": 307.039,
+      "end": 311.68,
+      "text": "this is a good alternatives to you know"
+    },
+    {
+      "start": 310.24,
+      "end": 313.919,
+      "text": "basically solutions that you have"
+    },
+    {
+      "start": 311.68,
+      "end": 316.96,
+      "text": "develop from scratch because uh a lot of"
+    },
+    {
+      "start": 313.919,
+      "end": 320.639,
+      "text": "the a lot of the uh burden is taken off"
+    },
+    {
+      "start": 316.96,
+      "end": 323.84,
+      "text": "of your shoulders and it's also um still"
+    },
+    {
+      "start": 320.639,
+      "end": 326.72,
+      "text": "allows you to customize uh which some no"
+    },
+    {
+      "start": 323.84,
+      "end": 331.039,
+      "text": "code solutions may not you know uh allow"
+    },
+    {
+      "start": 326.72,
+      "end": 333.36,
+      "text": "you to do. So DT kind of um gives you"
+    },
+    {
+      "start": 331.039,
+      "end": 335.759,
+      "text": "the best of both worlds. And if you're"
+    },
+    {
+      "start": 333.36,
+      "end": 337.759,
+      "text": "familiar with you know um building and"
+    },
+    {
+      "start": 335.759,
+      "end": 339.84000000000003,
+      "text": "maintaining your pipelines you respect"
+    },
+    {
+      "start": 337.759,
+      "end": 341.28000000000003,
+      "text": "the amount of nuance that comes with"
+    },
+    {
+      "start": 339.84,
+      "end": 343.44,
+      "text": "working with different sources of"
+    },
+    {
+      "start": 341.28,
+      "end": 346.23999999999995,
+      "text": "different types and also you know"
+    },
+    {
+      "start": 343.44,
+      "end": 349.36,
+      "text": "working with various destinations. So"
+    },
+    {
+      "start": 346.24,
+      "end": 351.759,
+      "text": "with the DT, the main uh perk is, and"
+    },
+    {
+      "start": 349.36,
+      "end": 356.32,
+      "text": "you'll see this later on, is that a lot"
+    },
+    {
+      "start": 351.759,
+      "end": 358.56,
+      "text": "of um the actual operations are uh"
+    },
+    {
+      "start": 356.32,
+      "end": 360.56,
+      "text": "handled on your behalf. And all you have"
+    },
+    {
+      "start": 358.56,
+      "end": 364.88,
+      "text": "to really do is tell them what you want,"
+    },
+    {
+      "start": 360.56,
+      "end": 366.88,
+      "text": "which um we'll go over in demo one. But"
+    },
+    {
+      "start": 364.88,
+      "end": 369.039,
+      "text": "uh for now though, I just want to uh"
+    },
+    {
+      "start": 366.88,
+      "end": 371.68,
+      "text": "introduce you, if you haven't already,"
+    },
+    {
+      "start": 369.039,
+      "end": 377.84,
+      "text": "to DT code and just show you what that"
+    },
+    {
+      "start": 371.68,
+      "end": 380.479,
+      "text": "looks like. So um we can basically in"
+    },
+    {
+      "start": 377.84,
+      "end": 383.59999999999997,
+      "text": "basic English we can split this in three"
+    },
+    {
+      "start": 380.479,
+      "end": 387.12,
+      "text": "steps. So the first step is we're"
+    },
+    {
+      "start": 383.6,
+      "end": 388.96000000000004,
+      "text": "defining our source and in our source uh"
+    },
+    {
+      "start": 387.12,
+      "end": 390.8,
+      "text": "for example in the snippet we it's the"
+    },
+    {
+      "start": 388.96,
+      "end": 393.919,
+      "text": "source is an object which basically"
+    },
+    {
+      "start": 390.8,
+      "end": 397.12,
+      "text": "contains all the information relevant to"
+    },
+    {
+      "start": 393.919,
+      "end": 400.24,
+      "text": "the um well the source of our interest."
+    },
+    {
+      "start": 397.12,
+      "end": 402.96,
+      "text": "So you'll notice that DT uses a config"
+    },
+    {
+      "start": 400.24,
+      "end": 405.199,
+      "text": "driven approach for you know defining a"
+    },
+    {
+      "start": 402.96,
+      "end": 408.23999999999995,
+      "text": "source. So all we do is you know we"
+    },
+    {
+      "start": 405.199,
+      "end": 410.8,
+      "text": "provide information on what we want and"
+    },
+    {
+      "start": 408.24,
+      "end": 413.12,
+      "text": "um where we can get this information and"
+    },
+    {
+      "start": 410.8,
+      "end": 415.199,
+      "text": "then you know just store that info in"
+    },
+    {
+      "start": 413.12,
+      "end": 417.199,
+      "text": "the source. So it's really handy because"
+    },
+    {
+      "start": 415.199,
+      "end": 419.039,
+      "text": "it almost serves like as like a single"
+    },
+    {
+      "start": 417.199,
+      "end": 421.28000000000003,
+      "text": "source of truth. So all of the"
+    },
+    {
+      "start": 419.039,
+      "end": 423.919,
+      "text": "information for a certain source is just"
+    },
+    {
+      "start": 421.28,
+      "end": 426.31899999999996,
+      "text": "all stored in one location. Um so that's"
+    },
+    {
+      "start": 423.919,
+      "end": 430.4,
+      "text": "the first step. The second is building"
+    },
+    {
+      "start": 426.319,
+      "end": 432.88,
+      "text": "the pipeline. So in DT the pipeline is"
+    },
+    {
+      "start": 430.4,
+      "end": 435.28,
+      "text": "an object that actually facilitates the"
+    },
+    {
+      "start": 432.88,
+      "end": 437.68,
+      "text": "extraction uh the transformation and the"
+    },
+    {
+      "start": 435.28,
+      "end": 440.0,
+      "text": "loading of the data. So defining it is"
+    },
+    {
+      "start": 437.68,
+      "end": 441.919,
+      "text": "super simple as you can see here. Um"
+    },
+    {
+      "start": 440.0,
+      "end": 444.08,
+      "text": "it's just DT pipeline and then you"
+    },
+    {
+      "start": 441.919,
+      "end": 448.08,
+      "text": "specify the destination and as well as"
+    },
+    {
+      "start": 444.08,
+      "end": 450.0,
+      "text": "the name of the pipeline. So uh in DT"
+    },
+    {
+      "start": 448.08,
+      "end": 452.15999999999997,
+      "text": "you know every pipeline needs a name and"
+    },
+    {
+      "start": 450.0,
+      "end": 454.08,
+      "text": "it needs to be unique. So once you've"
+    },
+    {
+      "start": 452.16,
+      "end": 456.56,
+      "text": "created those two things, all that's"
+    },
+    {
+      "start": 454.08,
+      "end": 460.71999999999997,
+      "text": "left is to run set pipeline with a"
+    },
+    {
+      "start": 456.56,
+      "end": 462.639,
+      "text": "simple oneliner called pipeline.run. So"
+    },
+    {
+      "start": 460.72,
+      "end": 465.03900000000004,
+      "text": "um if this is your first time, I'm"
+    },
+    {
+      "start": 462.639,
+      "end": 467.12,
+      "text": "coming at you with a lot pretty quickly,"
+    },
+    {
+      "start": 465.039,
+      "end": 469.28,
+      "text": "but it's in short, it's just a"
+    },
+    {
+      "start": 467.12,
+      "end": 471.52,
+      "text": "three-step process. Define the source,"
+    },
+    {
+      "start": 469.28,
+      "end": 473.919,
+      "text": "define the pipeline, run the pipeline."
+    },
+    {
+      "start": 471.52,
+      "end": 475.75899999999996,
+      "text": "Um and I'm going to like repeat this"
+    },
+    {
+      "start": 473.919,
+      "end": 479.44,
+      "text": "throughout the workshop, so it'll"
+    },
+    {
+      "start": 475.759,
+      "end": 481.84000000000003,
+      "text": "hopefully eventually stick. But yeah, so"
+    },
+    {
+      "start": 479.44,
+      "end": 484.479,
+      "text": "let's move on. Okay, now enough of"
+    },
+    {
+      "start": 481.84,
+      "end": 487.52,
+      "text": "slides for now. I'm going to basically"
+    },
+    {
+      "start": 484.479,
+      "end": 490.0,
+      "text": "kind of expand on um what I just talked"
+    },
+    {
+      "start": 487.52,
+      "end": 491.68,
+      "text": "about by showing uh a more a real life"
+    },
+    {
+      "start": 490.0,
+      "end": 494.0,
+      "text": "example of you know using DT for"
+    },
+    {
+      "start": 491.68,
+      "end": 498.479,
+      "text": "pipeline and I'm going to head over to"
+    },
+    {
+      "start": 494.0,
+      "end": 501.72,
+      "text": "our um our use case first. So let me"
+    },
+    {
+      "start": 498.479,
+      "end": 501.71999999999997,
+      "text": "switch over"
+    }
+  ]
+}

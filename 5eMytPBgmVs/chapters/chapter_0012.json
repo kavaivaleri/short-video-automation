@@ -1,0 +1,1167 @@
+{
+  "chapter": {
+    "index": 12,
+    "start": 4563.84,
+    "end": 5179.04,
+    "title": "Quick report generation with Marimo and Ibis",
+    "summary": "Ashish uses documentation as context for the agent to generate a simple reporting notebook, installs dependencies, fixes errors through the agent, and produces example charts from the ingested data.",
+    "text": "So, as I said before in the slides, you can build a report or we propose that you build a report or perform any visualizations with the combination of MIMO and IBIS. But, of course, uh for a beginner, you know, Mimo notebooks are a bit different. Um they're not exactly the same as a typical notebook. And IBIS has its own, you know, syntax, its own functions or whatnot. So, both of them can be a hassle to learn. And as a result, it'll probably deter you from trying. But you can actually skip all of that. At least that's what I'm going to do for this demo. Uh because there's already a a page in the DT docs. This is also in the repository. And this link should work. So uh I hope so. What I'm going to do is this page already gives all the information for, you know, building reports with these two tools. I'm going to take this link and I'm just going to feed it to the agent and it should, you know, build everything um from start to finish. So, I'm going to do that really quickly. So, I'll post a link and I'm going to ask to make a quick report. So, I'll say using the above reference, let's see, since I'm short on time, I'll just ask for something very quick. I'll say um create a bar chart showing number of books per author and then I'll say create let's say a line chart showing books over time right just super quick uh I'm not giving anything else let's just see what it does okay so in in this case um to build the report it actually needs to know what um what tables there are and what columns there are in each table. So, it actually needs to like access that information. In this case, it's using the MCP server. And now, yep, it's using everything. It has to build our dashboard. So, I'll wait for this to run. Okay, cool. So, it's built our script and it should summarize everything here. Okay, great. So, it's summarized everything and it's also giving me the prerequisites. So, it's telling me that I need to install some things. Um, and then it's showing me how to launch the dashboard. So, I'm going to just quickly follow the instructions without thinking. Uh, since I'm using UV, I'm going to say UV add and I'm going to just paste all the libraries. Okay, great. And now I'm going to uh launch the dashboard im Oh wait, sorry. I have to actually accept this change. I'm not even going to read it because of time constraints. I'm just going to trust that it's working and I'm going to run this command here. So, yep, there we go. Um, let me run everything and I hope there are no errors. Okay, great. So, u we have an error which is not what I wanted since we're short on time. But here at least now I get a chance to show you how one can you know handle such errors which is basically just pushing it onto our beloved agent and just making it you know handle um the troublesome syntax for us. Again I would advise you to actually u uh be cognizant of the changes that are being made. But again for demo sakes I'm just going to rush through this. So in our case it's just uh not using the library correctly. But since it has the um it has the docs page as a reference it can rectify that error easily. So I'm going to restart this and I hope it works now. Oh, okay. One more time. I'm hoping I can at least show one graph in this demo just to highlight my point. Okay, no time to read. Let's just accept everything. Okay. Um, we can actually Okay, we actually got it to run. So, I'm going to try to do my best to keep give a very short uh concise explanation of at least the important parts. Um, the imports are self-explanatory. I think the really uh important part of this integration is that uh how we're actually accessing our pipeline data and metadata and that's all happening in these three lines here. So basically we're using DT attach to access our pipeline um and we're storing it in this object here. So the cool thing is in our case, you know, we just have to like uh this is an DB database. So we just give the pipeline name and that's enough. But let's say that our pipeline was instead in, you know, red shift, bitquery, snowflake, something like that. All we would have to do is basically uh include that information here in this one line and the notebook would now basically access that data. So that's the really cool thing. All you would have to do is uh based on the pipeline you want to use, you just have to slightly tweak this uh uh whatever you put in this attach function and it'll work just the same. So you can have theoretically for example the same pipeline in um in dev as you would in production and it would work just just the same. And then you know yeah you can create access your data with pipeline to data set as I showed in the jupy notebook and then you can also yeah um establish your connection to the data set with ibis which you can then use for any analyses and visualizations. So here we're uh performing our analysis. We're counting Harry Potter books um based on you know um based on this logic here. And you can see that this is this is the table. And now we're going to visualize the table here. And there we go. As you can see um JK Rowling has got the most Harry Potter books. Um it's a bit sus curious that again Harry Potter is um has written so many Harry Potter books but again this suggest this highlights a possible >> but there are seven books not 100 I thought there are just seven books not 100 >> yeah I mean like there are many additions for example so it's not like unique um again I was I guess this this is the cost of having like very vague prompts right um we didn't define what one book is so you we haven't defined like what makes one row unique. So there going to be like a lot of duplicate like like books. It's just going to be like maybe a different addition or something like that. Um hence the high number and again um there's also some like false or like erroneous data that's in here. But that's this is something you would catch uh ideally during the data validation phase. Um so if you scroll down you know you do the same thing here and yeah you get a line chart which [laughter] is very not goodlook. So um okay look like yeah for some reason there was a there was one book created in year zero which isn't even a year zero ad um so again um this is not the perfect API clearly a lot of erroneous values but um yeah but at least I I kind of got the point across you know with just a prompt or two like you can build a dashboard dashboard and like visualize your data properly. Um, to end off the demo, I'm going to turn this notebook into an actual report uh by changing Mimoedit to Mimo Run. I'm almost out of time, but I think this is just a good way to end things off. So, here we just kill all we just ignore all the uh kernels and we can just show our outputs so you can see you know what a report would look like. Um, and yeah, there you go. So again, this would look a lot better if the data was clean, but you know, I think you guys get the point. But yeah, that concludes >> It's amazing that you managed to pull this off in like 5 minutes or how long did you did it take? >> Yeah, I think yeah, 10 minutes maybe. But yeah, um kind kind of kind of shows like um when you provide the right context to your you know agent, you can get a lot done very quickly. So >> yeah, thanks a lot. So, uh, for people who might have questions after watching this, um, what's the best way to find you? I heard you have a community. >> Um, yeah. So, there are a couple. So, the best way you can, u reach out to us is through our Slack channel. Um, >> can you show how to find the link? Maybe it's in um your GitHub repo. >> Um, is if it's not, I don't believe I actually added that. That's one. I think I included that in >> but also maybe you can show us your GitHub repo and also how to give you a star so people know what they should do after watching this video. >> Oh, I'm I'm sorry Alexa, I didn't get that. >> Open DT repo with DT. >> Oh, >> and then >> and show how to give you a star because everyone needs to give you a star, right? >> Well, actually um actually Alexia, uh if it's all right, should we talk since we're out of time, should we talk about the homework first? I think that's a bit more Um, yeah, sorry. Um, yeah, sorry, we're we're out of time. I I just want"
+  },
+  "segments": [
+    {
+      "start": 4563.84,
+      "end": 4568.32,
+      "text": "So, as I said before in the slides, you"
+    },
+    {
+      "start": 4566.56,
+      "end": 4570.159000000001,
+      "text": "can build a report or we propose that"
+    },
+    {
+      "start": 4568.32,
+      "end": 4571.84,
+      "text": "you build a report or perform any"
+    },
+    {
+      "start": 4570.159,
+      "end": 4575.12,
+      "text": "visualizations with the combination of"
+    },
+    {
+      "start": 4571.84,
+      "end": 4576.8,
+      "text": "MIMO and IBIS. But, of course, uh for a"
+    },
+    {
+      "start": 4575.12,
+      "end": 4578.5599999999995,
+      "text": "beginner, you know, Mimo notebooks are a"
+    },
+    {
+      "start": 4576.8,
+      "end": 4581.52,
+      "text": "bit different. Um they're not exactly"
+    },
+    {
+      "start": 4578.56,
+      "end": 4583.1990000000005,
+      "text": "the same as a typical notebook. And IBIS"
+    },
+    {
+      "start": 4581.52,
+      "end": 4585.1990000000005,
+      "text": "has its own, you know, syntax, its own"
+    },
+    {
+      "start": 4583.199,
+      "end": 4588.0,
+      "text": "functions or whatnot. So, both of them"
+    },
+    {
+      "start": 4585.199,
+      "end": 4589.44,
+      "text": "can be a hassle to learn. And as a"
+    },
+    {
+      "start": 4588.0,
+      "end": 4592.4,
+      "text": "result, it'll probably deter you from"
+    },
+    {
+      "start": 4589.44,
+      "end": 4593.919999999999,
+      "text": "trying. But you can actually skip all of"
+    },
+    {
+      "start": 4592.4,
+      "end": 4596.239,
+      "text": "that. At least that's what I'm going to"
+    },
+    {
+      "start": 4593.92,
+      "end": 4599.92,
+      "text": "do for this demo. Uh because there's"
+    },
+    {
+      "start": 4596.239,
+      "end": 4602.959999999999,
+      "text": "already a a page in the DT docs. This is"
+    },
+    {
+      "start": 4599.92,
+      "end": 4606.4800000000005,
+      "text": "also in the repository. And this link"
+    },
+    {
+      "start": 4602.96,
+      "end": 4609.12,
+      "text": "should work. So uh I hope so. What I'm"
+    },
+    {
+      "start": 4606.48,
+      "end": 4610.5599999999995,
+      "text": "going to do is this page already gives"
+    },
+    {
+      "start": 4609.12,
+      "end": 4612.64,
+      "text": "all the information for, you know,"
+    },
+    {
+      "start": 4610.56,
+      "end": 4614.080000000001,
+      "text": "building reports with these two tools."
+    },
+    {
+      "start": 4612.64,
+      "end": 4615.679,
+      "text": "I'm going to take this link and I'm just"
+    },
+    {
+      "start": 4614.08,
+      "end": 4618.4,
+      "text": "going to feed it to the agent and it"
+    },
+    {
+      "start": 4615.679,
+      "end": 4619.84,
+      "text": "should, you know, build everything um"
+    },
+    {
+      "start": 4618.4,
+      "end": 4621.839999999999,
+      "text": "from start to finish. So, I'm going to"
+    },
+    {
+      "start": 4619.84,
+      "end": 4624.08,
+      "text": "do that"
+    },
+    {
+      "start": 4621.84,
+      "end": 4625.52,
+      "text": "really quickly. So, I'll post a link and"
+    },
+    {
+      "start": 4624.08,
+      "end": 4630.4,
+      "text": "I'm going to ask to make a quick report."
+    },
+    {
+      "start": 4625.52,
+      "end": 4632.080000000001,
+      "text": "So, I'll say using the above reference,"
+    },
+    {
+      "start": 4630.4,
+      "end": 4633.5199999999995,
+      "text": "let's see, since I'm short on time, I'll"
+    },
+    {
+      "start": 4632.08,
+      "end": 4637.04,
+      "text": "just ask for something very quick. I'll"
+    },
+    {
+      "start": 4633.52,
+      "end": 4639.360000000001,
+      "text": "say um create a bar chart"
+    },
+    {
+      "start": 4637.04,
+      "end": 4643.679,
+      "text": "showing number"
+    },
+    {
+      "start": 4639.36,
+      "end": 4646.5599999999995,
+      "text": "of books per author and then I'll say"
+    },
+    {
+      "start": 4643.679,
+      "end": 4649.679,
+      "text": "create let's say a line chart showing"
+    },
+    {
+      "start": 4646.56,
+      "end": 4651.280000000001,
+      "text": "books over time right just super quick"
+    },
+    {
+      "start": 4649.679,
+      "end": 4654.92,
+      "text": "uh I'm not giving anything else let's"
+    },
+    {
+      "start": 4651.28,
+      "end": 4654.92,
+      "text": "just see what it does"
+    },
+    {
+      "start": 4655.679,
+      "end": 4662.719,
+      "text": "okay so in in this case um to build the"
+    },
+    {
+      "start": 4658.48,
+      "end": 4664.799999999999,
+      "text": "report it actually needs to know what um"
+    },
+    {
+      "start": 4662.719,
+      "end": 4666.2390000000005,
+      "text": "what tables there are and what columns"
+    },
+    {
+      "start": 4664.8,
+      "end": 4668.159000000001,
+      "text": "there are in each table. So, it actually"
+    },
+    {
+      "start": 4666.239,
+      "end": 4669.919999999999,
+      "text": "needs to like access that information."
+    },
+    {
+      "start": 4668.159,
+      "end": 4672.4,
+      "text": "In this case, it's using the MCP server."
+    },
+    {
+      "start": 4669.92,
+      "end": 4675.84,
+      "text": "And now, yep, it's using everything. It"
+    },
+    {
+      "start": 4672.4,
+      "end": 4679.4,
+      "text": "has to build our dashboard. So, I'll"
+    },
+    {
+      "start": 4675.84,
+      "end": 4679.400000000001,
+      "text": "wait for this to run."
+    },
+    {
+      "start": 4683.679,
+      "end": 4690.52,
+      "text": "Okay, cool. So, it's built our script"
+    },
+    {
+      "start": 4686.159,
+      "end": 4690.5199999999995,
+      "text": "and it should summarize everything here."
+    },
+    {
+      "start": 4694.08,
+      "end": 4697.679,
+      "text": "Okay, great. So, it's summarized"
+    },
+    {
+      "start": 4696.0,
+      "end": 4698.96,
+      "text": "everything and it's also giving me the"
+    },
+    {
+      "start": 4697.679,
+      "end": 4701.1990000000005,
+      "text": "prerequisites. So, it's telling me that"
+    },
+    {
+      "start": 4698.96,
+      "end": 4702.719,
+      "text": "I need to install some things. Um, and"
+    },
+    {
+      "start": 4701.199,
+      "end": 4705.04,
+      "text": "then it's showing me how to launch the"
+    },
+    {
+      "start": 4702.719,
+      "end": 4706.4800000000005,
+      "text": "dashboard. So, I'm going to just quickly"
+    },
+    {
+      "start": 4705.04,
+      "end": 4708.88,
+      "text": "follow the instructions without"
+    },
+    {
+      "start": 4706.48,
+      "end": 4710.48,
+      "text": "thinking. Uh, since I'm using UV, I'm"
+    },
+    {
+      "start": 4708.88,
+      "end": 4714.28,
+      "text": "going to say UV add and I'm going to"
+    },
+    {
+      "start": 4710.48,
+      "end": 4714.28,
+      "text": "just paste all the libraries."
+    },
+    {
+      "start": 4715.199,
+      "end": 4720.719,
+      "text": "Okay, great. And now I'm going to uh"
+    },
+    {
+      "start": 4718.88,
+      "end": 4725.52,
+      "text": "launch the dashboard im Oh wait, sorry."
+    },
+    {
+      "start": 4720.719,
+      "end": 4727.92,
+      "text": "I have to actually accept this change."
+    },
+    {
+      "start": 4725.52,
+      "end": 4729.4400000000005,
+      "text": "I'm not even going to read it because of"
+    },
+    {
+      "start": 4727.92,
+      "end": 4733.28,
+      "text": "time constraints. I'm just going to"
+    },
+    {
+      "start": 4729.44,
+      "end": 4737.96,
+      "text": "trust that it's working and I'm going to"
+    },
+    {
+      "start": 4733.28,
+      "end": 4737.96,
+      "text": "run this command here."
+    },
+    {
+      "start": 4740.4,
+      "end": 4744.879999999999,
+      "text": "So, yep, there we go. Um, let me run"
+    },
+    {
+      "start": 4742.719,
+      "end": 4747.44,
+      "text": "everything and I hope there are no"
+    },
+    {
+      "start": 4744.88,
+      "end": 4747.4400000000005,
+      "text": "errors."
+    },
+    {
+      "start": 4755.28,
+      "end": 4760.0,
+      "text": "Okay, great. So, u we have an error"
+    },
+    {
+      "start": 4758.0,
+      "end": 4762.08,
+      "text": "which is not what I wanted since we're"
+    },
+    {
+      "start": 4760.0,
+      "end": 4764.4,
+      "text": "short on time. But here at least now I"
+    },
+    {
+      "start": 4762.08,
+      "end": 4766.64,
+      "text": "get a chance to show you how one can you"
+    },
+    {
+      "start": 4764.4,
+      "end": 4770.0,
+      "text": "know handle such errors which is"
+    },
+    {
+      "start": 4766.64,
+      "end": 4772.159000000001,
+      "text": "basically just pushing it onto our"
+    },
+    {
+      "start": 4770.0,
+      "end": 4773.679,
+      "text": "beloved agent and just making it you"
+    },
+    {
+      "start": 4772.159,
+      "end": 4778.5599999999995,
+      "text": "know"
+    },
+    {
+      "start": 4773.679,
+      "end": 4782.8,
+      "text": "handle um the troublesome syntax for us."
+    },
+    {
+      "start": 4778.56,
+      "end": 4786.080000000001,
+      "text": "Again I would advise you to actually u"
+    },
+    {
+      "start": 4782.8,
+      "end": 4789.12,
+      "text": "uh be cognizant of the changes that are"
+    },
+    {
+      "start": 4786.08,
+      "end": 4792.0,
+      "text": "being made. But again for demo sakes I'm"
+    },
+    {
+      "start": 4789.12,
+      "end": 4794.8,
+      "text": "just going to rush through this."
+    },
+    {
+      "start": 4792.0,
+      "end": 4797.12,
+      "text": "So in our case it's just uh not using"
+    },
+    {
+      "start": 4794.8,
+      "end": 4801.04,
+      "text": "the library correctly. But since it has"
+    },
+    {
+      "start": 4797.12,
+      "end": 4803.84,
+      "text": "the um it has the"
+    },
+    {
+      "start": 4801.04,
+      "end": 4805.12,
+      "text": "docs page as a reference it can rectify"
+    },
+    {
+      "start": 4803.84,
+      "end": 4810.96,
+      "text": "that error easily. So I'm going to"
+    },
+    {
+      "start": 4805.12,
+      "end": 4813.96,
+      "text": "restart this and I hope it works now."
+    },
+    {
+      "start": 4810.96,
+      "end": 4813.96,
+      "text": "Oh,"
+    },
+    {
+      "start": 4816.48,
+      "end": 4822.08,
+      "text": "okay."
+    },
+    {
+      "start": 4819.44,
+      "end": 4825.36,
+      "text": "One more time."
+    },
+    {
+      "start": 4822.08,
+      "end": 4831.08,
+      "text": "I'm hoping I can at least show one graph"
+    },
+    {
+      "start": 4825.36,
+      "end": 4831.08,
+      "text": "in this demo just to highlight my point."
+    },
+    {
+      "start": 4843.12,
+      "end": 4852.28,
+      "text": "Okay, no time to read. Let's just"
+    },
+    {
+      "start": 4848.88,
+      "end": 4852.28,
+      "text": "accept everything."
+    },
+    {
+      "start": 4865.44,
+      "end": 4870.159,
+      "text": "Okay. Um, we can actually Okay, we"
+    },
+    {
+      "start": 4868.159,
+      "end": 4872.48,
+      "text": "actually got it to run. So, I'm going to"
+    },
+    {
+      "start": 4870.159,
+      "end": 4875.36,
+      "text": "try to do my best to keep give a very"
+    },
+    {
+      "start": 4872.48,
+      "end": 4878.5599999999995,
+      "text": "short uh concise explanation of at least"
+    },
+    {
+      "start": 4875.36,
+      "end": 4880.88,
+      "text": "the important parts. Um, the imports are"
+    },
+    {
+      "start": 4878.56,
+      "end": 4883.360000000001,
+      "text": "self-explanatory. I think the really uh"
+    },
+    {
+      "start": 4880.88,
+      "end": 4886.719,
+      "text": "important part of this integration is"
+    },
+    {
+      "start": 4883.36,
+      "end": 4888.96,
+      "text": "that uh how we're actually accessing our"
+    },
+    {
+      "start": 4886.719,
+      "end": 4891.6,
+      "text": "pipeline data and metadata and that's"
+    },
+    {
+      "start": 4888.96,
+      "end": 4894.8,
+      "text": "all happening in these three lines here."
+    },
+    {
+      "start": 4891.6,
+      "end": 4898.159000000001,
+      "text": "So basically we're using DT attach to"
+    },
+    {
+      "start": 4894.8,
+      "end": 4900.400000000001,
+      "text": "access our pipeline um and we're storing"
+    },
+    {
+      "start": 4898.159,
+      "end": 4902.639999999999,
+      "text": "it in this object here. So the cool"
+    },
+    {
+      "start": 4900.4,
+      "end": 4905.12,
+      "text": "thing is in our case, you know, we just"
+    },
+    {
+      "start": 4902.64,
+      "end": 4906.64,
+      "text": "have to like uh this is an DB database."
+    },
+    {
+      "start": 4905.12,
+      "end": 4908.239,
+      "text": "So we just give the pipeline name and"
+    },
+    {
+      "start": 4906.64,
+      "end": 4910.56,
+      "text": "that's enough. But let's say that our"
+    },
+    {
+      "start": 4908.239,
+      "end": 4912.32,
+      "text": "pipeline was instead in, you know, red"
+    },
+    {
+      "start": 4910.56,
+      "end": 4914.4800000000005,
+      "text": "shift, bitquery, snowflake, something"
+    },
+    {
+      "start": 4912.32,
+      "end": 4916.88,
+      "text": "like that. All we would have to do is"
+    },
+    {
+      "start": 4914.48,
+      "end": 4920.239,
+      "text": "basically uh include that information"
+    },
+    {
+      "start": 4916.88,
+      "end": 4923.36,
+      "text": "here in this one line and the notebook"
+    },
+    {
+      "start": 4920.239,
+      "end": 4924.638999999999,
+      "text": "would now basically access that data. So"
+    },
+    {
+      "start": 4923.36,
+      "end": 4926.719,
+      "text": "that's the really cool thing. All you"
+    },
+    {
+      "start": 4924.639,
+      "end": 4928.0,
+      "text": "would have to do is uh based on the"
+    },
+    {
+      "start": 4926.719,
+      "end": 4931.76,
+      "text": "pipeline you want to use, you just have"
+    },
+    {
+      "start": 4928.0,
+      "end": 4933.52,
+      "text": "to slightly tweak this uh uh whatever"
+    },
+    {
+      "start": 4931.76,
+      "end": 4934.96,
+      "text": "you put in this attach function and"
+    },
+    {
+      "start": 4933.52,
+      "end": 4937.1990000000005,
+      "text": "it'll work just the same. So you can"
+    },
+    {
+      "start": 4934.96,
+      "end": 4940.8,
+      "text": "have theoretically for example the same"
+    },
+    {
+      "start": 4937.199,
+      "end": 4942.159,
+      "text": "pipeline in um in dev as you would in"
+    },
+    {
+      "start": 4940.8,
+      "end": 4944.88,
+      "text": "production and it would work just just"
+    },
+    {
+      "start": 4942.159,
+      "end": 4946.48,
+      "text": "the same. And then you know yeah you can"
+    },
+    {
+      "start": 4944.88,
+      "end": 4947.92,
+      "text": "create access your data with pipeline to"
+    },
+    {
+      "start": 4946.48,
+      "end": 4950.959999999999,
+      "text": "data set as I showed in the jupy"
+    },
+    {
+      "start": 4947.92,
+      "end": 4953.52,
+      "text": "notebook and then you can also yeah um"
+    },
+    {
+      "start": 4950.96,
+      "end": 4955.52,
+      "text": "establish your connection to the data"
+    },
+    {
+      "start": 4953.52,
+      "end": 4958.2390000000005,
+      "text": "set with ibis which you can then use for"
+    },
+    {
+      "start": 4955.52,
+      "end": 4960.56,
+      "text": "any analyses and visualizations. So here"
+    },
+    {
+      "start": 4958.239,
+      "end": 4963.5199999999995,
+      "text": "we're uh performing our analysis. We're"
+    },
+    {
+      "start": 4960.56,
+      "end": 4967.04,
+      "text": "counting Harry Potter books um based on"
+    },
+    {
+      "start": 4963.52,
+      "end": 4969.679,
+      "text": "you know um based on this logic here."
+    },
+    {
+      "start": 4967.04,
+      "end": 4970.88,
+      "text": "And you can see that this is this is the"
+    },
+    {
+      "start": 4969.679,
+      "end": 4972.96,
+      "text": "table. And now we're going to visualize"
+    },
+    {
+      "start": 4970.88,
+      "end": 4975.92,
+      "text": "the table here."
+    },
+    {
+      "start": 4972.96,
+      "end": 4977.199,
+      "text": "And there we go. As you can see um JK"
+    },
+    {
+      "start": 4975.92,
+      "end": 4980.56,
+      "text": "Rowling has got the most Harry Potter"
+    },
+    {
+      "start": 4977.199,
+      "end": 4983.678999999999,
+      "text": "books. Um it's a bit sus curious that"
+    },
+    {
+      "start": 4980.56,
+      "end": 4985.52,
+      "text": "again Harry Potter is um has written so"
+    },
+    {
+      "start": 4983.679,
+      "end": 4988.08,
+      "text": "many Harry Potter books but again this"
+    },
+    {
+      "start": 4985.52,
+      "end": 4991.120000000001,
+      "text": "suggest this highlights a possible"
+    },
+    {
+      "start": 4988.08,
+      "end": 4993.44,
+      "text": ">> but there are seven books not 100 I"
+    },
+    {
+      "start": 4991.12,
+      "end": 4994.08,
+      "text": "thought there are just seven books not"
+    },
+    {
+      "start": 4993.44,
+      "end": 4995.44,
+      "text": "100"
+    },
+    {
+      "start": 4994.08,
+      "end": 4996.96,
+      "text": ">> yeah I mean like there are many"
+    },
+    {
+      "start": 4995.44,
+      "end": 5000.4,
+      "text": "additions for example so it's not like"
+    },
+    {
+      "start": 4996.96,
+      "end": 5002.32,
+      "text": "unique um again I was I guess this this"
+    },
+    {
+      "start": 5000.4,
+      "end": 5005.199,
+      "text": "is the cost of having like very vague"
+    },
+    {
+      "start": 5002.32,
+      "end": 5008.4,
+      "text": "prompts right um we didn't define what"
+    },
+    {
+      "start": 5005.199,
+      "end": 5010.96,
+      "text": "one book is so you we haven't defined"
+    },
+    {
+      "start": 5008.4,
+      "end": 5012.799999999999,
+      "text": "like what makes one row unique. So there"
+    },
+    {
+      "start": 5010.96,
+      "end": 5014.4800000000005,
+      "text": "going to be like a lot of duplicate like"
+    },
+    {
+      "start": 5012.8,
+      "end": 5016.08,
+      "text": "like books. It's just going to be like"
+    },
+    {
+      "start": 5014.48,
+      "end": 5018.799999999999,
+      "text": "maybe a different addition or something"
+    },
+    {
+      "start": 5016.08,
+      "end": 5021.12,
+      "text": "like that. Um hence the high number and"
+    },
+    {
+      "start": 5018.8,
+      "end": 5023.12,
+      "text": "again um there's also some like false or"
+    },
+    {
+      "start": 5021.12,
+      "end": 5024.96,
+      "text": "like erroneous data that's in here. But"
+    },
+    {
+      "start": 5023.12,
+      "end": 5026.88,
+      "text": "that's this is something you would catch"
+    },
+    {
+      "start": 5024.96,
+      "end": 5029.52,
+      "text": "uh ideally during the data validation"
+    },
+    {
+      "start": 5026.88,
+      "end": 5031.84,
+      "text": "phase. Um so if you scroll down you know"
+    },
+    {
+      "start": 5029.52,
+      "end": 5034.400000000001,
+      "text": "you do the same thing here and yeah you"
+    },
+    {
+      "start": 5031.84,
+      "end": 5038.719,
+      "text": "get a line chart which [laughter] is"
+    },
+    {
+      "start": 5034.4,
+      "end": 5042.239,
+      "text": "very not goodlook. So um okay look like"
+    },
+    {
+      "start": 5038.719,
+      "end": 5044.32,
+      "text": "yeah for some reason there was a there"
+    },
+    {
+      "start": 5042.239,
+      "end": 5048.08,
+      "text": "was one book created in year zero which"
+    },
+    {
+      "start": 5044.32,
+      "end": 5050.239,
+      "text": "isn't even a year zero ad um so again um"
+    },
+    {
+      "start": 5048.08,
+      "end": 5053.36,
+      "text": "this is not the perfect API clearly a"
+    },
+    {
+      "start": 5050.239,
+      "end": 5057.5199999999995,
+      "text": "lot of erroneous values"
+    },
+    {
+      "start": 5053.36,
+      "end": 5059.759999999999,
+      "text": "but um yeah but at least I I kind of got"
+    },
+    {
+      "start": 5057.52,
+      "end": 5063.360000000001,
+      "text": "the point across you know with just a"
+    },
+    {
+      "start": 5059.76,
+      "end": 5065.280000000001,
+      "text": "prompt or two like you can build a"
+    },
+    {
+      "start": 5063.36,
+      "end": 5066.48,
+      "text": "dashboard dashboard and like visualize"
+    },
+    {
+      "start": 5065.28,
+      "end": 5069.92,
+      "text": "your data properly."
+    },
+    {
+      "start": 5066.48,
+      "end": 5073.678999999999,
+      "text": "Um, to end off the demo, I'm going to"
+    },
+    {
+      "start": 5069.92,
+      "end": 5075.6,
+      "text": "turn this notebook into an actual report"
+    },
+    {
+      "start": 5073.679,
+      "end": 5078.8,
+      "text": "uh by"
+    },
+    {
+      "start": 5075.6,
+      "end": 5080.719,
+      "text": "changing Mimoedit to Mimo Run. I'm"
+    },
+    {
+      "start": 5078.8,
+      "end": 5082.719,
+      "text": "almost out of time, but I think this is"
+    },
+    {
+      "start": 5080.719,
+      "end": 5085.199,
+      "text": "just a good way to end things off. So,"
+    },
+    {
+      "start": 5082.719,
+      "end": 5087.36,
+      "text": "here we just kill all we just ignore all"
+    },
+    {
+      "start": 5085.199,
+      "end": 5090.879999999999,
+      "text": "the uh kernels and we can just show our"
+    },
+    {
+      "start": 5087.36,
+      "end": 5093.599999999999,
+      "text": "outputs so you can see you know what a"
+    },
+    {
+      "start": 5090.88,
+      "end": 5095.76,
+      "text": "report would look like. Um, and yeah,"
+    },
+    {
+      "start": 5093.6,
+      "end": 5098.719,
+      "text": "there you go. So again, this would look"
+    },
+    {
+      "start": 5095.76,
+      "end": 5100.159000000001,
+      "text": "a lot better if the data was clean, but"
+    },
+    {
+      "start": 5098.719,
+      "end": 5103.44,
+      "text": "you know, I think you guys get the"
+    },
+    {
+      "start": 5100.159,
+      "end": 5105.199,
+      "text": "point. But yeah, that concludes"
+    },
+    {
+      "start": 5103.44,
+      "end": 5107.199,
+      "text": ">> It's amazing that you managed to pull"
+    },
+    {
+      "start": 5105.199,
+      "end": 5108.48,
+      "text": "this off in like 5 minutes or how long"
+    },
+    {
+      "start": 5107.199,
+      "end": 5109.919999999999,
+      "text": "did you did it take?"
+    },
+    {
+      "start": 5108.48,
+      "end": 5112.08,
+      "text": ">> Yeah, I think yeah, 10 minutes maybe."
+    },
+    {
+      "start": 5109.92,
+      "end": 5115.12,
+      "text": "But yeah, um"
+    },
+    {
+      "start": 5112.08,
+      "end": 5116.8,
+      "text": "kind kind of kind of shows like um when"
+    },
+    {
+      "start": 5115.12,
+      "end": 5118.4,
+      "text": "you provide the right context to your"
+    },
+    {
+      "start": 5116.8,
+      "end": 5120.159000000001,
+      "text": "you know agent, you can get a lot done"
+    },
+    {
+      "start": 5118.4,
+      "end": 5122.4,
+      "text": "very quickly. So"
+    },
+    {
+      "start": 5120.159,
+      "end": 5124.48,
+      "text": ">> yeah, thanks a lot. So, uh, for people"
+    },
+    {
+      "start": 5122.4,
+      "end": 5126.48,
+      "text": "who might have questions after watching"
+    },
+    {
+      "start": 5124.48,
+      "end": 5128.5599999999995,
+      "text": "this, um, what's the best way to find"
+    },
+    {
+      "start": 5126.48,
+      "end": 5130.4,
+      "text": "you? I heard you have a community."
+    },
+    {
+      "start": 5128.56,
+      "end": 5132.639,
+      "text": ">> Um, yeah. So, there are a couple. So,"
+    },
+    {
+      "start": 5130.4,
+      "end": 5135.759999999999,
+      "text": "the best way you can, u reach out to us"
+    },
+    {
+      "start": 5132.639,
+      "end": 5137.4400000000005,
+      "text": "is through our Slack channel. Um,"
+    },
+    {
+      "start": 5135.76,
+      "end": 5140.08,
+      "text": ">> can you show how to find the link? Maybe"
+    },
+    {
+      "start": 5137.44,
+      "end": 5142.638999999999,
+      "text": "it's in um your GitHub repo."
+    },
+    {
+      "start": 5140.08,
+      "end": 5144.5599999999995,
+      "text": ">> Um, is if it's not, I don't believe I"
+    },
+    {
+      "start": 5142.639,
+      "end": 5145.76,
+      "text": "actually added that. That's one. I think"
+    },
+    {
+      "start": 5144.56,
+      "end": 5147.280000000001,
+      "text": "I included that in"
+    },
+    {
+      "start": 5145.76,
+      "end": 5149.12,
+      "text": ">> but also maybe you can show us your"
+    },
+    {
+      "start": 5147.28,
+      "end": 5151.28,
+      "text": "GitHub repo and also how to give you a"
+    },
+    {
+      "start": 5149.12,
+      "end": 5153.36,
+      "text": "star so people know what they should do"
+    },
+    {
+      "start": 5151.28,
+      "end": 5154.88,
+      "text": "after watching this video."
+    },
+    {
+      "start": 5153.36,
+      "end": 5155.92,
+      "text": ">> Oh, I'm I'm sorry Alexa, I didn't get"
+    },
+    {
+      "start": 5154.88,
+      "end": 5159.6,
+      "text": "that."
+    },
+    {
+      "start": 5155.92,
+      "end": 5160.08,
+      "text": ">> Open DT repo with DT."
+    },
+    {
+      "start": 5159.6,
+      "end": 5161.120000000001,
+      "text": ">> Oh,"
+    },
+    {
+      "start": 5160.08,
+      "end": 5164.239,
+      "text": ">> and then"
+    },
+    {
+      "start": 5161.12,
+      "end": 5165.679,
+      "text": ">> and show how to give you a star because"
+    },
+    {
+      "start": 5164.239,
+      "end": 5166.799999999999,
+      "text": "everyone needs to give you a star,"
+    },
+    {
+      "start": 5165.679,
+      "end": 5169.1990000000005,
+      "text": "right?"
+    },
+    {
+      "start": 5166.8,
+      "end": 5170.56,
+      "text": ">> Well, actually um actually Alexia, uh if"
+    },
+    {
+      "start": 5169.199,
+      "end": 5171.599999999999,
+      "text": "it's all right, should we talk since"
+    },
+    {
+      "start": 5170.56,
+      "end": 5173.120000000001,
+      "text": "we're out of time, should we talk about"
+    },
+    {
+      "start": 5171.6,
+      "end": 5177.679,
+      "text": "the homework first? I think that's a bit"
+    },
+    {
+      "start": 5173.12,
+      "end": 5179.04,
+      "text": "more Um, yeah, sorry. Um, yeah, sorry,"
+    },
+    {
+      "start": 5177.679,
+      "end": 5181.6,
+      "text": "we're we're out of time. I I just want"
+    }
+  ]
+}

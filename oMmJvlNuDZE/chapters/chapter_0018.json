@@ -1,0 +1,753 @@
+{
+  "chapter": {
+    "index": 18,
+    "start": 3211.44,
+    "end": 3613.2,
+    "title": "Run the agent and capture traces with TrueLens",
+    "summary": "Execute the agent against the test queries, observe tool calls and outputs, and initialize a TrueLens session/context manager to record the agent execution trace for later evaluation.",
+    "text": "Uh so now that we've set up our agent, uh we can try it out. Uh so we can ask our first question of the agent. Um maybe I want to ask um about this particular drug. >> Just a quick question. Sorry. Um, have you tested this on Windows? >> I have not tested this on Windows. Are there Windows specific errors bugs are hitting? >> Yeah. So, right now I have um um no module import py types which is a very Windows specific thing I guess. >> I I'll check it later. So, right now I'll just watch what you do. >> Okay, sounds good. Yeah, we can we can follow up with the Windows issues. Uh so so once the agents run uh you should get a a a response here um based on the search results and then information about this drug answering the question we asked. Um but if you're not a uh like a biomedical uh or a clinical trials expert uh which I am not uh it would be really tough to understand how accurate this response is without uh evaluation. Um and that's what we'll set up next. Um and if you um perhaps missed something in the setup uh you might see a slightly different response. Uh so maybe the agent will tell you that it was a unable to connect to the tools or something like that. Uh so that will be a good hint um that you need to go back and and fix something with the uh tool setup or the MTP server or the authentication uh to get that working. Uh but if you've uh you're successful so far, you should see a nice response here answering our question about this drug. Uh so as we're starting to set up the evaluation, the first thing we want to do is initialize a true lens session. So this is going to be the database where we're storing our our uh log traces and our evaluation results. Um by default, this will be a SQLite database, but you can choose it to be any any database you want. Uh that's SQL alchemy compatible. So could be Postgress, could be Snake, could be whatever you'd like. And then now that I've set up my database, I want to register the first version of my agent. Um, so what I'm doing here is I'm setting an application name, an application version, and this is just the metadata associated with this version of the agent that I can use so I can track my different experiments as I'm trying different prompts, as I'm trying different tool descriptions or uh, LMS or or uh, orchestration setups. um I can track changes uh using this app version and that way I can easily compare as I'm making these different changes. Uh the next thing I want to do is I have a a pretty small uh test data set um here with three different questions uh that I might want to ask about this agent and then I can start observing uh how well the agent is performing. Um so uh the way we're doing this here is we're using uh our registered app which we set right up here as a context man manager uh which is basically a pythonic way of saying uh everything uh that is happening in this width block is being captured and recorded and logged into that uh logging database. So I uh my understanding is that it will work with any agent like doesn't matter whether we're connecting with MCP to Snowflake or maybe we're even losing using our local tools, right? It should capture all that. >> Okay. >> Mhm. Yeah. Yeah. This could be any agent. Um and it could be custom Python, it could be lingraph, it could be lendex, it could be crew AI, however you want to set up your agent. Um, one nice thing I'll mention. So, um, with langraph here, we're able to use this uh, true graph, which basically is just doing auto instrumentation uh, about the um, things that langraph does that you would care about. Um, so calling LLMs, calling tools and so on. Um, if you built it something Python or something like more custom, uh, then you will just have to add the instrumentation yourself. Um, so True Lens gives you some like instrumentation decorators that you can add into your code. Um, uh, and that's the like step you need to do, uh, that we can skip here, uh, if you were building your own, uh, like more custom, uh, agent application. So, our agent has finished uh, running and then we can set up uh, our evaluations. Um, so here I'm going to use uh Claude Opus as my LM judge. Um, feel free to experiment and try different LMS here. Um, and then I'm setting uh the like Snowflake connection for calling the LM itself. And then I have three um LM judges or metrics that I'm going to set. Um so these are all from that agent GPA framework we discussed uh a bit earlier. Uh so the tool selection tool calling and the exe execution efficiency. Um and the important thing I want to point out here is that all of these LM judges are taking um an input of the entire agent trace. So that's what we're specifying here with this on um is that there is one argument that's getting fed into the lm judge and that argument has the keyword trace and then we want to point to the entire agent trace which is what we're doing with this trace level equals true. Um, so if instead you have an LM judge that you only want to point to maybe an input prompt or a set of retrieve context, um, you could do that here as well. Um, but instead uh, here we're just taking the entire agent trace and passing it in to the LM judge.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 3211.44,
+      "end": 3215.52,
+      "text": "Uh so now that we've set up our agent,"
+    },
+    {
+      "start": 3213.599,
+      "end": 3218.0,
+      "text": "uh we can try it out. Uh so we can ask"
+    },
+    {
+      "start": 3215.52,
+      "end": 3221.119,
+      "text": "our first question of the agent. Um"
+    },
+    {
+      "start": 3218.0,
+      "end": 3222.88,
+      "text": "maybe I want to ask um about this"
+    },
+    {
+      "start": 3221.119,
+      "end": 3225.599,
+      "text": "particular drug."
+    },
+    {
+      "start": 3222.88,
+      "end": 3228.48,
+      "text": ">> Just a quick question. Sorry. Um, have"
+    },
+    {
+      "start": 3225.599,
+      "end": 3231.44,
+      "text": "you tested this on Windows?"
+    },
+    {
+      "start": 3228.48,
+      "end": 3233.359,
+      "text": ">> I have not tested this on Windows. Are"
+    },
+    {
+      "start": 3231.44,
+      "end": 3234.4,
+      "text": "there Windows specific errors bugs are"
+    },
+    {
+      "start": 3233.359,
+      "end": 3238.0,
+      "text": "hitting?"
+    },
+    {
+      "start": 3234.4,
+      "end": 3240.8,
+      "text": ">> Yeah. So, right now I have um um no"
+    },
+    {
+      "start": 3238.0,
+      "end": 3244.319,
+      "text": "module import py types which is a very"
+    },
+    {
+      "start": 3240.8,
+      "end": 3246.0,
+      "text": "Windows specific thing I guess."
+    },
+    {
+      "start": 3244.319,
+      "end": 3247.599,
+      "text": ">> I I'll check it later. So, right now"
+    },
+    {
+      "start": 3246.0,
+      "end": 3249.28,
+      "text": "I'll just watch what you do."
+    },
+    {
+      "start": 3247.599,
+      "end": 3253.48,
+      "text": ">> Okay, sounds good. Yeah, we can we can"
+    },
+    {
+      "start": 3249.28,
+      "end": 3253.48,
+      "text": "follow up with the Windows issues."
+    },
+    {
+      "start": 3253.92,
+      "end": 3260.64,
+      "text": "Uh so so once the agents run uh you"
+    },
+    {
+      "start": 3256.24,
+      "end": 3263.1189999999997,
+      "text": "should get a a a response here"
+    },
+    {
+      "start": 3260.64,
+      "end": 3264.64,
+      "text": "um based on the search results and then"
+    },
+    {
+      "start": 3263.119,
+      "end": 3267.28,
+      "text": "information about this drug answering"
+    },
+    {
+      "start": 3264.64,
+      "end": 3271.1189999999997,
+      "text": "the question we asked. Um but if you're"
+    },
+    {
+      "start": 3267.28,
+      "end": 3274.8,
+      "text": "not a uh like a biomedical uh or a"
+    },
+    {
+      "start": 3271.119,
+      "end": 3276.7200000000003,
+      "text": "clinical trials expert uh which I am not"
+    },
+    {
+      "start": 3274.8,
+      "end": 3280.2400000000002,
+      "text": "uh it would be really tough to"
+    },
+    {
+      "start": 3276.72,
+      "end": 3283.4399999999996,
+      "text": "understand how accurate this response is"
+    },
+    {
+      "start": 3280.24,
+      "end": 3285.839,
+      "text": "without uh evaluation. Um and that's"
+    },
+    {
+      "start": 3283.44,
+      "end": 3289.76,
+      "text": "what we'll set up next."
+    },
+    {
+      "start": 3285.839,
+      "end": 3291.68,
+      "text": "Um and if you um perhaps missed"
+    },
+    {
+      "start": 3289.76,
+      "end": 3293.92,
+      "text": "something in the setup uh you might see"
+    },
+    {
+      "start": 3291.68,
+      "end": 3295.44,
+      "text": "a slightly different response. Uh so"
+    },
+    {
+      "start": 3293.92,
+      "end": 3297.6800000000003,
+      "text": "maybe the agent will tell you that it"
+    },
+    {
+      "start": 3295.44,
+      "end": 3299.52,
+      "text": "was a unable to connect to the tools or"
+    },
+    {
+      "start": 3297.68,
+      "end": 3301.52,
+      "text": "something like that. Uh so that will be"
+    },
+    {
+      "start": 3299.52,
+      "end": 3304.88,
+      "text": "a good hint um that you need to go back"
+    },
+    {
+      "start": 3301.52,
+      "end": 3306.8,
+      "text": "and and fix something with the uh tool"
+    },
+    {
+      "start": 3304.88,
+      "end": 3309.119,
+      "text": "setup or the MTP server or the"
+    },
+    {
+      "start": 3306.8,
+      "end": 3311.44,
+      "text": "authentication uh to get that working."
+    },
+    {
+      "start": 3309.119,
+      "end": 3314.7200000000003,
+      "text": "Uh but if you've uh you're successful so"
+    },
+    {
+      "start": 3311.44,
+      "end": 3319.4,
+      "text": "far, you should see a nice response here"
+    },
+    {
+      "start": 3314.72,
+      "end": 3319.3999999999996,
+      "text": "answering our question about this drug."
+    },
+    {
+      "start": 3320.319,
+      "end": 3324.079,
+      "text": "Uh so as we're starting to set up the"
+    },
+    {
+      "start": 3322.559,
+      "end": 3327.0400000000004,
+      "text": "evaluation, the first thing we want to"
+    },
+    {
+      "start": 3324.079,
+      "end": 3328.88,
+      "text": "do is initialize a true lens session. So"
+    },
+    {
+      "start": 3327.04,
+      "end": 3332.319,
+      "text": "this is going to be the database where"
+    },
+    {
+      "start": 3328.88,
+      "end": 3335.2000000000003,
+      "text": "we're storing our our uh log traces and"
+    },
+    {
+      "start": 3332.319,
+      "end": 3337.2,
+      "text": "our evaluation results."
+    },
+    {
+      "start": 3335.2,
+      "end": 3339.1189999999997,
+      "text": "Um by default, this will be a SQLite"
+    },
+    {
+      "start": 3337.2,
+      "end": 3343.2799999999997,
+      "text": "database, but you can choose it to be"
+    },
+    {
+      "start": 3339.119,
+      "end": 3344.96,
+      "text": "any any database you want. Uh that's SQL"
+    },
+    {
+      "start": 3343.28,
+      "end": 3347.28,
+      "text": "alchemy compatible. So could be"
+    },
+    {
+      "start": 3344.96,
+      "end": 3350.839,
+      "text": "Postgress, could be Snake, could be"
+    },
+    {
+      "start": 3347.28,
+      "end": 3350.8390000000004,
+      "text": "whatever you'd like."
+    },
+    {
+      "start": 3351.839,
+      "end": 3355.44,
+      "text": "And then"
+    },
+    {
+      "start": 3353.52,
+      "end": 3357.44,
+      "text": "now that I've set up my database, I want"
+    },
+    {
+      "start": 3355.44,
+      "end": 3360.44,
+      "text": "to register the first version of my"
+    },
+    {
+      "start": 3357.44,
+      "end": 3360.44,
+      "text": "agent."
+    },
+    {
+      "start": 3361.76,
+      "end": 3365.3590000000004,
+      "text": "Um, so what I'm doing here is I'm"
+    },
+    {
+      "start": 3363.92,
+      "end": 3367.92,
+      "text": "setting an application name, an"
+    },
+    {
+      "start": 3365.359,
+      "end": 3369.5989999999997,
+      "text": "application version, and this is just"
+    },
+    {
+      "start": 3367.92,
+      "end": 3371.839,
+      "text": "the metadata associated with this"
+    },
+    {
+      "start": 3369.599,
+      "end": 3373.52,
+      "text": "version of the agent that I can use so I"
+    },
+    {
+      "start": 3371.839,
+      "end": 3375.119,
+      "text": "can track my different experiments as"
+    },
+    {
+      "start": 3373.52,
+      "end": 3378.16,
+      "text": "I'm trying different prompts, as I'm"
+    },
+    {
+      "start": 3375.119,
+      "end": 3382.4,
+      "text": "trying different tool descriptions or"
+    },
+    {
+      "start": 3378.16,
+      "end": 3386.5589999999997,
+      "text": "uh, LMS or or uh, orchestration setups."
+    },
+    {
+      "start": 3382.4,
+      "end": 3389.2000000000003,
+      "text": "um I can track changes uh using this app"
+    },
+    {
+      "start": 3386.559,
+      "end": 3390.96,
+      "text": "version and that way I can easily"
+    },
+    {
+      "start": 3389.2,
+      "end": 3393.96,
+      "text": "compare as I'm making these different"
+    },
+    {
+      "start": 3390.96,
+      "end": 3393.96,
+      "text": "changes."
+    },
+    {
+      "start": 3395.2,
+      "end": 3400.64,
+      "text": "Uh the next thing I want to do is I have"
+    },
+    {
+      "start": 3397.04,
+      "end": 3402.72,
+      "text": "a a pretty small uh test data set um"
+    },
+    {
+      "start": 3400.64,
+      "end": 3404.48,
+      "text": "here with three different questions uh"
+    },
+    {
+      "start": 3402.72,
+      "end": 3406.3999999999996,
+      "text": "that I might want to ask about this"
+    },
+    {
+      "start": 3404.48,
+      "end": 3408.96,
+      "text": "agent"
+    },
+    {
+      "start": 3406.4,
+      "end": 3412.92,
+      "text": "and then I can start observing uh how"
+    },
+    {
+      "start": 3408.96,
+      "end": 3412.92,
+      "text": "well the agent is performing."
+    },
+    {
+      "start": 3415.2,
+      "end": 3422.16,
+      "text": "Um so uh the way we're doing this here"
+    },
+    {
+      "start": 3418.319,
+      "end": 3425.68,
+      "text": "is we're using uh our registered app"
+    },
+    {
+      "start": 3422.16,
+      "end": 3428.319,
+      "text": "which we set right up here"
+    },
+    {
+      "start": 3425.68,
+      "end": 3431.2,
+      "text": "as a context man manager uh which is"
+    },
+    {
+      "start": 3428.319,
+      "end": 3433.7599999999998,
+      "text": "basically a pythonic way of saying uh"
+    },
+    {
+      "start": 3431.2,
+      "end": 3435.839,
+      "text": "everything uh that is happening in this"
+    },
+    {
+      "start": 3433.76,
+      "end": 3439.3590000000004,
+      "text": "width block is being captured and"
+    },
+    {
+      "start": 3435.839,
+      "end": 3442.4,
+      "text": "recorded and logged into that uh logging"
+    },
+    {
+      "start": 3439.359,
+      "end": 3444.64,
+      "text": "database. So I uh my understanding is"
+    },
+    {
+      "start": 3442.4,
+      "end": 3447.44,
+      "text": "that it will work with any agent like"
+    },
+    {
+      "start": 3444.64,
+      "end": 3450.48,
+      "text": "doesn't matter whether we're connecting"
+    },
+    {
+      "start": 3447.44,
+      "end": 3452.64,
+      "text": "with MCP to Snowflake or maybe we're"
+    },
+    {
+      "start": 3450.48,
+      "end": 3455.2,
+      "text": "even losing using our local tools,"
+    },
+    {
+      "start": 3452.64,
+      "end": 3455.5989999999997,
+      "text": "right? It should capture all that."
+    },
+    {
+      "start": 3455.2,
+      "end": 3457.2799999999997,
+      "text": ">> Okay."
+    },
+    {
+      "start": 3455.599,
+      "end": 3460.96,
+      "text": ">> Mhm. Yeah. Yeah. This could be any"
+    },
+    {
+      "start": 3457.28,
+      "end": 3462.2400000000002,
+      "text": "agent. Um and it could be custom Python,"
+    },
+    {
+      "start": 3460.96,
+      "end": 3465.359,
+      "text": "it could be lingraph, it could be"
+    },
+    {
+      "start": 3462.24,
+      "end": 3467.839,
+      "text": "lendex, it could be crew AI, however you"
+    },
+    {
+      "start": 3465.359,
+      "end": 3470.24,
+      "text": "want to set up your agent. Um, one nice"
+    },
+    {
+      "start": 3467.839,
+      "end": 3472.4,
+      "text": "thing I'll mention. So, um, with"
+    },
+    {
+      "start": 3470.24,
+      "end": 3474.0789999999997,
+      "text": "langraph here, we're able to use this"
+    },
+    {
+      "start": 3472.4,
+      "end": 3476.2400000000002,
+      "text": "uh, true graph, which basically is just"
+    },
+    {
+      "start": 3474.079,
+      "end": 3480.0,
+      "text": "doing auto instrumentation"
+    },
+    {
+      "start": 3476.24,
+      "end": 3482.16,
+      "text": "uh, about the um, things that langraph"
+    },
+    {
+      "start": 3480.0,
+      "end": 3485.599,
+      "text": "does that you would care about. Um, so"
+    },
+    {
+      "start": 3482.16,
+      "end": 3487.92,
+      "text": "calling LLMs, calling tools and so on."
+    },
+    {
+      "start": 3485.599,
+      "end": 3490.559,
+      "text": "Um, if you built it something Python or"
+    },
+    {
+      "start": 3487.92,
+      "end": 3491.76,
+      "text": "something like more custom, uh, then you"
+    },
+    {
+      "start": 3490.559,
+      "end": 3494.2400000000002,
+      "text": "will just have to add the"
+    },
+    {
+      "start": 3491.76,
+      "end": 3496.559,
+      "text": "instrumentation yourself. Um, so True"
+    },
+    {
+      "start": 3494.24,
+      "end": 3498.64,
+      "text": "Lens gives you some like instrumentation"
+    },
+    {
+      "start": 3496.559,
+      "end": 3502.48,
+      "text": "decorators that you can add into your"
+    },
+    {
+      "start": 3498.64,
+      "end": 3504.8799999999997,
+      "text": "code. Um, uh, and that's the like step"
+    },
+    {
+      "start": 3502.48,
+      "end": 3507.28,
+      "text": "you need to do, uh, that we can skip"
+    },
+    {
+      "start": 3504.88,
+      "end": 3510.1600000000003,
+      "text": "here, uh, if you were building your own,"
+    },
+    {
+      "start": 3507.28,
+      "end": 3513.1600000000003,
+      "text": "uh, like more custom, uh, agent"
+    },
+    {
+      "start": 3510.16,
+      "end": 3513.16,
+      "text": "application."
+    },
+    {
+      "start": 3515.359,
+      "end": 3520.96,
+      "text": "So, our agent has finished uh, running"
+    },
+    {
+      "start": 3519.119,
+      "end": 3523.599,
+      "text": "and then we can set up uh, our"
+    },
+    {
+      "start": 3520.96,
+      "end": 3525.68,
+      "text": "evaluations."
+    },
+    {
+      "start": 3523.599,
+      "end": 3528.559,
+      "text": "Um, so here I'm going to use uh Claude"
+    },
+    {
+      "start": 3525.68,
+      "end": 3531.839,
+      "text": "Opus as my LM judge. Um, feel free to"
+    },
+    {
+      "start": 3528.559,
+      "end": 3534.1600000000003,
+      "text": "experiment and try different LMS here."
+    },
+    {
+      "start": 3531.839,
+      "end": 3536.0789999999997,
+      "text": "Um,"
+    },
+    {
+      "start": 3534.16,
+      "end": 3538.319,
+      "text": "and then I'm setting uh the like"
+    },
+    {
+      "start": 3536.079,
+      "end": 3541.319,
+      "text": "Snowflake connection for calling the LM"
+    },
+    {
+      "start": 3538.319,
+      "end": 3541.319,
+      "text": "itself."
+    },
+    {
+      "start": 3544.88,
+      "end": 3551.599,
+      "text": "And then I have three um LM judges or"
+    },
+    {
+      "start": 3548.88,
+      "end": 3553.599,
+      "text": "metrics that I'm going to set. Um so"
+    },
+    {
+      "start": 3551.599,
+      "end": 3556.4,
+      "text": "these are all from that agent GPA"
+    },
+    {
+      "start": 3553.599,
+      "end": 3559.599,
+      "text": "framework we discussed uh a bit earlier."
+    },
+    {
+      "start": 3556.4,
+      "end": 3563.92,
+      "text": "Uh so the tool selection tool calling"
+    },
+    {
+      "start": 3559.599,
+      "end": 3566.0,
+      "text": "and the exe execution efficiency."
+    },
+    {
+      "start": 3563.92,
+      "end": 3568.319,
+      "text": "Um and the important thing I want to"
+    },
+    {
+      "start": 3566.0,
+      "end": 3571.839,
+      "text": "point out here is that all of these LM"
+    },
+    {
+      "start": 3568.319,
+      "end": 3574.4,
+      "text": "judges are taking um an input of the"
+    },
+    {
+      "start": 3571.839,
+      "end": 3578.5589999999997,
+      "text": "entire agent trace. So that's what we're"
+    },
+    {
+      "start": 3574.4,
+      "end": 3580.88,
+      "text": "specifying here with this on um is that"
+    },
+    {
+      "start": 3578.559,
+      "end": 3583.6800000000003,
+      "text": "there is one argument that's getting fed"
+    },
+    {
+      "start": 3580.88,
+      "end": 3588.2400000000002,
+      "text": "into the lm judge and that argument has"
+    },
+    {
+      "start": 3583.68,
+      "end": 3590.48,
+      "text": "the keyword trace and then we want to"
+    },
+    {
+      "start": 3588.24,
+      "end": 3592.0789999999997,
+      "text": "point to the entire agent trace which is"
+    },
+    {
+      "start": 3590.48,
+      "end": 3595.2,
+      "text": "what we're doing with this trace level"
+    },
+    {
+      "start": 3592.079,
+      "end": 3598.88,
+      "text": "equals true. Um, so if instead you have"
+    },
+    {
+      "start": 3595.2,
+      "end": 3601.7599999999998,
+      "text": "an LM judge that you only want to point"
+    },
+    {
+      "start": 3598.88,
+      "end": 3604.1600000000003,
+      "text": "to maybe an input prompt or a set of"
+    },
+    {
+      "start": 3601.76,
+      "end": 3606.7200000000003,
+      "text": "retrieve context, um, you could do that"
+    },
+    {
+      "start": 3604.16,
+      "end": 3608.72,
+      "text": "here as well. Um, but instead uh, here"
+    },
+    {
+      "start": 3606.72,
+      "end": 3613.2,
+      "text": "we're just taking the entire agent trace"
+    },
+    {
+      "start": 3608.72,
+      "end": 3615.9199999999996,
+      "text": "and passing it in to the LM judge."
+    }
+  ]
+}

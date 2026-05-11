@@ -41,6 +41,10 @@ Thumbs.db
 # Project outputs
 outputs/video_chapters/
 inputs/videos/
+*/chapter_*.mp4
+*/*.mp4
+*/*.mov
+*/*.mkv
 
 # Logs
 *.log

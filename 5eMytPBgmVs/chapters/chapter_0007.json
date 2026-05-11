@@ -1,0 +1,952 @@
+{
+  "chapter": {
+    "index": 7,
+    "start": 1847.679,
+    "end": 2321.68,
+    "title": "Inspecting results and limits of the manual workflow",
+    "summary": "Ashish shows how to inspect loaded data through the pipeline object, recaps what dlt automated well, and highlights remaining pain points when using raw LLM chat or manual back-and-forth for debugging and analysis.",
+    "text": "Um of course when you run your pipeline there is um there's still a need to perform some basic inspection and validation. So one option you have is um you can directly use DT's Python interface and this really makes it a lot more convenient. So in our case we're using a ductb destination. So um in other cases you know one would import duct db for example the library and then they would establish a connection to this ductb and then they would write their sql queries. That's a bit cumbersome. So here uh as an alternative if you um are working with DT you just have to continue working with this pipeline object that's been created after the run and you can access all the data with pipeline.data set right. Um and then through that you can you know access the data the metadata and I'll scroll down here a bit. You can also convert you know your data into data frames that you can perform some subsequent analysis on. So um that is I think the gist of it. This is just me talking about DT alone. And now I want to do a quick like I guess recap and kind of talk about one what DLT kind of did well in this particular notebook. Um it handled a lot of the logic for you know handling the APIs itself. So I didn't really need to um hardcode any logic for you know um retries or you know things of that nature pageionation. I just uh configured the source and all of that is done for me. I also don't have to worry about like normalization. Uh I don't have to worry about making my response uh loads compatible with the duct DB destination. All of that is done for me. And I also didn't have to you know write pesky SQL queries just to connect to my ductb database. I just had to directly work with the pipeline object. So a lot of things are made you know easier uh more convenient but there are still you know pain points in this process. And this these pain points would appear even if you're probably working with something like Gemini or GPT where you're just like copying and pasting, you know, prompts and then code back and forth. And some of these problems are um getting the uh REST API config correct. So I'll go back to um the that section just to talk about this a bit more. But sometimes APIs can be notoriously difficult to work with, right? They have messy or ugly documentation or they might not have documentation at all. And in which case it can be really hard to figure out you know what values to populate in uh for these main you know parameters for the client for the resources and so on and so forth. Um the other thing is that you know some logic like pagionation can be you know difficult to uh configure because uh there are different types of pageionation logic that uh can be at play and you know figuring out the one for your source can also be difficult and even if you were to you know use the help of a GPT for example you could still it's still very capable of you know giving you erroneous config that then you would have to debug um with or without your um LLM agent. So that is one thing. Oops, wrong button. Um, table of contents. The other main issue is that once we ran our DT pipeline and we um got all our data um normalized in our destination, uh we were kind of on our own, right? What I mean is now after the pipeline run when I have to for example validate the uh the data or if I want to you know use SQL or Python to get insights I'm kind of on my own like I have no further assistance from DT I kind of have to figure out you know what I have to do myself. So let's say that I wanted to you know count the number of books that were published in 1997. Well, I would either have to, you know, write that logic myself or I would have to, you know, copy the schema of a certain table, paste it into GPT and then say, hey, you know, write me this code that gives me, you know, the number of books in this given year, right? So, that might even work in the first try, but that kind of approach requires a lot of back and forth, you know, switching between windows, copying and pasting prompts and code code, and you know, it's kind of a hassle. So with that out of the way, I want to introduce a workflow that DT Hub proposes that, you know, helps you leverage these LLM tools better, you know, in a way that helps you write and run your pipelines quicker and also, you know, um, give you a more frictionless experience. So now I'm going to switch. >> Yeah, before you do this, there are some questions. >> Yes. So the first question is um if what DT is doing is similar to pandas JSON normalize. I have not used this JSON normalize. I just looked it up on Google. So there is this function called JSON normalize. Uh and it says this method is designed to transform semiructured JSON data such as nested dictionaries or lists into a flat table. >> Yeah. Have you used this method this function? >> I'm I'm sorry. Uh could you repeat that last part? >> Have you ever used this function from pandas? Cuz I have not. But from the description uh of this function, it looks like what DT is doing is similar >> or um I haven't used either. Um I haven't used pantis either for a while actually, but there is it does sound like there's quite an overlap. Um I would say yeah, this is I I guess the term is JSON shredding. Um yeah, when you basically um make uh I guess a a semistructured like u data like nested JSON into you know more structured friendly. I I would say that you know yeah it's it's pretty similar. It's just you know lacking some of the other um functionalities like you know like for example establishing relations between you know the child and parent tables the um the data governance that comes from adding like your um the DT fields and tables but yeah it's it's I I would say it's a similar just on the front of like flattening out the data. Yeah. And from what I see, JSON normalize in pandas return a single data frame while here we actually have a bunch of tables. >> That that's interesting. How would it Oh, so you mean like all of the all of these columns would be in one table. >> Yeah, it's name first, namelast, name given, name family. >> I imagine Yeah, I imagine >> I'm sorry, Alexa. Continue. >> It's very sparse. Yeah, I was going to say it sounds very sparse and that's not really an efficient way to um store and uh your data and querying it would be kind of a hassle probably but yeah >> it's a challenge to like uh you have any real life object and then all with all these properties and then mapping it to relational schema is always a challenge and this is what you're doing essentially >> right um right were there any other questions >> some yeah but your colleagues colleagues already answered many of them so I think we can uh move on and thanks DT hub for handling the questions in the chat. >> Mhm. Let's move on then. I'm going to go back to the slides."
+  },
+  "segments": [
+    {
+      "start": 1847.679,
+      "end": 1853.1200000000001,
+      "text": "Um of course when you run your pipeline"
+    },
+    {
+      "start": 1851.36,
+      "end": 1855.6789999999999,
+      "text": "there is"
+    },
+    {
+      "start": 1853.12,
+      "end": 1859.12,
+      "text": "um there's still a need to perform some"
+    },
+    {
+      "start": 1855.679,
+      "end": 1861.919,
+      "text": "basic inspection and validation. So one"
+    },
+    {
+      "start": 1859.12,
+      "end": 1865.6,
+      "text": "option you have is um you can directly"
+    },
+    {
+      "start": 1861.919,
+      "end": 1867.919,
+      "text": "use DT's Python interface"
+    },
+    {
+      "start": 1865.6,
+      "end": 1870.1589999999999,
+      "text": "and this really makes it a lot more"
+    },
+    {
+      "start": 1867.919,
+      "end": 1874.48,
+      "text": "convenient. So in our case we're using a"
+    },
+    {
+      "start": 1870.159,
+      "end": 1876.3990000000001,
+      "text": "ductb destination. So um in other cases"
+    },
+    {
+      "start": 1874.48,
+      "end": 1878.799,
+      "text": "you know one would import duct db for"
+    },
+    {
+      "start": 1876.399,
+      "end": 1880.799,
+      "text": "example the library and then they would"
+    },
+    {
+      "start": 1878.799,
+      "end": 1882.72,
+      "text": "establish a connection to this ductb and"
+    },
+    {
+      "start": 1880.799,
+      "end": 1885.2,
+      "text": "then they would write their sql queries."
+    },
+    {
+      "start": 1882.72,
+      "end": 1887.44,
+      "text": "That's a bit cumbersome. So here uh as"
+    },
+    {
+      "start": 1885.2,
+      "end": 1890.0,
+      "text": "an alternative if you um are working"
+    },
+    {
+      "start": 1887.44,
+      "end": 1891.6000000000001,
+      "text": "with DT you just have to continue"
+    },
+    {
+      "start": 1890.0,
+      "end": 1893.6,
+      "text": "working with this pipeline object that's"
+    },
+    {
+      "start": 1891.6,
+      "end": 1895.52,
+      "text": "been created after the run and you can"
+    },
+    {
+      "start": 1893.6,
+      "end": 1898.7199999999998,
+      "text": "access all the data with pipeline.data"
+    },
+    {
+      "start": 1895.52,
+      "end": 1900.24,
+      "text": "set right. Um and then through that you"
+    },
+    {
+      "start": 1898.72,
+      "end": 1902.08,
+      "text": "can you know access the data the"
+    },
+    {
+      "start": 1900.24,
+      "end": 1904.24,
+      "text": "metadata"
+    },
+    {
+      "start": 1902.08,
+      "end": 1906.559,
+      "text": "and I'll scroll down here a bit. You can"
+    },
+    {
+      "start": 1904.24,
+      "end": 1908.64,
+      "text": "also convert you know your data into"
+    },
+    {
+      "start": 1906.559,
+      "end": 1913.44,
+      "text": "data frames that you can perform some"
+    },
+    {
+      "start": 1908.64,
+      "end": 1915.919,
+      "text": "subsequent analysis on. So um that is I"
+    },
+    {
+      "start": 1913.44,
+      "end": 1919.3600000000001,
+      "text": "think the gist of it. This is just me"
+    },
+    {
+      "start": 1915.919,
+      "end": 1921.679,
+      "text": "talking about DT alone. And now I want"
+    },
+    {
+      "start": 1919.36,
+      "end": 1924.799,
+      "text": "to do a quick like I guess recap and"
+    },
+    {
+      "start": 1921.679,
+      "end": 1927.76,
+      "text": "kind of talk about one what DLT kind of"
+    },
+    {
+      "start": 1924.799,
+      "end": 1930.72,
+      "text": "did well in this particular notebook. Um"
+    },
+    {
+      "start": 1927.76,
+      "end": 1933.279,
+      "text": "it handled a lot of the logic for you"
+    },
+    {
+      "start": 1930.72,
+      "end": 1936.24,
+      "text": "know handling the APIs itself. So I"
+    },
+    {
+      "start": 1933.279,
+      "end": 1940.88,
+      "text": "didn't really need to um hardcode any"
+    },
+    {
+      "start": 1936.24,
+      "end": 1943.279,
+      "text": "logic for you know um retries or you"
+    },
+    {
+      "start": 1940.88,
+      "end": 1945.6000000000001,
+      "text": "know things of that nature pageionation."
+    },
+    {
+      "start": 1943.279,
+      "end": 1947.519,
+      "text": "I just uh configured the source and all"
+    },
+    {
+      "start": 1945.6,
+      "end": 1949.6,
+      "text": "of that is done for me. I also don't"
+    },
+    {
+      "start": 1947.519,
+      "end": 1952.799,
+      "text": "have to worry about like normalization."
+    },
+    {
+      "start": 1949.6,
+      "end": 1955.279,
+      "text": "Uh I don't have to worry about making my"
+    },
+    {
+      "start": 1952.799,
+      "end": 1957.44,
+      "text": "response uh loads compatible with the"
+    },
+    {
+      "start": 1955.279,
+      "end": 1960.24,
+      "text": "duct DB destination. All of that is done"
+    },
+    {
+      "start": 1957.44,
+      "end": 1962.64,
+      "text": "for me. And I also didn't have to you"
+    },
+    {
+      "start": 1960.24,
+      "end": 1965.36,
+      "text": "know write pesky SQL queries just to"
+    },
+    {
+      "start": 1962.64,
+      "end": 1967.3600000000001,
+      "text": "connect to my ductb database. I just had"
+    },
+    {
+      "start": 1965.36,
+      "end": 1970.1589999999999,
+      "text": "to directly work with the pipeline"
+    },
+    {
+      "start": 1967.36,
+      "end": 1973.519,
+      "text": "object. So a lot of things are made you"
+    },
+    {
+      "start": 1970.159,
+      "end": 1975.3600000000001,
+      "text": "know easier uh more convenient but there"
+    },
+    {
+      "start": 1973.519,
+      "end": 1976.72,
+      "text": "are still you know pain points in this"
+    },
+    {
+      "start": 1975.36,
+      "end": 1979.6,
+      "text": "process."
+    },
+    {
+      "start": 1976.72,
+      "end": 1981.279,
+      "text": "And this these pain points would appear"
+    },
+    {
+      "start": 1979.6,
+      "end": 1983.039,
+      "text": "even if you're probably working with"
+    },
+    {
+      "start": 1981.279,
+      "end": 1985.2,
+      "text": "something like Gemini or GPT where"
+    },
+    {
+      "start": 1983.039,
+      "end": 1987.679,
+      "text": "you're just like copying and pasting,"
+    },
+    {
+      "start": 1985.2,
+      "end": 1991.1200000000001,
+      "text": "you know, prompts and then code back and"
+    },
+    {
+      "start": 1987.679,
+      "end": 1995.44,
+      "text": "forth. And some of these problems are um"
+    },
+    {
+      "start": 1991.12,
+      "end": 1998.1589999999999,
+      "text": "getting the uh REST API config correct."
+    },
+    {
+      "start": 1995.44,
+      "end": 2001.44,
+      "text": "So I'll go back to"
+    },
+    {
+      "start": 1998.159,
+      "end": 2006.7990000000002,
+      "text": "um the that section just to talk about"
+    },
+    {
+      "start": 2001.44,
+      "end": 2008.559,
+      "text": "this a bit more. But sometimes"
+    },
+    {
+      "start": 2006.799,
+      "end": 2011.12,
+      "text": "APIs can be notoriously difficult to"
+    },
+    {
+      "start": 2008.559,
+      "end": 2012.8799999999999,
+      "text": "work with, right? They have messy or"
+    },
+    {
+      "start": 2011.12,
+      "end": 2015.1999999999998,
+      "text": "ugly documentation or they might not"
+    },
+    {
+      "start": 2012.88,
+      "end": 2017.3600000000001,
+      "text": "have documentation at all. And in which"
+    },
+    {
+      "start": 2015.2,
+      "end": 2020.48,
+      "text": "case it can be really hard to figure out"
+    },
+    {
+      "start": 2017.36,
+      "end": 2022.6399999999999,
+      "text": "you know what values to populate in uh"
+    },
+    {
+      "start": 2020.48,
+      "end": 2024.48,
+      "text": "for these main you know parameters for"
+    },
+    {
+      "start": 2022.64,
+      "end": 2026.159,
+      "text": "the client for the resources and so on"
+    },
+    {
+      "start": 2024.48,
+      "end": 2028.159,
+      "text": "and so forth."
+    },
+    {
+      "start": 2026.159,
+      "end": 2031.0390000000002,
+      "text": "Um the other thing is that you know some"
+    },
+    {
+      "start": 2028.159,
+      "end": 2034.72,
+      "text": "logic like pagionation can be you know"
+    },
+    {
+      "start": 2031.039,
+      "end": 2035.84,
+      "text": "difficult to uh configure because uh"
+    },
+    {
+      "start": 2034.72,
+      "end": 2037.919,
+      "text": "there are different types of"
+    },
+    {
+      "start": 2035.84,
+      "end": 2040.1589999999999,
+      "text": "pageionation logic that uh can be at"
+    },
+    {
+      "start": 2037.919,
+      "end": 2041.919,
+      "text": "play and you know figuring out the one"
+    },
+    {
+      "start": 2040.159,
+      "end": 2044.0,
+      "text": "for your source can also be difficult"
+    },
+    {
+      "start": 2041.919,
+      "end": 2047.279,
+      "text": "and even if you were to you know use the"
+    },
+    {
+      "start": 2044.0,
+      "end": 2049.2,
+      "text": "help of a GPT for example you could"
+    },
+    {
+      "start": 2047.279,
+      "end": 2050.96,
+      "text": "still it's still very capable of you"
+    },
+    {
+      "start": 2049.2,
+      "end": 2053.2799999999997,
+      "text": "know giving you erroneous config that"
+    },
+    {
+      "start": 2050.96,
+      "end": 2057.04,
+      "text": "then you would have to debug um with or"
+    },
+    {
+      "start": 2053.28,
+      "end": 2059.28,
+      "text": "without your um LLM agent."
+    },
+    {
+      "start": 2057.04,
+      "end": 2063.2799999999997,
+      "text": "So that is one thing. Oops, wrong"
+    },
+    {
+      "start": 2059.28,
+      "end": 2066.7200000000003,
+      "text": "button. Um, table of contents."
+    },
+    {
+      "start": 2063.28,
+      "end": 2069.28,
+      "text": "The other main issue is that once we ran"
+    },
+    {
+      "start": 2066.72,
+      "end": 2072.24,
+      "text": "our DT pipeline and we um got all our"
+    },
+    {
+      "start": 2069.28,
+      "end": 2074.3990000000003,
+      "text": "data um normalized in our destination,"
+    },
+    {
+      "start": 2072.24,
+      "end": 2076.7999999999997,
+      "text": "uh we were kind of on our own, right?"
+    },
+    {
+      "start": 2074.399,
+      "end": 2079.2,
+      "text": "What I mean is now after the pipeline"
+    },
+    {
+      "start": 2076.8,
+      "end": 2081.679,
+      "text": "run when I have to for example validate"
+    },
+    {
+      "start": 2079.2,
+      "end": 2083.919,
+      "text": "the uh the data or if I want to you know"
+    },
+    {
+      "start": 2081.679,
+      "end": 2086.159,
+      "text": "use SQL or Python to get insights I'm"
+    },
+    {
+      "start": 2083.919,
+      "end": 2087.919,
+      "text": "kind of on my own like I have no further"
+    },
+    {
+      "start": 2086.159,
+      "end": 2090.7200000000003,
+      "text": "assistance from DT I kind of have to"
+    },
+    {
+      "start": 2087.919,
+      "end": 2093.2799999999997,
+      "text": "figure out you know what I have to do"
+    },
+    {
+      "start": 2090.72,
+      "end": 2095.52,
+      "text": "myself. So let's say that I wanted to"
+    },
+    {
+      "start": 2093.28,
+      "end": 2098.48,
+      "text": "you know count the number of books that"
+    },
+    {
+      "start": 2095.52,
+      "end": 2100.24,
+      "text": "were published in 1997. Well, I would"
+    },
+    {
+      "start": 2098.48,
+      "end": 2102.56,
+      "text": "either have to, you know, write that"
+    },
+    {
+      "start": 2100.24,
+      "end": 2104.56,
+      "text": "logic myself or I would have to, you"
+    },
+    {
+      "start": 2102.56,
+      "end": 2106.88,
+      "text": "know, copy the schema of a certain"
+    },
+    {
+      "start": 2104.56,
+      "end": 2109.2,
+      "text": "table, paste it into GPT and then say,"
+    },
+    {
+      "start": 2106.88,
+      "end": 2111.44,
+      "text": "hey, you know, write me this code that"
+    },
+    {
+      "start": 2109.2,
+      "end": 2113.7599999999998,
+      "text": "gives me, you know, the number of books"
+    },
+    {
+      "start": 2111.44,
+      "end": 2116.079,
+      "text": "in this given year, right? So, that"
+    },
+    {
+      "start": 2113.76,
+      "end": 2118.5600000000004,
+      "text": "might even work in the first try, but"
+    },
+    {
+      "start": 2116.079,
+      "end": 2119.92,
+      "text": "that kind of approach requires a lot of"
+    },
+    {
+      "start": 2118.56,
+      "end": 2122.48,
+      "text": "back and forth, you know, switching"
+    },
+    {
+      "start": 2119.92,
+      "end": 2124.4,
+      "text": "between windows, copying and pasting"
+    },
+    {
+      "start": 2122.48,
+      "end": 2127.52,
+      "text": "prompts and code code, and you know,"
+    },
+    {
+      "start": 2124.4,
+      "end": 2130.4,
+      "text": "it's kind of a hassle. So with that out"
+    },
+    {
+      "start": 2127.52,
+      "end": 2133.359,
+      "text": "of the way, I want to introduce a"
+    },
+    {
+      "start": 2130.4,
+      "end": 2136.88,
+      "text": "workflow that DT Hub proposes that, you"
+    },
+    {
+      "start": 2133.359,
+      "end": 2139.2,
+      "text": "know, helps you leverage these LLM tools"
+    },
+    {
+      "start": 2136.88,
+      "end": 2141.839,
+      "text": "better, you know, in a way that helps"
+    },
+    {
+      "start": 2139.2,
+      "end": 2144.72,
+      "text": "you write and run your pipelines quicker"
+    },
+    {
+      "start": 2141.839,
+      "end": 2148.48,
+      "text": "and also, you know, um, give you a more"
+    },
+    {
+      "start": 2144.72,
+      "end": 2149.52,
+      "text": "frictionless experience. So now I'm"
+    },
+    {
+      "start": 2148.48,
+      "end": 2151.359,
+      "text": "going to switch."
+    },
+    {
+      "start": 2149.52,
+      "end": 2151.92,
+      "text": ">> Yeah, before you do this, there are some"
+    },
+    {
+      "start": 2151.359,
+      "end": 2156.0,
+      "text": "questions."
+    },
+    {
+      "start": 2151.92,
+      "end": 2159.599,
+      "text": ">> Yes. So the first question is um if what"
+    },
+    {
+      "start": 2156.0,
+      "end": 2161.839,
+      "text": "DT is doing is similar to pandas JSON"
+    },
+    {
+      "start": 2159.599,
+      "end": 2163.92,
+      "text": "normalize. I have not used this JSON"
+    },
+    {
+      "start": 2161.839,
+      "end": 2166.0,
+      "text": "normalize. I just looked it up on"
+    },
+    {
+      "start": 2163.92,
+      "end": 2168.64,
+      "text": "Google. So there is this function called"
+    },
+    {
+      "start": 2166.0,
+      "end": 2170.0,
+      "text": "JSON normalize. Uh and it says this"
+    },
+    {
+      "start": 2168.64,
+      "end": 2172.0,
+      "text": "method is designed to transform"
+    },
+    {
+      "start": 2170.0,
+      "end": 2174.88,
+      "text": "semiructured JSON data such as nested"
+    },
+    {
+      "start": 2172.0,
+      "end": 2177.76,
+      "text": "dictionaries or lists into a flat table."
+    },
+    {
+      "start": 2174.88,
+      "end": 2179.52,
+      "text": ">> Yeah. Have you used this method this"
+    },
+    {
+      "start": 2177.76,
+      "end": 2181.2000000000003,
+      "text": "function?"
+    },
+    {
+      "start": 2179.52,
+      "end": 2182.64,
+      "text": ">> I'm I'm sorry. Uh could you repeat that"
+    },
+    {
+      "start": 2181.2,
+      "end": 2185.68,
+      "text": "last part?"
+    },
+    {
+      "start": 2182.64,
+      "end": 2188.0789999999997,
+      "text": ">> Have you ever used this function from"
+    },
+    {
+      "start": 2185.68,
+      "end": 2191.1189999999997,
+      "text": "pandas? Cuz I have not. But from the"
+    },
+    {
+      "start": 2188.079,
+      "end": 2192.88,
+      "text": "description uh of this"
+    },
+    {
+      "start": 2191.119,
+      "end": 2193.76,
+      "text": "function, it looks like what DT is doing"
+    },
+    {
+      "start": 2192.88,
+      "end": 2196.7200000000003,
+      "text": "is similar"
+    },
+    {
+      "start": 2193.76,
+      "end": 2198.1600000000003,
+      "text": ">> or um I haven't used either. Um I"
+    },
+    {
+      "start": 2196.72,
+      "end": 2200.3199999999997,
+      "text": "haven't used pantis either for a while"
+    },
+    {
+      "start": 2198.16,
+      "end": 2202.3999999999996,
+      "text": "actually, but there is it does sound"
+    },
+    {
+      "start": 2200.32,
+      "end": 2205.44,
+      "text": "like there's quite an overlap. Um I"
+    },
+    {
+      "start": 2202.4,
+      "end": 2208.2400000000002,
+      "text": "would say yeah, this is I I guess the"
+    },
+    {
+      "start": 2205.44,
+      "end": 2212.7200000000003,
+      "text": "term is JSON shredding. Um yeah, when"
+    },
+    {
+      "start": 2208.24,
+      "end": 2216.16,
+      "text": "you basically um make uh I guess a a"
+    },
+    {
+      "start": 2212.72,
+      "end": 2218.64,
+      "text": "semistructured like u data like nested"
+    },
+    {
+      "start": 2216.16,
+      "end": 2221.52,
+      "text": "JSON into you know more structured"
+    },
+    {
+      "start": 2218.64,
+      "end": 2223.44,
+      "text": "friendly. I I would say that you know"
+    },
+    {
+      "start": 2221.52,
+      "end": 2226.4,
+      "text": "yeah it's it's pretty similar. It's just"
+    },
+    {
+      "start": 2223.44,
+      "end": 2229.68,
+      "text": "you know lacking some of the other um"
+    },
+    {
+      "start": 2226.4,
+      "end": 2232.1600000000003,
+      "text": "functionalities like you know like for"
+    },
+    {
+      "start": 2229.68,
+      "end": 2234.56,
+      "text": "example establishing relations between"
+    },
+    {
+      "start": 2232.16,
+      "end": 2236.3199999999997,
+      "text": "you know the child and parent tables the"
+    },
+    {
+      "start": 2234.56,
+      "end": 2241.52,
+      "text": "um the data governance that comes from"
+    },
+    {
+      "start": 2236.32,
+      "end": 2244.6400000000003,
+      "text": "adding like your um the DT fields and"
+    },
+    {
+      "start": 2241.52,
+      "end": 2248.32,
+      "text": "tables but yeah it's it's I I would say"
+    },
+    {
+      "start": 2244.64,
+      "end": 2250.56,
+      "text": "it's a similar just on the front of like"
+    },
+    {
+      "start": 2248.32,
+      "end": 2253.44,
+      "text": "flattening out the data. Yeah. And from"
+    },
+    {
+      "start": 2250.56,
+      "end": 2256.0,
+      "text": "what I see, JSON normalize in pandas"
+    },
+    {
+      "start": 2253.44,
+      "end": 2259.76,
+      "text": "return a single data frame while here we"
+    },
+    {
+      "start": 2256.0,
+      "end": 2261.2,
+      "text": "actually have a bunch of tables."
+    },
+    {
+      "start": 2259.76,
+      "end": 2263.5200000000004,
+      "text": ">> That that's interesting. How would it"
+    },
+    {
+      "start": 2261.2,
+      "end": 2265.68,
+      "text": "Oh, so you mean like all of the all of"
+    },
+    {
+      "start": 2263.52,
+      "end": 2268.48,
+      "text": "these columns would be in one table."
+    },
+    {
+      "start": 2265.68,
+      "end": 2270.16,
+      "text": ">> Yeah, it's name first, namelast, name"
+    },
+    {
+      "start": 2268.48,
+      "end": 2273.04,
+      "text": "given, name family."
+    },
+    {
+      "start": 2270.16,
+      "end": 2275.1189999999997,
+      "text": ">> I imagine Yeah, I imagine"
+    },
+    {
+      "start": 2273.04,
+      "end": 2277.2799999999997,
+      "text": ">> I'm sorry, Alexa. Continue."
+    },
+    {
+      "start": 2275.119,
+      "end": 2278.7200000000003,
+      "text": ">> It's very sparse. Yeah, I was going to"
+    },
+    {
+      "start": 2277.28,
+      "end": 2281.76,
+      "text": "say it sounds very sparse and that's not"
+    },
+    {
+      "start": 2278.72,
+      "end": 2283.52,
+      "text": "really an efficient way to um store and"
+    },
+    {
+      "start": 2281.76,
+      "end": 2286.7200000000003,
+      "text": "uh your data and querying it would be"
+    },
+    {
+      "start": 2283.52,
+      "end": 2290.48,
+      "text": "kind of a hassle probably but yeah"
+    },
+    {
+      "start": 2286.72,
+      "end": 2292.8799999999997,
+      "text": ">> it's a challenge to like uh you have any"
+    },
+    {
+      "start": 2290.48,
+      "end": 2294.8,
+      "text": "real life object and then all with all"
+    },
+    {
+      "start": 2292.88,
+      "end": 2296.6400000000003,
+      "text": "these properties and then mapping it to"
+    },
+    {
+      "start": 2294.8,
+      "end": 2298.0,
+      "text": "relational schema is always a challenge"
+    },
+    {
+      "start": 2296.64,
+      "end": 2299.359,
+      "text": "and this is what you're doing"
+    },
+    {
+      "start": 2298.0,
+      "end": 2300.88,
+      "text": "essentially"
+    },
+    {
+      "start": 2299.359,
+      "end": 2304.88,
+      "text": ">> right"
+    },
+    {
+      "start": 2300.88,
+      "end": 2307.92,
+      "text": "um right were there any other questions"
+    },
+    {
+      "start": 2304.88,
+      "end": 2309.76,
+      "text": ">> some yeah but your colleagues colleagues"
+    },
+    {
+      "start": 2307.92,
+      "end": 2313.52,
+      "text": "already answered many of them so I think"
+    },
+    {
+      "start": 2309.76,
+      "end": 2316.1600000000003,
+      "text": "we can uh move on and thanks DT hub for"
+    },
+    {
+      "start": 2313.52,
+      "end": 2318.88,
+      "text": "handling the questions in the chat."
+    },
+    {
+      "start": 2316.16,
+      "end": 2321.68,
+      "text": ">> Mhm. Let's move on then. I'm going to go"
+    },
+    {
+      "start": 2318.88,
+      "end": 2325.44,
+      "text": "back to the slides."
+    }
+  ]
+}

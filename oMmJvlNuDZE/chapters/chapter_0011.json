@@ -1,0 +1,153 @@
+{
+  "chapter": {
+    "index": 11,
+    "start": 1640.32,
+    "end": 1715.6,
+    "title": "Snowflake trial signup & repo links",
+    "summary": "Instructions for signing up to the Snowflake free trial (special link/code provided) and access to the lab GitHub repository; troubleshooting tips for region issues.",
+    "text": "to the um like lab instructions and that'll include also there's a GitHub link in there and then the second one is to sign up for a Snowflake free trial. Um, so that's that's this code right here, the forbqz. Um, and uh, like quick note, uh, you have to use this special link. If you just go to like signup.stolake.com, uh, you won't be able to complete the lab effectively. So, I've turned on some special things uh, that like are right now don't come with the the trial. So, you can um, like complete the lab. >> How quickly can I install? Uh, can I get this up and running? Can I do this right now or it requires some time? Uh, no, no, please do it right now. Uh, and I'll like kind of allow plenty of time as I like go through the different instructions so you can follow. >> So, just click for, right? >> Yeah. >> No, no, this is the second one. >> Um, yeah. So, the first one, uh, you want to clone clone the repo on your machine. Um,",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 1640.32,
+      "end": 1647.36,
+      "text": "to the um like lab instructions and"
+    },
+    {
+      "start": 1645.12,
+      "end": 1650.08,
+      "text": "that'll include also there's a GitHub"
+    },
+    {
+      "start": 1647.36,
+      "end": 1654.9599999999998,
+      "text": "link in there and then the second one is"
+    },
+    {
+      "start": 1650.08,
+      "end": 1657.6789999999999,
+      "text": "to sign up for a Snowflake free trial."
+    },
+    {
+      "start": 1654.96,
+      "end": 1661.08,
+      "text": "Um, so that's that's this code right"
+    },
+    {
+      "start": 1657.679,
+      "end": 1661.0800000000002,
+      "text": "here, the forbqz."
+    },
+    {
+      "start": 1661.76,
+      "end": 1667.76,
+      "text": "Um, and uh, like quick note, uh, you"
+    },
+    {
+      "start": 1665.84,
+      "end": 1670.24,
+      "text": "have to use this special link. If you"
+    },
+    {
+      "start": 1667.76,
+      "end": 1671.84,
+      "text": "just go to like signup.stolake.com,"
+    },
+    {
+      "start": 1670.24,
+      "end": 1673.6,
+      "text": "uh, you won't be able to complete the"
+    },
+    {
+      "start": 1671.84,
+      "end": 1676.9599999999998,
+      "text": "lab effectively. So, I've turned on some"
+    },
+    {
+      "start": 1673.6,
+      "end": 1678.9599999999998,
+      "text": "special things uh, that like are right"
+    },
+    {
+      "start": 1676.96,
+      "end": 1683.799,
+      "text": "now don't come with the the trial. So,"
+    },
+    {
+      "start": 1678.96,
+      "end": 1683.799,
+      "text": "you can um, like complete the lab."
+    },
+    {
+      "start": 1683.919,
+      "end": 1688.88,
+      "text": ">> How quickly can I install? Uh, can I get"
+    },
+    {
+      "start": 1686.559,
+      "end": 1691.44,
+      "text": "this up and running? Can I do this right"
+    },
+    {
+      "start": 1688.88,
+      "end": 1694.5590000000002,
+      "text": "now or it requires some time? Uh, no,"
+    },
+    {
+      "start": 1691.44,
+      "end": 1697.1200000000001,
+      "text": "no, please do it right now. Uh, and I'll"
+    },
+    {
+      "start": 1694.559,
+      "end": 1698.1589999999999,
+      "text": "like kind of allow plenty of time as I"
+    },
+    {
+      "start": 1697.12,
+      "end": 1699.12,
+      "text": "like go through the different"
+    },
+    {
+      "start": 1698.159,
+      "end": 1702.72,
+      "text": "instructions so you can follow."
+    },
+    {
+      "start": 1699.12,
+      "end": 1703.1999999999998,
+      "text": ">> So, just click for, right?"
+    },
+    {
+      "start": 1702.72,
+      "end": 1705.76,
+      "text": ">> Yeah."
+    },
+    {
+      "start": 1703.2,
+      "end": 1709.1200000000001,
+      "text": ">> No, no, this is the second one."
+    },
+    {
+      "start": 1705.76,
+      "end": 1711.2,
+      "text": ">> Um, yeah. So, the first one, uh, you"
+    },
+    {
+      "start": 1709.12,
+      "end": 1712.8799999999999,
+      "text": "want to clone clone the repo on your"
+    },
+    {
+      "start": 1711.2,
+      "end": 1715.6000000000001,
+      "text": "machine."
+    },
+    {
+      "start": 1712.88,
+      "end": 1718.3200000000002,
+      "text": "Um,"
+    }
+  ]
+}

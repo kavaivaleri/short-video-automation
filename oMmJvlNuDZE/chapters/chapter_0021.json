@@ -1,0 +1,213 @@
+{
+  "chapter": {
+    "index": 21,
+    "start": 4378.719,
+    "end": 4474.88,
+    "title": "Rubrics & judge prompts Q&A",
+    "summary": "Q&A about judge scoring, rubrics (0–3 Likert normalized to 0–1), judge prompt details and trace compression strategies to reduce context size while preserving evaluation‑relevant content.",
+    "text": ">> Yeah. Yeah. So so there's kind of two ways to think about that. So one is there are >> yeah this explanation that you show here. >> Yeah. Yeah. So the explanation shows shows you this. So um when we look at the explanation there's kind of two two parts here. So one is the like criteria and then one is the like explanation of actually what's going wrong. >> Okay. >> Um and then this criteria is like the Ellen judge is kind of taking the rubric that it's given and it's like restating it with knowledge of your data. So it's saying uh these these are exactly the things I'm looking to figure out when I'm looking at this trace and like what could be good or what could be bad. >> Mhm. Um so like here um it it kind of restates some criteria of if it's giving a three it says inputs are valid and semantically appropriate. It's using the right parameters. Um the errors are acknowledged and handled reasonably and so on. >> Yeah, I was more interested in the exact prompt you used for the judges. But I put this in Google through lens evalation rub rubric and I found this uh uh file with uh 3,800 lines that probably contains it. >> Yeah, I think that that probably contains it. Um yeah, all in open source. So >> yeah. >> Yeah, thank you. >> Mhm. >> Oh, sorry, I stopped sharing.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 4378.719,
+      "end": 4383.6,
+      "text": ">> Yeah. Yeah. So so there's kind of two"
+    },
+    {
+      "start": 4381.12,
+      "end": 4385.84,
+      "text": "ways to think about that. So one is"
+    },
+    {
+      "start": 4383.6,
+      "end": 4387.360000000001,
+      "text": "there are"
+    },
+    {
+      "start": 4385.84,
+      "end": 4388.159000000001,
+      "text": ">> yeah this explanation that you show"
+    },
+    {
+      "start": 4387.36,
+      "end": 4389.92,
+      "text": "here."
+    },
+    {
+      "start": 4388.159,
+      "end": 4392.159,
+      "text": ">> Yeah. Yeah. So the explanation shows"
+    },
+    {
+      "start": 4389.92,
+      "end": 4394.56,
+      "text": "shows you this. So um when we look at"
+    },
+    {
+      "start": 4392.159,
+      "end": 4397.599999999999,
+      "text": "the explanation there's kind of two two"
+    },
+    {
+      "start": 4394.56,
+      "end": 4400.8,
+      "text": "parts here. So one is the like criteria"
+    },
+    {
+      "start": 4397.6,
+      "end": 4402.159000000001,
+      "text": "and then one is the like explanation of"
+    },
+    {
+      "start": 4400.8,
+      "end": 4402.88,
+      "text": "actually what's going wrong."
+    },
+    {
+      "start": 4402.159,
+      "end": 4404.96,
+      "text": ">> Okay."
+    },
+    {
+      "start": 4402.88,
+      "end": 4406.88,
+      "text": ">> Um and then this criteria is like the"
+    },
+    {
+      "start": 4404.96,
+      "end": 4408.719,
+      "text": "Ellen judge is kind of taking the rubric"
+    },
+    {
+      "start": 4406.88,
+      "end": 4410.88,
+      "text": "that it's given and it's like restating"
+    },
+    {
+      "start": 4408.719,
+      "end": 4413.44,
+      "text": "it with knowledge of your data. So it's"
+    },
+    {
+      "start": 4410.88,
+      "end": 4415.52,
+      "text": "saying uh these these are exactly the"
+    },
+    {
+      "start": 4413.44,
+      "end": 4417.44,
+      "text": "things I'm looking to figure out when"
+    },
+    {
+      "start": 4415.52,
+      "end": 4420.159000000001,
+      "text": "I'm looking at this trace and like what"
+    },
+    {
+      "start": 4417.44,
+      "end": 4424.639999999999,
+      "text": "could be good or what could be bad."
+    },
+    {
+      "start": 4420.159,
+      "end": 4428.239,
+      "text": ">> Mhm. Um so like here"
+    },
+    {
+      "start": 4424.64,
+      "end": 4431.04,
+      "text": "um it it kind of restates some criteria"
+    },
+    {
+      "start": 4428.239,
+      "end": 4433.36,
+      "text": "of if it's giving a three it says inputs"
+    },
+    {
+      "start": 4431.04,
+      "end": 4436.64,
+      "text": "are valid and semantically appropriate."
+    },
+    {
+      "start": 4433.36,
+      "end": 4438.0,
+      "text": "It's using the right parameters. Um the"
+    },
+    {
+      "start": 4436.64,
+      "end": 4440.8,
+      "text": "errors are acknowledged and handled"
+    },
+    {
+      "start": 4438.0,
+      "end": 4442.64,
+      "text": "reasonably and so on."
+    },
+    {
+      "start": 4440.8,
+      "end": 4446.400000000001,
+      "text": ">> Yeah, I was more interested in the exact"
+    },
+    {
+      "start": 4442.64,
+      "end": 4448.0,
+      "text": "prompt you used for the judges. But I"
+    },
+    {
+      "start": 4446.4,
+      "end": 4452.4,
+      "text": "put this in Google through lens"
+    },
+    {
+      "start": 4448.0,
+      "end": 4455.679,
+      "text": "evalation rub rubric and I found this uh"
+    },
+    {
+      "start": 4452.4,
+      "end": 4459.12,
+      "text": "uh file with uh 3,800"
+    },
+    {
+      "start": 4455.679,
+      "end": 4460.32,
+      "text": "lines that probably contains it."
+    },
+    {
+      "start": 4459.12,
+      "end": 4462.96,
+      "text": ">> Yeah, I think that that probably"
+    },
+    {
+      "start": 4460.32,
+      "end": 4463.759999999999,
+      "text": "contains it. Um yeah, all in open"
+    },
+    {
+      "start": 4462.96,
+      "end": 4464.56,
+      "text": "source. So"
+    },
+    {
+      "start": 4463.76,
+      "end": 4466.0,
+      "text": ">> yeah."
+    },
+    {
+      "start": 4464.56,
+      "end": 4468.64,
+      "text": ">> Yeah, thank you."
+    },
+    {
+      "start": 4466.0,
+      "end": 4472.679,
+      "text": ">> Mhm."
+    },
+    {
+      "start": 4468.64,
+      "end": 4472.679,
+      "text": ">> Oh, sorry, I stopped sharing."
+    }
+  ]
+}

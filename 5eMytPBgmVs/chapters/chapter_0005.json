@@ -1,0 +1,997 @@
+{
+  "chapter": {
+    "index": 5,
+    "start": 840.16,
+    "end": 1327.28,
+    "title": "Notebook demo: building a dlt API pipeline",
+    "summary": "In the notebook, he configures a REST API source, defines a DuckDB pipeline, explains built-in retry and rate-limit handling, and shows how little code is needed to run ingestion.",
+    "text": "can work with the open library API or the search API. Uh specifically it's a standalone notebook. So even without the workshop you can follow along uh what uh it's talking about. It's got a good narrative flow. But for our case I'm going to mainly focus on the uh main portions and not burden you with all this text. So as you recall the um from the first snippet I showed you the first um step you know the first thing that you do when you're writing your DT script is of course you want to define your source. So for APIs um DT uses a specific you know or one of the things you can do is you know use a function called rest API source and like I said before DT uses a you know config driven approach for defining a source. So I won't go over everything line by line but I'll talk about the important or the relevant bits. First of course we have our base URL. We have our uh section for all the parameters. So in our case we're giving it Q and limit. Remember these are the parameters that were cited in the API documentation. Um in my case I'm using the Harry Potter query. So I'm just going to look for all the books with Harry Potter in it. It's the first thing that came to mind. And then we also have a section dedicated to handling the pageionation logic. Right? So basically um we're just by giving all of this config now our DT pipeline knows you know where to go basically based on the base URL and the endpoints and it knows what queries to use and it also knows how to you know iterate through the pages in the API. Now you're looking at this and you're probably wondering, okay, but how do you handle, you know, the other things that I I talked about, you know, the rate limits and the retries? Well, that is already built in by default. So when you are using um a DT source like for an API, all that logic is already built in. So you don't really have to worry about um those pieces of logic. They're taking care of for you. If you really want, you can kind of tweak uh for example the spacing between each retry or um for the rate limits or you can you know increase or decrease the number of retries if you want. But um that's uh you know that's a detail that you know is not relevant to this workshop. So we'll move on. So the next thing after the define the source like I told you it's defining the pipeline and the pipeline in this case is going to uh send the data that is collected from our source to a duct DB database. So the cool thing is um when you are you know defining your pipeline object you there's really very little information you have to provide. These are the three main pieces. So first is of course the pipeline name because every pipeline needs a name, the destination i.e. you know where you want the pipeline to go and then the name of the data set you know uh for the data once it gets to the destination. In our case for this demo we're using a ductb database for those who don't know uh this is basically an inprocess database that will uh be created when the uh code is running. So u it's very demo friendly because I don't have to actually set up a data base beforehand which is why I'm using this one today. But let's say that you know I wanted to work um with a different destination. Let's say I wanted to send my data to maybe a red shift or a bigquery maybe something in the cloud. Well, all I would have to do is I would just have to switch this uh argument to, you know, something like BigQuery and then provide the credentials for that, you know, in a different location and then the pipeline would work the same and it would just send instead that um data to a different destination. So, you know, that's something I always find cool. So, it's really um easy to customize based on your, you know, business needs. So, that's uh the pipeline. So once we have our source and our pipeline, the rest is pretty simple. We just run the pipeline with a simple function called pipeline.run. Now uh when when you look at if you were to look at our DT docs um and a lot of the and if you were to like you know run your DT pipelines in production, it's very common to just use a simple oneliner because it's doing all the work. But I think for this workshop especially, it's important to understand you know how much uh or at least what's going on behind the curtain when you're running this oneliner. And it'll be important to know especially um when you are uh since we're going to be covering the AI uh workflow later on um it's important to know like what you're subjecting your uh data through from this pipeline and it'll answer a lot of questions later on. So if you're familiar with you know ETL pipelines there it's quite straightforward. >> Sorry. >> Yes. Yes. So there is a there is a question um from uh Dash about this rest API sources function that you have. >> So this one yeah like where um this structure is coming from this is coming from exactly from the API right so this is coming from the this API that you showed you like how did we know that this is what we needed to use there are some examples right? >> Okay. Yeah. So basically um basically there the main like input for in this case the rest API source is you know you have to have these main um keys and this is something I got straight from the docs. The main things that you know and this structure is going to be the same uh regardless the main things that would change are you know um the base URL um the endpoints you would choose and any of the parameters those would vary based on the API of choice. So client resource defaults resources the this is DT specific, right? >> That's correct. Yeah. And yeah, that's something that would be um covered in that's something that you would see in like in the beginning of the docs. Yeah. But I'm glad you asked that question. >> Yeah. And if we want to if we were to use uh something that is behind authentication, where do we put the key? >> Oh, great question. So like uh like like I said before this API does not require authentication but if we wanted to um if you wanted to provide let's say a key or a token then that would go in this section the client it would just be under base URL. So uh there are examples u again in the docs but yeah um but that's not something we would need here but yeah that is something that would also be included inside this config the any credentials that relevant >> and I want to quickly answer the question of Frank who is asking where is the uh access to the code. So, first of all, I shared everything, the notebook, the API, uh the link to our GitHub repo in the live chat, but also if you're watching this in recording, it's in the description to the video. And also, Frank, like for you, you can just go be below the video in the description, you will see all the links. So, the first link is uh the link to the DT workshop in our GitHub repo. The second link is the API and the third link is this um collab notebook. And then I will be adding links uh as Ashish is sharing something I'll be sending the links to live chat and also I will be adding these links to the description as we go. So you just monitor live chat please. Great. But yeah uh great questions. So I'll get back to where I was which I forgot. Um yes I wanted to break down this simple oneliner and you know kind of walk everyone run through what's actually happening when you're using pipeline.run."
+  },
+  "segments": [
+    {
+      "start": 840.16,
+      "end": 845.68,
+      "text": "can work with the open library API or"
+    },
+    {
+      "start": 842.16,
+      "end": 847.4399999999999,
+      "text": "the search API. Uh specifically it's a"
+    },
+    {
+      "start": 845.68,
+      "end": 851.12,
+      "text": "standalone notebook. So even without the"
+    },
+    {
+      "start": 847.44,
+      "end": 852.639,
+      "text": "workshop you can follow along uh what uh"
+    },
+    {
+      "start": 851.12,
+      "end": 854.88,
+      "text": "it's talking about. It's got a good"
+    },
+    {
+      "start": 852.639,
+      "end": 858.5600000000001,
+      "text": "narrative flow. But for our case I'm"
+    },
+    {
+      "start": 854.88,
+      "end": 860.32,
+      "text": "going to mainly focus on the uh main"
+    },
+    {
+      "start": 858.56,
+      "end": 864.7199999999999,
+      "text": "portions and not burden you with all"
+    },
+    {
+      "start": 860.32,
+      "end": 868.32,
+      "text": "this text. So as you recall the um from"
+    },
+    {
+      "start": 864.72,
+      "end": 870.0790000000001,
+      "text": "the first snippet I showed you the first"
+    },
+    {
+      "start": 868.32,
+      "end": 871.9200000000001,
+      "text": "um step you know the first thing that"
+    },
+    {
+      "start": 870.079,
+      "end": 873.519,
+      "text": "you do when you're writing your DT"
+    },
+    {
+      "start": 871.92,
+      "end": 878.24,
+      "text": "script is of course you want to define"
+    },
+    {
+      "start": 873.519,
+      "end": 879.839,
+      "text": "your source. So for APIs um DT uses a"
+    },
+    {
+      "start": 878.24,
+      "end": 881.36,
+      "text": "specific you know or one of the things"
+    },
+    {
+      "start": 879.839,
+      "end": 884.24,
+      "text": "you can do is you know use a function"
+    },
+    {
+      "start": 881.36,
+      "end": 887.36,
+      "text": "called rest API source and like I said"
+    },
+    {
+      "start": 884.24,
+      "end": 890.0,
+      "text": "before DT uses a you know config driven"
+    },
+    {
+      "start": 887.36,
+      "end": 891.6,
+      "text": "approach for defining a source. So I"
+    },
+    {
+      "start": 890.0,
+      "end": 893.12,
+      "text": "won't go over everything line by line"
+    },
+    {
+      "start": 891.6,
+      "end": 895.12,
+      "text": "but I'll talk about the important or the"
+    },
+    {
+      "start": 893.12,
+      "end": 897.279,
+      "text": "relevant bits. First of course we have"
+    },
+    {
+      "start": 895.12,
+      "end": 900.32,
+      "text": "our base URL."
+    },
+    {
+      "start": 897.279,
+      "end": 902.399,
+      "text": "We have our uh section for all the"
+    },
+    {
+      "start": 900.32,
+      "end": 904.72,
+      "text": "parameters. So in our case we're giving"
+    },
+    {
+      "start": 902.399,
+      "end": 907.36,
+      "text": "it Q and limit. Remember these are the"
+    },
+    {
+      "start": 904.72,
+      "end": 911.0400000000001,
+      "text": "parameters that were cited in the API"
+    },
+    {
+      "start": 907.36,
+      "end": 912.639,
+      "text": "documentation. Um in my case I'm using"
+    },
+    {
+      "start": 911.04,
+      "end": 914.3199999999999,
+      "text": "the Harry Potter query. So I'm just"
+    },
+    {
+      "start": 912.639,
+      "end": 916.24,
+      "text": "going to look for all the books with"
+    },
+    {
+      "start": 914.32,
+      "end": 918.48,
+      "text": "Harry Potter in it. It's the first thing"
+    },
+    {
+      "start": 916.24,
+      "end": 920.24,
+      "text": "that came to mind. And then we also have"
+    },
+    {
+      "start": 918.48,
+      "end": 924.639,
+      "text": "a section dedicated to handling the"
+    },
+    {
+      "start": 920.24,
+      "end": 927.6800000000001,
+      "text": "pageionation logic. Right? So basically"
+    },
+    {
+      "start": 924.639,
+      "end": 930.88,
+      "text": "um we're just by giving all of this"
+    },
+    {
+      "start": 927.68,
+      "end": 933.8389999999999,
+      "text": "config now our DT pipeline knows you"
+    },
+    {
+      "start": 930.88,
+      "end": 936.24,
+      "text": "know where to go basically based on the"
+    },
+    {
+      "start": 933.839,
+      "end": 939.44,
+      "text": "base URL and the endpoints and it knows"
+    },
+    {
+      "start": 936.24,
+      "end": 941.92,
+      "text": "what queries to use and it also knows"
+    },
+    {
+      "start": 939.44,
+      "end": 944.5600000000001,
+      "text": "how to you know iterate through the"
+    },
+    {
+      "start": 941.92,
+      "end": 945.8389999999999,
+      "text": "pages in the API. Now you're looking at"
+    },
+    {
+      "start": 944.56,
+      "end": 948.2399999999999,
+      "text": "this and you're probably wondering,"
+    },
+    {
+      "start": 945.839,
+      "end": 950.5600000000001,
+      "text": "okay, but how do you handle, you know,"
+    },
+    {
+      "start": 948.24,
+      "end": 952.48,
+      "text": "the other things that I I talked about,"
+    },
+    {
+      "start": 950.56,
+      "end": 956.16,
+      "text": "you know, the rate limits and the"
+    },
+    {
+      "start": 952.48,
+      "end": 960.72,
+      "text": "retries? Well, that is already built in"
+    },
+    {
+      "start": 956.16,
+      "end": 963.6,
+      "text": "by default. So when you are using um a"
+    },
+    {
+      "start": 960.72,
+      "end": 965.519,
+      "text": "DT source like for an API, all that"
+    },
+    {
+      "start": 963.6,
+      "end": 968.88,
+      "text": "logic is already built in. So you don't"
+    },
+    {
+      "start": 965.519,
+      "end": 970.72,
+      "text": "really have to worry about um those"
+    },
+    {
+      "start": 968.88,
+      "end": 972.399,
+      "text": "pieces of logic. They're taking care of"
+    },
+    {
+      "start": 970.72,
+      "end": 975.279,
+      "text": "for you. If you really want, you can"
+    },
+    {
+      "start": 972.399,
+      "end": 979.12,
+      "text": "kind of tweak uh for example the spacing"
+    },
+    {
+      "start": 975.279,
+      "end": 982.079,
+      "text": "between each retry or um for the rate"
+    },
+    {
+      "start": 979.12,
+      "end": 984.639,
+      "text": "limits or you can you know increase or"
+    },
+    {
+      "start": 982.079,
+      "end": 988.399,
+      "text": "decrease the number of retries if you"
+    },
+    {
+      "start": 984.639,
+      "end": 990.639,
+      "text": "want. But um that's uh you know that's a"
+    },
+    {
+      "start": 988.399,
+      "end": 994.079,
+      "text": "detail that you know is not relevant to"
+    },
+    {
+      "start": 990.639,
+      "end": 997.6,
+      "text": "this workshop. So we'll move on. So the"
+    },
+    {
+      "start": 994.079,
+      "end": 999.8389999999999,
+      "text": "next thing after the define the source"
+    },
+    {
+      "start": 997.6,
+      "end": 1002.32,
+      "text": "like I told you it's defining the"
+    },
+    {
+      "start": 999.839,
+      "end": 1006.5600000000001,
+      "text": "pipeline and the pipeline in this case"
+    },
+    {
+      "start": 1002.32,
+      "end": 1008.399,
+      "text": "is going to uh send the data that is"
+    },
+    {
+      "start": 1006.56,
+      "end": 1012.4799999999999,
+      "text": "collected from our source to a duct DB"
+    },
+    {
+      "start": 1008.399,
+      "end": 1014.639,
+      "text": "database. So the cool thing is um when"
+    },
+    {
+      "start": 1012.48,
+      "end": 1018.24,
+      "text": "you are you know defining your pipeline"
+    },
+    {
+      "start": 1014.639,
+      "end": 1019.92,
+      "text": "object you there's really very little"
+    },
+    {
+      "start": 1018.24,
+      "end": 1022.0,
+      "text": "information you have to provide. These"
+    },
+    {
+      "start": 1019.92,
+      "end": 1023.279,
+      "text": "are the three main pieces. So first is"
+    },
+    {
+      "start": 1022.0,
+      "end": 1024.959,
+      "text": "of course the pipeline name because"
+    },
+    {
+      "start": 1023.279,
+      "end": 1027.199,
+      "text": "every pipeline needs a name, the"
+    },
+    {
+      "start": 1024.959,
+      "end": 1029.6000000000001,
+      "text": "destination i.e. you know where you want"
+    },
+    {
+      "start": 1027.199,
+      "end": 1032.959,
+      "text": "the pipeline to go and then the name of"
+    },
+    {
+      "start": 1029.6,
+      "end": 1035.6,
+      "text": "the data set you know uh for the data"
+    },
+    {
+      "start": 1032.959,
+      "end": 1037.3600000000001,
+      "text": "once it gets to the destination."
+    },
+    {
+      "start": 1035.6,
+      "end": 1040.799,
+      "text": "In our case for this demo we're using a"
+    },
+    {
+      "start": 1037.36,
+      "end": 1042.319,
+      "text": "ductb database for those who don't know"
+    },
+    {
+      "start": 1040.799,
+      "end": 1045.039,
+      "text": "uh this is basically an inprocess"
+    },
+    {
+      "start": 1042.319,
+      "end": 1048.079,
+      "text": "database that will uh be created when"
+    },
+    {
+      "start": 1045.039,
+      "end": 1049.679,
+      "text": "the uh code is running. So u it's very"
+    },
+    {
+      "start": 1048.079,
+      "end": 1052.96,
+      "text": "demo friendly because I don't have to"
+    },
+    {
+      "start": 1049.679,
+      "end": 1055.1200000000001,
+      "text": "actually set up a data base beforehand"
+    },
+    {
+      "start": 1052.96,
+      "end": 1057.1200000000001,
+      "text": "which is why I'm using this one today."
+    },
+    {
+      "start": 1055.12,
+      "end": 1059.1999999999998,
+      "text": "But let's say that you know I wanted to"
+    },
+    {
+      "start": 1057.12,
+      "end": 1062.0,
+      "text": "work um with a different destination."
+    },
+    {
+      "start": 1059.2,
+      "end": 1064.0,
+      "text": "Let's say I wanted to send my data to"
+    },
+    {
+      "start": 1062.0,
+      "end": 1066.4,
+      "text": "maybe a red shift or a bigquery maybe"
+    },
+    {
+      "start": 1064.0,
+      "end": 1068.0,
+      "text": "something in the cloud. Well, all I"
+    },
+    {
+      "start": 1066.4,
+      "end": 1070.3200000000002,
+      "text": "would have to do is I would just have to"
+    },
+    {
+      "start": 1068.0,
+      "end": 1072.88,
+      "text": "switch this uh argument to, you know,"
+    },
+    {
+      "start": 1070.32,
+      "end": 1074.6399999999999,
+      "text": "something like BigQuery and then provide"
+    },
+    {
+      "start": 1072.88,
+      "end": 1076.0,
+      "text": "the credentials for that, you know, in a"
+    },
+    {
+      "start": 1074.64,
+      "end": 1077.44,
+      "text": "different location and then the pipeline"
+    },
+    {
+      "start": 1076.0,
+      "end": 1081.2,
+      "text": "would work the same and it would just"
+    },
+    {
+      "start": 1077.44,
+      "end": 1083.2,
+      "text": "send instead that um data to a different"
+    },
+    {
+      "start": 1081.2,
+      "end": 1085.76,
+      "text": "destination. So, you know, that's"
+    },
+    {
+      "start": 1083.2,
+      "end": 1088.48,
+      "text": "something I always find cool. So, it's"
+    },
+    {
+      "start": 1085.76,
+      "end": 1090.48,
+      "text": "really um easy to customize based on"
+    },
+    {
+      "start": 1088.48,
+      "end": 1093.44,
+      "text": "your, you know, business needs. So,"
+    },
+    {
+      "start": 1090.48,
+      "end": 1095.52,
+      "text": "that's uh the pipeline."
+    },
+    {
+      "start": 1093.44,
+      "end": 1098.0,
+      "text": "So once we have our source and our"
+    },
+    {
+      "start": 1095.52,
+      "end": 1099.6,
+      "text": "pipeline, the rest is pretty simple. We"
+    },
+    {
+      "start": 1098.0,
+      "end": 1102.16,
+      "text": "just run the pipeline with a simple"
+    },
+    {
+      "start": 1099.6,
+      "end": 1104.7199999999998,
+      "text": "function called pipeline.run."
+    },
+    {
+      "start": 1102.16,
+      "end": 1107.039,
+      "text": "Now uh when when you look at if you were"
+    },
+    {
+      "start": 1104.72,
+      "end": 1109.919,
+      "text": "to look at our DT docs um and a lot of"
+    },
+    {
+      "start": 1107.039,
+      "end": 1112.4,
+      "text": "the and if you were to like you know run"
+    },
+    {
+      "start": 1109.919,
+      "end": 1113.76,
+      "text": "your DT pipelines in production, it's"
+    },
+    {
+      "start": 1112.4,
+      "end": 1115.679,
+      "text": "very common to just use a simple"
+    },
+    {
+      "start": 1113.76,
+      "end": 1118.08,
+      "text": "oneliner because it's doing all the"
+    },
+    {
+      "start": 1115.679,
+      "end": 1120.96,
+      "text": "work. But I think for this workshop"
+    },
+    {
+      "start": 1118.08,
+      "end": 1123.1999999999998,
+      "text": "especially, it's important to understand"
+    },
+    {
+      "start": 1120.96,
+      "end": 1124.96,
+      "text": "you know how much uh or at least what's"
+    },
+    {
+      "start": 1123.2,
+      "end": 1128.48,
+      "text": "going on behind the curtain when you're"
+    },
+    {
+      "start": 1124.96,
+      "end": 1131.1200000000001,
+      "text": "running this oneliner. And it'll be"
+    },
+    {
+      "start": 1128.48,
+      "end": 1133.52,
+      "text": "important to know especially um when you"
+    },
+    {
+      "start": 1131.12,
+      "end": 1136.9599999999998,
+      "text": "are uh since we're going to be covering"
+    },
+    {
+      "start": 1133.52,
+      "end": 1139.679,
+      "text": "the AI uh workflow later on um it's"
+    },
+    {
+      "start": 1136.96,
+      "end": 1142.72,
+      "text": "important to know like what you're"
+    },
+    {
+      "start": 1139.679,
+      "end": 1145.039,
+      "text": "subjecting your uh data through from"
+    },
+    {
+      "start": 1142.72,
+      "end": 1147.679,
+      "text": "this pipeline and it'll answer a lot of"
+    },
+    {
+      "start": 1145.039,
+      "end": 1149.679,
+      "text": "questions later on. So if you're"
+    },
+    {
+      "start": 1147.679,
+      "end": 1151.1200000000001,
+      "text": "familiar with you know ETL pipelines"
+    },
+    {
+      "start": 1149.679,
+      "end": 1151.679,
+      "text": "there it's quite straightforward."
+    },
+    {
+      "start": 1151.12,
+      "end": 1153.12,
+      "text": ">> Sorry."
+    },
+    {
+      "start": 1151.679,
+      "end": 1157.919,
+      "text": ">> Yes. Yes. So there is a there is a"
+    },
+    {
+      "start": 1153.12,
+      "end": 1162.3999999999999,
+      "text": "question um from uh Dash about this rest"
+    },
+    {
+      "start": 1157.919,
+      "end": 1165.2800000000002,
+      "text": "API sources function that you have."
+    },
+    {
+      "start": 1162.4,
+      "end": 1166.799,
+      "text": ">> So this one yeah like where um this"
+    },
+    {
+      "start": 1165.28,
+      "end": 1170.08,
+      "text": "structure is coming from this is coming"
+    },
+    {
+      "start": 1166.799,
+      "end": 1172.16,
+      "text": "from exactly from the API right so this"
+    },
+    {
+      "start": 1170.08,
+      "end": 1174.32,
+      "text": "is coming from the this API that you"
+    },
+    {
+      "start": 1172.16,
+      "end": 1176.4,
+      "text": "showed you"
+    },
+    {
+      "start": 1174.32,
+      "end": 1178.559,
+      "text": "like how did we know that this is what"
+    },
+    {
+      "start": 1176.4,
+      "end": 1180.16,
+      "text": "we needed to use"
+    },
+    {
+      "start": 1178.559,
+      "end": 1184.3999999999999,
+      "text": "there are some examples right?"
+    },
+    {
+      "start": 1180.16,
+      "end": 1187.2,
+      "text": ">> Okay. Yeah. So basically um basically"
+    },
+    {
+      "start": 1184.4,
+      "end": 1189.8400000000001,
+      "text": "there the main like input for in this"
+    },
+    {
+      "start": 1187.2,
+      "end": 1192.16,
+      "text": "case the rest API source is you know you"
+    },
+    {
+      "start": 1189.84,
+      "end": 1193.28,
+      "text": "have to have these main um keys and this"
+    },
+    {
+      "start": 1192.16,
+      "end": 1195.919,
+      "text": "is something I got straight from the"
+    },
+    {
+      "start": 1193.28,
+      "end": 1197.84,
+      "text": "docs. The main things that you know and"
+    },
+    {
+      "start": 1195.919,
+      "end": 1199.679,
+      "text": "this structure is going to be the same"
+    },
+    {
+      "start": 1197.84,
+      "end": 1203.039,
+      "text": "uh regardless the main things that would"
+    },
+    {
+      "start": 1199.679,
+      "end": 1204.5590000000002,
+      "text": "change are you know um the base URL um"
+    },
+    {
+      "start": 1203.039,
+      "end": 1207.12,
+      "text": "the endpoints you would choose and any"
+    },
+    {
+      "start": 1204.559,
+      "end": 1210.72,
+      "text": "of the parameters those would vary based"
+    },
+    {
+      "start": 1207.12,
+      "end": 1213.1999999999998,
+      "text": "on the API of choice. So client resource"
+    },
+    {
+      "start": 1210.72,
+      "end": 1214.24,
+      "text": "defaults resources the this is DT"
+    },
+    {
+      "start": 1213.2,
+      "end": 1216.0,
+      "text": "specific, right?"
+    },
+    {
+      "start": 1214.24,
+      "end": 1218.88,
+      "text": ">> That's correct. Yeah. And yeah, that's"
+    },
+    {
+      "start": 1216.0,
+      "end": 1220.72,
+      "text": "something that would be um covered in"
+    },
+    {
+      "start": 1218.88,
+      "end": 1222.96,
+      "text": "that's something that you would see in"
+    },
+    {
+      "start": 1220.72,
+      "end": 1224.559,
+      "text": "like in the beginning of the docs. Yeah."
+    },
+    {
+      "start": 1222.96,
+      "end": 1227.2,
+      "text": "But I'm glad you asked that question."
+    },
+    {
+      "start": 1224.559,
+      "end": 1229.52,
+      "text": ">> Yeah. And if we want to if we were to"
+    },
+    {
+      "start": 1227.2,
+      "end": 1232.24,
+      "text": "use uh something that is behind"
+    },
+    {
+      "start": 1229.52,
+      "end": 1234.48,
+      "text": "authentication, where do we put the key?"
+    },
+    {
+      "start": 1232.24,
+      "end": 1236.559,
+      "text": ">> Oh, great question. So like uh like like"
+    },
+    {
+      "start": 1234.48,
+      "end": 1240.799,
+      "text": "I said before this API does not require"
+    },
+    {
+      "start": 1236.559,
+      "end": 1242.96,
+      "text": "authentication but if we wanted to um if"
+    },
+    {
+      "start": 1240.799,
+      "end": 1245.2,
+      "text": "you wanted to provide let's say a key or"
+    },
+    {
+      "start": 1242.96,
+      "end": 1247.039,
+      "text": "a token then that would go in this"
+    },
+    {
+      "start": 1245.2,
+      "end": 1250.4,
+      "text": "section the client it would just be"
+    },
+    {
+      "start": 1247.039,
+      "end": 1253.28,
+      "text": "under base URL. So uh there are examples"
+    },
+    {
+      "start": 1250.4,
+      "end": 1254.48,
+      "text": "u again in the docs but yeah um but"
+    },
+    {
+      "start": 1253.28,
+      "end": 1256.24,
+      "text": "that's not something we would need here"
+    },
+    {
+      "start": 1254.48,
+      "end": 1259.2,
+      "text": "but yeah that is something that would"
+    },
+    {
+      "start": 1256.24,
+      "end": 1261.679,
+      "text": "also be included inside this config the"
+    },
+    {
+      "start": 1259.2,
+      "end": 1263.3600000000001,
+      "text": "any credentials that relevant"
+    },
+    {
+      "start": 1261.679,
+      "end": 1265.8400000000001,
+      "text": ">> and I want to quickly answer the"
+    },
+    {
+      "start": 1263.36,
+      "end": 1269.039,
+      "text": "question of Frank who is asking where is"
+    },
+    {
+      "start": 1265.84,
+      "end": 1271.039,
+      "text": "the uh access to the code. So, first of"
+    },
+    {
+      "start": 1269.039,
+      "end": 1274.799,
+      "text": "all, I shared everything, the notebook,"
+    },
+    {
+      "start": 1271.039,
+      "end": 1276.72,
+      "text": "the API, uh the link to our GitHub repo"
+    },
+    {
+      "start": 1274.799,
+      "end": 1278.8799999999999,
+      "text": "in the live chat, but also if you're"
+    },
+    {
+      "start": 1276.72,
+      "end": 1280.32,
+      "text": "watching this in recording, it's in the"
+    },
+    {
+      "start": 1278.88,
+      "end": 1282.3200000000002,
+      "text": "description to the video. And also,"
+    },
+    {
+      "start": 1280.32,
+      "end": 1283.9189999999999,
+      "text": "Frank, like for you, you can just go be"
+    },
+    {
+      "start": 1282.32,
+      "end": 1285.6789999999999,
+      "text": "below the video in the description, you"
+    },
+    {
+      "start": 1283.919,
+      "end": 1289.2800000000002,
+      "text": "will see all the links. So, the first"
+    },
+    {
+      "start": 1285.679,
+      "end": 1291.2800000000002,
+      "text": "link is uh the link to the DT workshop"
+    },
+    {
+      "start": 1289.28,
+      "end": 1295.12,
+      "text": "in our GitHub repo. The second link is"
+    },
+    {
+      "start": 1291.28,
+      "end": 1297.12,
+      "text": "the API and the third link is this um"
+    },
+    {
+      "start": 1295.12,
+      "end": 1299.84,
+      "text": "collab notebook. And then I will be"
+    },
+    {
+      "start": 1297.12,
+      "end": 1301.6,
+      "text": "adding links uh as Ashish is sharing"
+    },
+    {
+      "start": 1299.84,
+      "end": 1303.52,
+      "text": "something I'll be sending the links to"
+    },
+    {
+      "start": 1301.6,
+      "end": 1306.08,
+      "text": "live chat and also I will be adding"
+    },
+    {
+      "start": 1303.52,
+      "end": 1310.8799999999999,
+      "text": "these links to the description as we go."
+    },
+    {
+      "start": 1306.08,
+      "end": 1314.08,
+      "text": "So you just monitor live chat please."
+    },
+    {
+      "start": 1310.88,
+      "end": 1316.4,
+      "text": "Great. But yeah uh great questions. So"
+    },
+    {
+      "start": 1314.08,
+      "end": 1319.1999999999998,
+      "text": "I'll get back to where I was which I"
+    },
+    {
+      "start": 1316.4,
+      "end": 1322.0800000000002,
+      "text": "forgot. Um yes I wanted to break down"
+    },
+    {
+      "start": 1319.2,
+      "end": 1324.0800000000002,
+      "text": "this simple oneliner and you know kind"
+    },
+    {
+      "start": 1322.08,
+      "end": 1325.28,
+      "text": "of walk everyone run through what's"
+    },
+    {
+      "start": 1324.08,
+      "end": 1327.28,
+      "text": "actually happening when you're using"
+    },
+    {
+      "start": 1325.28,
+      "end": 1330.1589999999999,
+      "text": "pipeline.run."
+    }
+  ]
+}

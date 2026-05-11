@@ -1,0 +1,472 @@
+chapter,start,end,title,social_post
+chapter_0001,00:00:00,00:01:00,Welcome & session opening,
+chapter_0002,00:01:00,00:01:58,Speaker background & experience,
+chapter_0003,00:01:58,00:05:02,TrueEra origin & explainability approach,"A useful pattern from ML explainability carries over to LLM and agent evaluation:
+
+1. Start with the output you care about.
+2. Trace back through the system to see which inputs, steps, or tool calls influenced it.
+3. Use that trace to find failure points and debug faster.
+
+TrueEra began with explainability for machine learning, using a SHAP-like approach to understand how feature changes affected predictions. That same idea later moved into RAG and agent workflows, where the important question became: what happened across the full trace that led to this answer?
+
+For LLM apps, that means looking at:
+- retrieval results in RAG
+- intermediate agent actions
+- summarization steps
+- judge feedback on output quality
+
+Combining traces with an LM judge helps identify where the system is drifting, missing context, or producing weak results. It also gives a more practical way to iterate on prompts, retrieval, and orchestration instead of guessing.
+
+Practical takeaway: when your LLM app misbehaves, inspect the full trace before changing prompts or models. The failure is often in retrieval, tool use, or step ordering, not only in the final response. 🔍
+
+Watch the full video for the full story and the evaluation workflow."
+chapter_0004,00:05:02,00:05:32,Session logistics & audience Q&A,
+chapter_0005,00:05:32,00:12:04,Why process-based evaluation for agents,"Process-based evaluation is a better fit for agents than scoring only the final answer.
+
+When an agent uses MCP tools, the real work happens across the full execution trace:
+- goal understanding
+- planning
+- tool calls
+- replanning
+- reflection
+- memory use
+- collaboration across agents
+
+If you only check whether the final answer is correct, you can miss important failures:
+- the agent took an inefficient path
+- it made redundant tool calls
+- it used the wrong tool sequence
+- it recovered from an error in a brittle way
+- it got the right output for the wrong reason
+
+This matters because agents are not simple retrieval systems. They make decisions step by step. Evaluation should inspect those steps, not just the destination.
+
+A practical way to think about it:
+1. Check whether the agent understood the user's goal correctly.
+2. Review whether the plan was sensible before execution.
+3. Inspect the tool sequence and whether the calls were necessary.
+4. Look for replanning when new information appeared.
+5. Assess whether the agent used memory or collaboration appropriately.
+
+For agent builders, this is useful because evaluation can help answer questions like:
+- Which tool descriptions are clear enough?
+- Which MCP servers actually help the agent?
+- Where does the agent waste steps or repeat work?
+
+Practical takeaway: when you test an agent, log and review the full trace of its decisions and tool use, not only the final response.
+
+Watch the full video for the full evaluation approach."
+chapter_0006,00:12:04,00:14:13,How detailed should an agent plan be?,"When you ask an agent to plan ahead, the useful level of detail is usually higher than a simple step list.
+
+A strong agent plan should spell out:
+
+1. The exact tool calls to make
+   - Not just ""research this"" or ""do that""
+   - Use explicit operations the agent can execute
+
+2. The sequence of those calls
+   - The order matters
+   - Each step should depend on the output of the previous one when needed
+
+3. Preconditions and postconditions for each call
+   - What must be true before the tool runs
+   - What the tool is expected to return after it runs
+
+This extra structure helps in two practical ways:
+
+- Evaluation: you can check whether the agent followed the intended flow
+- Debugging: you can see where the plan failed, whether before a call or after an unexpected result
+
+A useful way to think about it:
+- Before a tool call, the agent should know what information it needs in hand
+- After the call, it should know what result it expects to receive
+
+That makes the plan easier to inspect and more robust in practice, especially when working with agent frameworks where tool use is part of the core loop. If you're designing an agent workflow, try writing the plan as a sequence of concrete tool invocations with clear input and output expectations. 🛠️
+
+Watch the full video for the deeper discussion on plan granularity and agent evaluation."
+chapter_0007,00:14:13,00:18:19,Evaluating agents: goal–plan–action framework & LM judges,"How do you evaluate an agent beyond ""did it get the right answer""?
+
+A useful way is to break the agent down into 3 parts:
+
+1. Goal
+2. Plan
+3. Action
+
+Then measure what happens at each boundary.
+
+Here are the main evaluation dimensions:
+- Goal -> Action: answer correctness, relevance, grounding or faithfulness against a source
+- Goal -> Plan: plan quality, including whether the tool sequence is likely to achieve the goal and whether the right tools were chosen
+- Plan -> Action: tool execution quality, including whether the agent follows its plan, passes valid inputs, and uses tools in a way that fits their expected behavior
+- Goal + Plan + Action together: logical consistency across the full trace, such as whether the agent says one thing and does another
+- Execution efficiency: whether the agent uses unnecessary tool calls or repeats work
+
+The practical idea is simple: a single final answer can look fine while the agent still makes poor decisions along the way. Evaluating the trace helps catch failure modes like:
+- choosing the wrong tool
+- calling a tool with bad inputs
+- drifting away from the original goal
+- being correct but inefficient
+
+LM judges are useful here because they can apply rubrics to these different intersections and score the agent behavior consistently.
+
+Practical takeaway: if you're evaluating an agent, don't stop at output quality. Inspect the plan and tool trace too, because that is where many real failures show up.
+
+Watch the full video for the evaluation framework and the open-source Trulens rubrics."
+chapter_0008,00:18:19,00:20:11,Benchmarking failure modes & localization,"Benchmarking agent traces helps you do two things well:
+
+1. Detect when an agent failed
+2. Localize where the failure happened
+
+On the Trail/GAIA dataset, LM judges were able to identify 95% of the errors found by human labelers, which is a large jump over the earlier Trail LM judge result of around 50%. That matters because error detection alone is only part of the job. If you also know whether the mistake happened in planning, a tool call, or another step in the reasoning trace, you can debug the agent much more precisely.
+
+The key idea is localization: instead of saying ""the agent was wrong"", you can point to the exact span in the trace where the mistake started. In practice, that makes iteration faster because you can:
+- inspect the failed reasoning step
+- identify recurring failure modes
+- target fixes to the right part of the agent pipeline
+- feed judge outputs back into coding agents for a self-improvement loop
+
+For agent development, this is a useful workflow: benchmark traces, detect errors, localize them, then use that signal to improve the system.
+
+Practical takeaway: if you're evaluating an agent, don't stop at final answer quality. Measure where the trace breaks, because that is usually what makes debugging and improvement tractable. 🎯
+
+Watch the full video for the full breakdown."
+chapter_0009,00:20:11,00:23:46,"Tool sprawl, MCP servers & tool‑use metrics","MCP servers make tool use easier to connect, but not easier to choose.
+
+A common issue is tool sprawl: one server exposes many tools, sometimes with overlapping names or similar descriptions. For an agent, that creates a selection problem. Even if the connection format is standardized, the agent still has to decide:
+
+1. Which tool to call
+2. When to call it
+3. What parameters to pass
+4. Whether the result is actually useful
+
+A useful way to evaluate tool use is with 3 metrics:
+
+- Tool selection: did the agent pick the right tool at the right time?
+- Tool calling: did it pass the right parameters and use the tool correctly?
+- Execution efficiency: did it avoid unnecessary tool calls and complete the task with a sensible number of steps?
+
+This is why detailed plans and precise tool descriptions help. If the tool list is broad or poorly defined, the agent has more room to choose the wrong option. If you control the setup, limiting which tools are exposed can improve reliability.
+
+Practical takeaway: when working with MCP, review your tool list as if you were an agent. If two tools do nearly the same thing, refine their descriptions or expose fewer tools to reduce confusion. 🛠️
+
+Watch the full video for the lab examples and a deeper look at tool-use evaluation."
+chapter_0010,00:23:46,00:27:20,Lab overview: health research agent & prerequisites,"Hands-on lab: build a health research agent with real biomedical data
+
+In this lab, the goal is to build an agent that can help with health research using two public data sources:
+
+- clinicaltrials.gov data, which is structured trial information
+- PubMed data, which includes research abstracts and publication metadata
+
+Both datasets are available from the Snowflake Marketplace, so you can work with them without setting up your own data pipeline first.
+
+A few practical points from the lab setup:
+1. Use a free Snowflake trial account
+2. Set up a fresh Python environment
+3. Have a GitHub account ready to pull the lab code
+4. Use any local development setup you prefer, such as VS Code or Jupyter
+
+The important idea here is how an agent can combine structured and unstructured sources. Trial records are useful for facts like study status, interventions, and eligibility criteria. PubMed abstracts help the agent ground answers in published biomedical research. Putting both together gives a more complete workflow for research-oriented applications.
+
+One useful takeaway: when building an agent for a domain like healthcare, start by separating the data sources by type and purpose. Structured databases and text corpora need different retrieval and evaluation strategies.
+
+Watch the full video for the lab walkthrough and setup details."
+chapter_0011,00:27:20,00:28:35,Snowflake trial signup & repo links,"Before you start the lab, make sure you have the two setup items ready:
+
+1. Clone the GitHub repo from the lab instructions
+2. Sign up for the Snowflake free trial using the special link and code ""forbqz""
+
+A regular signup flow at signup.snowflake.com will not work for this workshop. The trial link is configured with the right lab features, so you can actually complete the exercises without running into missing permissions or disabled functionality.
+
+If you hit setup issues, the first thing to check is the signup path:
+- Use the provided trial link
+- Enter the lab code exactly as given
+- Follow the repo instructions locally before moving on
+
+Practical takeaway: set up the repo and trial account right away, before the workshop walkthrough, so you can follow along without getting blocked.
+
+Watch the full video for the complete lab setup and instructions."
+chapter_0012,00:28:35,00:32:30,Clone repo & open notebooks,"Clone the lab repo before you start the workshop.
+
+The setup here is simple:
+1. Create your Snowflake account and wait for the lab email
+2. Open the activation link and set your username and password
+3. Use the ""fork repo"" button or clone the GitHub repository locally
+4. Open the project in your IDE and inspect the files
+
+What to look for in the repo:
+- A few notebooks
+- SQL files
+- Supporting project files
+- The notebook with ""truelens"" in the name
+
+For this lab, the key notebook is the one titled something like ""build and evaluate graph agents with mcp tools - truelens"". That is the notebook you will use during the session.
+
+Practical takeaway: before running anything, scan the repo structure so you know where the notebook, SQL, and supporting files live. It saves time once the lab starts. 👀
+
+Watch the full video for the complete setup and walkthrough."
+chapter_0013,00:32:30,00:36:55,Get data from Snowflake Marketplace (clinical trials & PubMed),"Snowflake Marketplace can do a lot of the setup work for you when you're working with external datasets.
+
+In this chapter, the focus is on bringing in two sources:
+- Clinical trials data
+- PubMed biomedical research corpus
+
+The practical part is not just finding the datasets. These marketplace listings also include prebuilt retrievers or serving functions, so the data is already chunked and ready for retrieval. That matters because it removes a lot of the preprocessing you would normally need to do before using the data in a search or RAG-style workflow.
+
+A simple workflow looks like this:
+1. Open Snowflake Marketplace
+2. Search for the dataset, like ""clinical trials"" or ""PubMed""
+3. Click ""Get""
+4. Set access so the public role can query the data
+5. Repeat for the second dataset
+
+Why this is useful:
+- You get the raw data plus the retrieval layer
+- You avoid manual chunking and setup
+- You can move faster when the data is already curated by the producer
+
+Practical takeaway: when you choose marketplace data, check whether it includes a prebuilt retriever or service, not just the table itself. That can save a lot of setup time.
+
+Watch the full video to see the setup step by step."
+chapter_0014,00:36:55,00:40:36,Create MCP server: YAML & SQL steps,"Create an MCP server in Snowflake with SQL and YAML by defining the server spec clearly and then exposing it with the right grants.
+
+The core pieces are:
+
+1. Create the Snowflake objects you need
+   - A warehouse for compute
+   - A database to store the MCP server
+   - Access for the public role where needed
+
+2. Define the MCP server from a YAML specification
+   - The YAML describes what the server exposes
+   - Each tool gets:
+     - an identifier
+     - a type
+     - a description
+     - usage guidance
+
+3. Model tools by function, not just name
+   - In this example, the tools are:
+     - PubMed search
+     - clinical trial search
+   - Both are search services, so the type should reflect that
+   - The identifier points to the underlying data location
+
+4. Grant usage to the public role
+   - This makes the MCP server accessible to the lab or broader public context
+   - The server and the tools it gates both need the right permissions
+
+Practical takeaway: when building an MCP server, treat the YAML as the contract for your tools. Be explicit about tool type, description, and what fields or outputs users should expect. That keeps the server easier to use and easier to maintain.
+
+Watch the full video for the SQL and YAML setup in Snowflake."
+chapter_0015,00:40:36,00:50:10,Authentication & PAT tokens setup,"Set up authentication first if you want the notebook to connect cleanly to Snowflake and the MCP server.
+
+The core pieces are:
+1. Configure Snowflake account settings
+   - Enable cross-region inference so the lab can access the model regardless of the cloud region you picked.
+   - Adjust the network policy for the workshop environment. In a trial or learning setup, this may mean allowing all IPs so the notebook can connect.
+
+2. Create a Personal Access Token (PAT)
+   - You can generate it with SQL using a `CREATE PAT` script.
+   - Or you can do it in the Snowflake UI under your profile settings and authentication.
+   - Both approaches produce the same kind of token for notebook access 🔐
+
+3. Collect the connection details
+   - Account identifier
+   - Username / login name
+   - MCP server URL, including the account ID, database, schema, and server name
+
+4. Store secrets safely
+   - Paste the token into the notebook environment variable for Snowflake PAT.
+   - Do not commit the token, account ID, or credentials into code repositories.
+
+5. Create the Snowpark session and MCP client
+   - Once the libraries are installed, use the credentials to build a Snowpark session.
+   - Then connect the MCP client over streamable HTTP and send the PAT as a bearer token.
+
+Practical takeaway: if authentication is wrong, the rest of the notebook will fail early, so verify the PAT, account identifier, and username before running the workflow.
+
+Watch the full video for the exact step-by-step setup."
+chapter_0016,00:50:10,00:52:26,Connect to MCP client & list tools,"Once the MCP client is initialized, the next check is simple: ask the server what tools it exposes.
+
+In the notebook, that means calling the client to list available tools and printing the result. If the setup is correct, you should see the expected tool names from the MCP server, such as:
+- PubMed search
+- clinical trial search
+
+That output matters because it confirms the full chain is working:
+1. the client is connected
+2. authentication with the personal access token worked
+3. the MCP server is responding
+4. the tools are available for your agent to use
+
+This is a practical checkpoint when building MCP-based workflows. Before you wire the tools into an LLM or agent framework, verify that the server can actually advertise the capabilities you expect. It saves time and makes debugging much easier.
+
+Practical takeaway: always list the tools first after connecting to an MCP server. If the tool names are missing or unexpected, fix the connection before moving on to agent setup. 🔎
+
+Watch the full video for the complete setup and next steps."
+chapter_0017,00:52:26,00:53:31,Build a Langraph agent and visualize graph,"A simple LangGraph agent usually has two core nodes:
+
+1. An LLM node that decides what to do next
+2. A tools node that executes the selected tool call
+
+The flow is straightforward:
+- Start with the model
+- If the model decides a tool is needed, route to the tools node
+- After the tool runs, return to the model
+- Repeat until the agent finishes
+
+This pattern is useful because it separates reasoning from execution. The model handles interpretation and planning, while the tools node handles external actions like API calls, searches, or database lookups. That makes the graph easier to reason about and easier to debug.
+
+Visualizing the agent with Mermaid is also practical. A graph view helps you verify:
+- where the workflow starts
+- when tool calls are allowed
+- whether control returns to the model after tools run
+
+Practical takeaway: when building an agent, sketch the control flow first. If you can describe the loop as ""model -> tools -> model"", your LangGraph structure is probably clear enough to implement and test.
+
+Watch the full video for the complete walkthrough."
+chapter_0018,00:53:31,01:00:13,Run the agent and capture traces with TrueLens,"Run your agent first, then evaluate the full trace
+
+A useful evaluation setup starts with one basic idea: capture what the agent actually did, not just the final answer.
+
+In this workflow, the agent is run against a small test set of questions, and TrueLens records the execution trace inside a session context manager. That trace can include:
+- tool calls
+- tool outputs
+- LLM calls
+- the final response
+
+Why this matters:
+- A correct-looking answer can still hide bad tool usage
+- If the agent fails to connect to a tool or server, the trace shows where it broke
+- You can compare different agent versions by tracking app name and app version metadata
+
+A practical setup looks like this:
+1. Initialize a TrueLens session and database
+2. Register the agent version you want to evaluate
+3. Run the agent inside a context manager so all activity is logged
+4. Pass the full trace into an LLM judge or metric
+5. Repeat with new prompts, tools, or orchestration settings
+
+One important detail: if you want to evaluate tool selection, tool calling, or execution efficiency, feed the entire trace into the judge. That gives the metric enough context to inspect the full agent behavior, not just the final output.
+
+Practical takeaway: log traces from the start of development, then evaluate the trace, not only the response.
+
+Watch the full video for the complete setup and evaluation flow."
+chapter_0019,01:00:13,01:03:12,Define LM judges & compute evaluation metrics,"When you evaluate agents, the trace matters as much as the final answer.
+
+A good LM judge setup can score entire agent traces, not just the last response. That means the judge can look at:
+
+- tool selection
+- tool calling behavior
+- execution efficiency
+- the sequence of actions the agent took
+
+One practical detail: traces can get large, especially when tools return big JSON payloads. To keep judgment context manageable, some systems compress tool call inputs and outputs before sending them to the judge. This is often heuristic-based and framework-specific. In the example here, support is built for LangGraph and Snowflake, while other frameworks may require you to filter traces yourself.
+
+A simple workflow for trace-based evaluation looks like this:
+1. Configure the LM judge with a rubric that matches the behavior you want to measure.
+2. Choose the model that will do the judging.
+3. Register the metrics you care about.
+4. Pull recorded agent traces from your database.
+5. Compute the metrics over those traces and review the results in a dashboard.
+
+Practical takeaway: if your agent uses tools heavily, make sure your evaluation pipeline handles long traces cleanly, or your judge will spend more time processing irrelevant tool output than evaluating behavior.
+
+Watch the full video for the setup details."
+chapter_0020,01:03:12,01:12:58,Explore evaluation dashboard: findings & localization,"How to use an evaluation dashboard to localize agent failures
+
+When you inspect an agent eval dashboard, the score is only the starting point. The real value is in tracing the failure back to a specific stage of the agent run.
+
+A practical workflow:
+
+1. Start with the metric that is lowest
+- Per-record scores help you spot which traces are failing most clearly
+- A low execution efficiency score often points to repeated tool use, looping, or wasted calls
+- A lower tool calling score usually means the agent is not using tool outputs well or is making unnecessary calls
+
+2. Open the trace for that record
+- Look at the full sequence of spans
+- Check which model call generated the plan
+- Check which tools were invoked, in what order, and how often
+
+3. Read the judge explanation
+- The judge is not just scoring the trace
+- It is also explaining why the trace failed against the rubric
+- That explanation helps localize the issue to planning, tool selection, or output interpretation
+
+4. Map the failure to the agent stage
+- Tool selection: did the agent choose the right tool for the task?
+- Tool calling: did it call the tool correctly and use the result meaningfully?
+- Execution efficiency: did it avoid redundant loops and unnecessary retries?
+
+In the example from the dashboard, the main issue was not one bad call. It was repeated tool invocations with little progress, plus weak use of the returned output. That kind of pattern is easy to miss if you only look at the final answer.
+
+Practical takeaway: always inspect the worst trace first, then use the judge explanation to identify whether the fix belongs in planning, tool routing, or post-tool reasoning. 📊
+
+Watch the full video to see the dashboard walkthrough in context."
+chapter_0021,01:12:58,01:14:34,Rubrics & judge prompts Q&A,"When you use an LLM as a judge, the prompt usually needs two things:
+
+1. A rubric that defines the score
+2. A trace-specific explanation of what the judge should look for
+
+In this Q&A, the key idea is how a judge turns a general rubric into evaluation criteria grounded in a specific trace. If the rubric score is 3, the judge might look for things like:
+- inputs are valid and semantically appropriate
+- the right parameters are used
+- errors are acknowledged and handled reasonably
+
+That matters because a good judge prompt should not just restate a score scale. It should translate the scoring policy into concrete signals that can be checked against the actual trace. This makes the evaluation more consistent and easier to debug.
+
+The other important piece is trace compression. If the trace is long, you do not want to feed every detail into the judge. Keep the content that affects the score:
+- inputs and outputs
+- tool calls
+- errors and retries
+- decisions that change the outcome
+
+Practical takeaway: when designing judge prompts, write the rubric so it maps each score to observable behaviors, then compress traces by keeping only the evaluation-relevant events.
+
+Watch the full video for the exact judge prompt and the trace handling details."
+chapter_0022,01:14:34,01:18:01,Iterate: update tool descriptions (MTP v2) & re‑register agent,"Better tool descriptions can make an agent noticeably easier to steer.
+
+In this workshop chapter, the key idea is simple: if an MCP tool is too vaguely described, the agent may call the wrong tool, call both tools, or use the tool with the wrong parameters. The fix is to make the descriptions explicit enough that the model can choose correctly.
+
+A practical pattern for version 2:
+1. Update each tool description with clear, mandatory use cases
+   - Example: use one tool for drug indications, efficacy, treatment comparisons, and medical effects
+   - Use another for approved indications, trial design, and regulatory pathway questions
+2. Spell out how the tool should be called
+   - If the tool expects a specific query parameter, say so directly
+   - Make the allowed inputs obvious
+3. Recreate or redeploy the MCP server
+4. Point the agent to the new server version
+5. Register a new agent version and test again
+
+Why this matters:
+- Tool selection is part of the prompt surface the model sees
+- Clear descriptions reduce unnecessary tool calls
+- Better parameter instructions reduce malformed requests
+- Small changes in tool metadata can improve the agent's behavior without changing the core graph or client logic
+
+Practical takeaway: before changing your agent architecture, check whether the tool descriptions are precise enough to guide selection and input formatting.
+
+Watch the full video for the implementation details and the rerun of the updated agent."
+chapter_0023,01:18:01,01:27:33,Compare agent versions in dashboard,"Compare agent versions in the dashboard
+
+When you update an agent, the next step is not just to rerun it. You need to compare the old and new versions on the same evaluation set and inspect what actually changed.
+
+A useful comparison workflow looks like this:
+1. Re-run the agent with the updated tools or instructions
+2. Compute fresh metrics on the same dataset
+3. Compare base vs. v2 in the dashboard
+4. Inspect record-level diffs for cases where behavior changed most
+
+What to look for in the comparison:
+- Tool selection: did the agent choose the right tools?
+- Tool calling: did it call them correctly and consistently?
+- Execution efficiency: did the workflow get shorter or cleaner?
+- Per-record traces: where did the behavior diverge between versions?
+
+This matters because overall scores can hide what changed under the hood. A version might improve execution efficiency while still making weaker tool calls, or it might get better at selecting tools but worse at following through. The dashboard makes those tradeoffs visible by showing traces side by side.
+
+Practical takeaway: always compare agent versions on the same eval data and open a few changed records, not just the aggregate metrics. That is usually where the real debugging signal is. 👀
+
+Watch the full video for the dashboard walkthrough and the comparison details."
+chapter_0024,01:27:33,01:38:08,"Wrap‑up, community & next steps",

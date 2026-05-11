@@ -1,0 +1,993 @@
+{
+  "chapter": {
+    "index": 23,
+    "start": 4681.76,
+    "end": 5253.52,
+    "title": "Compare agent versions in dashboard",
+    "summary": "Re-run the agent with the updated tools, compute new metrics and use the dashboard to compare base vs. v2: observe changes in tool selection, tool calling, and execution efficiency and inspect per-record diffs.",
+    "text": "application version. And this can allow us to compare uh how uh differently or the same the agent is performing um in once we've made this change to the agent setup. So I've registered the the next version of my agent and I've started to record um as the agent's getting called on our data set. So I'm uh iterating through each of the questions in our data set um invoking my agent and then again recording it with the trulence context manager uh here >> I'm just curious here you use lang graph uh um but in your experience in your practice like how often do we actually need long graph versus um something simpler cuz uh our graph here is not that complicated, right? >> Mhm. >> Like my question is more likely, do we really need to use here long graph for this? Like would this example work if we use just let's say long chain or we just use um a bunch of uh just use plain API to communicate uh with uh um yeah with the LLM provider. >> Yeah, I think th this example is super simple. could definitely be done without langraph with lang chain or just stringing your own like uh build from scratch sort of react setup. Um, I found langraph to be most useful when I want to like store and communicate like state or like have a like a more like reproducible sort of workflow um or like deterministic I guess uh rather than reproducible. So like um always call uh certain nodes in my graph in a particular order. um and things like that. Uh but like this example, you're exactly right that it's like relatively simple because we're trying to focus on um how to ideally set up the MCP servers and how to run the evaluation, but the agent could be set up in like without langraph for sure. >> Yeah, cuz I don't have experience with Langraph. That's why uh I find it a little bit confusing cuz like maybe if I had then I would understand uh better what's happening. Uh I I can guess that okay add node call model V2 means that we are calling the model right and then now we are making two calls right after we get the response from the model >> right um but yeah I find it a little bit um you know like uh I live in Germany and when I need need to read German I'm like uh slower than reading English >> kind of similar Yeah. Yeah. I find the like um draw a mermaid like thing kind of utility in the like lane graph to be like pretty useful in understanding >> like as I'm I also find it really confusing when I'm like trying to remember which edges and which nodes I need to add. Uh and then once I like draw the mermaid graph I can say oh I like forgot to add this edge that I was supposed to add or like things like that. So in projects you uh work on right now, do you go by default with uh langraph? Is it your uh framework of choice? Usually um I'd say langraph if I'm kind of um if I care about like the like passing state um and then um I'll also use like snowflakes agents a lot. So those are um a little bit more blackbox in that like you set some instructions and the tools and then uh the agent will determine kind of the best like route to use those tools. >> While we're waiting for this thing to execute and finish, maybe can you tell us more about this uh Snowflake agents? >> Yeah. Yeah. So, so Snowflake has um an um kind of agent framework if you will that allows you to add um these different types of tools. Uh so it could be like the the search services that we're playing with today. Uh text to SQL tools um also like Python UDFs and so on. Um, and it's just like this uh fairly simple way that you can create an agent with by attaching the instructions in these different like list of tools. Um, and then uh all of the like orchestration is abstracted away. Um, and then one one other nice thing that I've been kind of working on a lot lately is um using Cortex agents uh and kind of optimizing the evaluation loop. Um, so, uh, I can have my coding my like code generation agent test test my snowflake agent, run it through my entire evaluation data set, uh, find the errors like the errors we're finding today in this notebook. um giving those back to the coding agent and then making like tuning improvements to the like instructions or the tool descriptions or the tools themselves um kind of automatically in this loop uh to like optimize towards the like a a better agent. Um, and it's like pretty useful to do that in the snowflake agent I found because the like orchestration is not something that needs to be optimized. So the like search space is a bit smaller because it just needs to like make improvements to the instructions or the tool set but it doesn't need to figure out what the optimal architecture is because that's how handled server side >> and if I want to look it up it's cortex agents right so this is what I >> cuz I found a page I was looking for snowflake agents and I found a page >> mhm yeah it's pretty detailed Uh is it open source? >> Uh no not open source. >> Okay. Thank you. >> Uh so by now my my feedbacks have computed or my metrics have finished computing. Uh so I can uh go back to the same dashboard. Uh printed the link. Um it should be the same uh link as before. So we can or it it will be the same link as before. So we can go back to the same URL that we were at. And then if you don't see all the data yet, just choose this refresh data um button. Um and it seems like in this experiment, our agent has actually deteriorated, which is pretty interesting. So we can see what's going wrong. >> Mine improved. >> Yours improved. Okay, good. Good to know. Uh so it seemed the like >> No, no, sorry. Like it improved in uh execution efficiency but tool calling dropped down a bit. >> I see. I see. Um, so since it did change a bit than I expected, maybe I'll just quickly show the like pre-built dashboard so we can kind of uh see uh kind of get get the learning from it. Um, so I'll go back to this uh like view pre-built True Lens results here and grab run the notebook and then grab this link. Um, so here, uh, when we're comparing the the base and the V2, uh, we see, uh, tool selection, uh, worked well both times but tool calling dramatically improved and the execution efficiency also improved a bit. Um we can select both versions of the agent and choose compare and in doing this uh if we select a particular record that changed the most. Um so uh we can choose we can choose any of them I guess. Um so on the left side we have our base and the right side we have our improved descriptions. Um we can see how the agent trace is deferring between the two. Um and we can also see uh like how the evaluations are changing um between between the two versions.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 4683.6,
+      "end": 4689.6,
+      "text": "application version. And this can allow"
+    },
+    {
+      "start": 4685.52,
+      "end": 4692.56,
+      "text": "us to compare uh how uh differently or"
+    },
+    {
+      "start": 4689.6,
+      "end": 4695.1990000000005,
+      "text": "the same the agent is performing"
+    },
+    {
+      "start": 4692.56,
+      "end": 4698.679,
+      "text": "um in once we've made this change to the"
+    },
+    {
+      "start": 4695.199,
+      "end": 4698.678999999999,
+      "text": "agent setup."
+    },
+    {
+      "start": 4703.44,
+      "end": 4709.04,
+      "text": "So I've registered the the next version"
+    },
+    {
+      "start": 4705.52,
+      "end": 4711.360000000001,
+      "text": "of my agent and I've started to record"
+    },
+    {
+      "start": 4709.04,
+      "end": 4713.28,
+      "text": "um as the agent's getting called on our"
+    },
+    {
+      "start": 4711.36,
+      "end": 4716.4,
+      "text": "data set."
+    },
+    {
+      "start": 4713.28,
+      "end": 4719.36,
+      "text": "So I'm uh iterating through each of the"
+    },
+    {
+      "start": 4716.4,
+      "end": 4722.08,
+      "text": "questions in our data set"
+    },
+    {
+      "start": 4719.36,
+      "end": 4725.28,
+      "text": "um invoking my agent and then again"
+    },
+    {
+      "start": 4722.08,
+      "end": 4728.4,
+      "text": "recording it with the trulence context"
+    },
+    {
+      "start": 4725.28,
+      "end": 4731.84,
+      "text": "manager uh here"
+    },
+    {
+      "start": 4728.4,
+      "end": 4734.639999999999,
+      "text": ">> I'm just curious here you use lang graph"
+    },
+    {
+      "start": 4731.84,
+      "end": 4736.4800000000005,
+      "text": "uh um but in your experience in your"
+    },
+    {
+      "start": 4734.64,
+      "end": 4738.96,
+      "text": "practice like how often do we actually"
+    },
+    {
+      "start": 4736.48,
+      "end": 4741.678999999999,
+      "text": "need long graph versus um something"
+    },
+    {
+      "start": 4738.96,
+      "end": 4743.76,
+      "text": "simpler cuz uh our graph here is not"
+    },
+    {
+      "start": 4741.679,
+      "end": 4744.08,
+      "text": "that complicated, right?"
+    },
+    {
+      "start": 4743.76,
+      "end": 4746.0,
+      "text": ">> Mhm."
+    },
+    {
+      "start": 4744.08,
+      "end": 4748.48,
+      "text": ">> Like my question is more likely, do we"
+    },
+    {
+      "start": 4746.0,
+      "end": 4750.88,
+      "text": "really need to use here long graph for"
+    },
+    {
+      "start": 4748.48,
+      "end": 4753.759999999999,
+      "text": "this? Like would this example work if we"
+    },
+    {
+      "start": 4750.88,
+      "end": 4758.08,
+      "text": "use just let's say long chain or we just"
+    },
+    {
+      "start": 4753.76,
+      "end": 4762.4800000000005,
+      "text": "use um a bunch of uh just use plain API"
+    },
+    {
+      "start": 4758.08,
+      "end": 4765.44,
+      "text": "to communicate uh with uh"
+    },
+    {
+      "start": 4762.48,
+      "end": 4768.32,
+      "text": "um yeah with the LLM provider."
+    },
+    {
+      "start": 4765.44,
+      "end": 4769.919999999999,
+      "text": ">> Yeah, I think th this example is super"
+    },
+    {
+      "start": 4768.32,
+      "end": 4772.32,
+      "text": "simple. could definitely be done without"
+    },
+    {
+      "start": 4769.92,
+      "end": 4775.52,
+      "text": "langraph with lang chain or just"
+    },
+    {
+      "start": 4772.32,
+      "end": 4780.0,
+      "text": "stringing your own like uh build from"
+    },
+    {
+      "start": 4775.52,
+      "end": 4784.719,
+      "text": "scratch sort of react setup. Um, I found"
+    },
+    {
+      "start": 4780.0,
+      "end": 4787.36,
+      "text": "langraph to be most useful when I want"
+    },
+    {
+      "start": 4784.719,
+      "end": 4790.4800000000005,
+      "text": "to like store and communicate like state"
+    },
+    {
+      "start": 4787.36,
+      "end": 4794.96,
+      "text": "or like have a like a"
+    },
+    {
+      "start": 4790.48,
+      "end": 4799.12,
+      "text": "more like reproducible sort of workflow"
+    },
+    {
+      "start": 4794.96,
+      "end": 4802.56,
+      "text": "um or like deterministic I guess uh"
+    },
+    {
+      "start": 4799.12,
+      "end": 4806.159,
+      "text": "rather than reproducible. So like um"
+    },
+    {
+      "start": 4802.56,
+      "end": 4808.56,
+      "text": "always call uh certain nodes in my graph"
+    },
+    {
+      "start": 4806.159,
+      "end": 4810.639999999999,
+      "text": "in a particular order. um and things"
+    },
+    {
+      "start": 4808.56,
+      "end": 4813.120000000001,
+      "text": "like that. Uh but like this example,"
+    },
+    {
+      "start": 4810.64,
+      "end": 4814.64,
+      "text": "you're exactly right that it's like"
+    },
+    {
+      "start": 4813.12,
+      "end": 4818.5599999999995,
+      "text": "relatively simple because we're trying"
+    },
+    {
+      "start": 4814.64,
+      "end": 4821.12,
+      "text": "to focus on um how to ideally set up the"
+    },
+    {
+      "start": 4818.56,
+      "end": 4823.360000000001,
+      "text": "MCP servers and how to run the"
+    },
+    {
+      "start": 4821.12,
+      "end": 4826.5599999999995,
+      "text": "evaluation, but the agent could be set"
+    },
+    {
+      "start": 4823.36,
+      "end": 4828.4,
+      "text": "up in like without langraph for sure."
+    },
+    {
+      "start": 4826.56,
+      "end": 4830.719,
+      "text": ">> Yeah, cuz I don't have experience with"
+    },
+    {
+      "start": 4828.4,
+      "end": 4832.719,
+      "text": "Langraph. That's why uh I find it a"
+    },
+    {
+      "start": 4830.719,
+      "end": 4835.199,
+      "text": "little bit confusing cuz like maybe if I"
+    },
+    {
+      "start": 4832.719,
+      "end": 4839.679,
+      "text": "had then I would understand uh better"
+    },
+    {
+      "start": 4835.199,
+      "end": 4843.12,
+      "text": "what's happening. Uh I I can guess that"
+    },
+    {
+      "start": 4839.679,
+      "end": 4846.64,
+      "text": "okay add node call model V2 means that"
+    },
+    {
+      "start": 4843.12,
+      "end": 4848.719,
+      "text": "we are calling the model right and then"
+    },
+    {
+      "start": 4846.64,
+      "end": 4850.96,
+      "text": "now we are making two calls right after"
+    },
+    {
+      "start": 4848.719,
+      "end": 4854.719,
+      "text": "we get the response from the model"
+    },
+    {
+      "start": 4850.96,
+      "end": 4857.6,
+      "text": ">> right um but yeah I find it a little bit"
+    },
+    {
+      "start": 4854.719,
+      "end": 4859.6,
+      "text": "um you know like uh I live in Germany"
+    },
+    {
+      "start": 4857.6,
+      "end": 4864.2390000000005,
+      "text": "and when I need need to read German I'm"
+    },
+    {
+      "start": 4859.6,
+      "end": 4866.4800000000005,
+      "text": "like uh slower than reading English"
+    },
+    {
+      "start": 4864.239,
+      "end": 4869.44,
+      "text": ">> kind of similar"
+    },
+    {
+      "start": 4866.48,
+      "end": 4872.718999999999,
+      "text": "Yeah. Yeah. I find the like um draw a"
+    },
+    {
+      "start": 4869.44,
+      "end": 4874.32,
+      "text": "mermaid like thing kind of utility in"
+    },
+    {
+      "start": 4872.719,
+      "end": 4876.159,
+      "text": "the like lane graph to be like pretty"
+    },
+    {
+      "start": 4874.32,
+      "end": 4878.639999999999,
+      "text": "useful in understanding"
+    },
+    {
+      "start": 4876.159,
+      "end": 4880.4,
+      "text": ">> like as I'm I also find it really"
+    },
+    {
+      "start": 4878.64,
+      "end": 4882.4800000000005,
+      "text": "confusing when I'm like trying to"
+    },
+    {
+      "start": 4880.4,
+      "end": 4885.759999999999,
+      "text": "remember which edges and which nodes I"
+    },
+    {
+      "start": 4882.48,
+      "end": 4888.159,
+      "text": "need to add. Uh and then once I like"
+    },
+    {
+      "start": 4885.76,
+      "end": 4890.320000000001,
+      "text": "draw the mermaid graph I can say oh I"
+    },
+    {
+      "start": 4888.159,
+      "end": 4892.159,
+      "text": "like forgot to add this edge that I was"
+    },
+    {
+      "start": 4890.32,
+      "end": 4895.679,
+      "text": "supposed to add or like things like"
+    },
+    {
+      "start": 4892.159,
+      "end": 4898.639999999999,
+      "text": "that. So in projects you uh work on"
+    },
+    {
+      "start": 4895.679,
+      "end": 4900.88,
+      "text": "right now, do you go by default with uh"
+    },
+    {
+      "start": 4898.64,
+      "end": 4902.719,
+      "text": "langraph? Is it your uh framework of"
+    },
+    {
+      "start": 4900.88,
+      "end": 4904.8,
+      "text": "choice? Usually"
+    },
+    {
+      "start": 4902.719,
+      "end": 4910.4800000000005,
+      "text": "um"
+    },
+    {
+      "start": 4904.8,
+      "end": 4913.92,
+      "text": "I'd say langraph if I'm kind of"
+    },
+    {
+      "start": 4910.48,
+      "end": 4917.28,
+      "text": "um if I care about like the like passing"
+    },
+    {
+      "start": 4913.92,
+      "end": 4920.4,
+      "text": "state um and then"
+    },
+    {
+      "start": 4917.28,
+      "end": 4924.48,
+      "text": "um I'll also use like snowflakes agents"
+    },
+    {
+      "start": 4920.4,
+      "end": 4926.48,
+      "text": "a lot. So those are um a little bit more"
+    },
+    {
+      "start": 4924.48,
+      "end": 4930.638999999999,
+      "text": "blackbox in that like you set some"
+    },
+    {
+      "start": 4926.48,
+      "end": 4932.879999999999,
+      "text": "instructions and the tools and then"
+    },
+    {
+      "start": 4930.639,
+      "end": 4936.08,
+      "text": "uh the agent will determine kind of the"
+    },
+    {
+      "start": 4932.88,
+      "end": 4938.400000000001,
+      "text": "best like route to use those tools."
+    },
+    {
+      "start": 4936.08,
+      "end": 4939.92,
+      "text": ">> While we're waiting for this thing to"
+    },
+    {
+      "start": 4938.4,
+      "end": 4943.28,
+      "text": "execute and finish, maybe can you tell"
+    },
+    {
+      "start": 4939.92,
+      "end": 4949.12,
+      "text": "us more about this uh Snowflake agents?"
+    },
+    {
+      "start": 4943.28,
+      "end": 4952.5599999999995,
+      "text": ">> Yeah. Yeah. So, so Snowflake has um an"
+    },
+    {
+      "start": 4949.12,
+      "end": 4955.599999999999,
+      "text": "um kind of agent framework if you will"
+    },
+    {
+      "start": 4952.56,
+      "end": 4957.6,
+      "text": "that allows you to add um these"
+    },
+    {
+      "start": 4955.6,
+      "end": 4959.6,
+      "text": "different types of tools. Uh so it could"
+    },
+    {
+      "start": 4957.6,
+      "end": 4962.08,
+      "text": "be like the the search services that"
+    },
+    {
+      "start": 4959.6,
+      "end": 4965.04,
+      "text": "we're playing with today. Uh text to SQL"
+    },
+    {
+      "start": 4962.08,
+      "end": 4968.0,
+      "text": "tools um also like Python UDFs and so"
+    },
+    {
+      "start": 4965.04,
+      "end": 4970.4,
+      "text": "on. Um, and it's just like this uh"
+    },
+    {
+      "start": 4968.0,
+      "end": 4973.52,
+      "text": "fairly simple way that you can create an"
+    },
+    {
+      "start": 4970.4,
+      "end": 4976.4,
+      "text": "agent with by attaching the instructions"
+    },
+    {
+      "start": 4973.52,
+      "end": 4979.52,
+      "text": "in these different like list of tools."
+    },
+    {
+      "start": 4976.4,
+      "end": 4984.0,
+      "text": "Um, and then uh all of the like"
+    },
+    {
+      "start": 4979.52,
+      "end": 4985.84,
+      "text": "orchestration is abstracted away. Um,"
+    },
+    {
+      "start": 4984.0,
+      "end": 4987.44,
+      "text": "and then one one other nice thing that"
+    },
+    {
+      "start": 4985.84,
+      "end": 4991.84,
+      "text": "I've been kind of working on a lot"
+    },
+    {
+      "start": 4987.44,
+      "end": 4995.12,
+      "text": "lately is um using Cortex agents uh and"
+    },
+    {
+      "start": 4991.84,
+      "end": 4996.88,
+      "text": "kind of optimizing the evaluation loop."
+    },
+    {
+      "start": 4995.12,
+      "end": 5000.88,
+      "text": "Um,"
+    },
+    {
+      "start": 4996.88,
+      "end": 5004.8,
+      "text": "so, uh, I can have my coding my like"
+    },
+    {
+      "start": 5000.88,
+      "end": 5007.4400000000005,
+      "text": "code generation agent test test my"
+    },
+    {
+      "start": 5004.8,
+      "end": 5010.639,
+      "text": "snowflake agent, run it through my"
+    },
+    {
+      "start": 5007.44,
+      "end": 5012.638999999999,
+      "text": "entire evaluation data set, uh, find the"
+    },
+    {
+      "start": 5010.639,
+      "end": 5016.0,
+      "text": "errors like the errors we're finding"
+    },
+    {
+      "start": 5012.639,
+      "end": 5018.2390000000005,
+      "text": "today in this notebook. um giving those"
+    },
+    {
+      "start": 5016.0,
+      "end": 5020.639,
+      "text": "back to the coding agent and then making"
+    },
+    {
+      "start": 5018.239,
+      "end": 5023.12,
+      "text": "like tuning improvements to the like"
+    },
+    {
+      "start": 5020.639,
+      "end": 5025.84,
+      "text": "instructions or the tool descriptions or"
+    },
+    {
+      "start": 5023.12,
+      "end": 5027.92,
+      "text": "the tools themselves um kind of"
+    },
+    {
+      "start": 5025.84,
+      "end": 5030.32,
+      "text": "automatically in this loop uh to like"
+    },
+    {
+      "start": 5027.92,
+      "end": 5034.639,
+      "text": "optimize towards the like a a better"
+    },
+    {
+      "start": 5030.32,
+      "end": 5037.04,
+      "text": "agent. Um, and it's like pretty useful"
+    },
+    {
+      "start": 5034.639,
+      "end": 5038.8,
+      "text": "to do that in the snowflake agent I"
+    },
+    {
+      "start": 5037.04,
+      "end": 5042.0,
+      "text": "found because"
+    },
+    {
+      "start": 5038.8,
+      "end": 5043.76,
+      "text": "the like"
+    },
+    {
+      "start": 5042.0,
+      "end": 5045.36,
+      "text": "orchestration is not something that"
+    },
+    {
+      "start": 5043.76,
+      "end": 5047.280000000001,
+      "text": "needs to be optimized. So the like"
+    },
+    {
+      "start": 5045.36,
+      "end": 5049.759999999999,
+      "text": "search space is a bit smaller because it"
+    },
+    {
+      "start": 5047.28,
+      "end": 5051.5199999999995,
+      "text": "just needs to like make improvements to"
+    },
+    {
+      "start": 5049.76,
+      "end": 5053.84,
+      "text": "the instructions or the tool set but it"
+    },
+    {
+      "start": 5051.52,
+      "end": 5055.76,
+      "text": "doesn't need to figure out what the"
+    },
+    {
+      "start": 5053.84,
+      "end": 5058.8,
+      "text": "optimal architecture is because that's"
+    },
+    {
+      "start": 5055.76,
+      "end": 5061.4400000000005,
+      "text": "how handled server side"
+    },
+    {
+      "start": 5058.8,
+      "end": 5063.76,
+      "text": ">> and if I want to look it up it's cortex"
+    },
+    {
+      "start": 5061.44,
+      "end": 5066.159,
+      "text": "agents right so this is what I"
+    },
+    {
+      "start": 5063.76,
+      "end": 5070.320000000001,
+      "text": ">> cuz I found a page I was looking for"
+    },
+    {
+      "start": 5066.159,
+      "end": 5072.08,
+      "text": "snowflake agents and I found a page"
+    },
+    {
+      "start": 5070.32,
+      "end": 5075.199,
+      "text": ">> mhm"
+    },
+    {
+      "start": 5072.08,
+      "end": 5076.239,
+      "text": "yeah it's pretty detailed Uh is it open"
+    },
+    {
+      "start": 5075.199,
+      "end": 5078.0,
+      "text": "source?"
+    },
+    {
+      "start": 5076.239,
+      "end": 5081.5599999999995,
+      "text": ">> Uh no not open source."
+    },
+    {
+      "start": 5078.0,
+      "end": 5081.56,
+      "text": ">> Okay. Thank you."
+    },
+    {
+      "start": 5081.92,
+      "end": 5086.639,
+      "text": ">> Uh so by now my my feedbacks have"
+    },
+    {
+      "start": 5084.32,
+      "end": 5089.28,
+      "text": "computed or my metrics have finished"
+    },
+    {
+      "start": 5086.639,
+      "end": 5092.96,
+      "text": "computing. Uh so I can uh go back to the"
+    },
+    {
+      "start": 5089.28,
+      "end": 5095.44,
+      "text": "same dashboard. Uh printed the link. Um"
+    },
+    {
+      "start": 5092.96,
+      "end": 5098.159,
+      "text": "it should be the same"
+    },
+    {
+      "start": 5095.44,
+      "end": 5099.678999999999,
+      "text": "uh link as before. So we can or it it"
+    },
+    {
+      "start": 5098.159,
+      "end": 5102.638999999999,
+      "text": "will be the same link as before. So we"
+    },
+    {
+      "start": 5099.679,
+      "end": 5105.4400000000005,
+      "text": "can go back to the same URL that we were"
+    },
+    {
+      "start": 5102.639,
+      "end": 5105.4400000000005,
+      "text": "at."
+    },
+    {
+      "start": 5109.92,
+      "end": 5114.96,
+      "text": "And then if you don't see all the data"
+    },
+    {
+      "start": 5111.52,
+      "end": 5117.76,
+      "text": "yet, just choose this refresh data"
+    },
+    {
+      "start": 5114.96,
+      "end": 5120.76,
+      "text": "um button."
+    },
+    {
+      "start": 5117.76,
+      "end": 5120.76,
+      "text": "Um"
+    },
+    {
+      "start": 5120.96,
+      "end": 5128.0,
+      "text": "and it seems like in this experiment,"
+    },
+    {
+      "start": 5124.639,
+      "end": 5129.84,
+      "text": "our agent has"
+    },
+    {
+      "start": 5128.0,
+      "end": 5131.36,
+      "text": "actually deteriorated, which is pretty"
+    },
+    {
+      "start": 5129.84,
+      "end": 5133.679,
+      "text": "interesting."
+    },
+    {
+      "start": 5131.36,
+      "end": 5135.04,
+      "text": "So we can see what's going wrong."
+    },
+    {
+      "start": 5133.679,
+      "end": 5136.88,
+      "text": ">> Mine improved."
+    },
+    {
+      "start": 5135.04,
+      "end": 5139.76,
+      "text": ">> Yours improved. Okay, good. Good to"
+    },
+    {
+      "start": 5136.88,
+      "end": 5141.84,
+      "text": "know. Uh so it seemed the like"
+    },
+    {
+      "start": 5139.76,
+      "end": 5143.92,
+      "text": ">> No, no, sorry. Like it improved in uh"
+    },
+    {
+      "start": 5141.84,
+      "end": 5146.08,
+      "text": "execution efficiency but tool calling"
+    },
+    {
+      "start": 5143.92,
+      "end": 5147.92,
+      "text": "dropped down a bit."
+    },
+    {
+      "start": 5146.08,
+      "end": 5149.679,
+      "text": ">> I see. I see."
+    },
+    {
+      "start": 5147.92,
+      "end": 5152.56,
+      "text": "Um,"
+    },
+    {
+      "start": 5149.679,
+      "end": 5154.32,
+      "text": "so since it did change a bit than I"
+    },
+    {
+      "start": 5152.56,
+      "end": 5156.2390000000005,
+      "text": "expected, maybe I'll just quickly show"
+    },
+    {
+      "start": 5154.32,
+      "end": 5160.719,
+      "text": "the like pre-built dashboard so we can"
+    },
+    {
+      "start": 5156.239,
+      "end": 5163.839999999999,
+      "text": "kind of uh see uh kind of get get the"
+    },
+    {
+      "start": 5160.719,
+      "end": 5167.12,
+      "text": "learning from it. Um, so I'll go back to"
+    },
+    {
+      "start": 5163.84,
+      "end": 5171.92,
+      "text": "this uh like view pre-built True Lens"
+    },
+    {
+      "start": 5167.12,
+      "end": 5175.96,
+      "text": "results here and grab run the notebook"
+    },
+    {
+      "start": 5171.92,
+      "end": 5175.96,
+      "text": "and then grab this link."
+    },
+    {
+      "start": 5195.44,
+      "end": 5203.599999999999,
+      "text": "Um, so here, uh, when we're comparing"
+    },
+    {
+      "start": 5199.199,
+      "end": 5205.839999999999,
+      "text": "the the base and the V2, uh, we see, uh,"
+    },
+    {
+      "start": 5203.6,
+      "end": 5208.159000000001,
+      "text": "tool selection, uh, worked well both"
+    },
+    {
+      "start": 5205.84,
+      "end": 5210.400000000001,
+      "text": "times but tool calling dramatically"
+    },
+    {
+      "start": 5208.159,
+      "end": 5213.36,
+      "text": "improved and the execution efficiency"
+    },
+    {
+      "start": 5210.4,
+      "end": 5216.0,
+      "text": "also improved a bit. Um we can select"
+    },
+    {
+      "start": 5213.36,
+      "end": 5218.719,
+      "text": "both versions of the agent and choose"
+    },
+    {
+      "start": 5216.0,
+      "end": 5221.44,
+      "text": "compare"
+    },
+    {
+      "start": 5218.719,
+      "end": 5223.52,
+      "text": "and in doing this uh if we select a"
+    },
+    {
+      "start": 5221.44,
+      "end": 5225.44,
+      "text": "particular record that changed the most."
+    },
+    {
+      "start": 5223.52,
+      "end": 5227.6,
+      "text": "Um so"
+    },
+    {
+      "start": 5225.44,
+      "end": 5230.879999999999,
+      "text": "uh we can choose we can choose any of"
+    },
+    {
+      "start": 5227.6,
+      "end": 5233.6,
+      "text": "them I guess. Um"
+    },
+    {
+      "start": 5230.88,
+      "end": 5235.36,
+      "text": "so on the left side we have our base and"
+    },
+    {
+      "start": 5233.6,
+      "end": 5238.0,
+      "text": "the right side we have our improved"
+    },
+    {
+      "start": 5235.36,
+      "end": 5240.5599999999995,
+      "text": "descriptions. Um we can see how the"
+    },
+    {
+      "start": 5238.0,
+      "end": 5244.88,
+      "text": "agent trace is deferring between the"
+    },
+    {
+      "start": 5240.56,
+      "end": 5247.76,
+      "text": "two. Um and we can also see uh like how"
+    },
+    {
+      "start": 5244.88,
+      "end": 5249.679,
+      "text": "the evaluations are changing"
+    },
+    {
+      "start": 5247.76,
+      "end": 5253.52,
+      "text": "um"
+    },
+    {
+      "start": 5249.679,
+      "end": 5256.8,
+      "text": "between between the two versions."
+    }
+  ]
+}

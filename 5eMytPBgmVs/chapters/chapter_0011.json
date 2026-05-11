@@ -1,0 +1,1267 @@
+{
+  "chapter": {
+    "index": 11,
+    "start": 3956.799,
+    "end": 4563.84,
+    "title": "Validation with the dlt dashboard and MCP",
+    "summary": "He demonstrates post-run inspection using the dlt dashboard, then shows how an MCP-enabled agent can query pipeline metadata and data directly from the IDE with natural-language questions.",
+    "text": "finish, it was quite, you know, simple. Like I know I talked a lot between each step, but if you were to do this seriously, it might have taken you like maybe 10 minutes for an easy API, maybe 20 for something a bit harder, but you know, it would just be CLI commands and prompts. So uh I hope you kind of got the gist of like how much easier the AI workflow makes it. But now we have to perform some inspection and validation. And there are two ways to do it. I will start off with the dashboard and I'll try to meet our time constraints. So um for a dashboard the um the syntax of the comment uh is as follows and this is also in the repository but you type in DLT pipeline you follow it with the name of the pipeline and then you say show and of course I'm using UV so I need to prefix all of this with UV run and yeah so when I click on Oh, when I sorry when I submit this, it's going to, you know, set up a dashboard um in my browser. There we go. Okay. So, again, this is a visual tool you can use to inspect your data and metadata. There's quite a lot going on here, so I won't like, you know, bore you with every single detail, but I kind of want to focus on the main ones. So, you know, you can you can look at the basic summary of your pipeline run. You can see when your pipeline was last executed if you want and where the data is going. You can inspect your schema. So if you want to know, you know, uh what fields are in a given table and what data types you have, you can inspect all of that for all of your tables, including the metadata tables here in the dashboard. If you want to see your data itself, you can there's a space for you to actually query it. um uh here with some SQL queries. So here we're just going to get a preview and um you can access your data like so. Uh pipeline state again this is a bit similar to the last one. You can see uh where your pipeline was last run and I think trace is something similar. So here you can actually um inspect some more like specific information on your pipeline like how long it ran um for the last run. And something that's really cool is here you can it actually breaks down the different steps of your pipeline run the extract, normalize and load. And why this is cool is that you know uh sometimes depending on the situation your pipeline can take a really really long time to load and uh to run sorry and you you'd want to be able to diagnose the issue and find out where the bottleneck is. Something like this would be really easy to like help you pinpoint the bottleneck. So in this case our extract took a lot longer than normalizing load. So if I wanted to you know optimize this even further I would probably look into how to make it extract quicker. But yeah, and then here is where you just see all the pipeline loads. So in our case, this uh is just a one row table cuz I only ran the pipeline once. If I ran it 10 times, this would be a 10 row table. And yeah, that's basically it. Um it's it's uh a very it's very straightforward and you know I just quickly went over all of the features but if you really want to understand you know or like you know you know um get familiar with it I think you have to like use it yourself and just get a feel for the tool and like using it yourself like it really doesn't help you uh if someone else uh on a different computer is just talking about it. I think you'll get a feel for it when you actually build your projects yourself and you know inspect your data yourself. But yep, that is the dashboard. I'm going to cover the second way you can um inspect your data. So let me switch over to the project. So I'll stop running this. Oops. I was just curious what is the um because it seems my agent didn't use MCP and still managed to um build the pipeline in the same way as yours. >> Um I am like so the MCP is not like um a mandatory inclusion. So like it does it does help and like actually I'm going to cover MCP now actually thanks for the segue. Um, but yeah, you don't like MCB does like uh add to the functionalities, but if you're just trying to run the pipeline, it's not a mustave >> cuz I think my agent just figured it out from this uh instructions. >> Yeah. >> Right. It was enough to build everything and then I don't see cost MCP server in the logs. >> Right. Um I would say that like uh in the in this workflow like we're providing it a lot of like context from like all directions. You know of course MCP server is one of the tools it can use to get more information. Uh the agent can also surf the web. It can use the local files like the YAML file and the cursor but the odds are like it won't really need everything to find the right config. Um but yeah, I guess if for some use cases like a pipeline this friendly, you know, this would be like a surplus of information. Um I' I'd be cur um I think you might notice like different behavior like uh if we were working with the tougher API for example, maybe with uglier documentation in which case it might need that additional functionality that the MCB provides. But oops. Yeah. Um if that >> Yeah, if that makes sense. So I actually want to talk about the MCP now because the dashboard was like I think is a really uh nifty tool and it's very intuitive but your LLM can't talk to dashboard. So if you want to use the dashboard once you built your project you would have to you know basically exit this window and you know work separately. But, you know, let's say that, you know, you're on this uh when you're on your IDE already and you just want to keep working on the um you want to just stay on this IDE and continue your um inspection here. Well, you can just continue by uh talking to your LLM agent because your LLM agent now already has access to these additional functionalities through the MCP server. So if I were to ask it a similar question like you know um let's say what how many tables sorry how many pipelines are there um and I shouldn't have to specify you know that it should use MCP. Yep. So if I ask it how many pipelines are there it'll run a function accordingly and then it'll use the output in its responses. So as you can see there are four pipelines. Um I ran three others separately. So this is the one we just created. So I can you know let's keep going. I can say how many or yeah what tables are in open library pipeline. So again this is the same information you can get in your um dashboard but this is just a different way of accessing it. So I wouldn't really say there's like a right or wrong. It's just a matter of like your preference. You know, I think some would find that it's actually you can actually use both um uh to like get the best experience. I'll just use one more as an example. So, I can say when was the last pipeline, when was this pipeline last run? From what I see, my agent doesn't use MCP, so probably I misconfigured something, but I use OPUS uh 4.7 >> and it looks like it knows thinks about DT, right? So, it doesn't use any MCP, but it's okay, how many pipelines I need to run DT pipelines to see the list. Okay, here you go. This is what the pipelines and then it lists me the pipelines. Also, some pipelines around like four months ago. Oh, that's interesting. And it's not using MCPs. Hey, >> no, I guess it just knows about DT. >> Um, that's a bit spooky. Okay, I'm not sure I can comment on that. So, yeah, this workflow is mainly supposed to use MCP to get this information. I'm not sure how your agent is talking to your data without an MCP. That's kind of not [laughter] what it's what it should be able to do. But that's interesting. I' I'd actually like to look at your uh project later on if >> Yeah, I think I misconfigured MCP. So I'll later after we finish, I'll give it another go and try to configure it properly. >> Yeah, that'd be cool. Um, so yeah, as you can see, you can also inspect your pipeline metadata, not just your data itself. Um, I'll use one last example. Um, I'll just I'll just show you that it can actually like interact with your data itself. Uh, I can say, you know, how many books are written in Spanish? And it should execute like a SQL query to like um get this number. So there we go 164. And the cool thing is you can also like if you want to know how it's getting this response, you can actually inspect the query itself that was being used. So yeah, that is basically the gist of MCP. Like I already said, you know, I don't think or I don't believe like any one way is better than the other. um if people might have their own preferences but like you know whether you use a dashboard or the MCP server you know you can acquire you can get the same information um the same way. So that is that is step two. I think if I'm really quick I can like squeeze in a report building because I think that >> we can try because we were answering questions as we went through the as we were going through the workshop. So >> so >> it's fine. >> Yeah. Thank you. I'll try. I'll try. So, let me head over to a docs page in DT."
+  },
+  "segments": [
+    {
+      "start": 3956.799,
+      "end": 3960.0,
+      "text": "finish, it was quite, you know, simple."
+    },
+    {
+      "start": 3958.48,
+      "end": 3961.44,
+      "text": "Like I know I talked a lot between each"
+    },
+    {
+      "start": 3960.0,
+      "end": 3963.359,
+      "text": "step, but if you were to do this"
+    },
+    {
+      "start": 3961.44,
+      "end": 3965.28,
+      "text": "seriously, it might have taken you like"
+    },
+    {
+      "start": 3963.359,
+      "end": 3967.44,
+      "text": "maybe 10 minutes for an easy API, maybe"
+    },
+    {
+      "start": 3965.28,
+      "end": 3970.0,
+      "text": "20 for something a bit harder, but you"
+    },
+    {
+      "start": 3967.44,
+      "end": 3972.64,
+      "text": "know, it would just be CLI commands and"
+    },
+    {
+      "start": 3970.0,
+      "end": 3976.0,
+      "text": "prompts. So uh I hope you kind of got"
+    },
+    {
+      "start": 3972.64,
+      "end": 3978.4,
+      "text": "the gist of like how much easier the AI"
+    },
+    {
+      "start": 3976.0,
+      "end": 3979.92,
+      "text": "workflow makes it. But now we have to"
+    },
+    {
+      "start": 3978.4,
+      "end": 3982.799,
+      "text": "perform some inspection and validation."
+    },
+    {
+      "start": 3979.92,
+      "end": 3985.039,
+      "text": "And there are two ways to do it. I will"
+    },
+    {
+      "start": 3982.799,
+      "end": 3988.799,
+      "text": "start off with the dashboard and I'll"
+    },
+    {
+      "start": 3985.039,
+      "end": 3991.8390000000004,
+      "text": "try to meet our time constraints. So um"
+    },
+    {
+      "start": 3988.799,
+      "end": 3994.16,
+      "text": "for a dashboard the"
+    },
+    {
+      "start": 3991.839,
+      "end": 3997.0389999999998,
+      "text": "um the syntax of the comment uh is as"
+    },
+    {
+      "start": 3994.16,
+      "end": 4002.319,
+      "text": "follows and this is also in the"
+    },
+    {
+      "start": 3997.039,
+      "end": 4003.599,
+      "text": "repository but you type in DLT pipeline"
+    },
+    {
+      "start": 4002.319,
+      "end": 4005.7599999999998,
+      "text": "you follow it with the name of the"
+    },
+    {
+      "start": 4003.599,
+      "end": 4009.28,
+      "text": "pipeline"
+    },
+    {
+      "start": 4005.76,
+      "end": 4012.48,
+      "text": "and then you say show and of course I'm"
+    },
+    {
+      "start": 4009.28,
+      "end": 4017.3590000000004,
+      "text": "using UV so I need to prefix all of this"
+    },
+    {
+      "start": 4012.48,
+      "end": 4018.72,
+      "text": "with UV run and yeah so when I click on"
+    },
+    {
+      "start": 4017.359,
+      "end": 4020.72,
+      "text": "Oh, when I sorry when I submit this,"
+    },
+    {
+      "start": 4018.72,
+      "end": 4022.24,
+      "text": "it's going to, you know, set up a"
+    },
+    {
+      "start": 4020.72,
+      "end": 4026.0,
+      "text": "dashboard"
+    },
+    {
+      "start": 4022.24,
+      "end": 4027.9199999999996,
+      "text": "um in my browser."
+    },
+    {
+      "start": 4026.0,
+      "end": 4031.44,
+      "text": "There we go."
+    },
+    {
+      "start": 4027.92,
+      "end": 4033.839,
+      "text": "Okay. So, again, this is a visual tool"
+    },
+    {
+      "start": 4031.44,
+      "end": 4036.16,
+      "text": "you can use to inspect your data and"
+    },
+    {
+      "start": 4033.839,
+      "end": 4038.16,
+      "text": "metadata. There's quite a lot going on"
+    },
+    {
+      "start": 4036.16,
+      "end": 4040.0,
+      "text": "here, so I won't like, you know, bore"
+    },
+    {
+      "start": 4038.16,
+      "end": 4042.64,
+      "text": "you with every single detail, but I kind"
+    },
+    {
+      "start": 4040.0,
+      "end": 4044.48,
+      "text": "of want to focus on the main ones. So,"
+    },
+    {
+      "start": 4042.64,
+      "end": 4046.799,
+      "text": "you know, you can you can look at the"
+    },
+    {
+      "start": 4044.48,
+      "end": 4049.039,
+      "text": "basic summary of your pipeline run. You"
+    },
+    {
+      "start": 4046.799,
+      "end": 4050.799,
+      "text": "can see when your pipeline was last"
+    },
+    {
+      "start": 4049.039,
+      "end": 4054.2400000000002,
+      "text": "executed if you want and where the data"
+    },
+    {
+      "start": 4050.799,
+      "end": 4057.28,
+      "text": "is going. You can inspect your schema."
+    },
+    {
+      "start": 4054.24,
+      "end": 4060.0,
+      "text": "So if you want to know, you know, uh"
+    },
+    {
+      "start": 4057.28,
+      "end": 4061.92,
+      "text": "what fields are in a given table and"
+    },
+    {
+      "start": 4060.0,
+      "end": 4063.359,
+      "text": "what data types you have, you can"
+    },
+    {
+      "start": 4061.92,
+      "end": 4065.2000000000003,
+      "text": "inspect all of that for all of your"
+    },
+    {
+      "start": 4063.359,
+      "end": 4068.319,
+      "text": "tables, including the metadata tables"
+    },
+    {
+      "start": 4065.2,
+      "end": 4070.8799999999997,
+      "text": "here in the dashboard."
+    },
+    {
+      "start": 4068.319,
+      "end": 4073.0389999999998,
+      "text": "If you want to see your data itself, you"
+    },
+    {
+      "start": 4070.88,
+      "end": 4076.48,
+      "text": "can there's a space for you to actually"
+    },
+    {
+      "start": 4073.039,
+      "end": 4077.76,
+      "text": "query it. um uh here with some SQL"
+    },
+    {
+      "start": 4076.48,
+      "end": 4082.72,
+      "text": "queries. So here we're just going to get"
+    },
+    {
+      "start": 4077.76,
+      "end": 4086.2400000000002,
+      "text": "a preview and um you can access your"
+    },
+    {
+      "start": 4082.72,
+      "end": 4088.9599999999996,
+      "text": "data like so."
+    },
+    {
+      "start": 4086.24,
+      "end": 4091.52,
+      "text": "Uh pipeline state again this is a bit"
+    },
+    {
+      "start": 4088.96,
+      "end": 4096.599,
+      "text": "similar to the last one. You can see uh"
+    },
+    {
+      "start": 4091.52,
+      "end": 4096.599,
+      "text": "where your pipeline was last run"
+    },
+    {
+      "start": 4096.64,
+      "end": 4101.92,
+      "text": "and I think trace is something similar."
+    },
+    {
+      "start": 4099.359,
+      "end": 4105.359,
+      "text": "So here you can actually"
+    },
+    {
+      "start": 4101.92,
+      "end": 4106.88,
+      "text": "um inspect some more like specific"
+    },
+    {
+      "start": 4105.359,
+      "end": 4109.1990000000005,
+      "text": "information on your pipeline like how"
+    },
+    {
+      "start": 4106.88,
+      "end": 4110.799,
+      "text": "long it ran um for the last run. And"
+    },
+    {
+      "start": 4109.199,
+      "end": 4113.04,
+      "text": "something that's really cool is here you"
+    },
+    {
+      "start": 4110.799,
+      "end": 4116.0,
+      "text": "can it actually breaks down the"
+    },
+    {
+      "start": 4113.04,
+      "end": 4118.0,
+      "text": "different steps of your pipeline run the"
+    },
+    {
+      "start": 4116.0,
+      "end": 4119.839,
+      "text": "extract, normalize and load. And why"
+    },
+    {
+      "start": 4118.0,
+      "end": 4122.319,
+      "text": "this is cool is that you know uh"
+    },
+    {
+      "start": 4119.839,
+      "end": 4124.159,
+      "text": "sometimes depending on the situation"
+    },
+    {
+      "start": 4122.319,
+      "end": 4127.4400000000005,
+      "text": "your pipeline can take a really really"
+    },
+    {
+      "start": 4124.159,
+      "end": 4128.879999999999,
+      "text": "long time to load and uh to run sorry"
+    },
+    {
+      "start": 4127.44,
+      "end": 4130.4,
+      "text": "and you you'd want to be able to"
+    },
+    {
+      "start": 4128.88,
+      "end": 4132.2390000000005,
+      "text": "diagnose the issue and find out where"
+    },
+    {
+      "start": 4130.4,
+      "end": 4134.719,
+      "text": "the bottleneck is. Something like this"
+    },
+    {
+      "start": 4132.239,
+      "end": 4136.639999999999,
+      "text": "would be really easy to like help you"
+    },
+    {
+      "start": 4134.719,
+      "end": 4138.88,
+      "text": "pinpoint the bottleneck. So in this case"
+    },
+    {
+      "start": 4136.64,
+      "end": 4141.12,
+      "text": "our extract took a lot longer than"
+    },
+    {
+      "start": 4138.88,
+      "end": 4143.1990000000005,
+      "text": "normalizing load. So if I wanted to you"
+    },
+    {
+      "start": 4141.12,
+      "end": 4144.3189999999995,
+      "text": "know optimize this even further I would"
+    },
+    {
+      "start": 4143.199,
+      "end": 4148.48,
+      "text": "probably look into how to make it"
+    },
+    {
+      "start": 4144.319,
+      "end": 4150.159000000001,
+      "text": "extract quicker. But yeah,"
+    },
+    {
+      "start": 4148.48,
+      "end": 4152.879999999999,
+      "text": "and then here is where you just see all"
+    },
+    {
+      "start": 4150.159,
+      "end": 4154.799,
+      "text": "the pipeline loads. So in our case, this"
+    },
+    {
+      "start": 4152.88,
+      "end": 4157.12,
+      "text": "uh is just a one row table cuz I only"
+    },
+    {
+      "start": 4154.799,
+      "end": 4159.2789999999995,
+      "text": "ran the pipeline once. If I ran it 10"
+    },
+    {
+      "start": 4157.12,
+      "end": 4163.3589999999995,
+      "text": "times, this would be a 10 row table. And"
+    },
+    {
+      "start": 4159.279,
+      "end": 4165.92,
+      "text": "yeah, that's basically it. Um it's"
+    },
+    {
+      "start": 4163.359,
+      "end": 4167.52,
+      "text": "it's uh a very it's very straightforward"
+    },
+    {
+      "start": 4165.92,
+      "end": 4169.4400000000005,
+      "text": "and you know I just quickly went over"
+    },
+    {
+      "start": 4167.52,
+      "end": 4171.4400000000005,
+      "text": "all of the features but if you really"
+    },
+    {
+      "start": 4169.44,
+      "end": 4174.639999999999,
+      "text": "want to understand you know or like you"
+    },
+    {
+      "start": 4171.44,
+      "end": 4176.159,
+      "text": "know you know um get familiar with it I"
+    },
+    {
+      "start": 4174.64,
+      "end": 4178.88,
+      "text": "think you have to like use it yourself"
+    },
+    {
+      "start": 4176.159,
+      "end": 4181.04,
+      "text": "and just get a feel for the tool and"
+    },
+    {
+      "start": 4178.88,
+      "end": 4183.839,
+      "text": "like using it yourself like it really"
+    },
+    {
+      "start": 4181.04,
+      "end": 4185.199,
+      "text": "doesn't help you uh if someone else uh"
+    },
+    {
+      "start": 4183.839,
+      "end": 4186.719,
+      "text": "on a different computer is just talking"
+    },
+    {
+      "start": 4185.199,
+      "end": 4188.5599999999995,
+      "text": "about it. I think you'll get a feel for"
+    },
+    {
+      "start": 4186.719,
+      "end": 4190.88,
+      "text": "it when you actually build your projects"
+    },
+    {
+      "start": 4188.56,
+      "end": 4193.6,
+      "text": "yourself and you know inspect your data"
+    },
+    {
+      "start": 4190.88,
+      "end": 4195.92,
+      "text": "yourself. But yep, that is the"
+    },
+    {
+      "start": 4193.6,
+      "end": 4200.400000000001,
+      "text": "dashboard. I'm going to cover the second"
+    },
+    {
+      "start": 4195.92,
+      "end": 4204.88,
+      "text": "way you can um inspect your data. So let"
+    },
+    {
+      "start": 4200.4,
+      "end": 4207.599999999999,
+      "text": "me switch over to the project."
+    },
+    {
+      "start": 4204.88,
+      "end": 4210.159000000001,
+      "text": "So I'll stop running this. Oops. I was"
+    },
+    {
+      "start": 4207.6,
+      "end": 4212.320000000001,
+      "text": "just curious what is the um because it"
+    },
+    {
+      "start": 4210.159,
+      "end": 4214.96,
+      "text": "seems my agent didn't use MCP and still"
+    },
+    {
+      "start": 4212.32,
+      "end": 4215.92,
+      "text": "managed to um build the pipeline in the"
+    },
+    {
+      "start": 4214.96,
+      "end": 4221.04,
+      "text": "same way as yours."
+    },
+    {
+      "start": 4215.92,
+      "end": 4223.1990000000005,
+      "text": ">> Um I am like so the MCP is not like um a"
+    },
+    {
+      "start": 4221.04,
+      "end": 4224.4,
+      "text": "mandatory inclusion. So like it does it"
+    },
+    {
+      "start": 4223.199,
+      "end": 4225.919999999999,
+      "text": "does help and like actually I'm going to"
+    },
+    {
+      "start": 4224.4,
+      "end": 4229.04,
+      "text": "cover MCP now actually thanks for the"
+    },
+    {
+      "start": 4225.92,
+      "end": 4231.6,
+      "text": "segue. Um, but yeah, you don't like MCB"
+    },
+    {
+      "start": 4229.04,
+      "end": 4233.199,
+      "text": "does like uh add to the functionalities,"
+    },
+    {
+      "start": 4231.6,
+      "end": 4235.679,
+      "text": "but if you're just trying to run the"
+    },
+    {
+      "start": 4233.199,
+      "end": 4238.0,
+      "text": "pipeline, it's not a mustave"
+    },
+    {
+      "start": 4235.679,
+      "end": 4240.96,
+      "text": ">> cuz I think my agent just figured it out"
+    },
+    {
+      "start": 4238.0,
+      "end": 4241.44,
+      "text": "from this uh instructions."
+    },
+    {
+      "start": 4240.96,
+      "end": 4244.719,
+      "text": ">> Yeah."
+    },
+    {
+      "start": 4241.44,
+      "end": 4247.04,
+      "text": ">> Right. It was enough to"
+    },
+    {
+      "start": 4244.719,
+      "end": 4249.6,
+      "text": "build everything and then I don't see"
+    },
+    {
+      "start": 4247.04,
+      "end": 4252.48,
+      "text": "cost MCP server in the logs."
+    },
+    {
+      "start": 4249.6,
+      "end": 4254.719,
+      "text": ">> Right. Um I would say that like uh in"
+    },
+    {
+      "start": 4252.48,
+      "end": 4256.718999999999,
+      "text": "the in this workflow like we're"
+    },
+    {
+      "start": 4254.719,
+      "end": 4258.2390000000005,
+      "text": "providing it a lot of like context from"
+    },
+    {
+      "start": 4256.719,
+      "end": 4259.92,
+      "text": "like all directions. You know of course"
+    },
+    {
+      "start": 4258.239,
+      "end": 4262.08,
+      "text": "MCP server is one of the tools it can"
+    },
+    {
+      "start": 4259.92,
+      "end": 4264.2390000000005,
+      "text": "use to get more information. Uh the"
+    },
+    {
+      "start": 4262.08,
+      "end": 4266.0,
+      "text": "agent can also surf the web. It can use"
+    },
+    {
+      "start": 4264.239,
+      "end": 4268.5599999999995,
+      "text": "the local files like the YAML file and"
+    },
+    {
+      "start": 4266.0,
+      "end": 4270.32,
+      "text": "the cursor but the odds are like it"
+    },
+    {
+      "start": 4268.56,
+      "end": 4274.159000000001,
+      "text": "won't really need everything to find the"
+    },
+    {
+      "start": 4270.32,
+      "end": 4276.639999999999,
+      "text": "right config. Um but yeah, I guess if"
+    },
+    {
+      "start": 4274.159,
+      "end": 4279.04,
+      "text": "for some use cases like a pipeline this"
+    },
+    {
+      "start": 4276.64,
+      "end": 4282.400000000001,
+      "text": "friendly, you know, this would be like a"
+    },
+    {
+      "start": 4279.04,
+      "end": 4285.04,
+      "text": "surplus of information. Um I' I'd be cur"
+    },
+    {
+      "start": 4282.4,
+      "end": 4288.159,
+      "text": "um I think you might notice like"
+    },
+    {
+      "start": 4285.04,
+      "end": 4289.44,
+      "text": "different behavior like uh if we were"
+    },
+    {
+      "start": 4288.159,
+      "end": 4291.44,
+      "text": "working with the tougher API for"
+    },
+    {
+      "start": 4289.44,
+      "end": 4293.44,
+      "text": "example, maybe with uglier documentation"
+    },
+    {
+      "start": 4291.44,
+      "end": 4295.28,
+      "text": "in which case it might need that"
+    },
+    {
+      "start": 4293.44,
+      "end": 4299.36,
+      "text": "additional functionality that the MCB"
+    },
+    {
+      "start": 4295.28,
+      "end": 4301.12,
+      "text": "provides. But oops. Yeah. Um if that"
+    },
+    {
+      "start": 4299.36,
+      "end": 4303.679,
+      "text": ">> Yeah, if that makes sense."
+    },
+    {
+      "start": 4301.12,
+      "end": 4306.08,
+      "text": "So I actually want to talk about the MCP"
+    },
+    {
+      "start": 4303.679,
+      "end": 4308.32,
+      "text": "now because the dashboard was like I"
+    },
+    {
+      "start": 4306.08,
+      "end": 4310.8,
+      "text": "think is a really uh nifty tool and it's"
+    },
+    {
+      "start": 4308.32,
+      "end": 4313.12,
+      "text": "very intuitive but your LLM can't talk"
+    },
+    {
+      "start": 4310.8,
+      "end": 4315.12,
+      "text": "to dashboard. So if you want to use the"
+    },
+    {
+      "start": 4313.12,
+      "end": 4317.04,
+      "text": "dashboard once you built your project"
+    },
+    {
+      "start": 4315.12,
+      "end": 4319.12,
+      "text": "you would have to you know basically"
+    },
+    {
+      "start": 4317.04,
+      "end": 4321.28,
+      "text": "exit this window and you know work"
+    },
+    {
+      "start": 4319.12,
+      "end": 4323.5199999999995,
+      "text": "separately. But, you know, let's say"
+    },
+    {
+      "start": 4321.28,
+      "end": 4326.239,
+      "text": "that, you know, you're on this uh when"
+    },
+    {
+      "start": 4323.52,
+      "end": 4329.040000000001,
+      "text": "you're on your IDE already and you just"
+    },
+    {
+      "start": 4326.239,
+      "end": 4331.44,
+      "text": "want to keep working on the um you want"
+    },
+    {
+      "start": 4329.04,
+      "end": 4334.8,
+      "text": "to just stay on this IDE and continue"
+    },
+    {
+      "start": 4331.44,
+      "end": 4338.159,
+      "text": "your um inspection here. Well, you can"
+    },
+    {
+      "start": 4334.8,
+      "end": 4340.159000000001,
+      "text": "just continue by uh talking to your LLM"
+    },
+    {
+      "start": 4338.159,
+      "end": 4342.239,
+      "text": "agent because your LLM agent now already"
+    },
+    {
+      "start": 4340.159,
+      "end": 4345.12,
+      "text": "has access to these additional"
+    },
+    {
+      "start": 4342.239,
+      "end": 4346.718999999999,
+      "text": "functionalities through the MCP server."
+    },
+    {
+      "start": 4345.12,
+      "end": 4349.44,
+      "text": "So if I were to ask it a similar"
+    },
+    {
+      "start": 4346.719,
+      "end": 4353.04,
+      "text": "question like you know um let's say what"
+    },
+    {
+      "start": 4349.44,
+      "end": 4355.04,
+      "text": "how many tables sorry how many pipelines"
+    },
+    {
+      "start": 4353.04,
+      "end": 4356.64,
+      "text": "are there"
+    },
+    {
+      "start": 4355.04,
+      "end": 4358.88,
+      "text": "um and I shouldn't have to specify you"
+    },
+    {
+      "start": 4356.64,
+      "end": 4360.2390000000005,
+      "text": "know that it should use MCP. Yep. So if"
+    },
+    {
+      "start": 4358.88,
+      "end": 4362.96,
+      "text": "I ask it how many pipelines are there"
+    },
+    {
+      "start": 4360.239,
+      "end": 4365.36,
+      "text": "it'll run a function accordingly and"
+    },
+    {
+      "start": 4362.96,
+      "end": 4366.96,
+      "text": "then it'll use the output in its"
+    },
+    {
+      "start": 4365.36,
+      "end": 4368.159,
+      "text": "responses."
+    },
+    {
+      "start": 4366.96,
+      "end": 4370.2390000000005,
+      "text": "So as you can see there are four"
+    },
+    {
+      "start": 4368.159,
+      "end": 4372.48,
+      "text": "pipelines. Um I ran three others"
+    },
+    {
+      "start": 4370.239,
+      "end": 4375.12,
+      "text": "separately. So this is the one we just"
+    },
+    {
+      "start": 4372.48,
+      "end": 4378.5599999999995,
+      "text": "created. So I can you know let's keep"
+    },
+    {
+      "start": 4375.12,
+      "end": 4380.48,
+      "text": "going. I can say how many or yeah what"
+    },
+    {
+      "start": 4378.56,
+      "end": 4385.320000000001,
+      "text": "tables"
+    },
+    {
+      "start": 4380.48,
+      "end": 4385.32,
+      "text": "are in open library pipeline."
+    },
+    {
+      "start": 4385.92,
+      "end": 4391.679,
+      "text": "So again this is the same information"
+    },
+    {
+      "start": 4388.4,
+      "end": 4393.44,
+      "text": "you can get in your"
+    },
+    {
+      "start": 4391.679,
+      "end": 4395.6,
+      "text": "um dashboard but this is just a"
+    },
+    {
+      "start": 4393.44,
+      "end": 4396.879999999999,
+      "text": "different way of accessing it. So I"
+    },
+    {
+      "start": 4395.6,
+      "end": 4398.719,
+      "text": "wouldn't really say there's like a right"
+    },
+    {
+      "start": 4396.88,
+      "end": 4400.32,
+      "text": "or wrong. It's just a matter of like"
+    },
+    {
+      "start": 4398.719,
+      "end": 4402.08,
+      "text": "your preference. You know, I think some"
+    },
+    {
+      "start": 4400.32,
+      "end": 4405.679,
+      "text": "would find that it's actually you can"
+    },
+    {
+      "start": 4402.08,
+      "end": 4407.28,
+      "text": "actually use both um uh to like get the"
+    },
+    {
+      "start": 4405.679,
+      "end": 4409.76,
+      "text": "best experience. I'll just use one more"
+    },
+    {
+      "start": 4407.28,
+      "end": 4412.719,
+      "text": "as an example. So, I can say when was"
+    },
+    {
+      "start": 4409.76,
+      "end": 4416.8,
+      "text": "the last pipeline,"
+    },
+    {
+      "start": 4412.719,
+      "end": 4419.12,
+      "text": "when was this pipeline last run?"
+    },
+    {
+      "start": 4416.8,
+      "end": 4420.88,
+      "text": "From what I see, my agent doesn't use"
+    },
+    {
+      "start": 4419.12,
+      "end": 4424.8,
+      "text": "MCP, so probably I misconfigured"
+    },
+    {
+      "start": 4420.88,
+      "end": 4427.76,
+      "text": "something, but I use OPUS uh 4.7"
+    },
+    {
+      "start": 4424.8,
+      "end": 4430.159000000001,
+      "text": ">> and it looks like it knows"
+    },
+    {
+      "start": 4427.76,
+      "end": 4432.8,
+      "text": "thinks about DT, right? So, it doesn't"
+    },
+    {
+      "start": 4430.159,
+      "end": 4435.5199999999995,
+      "text": "use any MCP, but it's okay, how many"
+    },
+    {
+      "start": 4432.8,
+      "end": 4437.52,
+      "text": "pipelines I need to run DT pipelines to"
+    },
+    {
+      "start": 4435.52,
+      "end": 4439.679,
+      "text": "see the list. Okay, here you go. This is"
+    },
+    {
+      "start": 4437.52,
+      "end": 4442.320000000001,
+      "text": "what the pipelines and then it lists me"
+    },
+    {
+      "start": 4439.679,
+      "end": 4446.0,
+      "text": "the pipelines. Also, some pipelines"
+    },
+    {
+      "start": 4442.32,
+      "end": 4447.759999999999,
+      "text": "around like four months ago. Oh, that's"
+    },
+    {
+      "start": 4446.0,
+      "end": 4448.56,
+      "text": "interesting. And it's not using MCPs."
+    },
+    {
+      "start": 4447.76,
+      "end": 4452.320000000001,
+      "text": "Hey,"
+    },
+    {
+      "start": 4448.56,
+      "end": 4454.96,
+      "text": ">> no, I guess it just knows about DT."
+    },
+    {
+      "start": 4452.32,
+      "end": 4456.639999999999,
+      "text": ">> Um, that's a bit spooky. Okay, I'm not"
+    },
+    {
+      "start": 4454.96,
+      "end": 4458.4800000000005,
+      "text": "sure I can comment on that. So, yeah,"
+    },
+    {
+      "start": 4456.64,
+      "end": 4460.400000000001,
+      "text": "this workflow is mainly supposed to use"
+    },
+    {
+      "start": 4458.48,
+      "end": 4462.48,
+      "text": "MCP to get this information. I'm not"
+    },
+    {
+      "start": 4460.4,
+      "end": 4465.840999999999,
+      "text": "sure how your agent is talking to your"
+    },
+    {
+      "start": 4462.48,
+      "end": 4467.36,
+      "text": "data without an MCP. That's kind of not"
+    },
+    {
+      "start": 4465.841,
+      "end": 4468.88,
+      "text": "[laughter] what it's what it should be"
+    },
+    {
+      "start": 4467.36,
+      "end": 4470.719,
+      "text": "able to do. But that's interesting. I'"
+    },
+    {
+      "start": 4468.88,
+      "end": 4472.2390000000005,
+      "text": "I'd actually like to look at your uh"
+    },
+    {
+      "start": 4470.719,
+      "end": 4474.2390000000005,
+      "text": "project later on if"
+    },
+    {
+      "start": 4472.239,
+      "end": 4477.36,
+      "text": ">> Yeah, I think I misconfigured MCP. So"
+    },
+    {
+      "start": 4474.239,
+      "end": 4479.599999999999,
+      "text": "I'll later after we finish, I'll give it"
+    },
+    {
+      "start": 4477.36,
+      "end": 4480.639999999999,
+      "text": "another go and try to configure it"
+    },
+    {
+      "start": 4479.6,
+      "end": 4482.400000000001,
+      "text": "properly."
+    },
+    {
+      "start": 4480.64,
+      "end": 4484.159000000001,
+      "text": ">> Yeah, that'd be cool. Um, so yeah, as"
+    },
+    {
+      "start": 4482.4,
+      "end": 4486.32,
+      "text": "you can see, you can also inspect your"
+    },
+    {
+      "start": 4484.159,
+      "end": 4489.839999999999,
+      "text": "pipeline metadata, not just your data"
+    },
+    {
+      "start": 4486.32,
+      "end": 4491.5199999999995,
+      "text": "itself. Um, I'll use one last example."
+    },
+    {
+      "start": 4489.84,
+      "end": 4492.88,
+      "text": "Um, I'll just I'll just show you that it"
+    },
+    {
+      "start": 4491.52,
+      "end": 4495.1990000000005,
+      "text": "can actually like interact with your"
+    },
+    {
+      "start": 4492.88,
+      "end": 4500.08,
+      "text": "data itself. Uh, I can say, you know,"
+    },
+    {
+      "start": 4495.199,
+      "end": 4502.96,
+      "text": "how many books are written in Spanish?"
+    },
+    {
+      "start": 4500.08,
+      "end": 4507.04,
+      "text": "And it should execute like a SQL query"
+    },
+    {
+      "start": 4502.96,
+      "end": 4509.6,
+      "text": "to like um get this number. So there we"
+    },
+    {
+      "start": 4507.04,
+      "end": 4512.239,
+      "text": "go 164."
+    },
+    {
+      "start": 4509.6,
+      "end": 4514.08,
+      "text": "And the cool thing is you can also like"
+    },
+    {
+      "start": 4512.239,
+      "end": 4516.0,
+      "text": "if you want to know how it's getting"
+    },
+    {
+      "start": 4514.08,
+      "end": 4519.28,
+      "text": "this response, you can actually inspect"
+    },
+    {
+      "start": 4516.0,
+      "end": 4522.56,
+      "text": "the query itself that was being used. So"
+    },
+    {
+      "start": 4519.28,
+      "end": 4524.96,
+      "text": "yeah, that is basically the gist of MCP."
+    },
+    {
+      "start": 4522.56,
+      "end": 4527.76,
+      "text": "Like I already said, you know, I don't"
+    },
+    {
+      "start": 4524.96,
+      "end": 4530.32,
+      "text": "think or I don't believe like any one"
+    },
+    {
+      "start": 4527.76,
+      "end": 4531.84,
+      "text": "way is better than the other. um if"
+    },
+    {
+      "start": 4530.32,
+      "end": 4534.159,
+      "text": "people might have their own preferences"
+    },
+    {
+      "start": 4531.84,
+      "end": 4536.159000000001,
+      "text": "but like you know whether you use a"
+    },
+    {
+      "start": 4534.159,
+      "end": 4538.08,
+      "text": "dashboard or the MCP server you know you"
+    },
+    {
+      "start": 4536.159,
+      "end": 4543.12,
+      "text": "can acquire you can get the same"
+    },
+    {
+      "start": 4538.08,
+      "end": 4546.32,
+      "text": "information um the same way. So that is"
+    },
+    {
+      "start": 4543.12,
+      "end": 4549.199,
+      "text": "that is step two. I think if I'm really"
+    },
+    {
+      "start": 4546.32,
+      "end": 4550.96,
+      "text": "quick I can like squeeze in a report"
+    },
+    {
+      "start": 4549.199,
+      "end": 4552.32,
+      "text": "building because I think that"
+    },
+    {
+      "start": 4550.96,
+      "end": 4554.719,
+      "text": ">> we can try because we were answering"
+    },
+    {
+      "start": 4552.32,
+      "end": 4556.48,
+      "text": "questions as we went through the as we"
+    },
+    {
+      "start": 4554.719,
+      "end": 4556.96,
+      "text": "were going through the workshop. So"
+    },
+    {
+      "start": 4556.48,
+      "end": 4557.839999999999,
+      "text": ">> so"
+    },
+    {
+      "start": 4556.96,
+      "end": 4559.92,
+      "text": ">> it's fine."
+    },
+    {
+      "start": 4557.84,
+      "end": 4563.84,
+      "text": ">> Yeah. Thank you. I'll try. I'll try. So,"
+    },
+    {
+      "start": 4559.92,
+      "end": 4566.56,
+      "text": "let me head over to a docs page in DT."
+    }
+  ]
+}

@@ -1,0 +1,1018 @@
+{
+  "chapter": {
+    "index": 15,
+    "start": 2436.88,
+    "end": 3010.079,
+    "title": "Authentication & PAT tokens setup",
+    "summary": "Set Snowflake account settings, enable necessary features, create a Personal Access Token via SQL or UI, copy account ID and username, and store credentials securely to connect from the notebook.",
+    "text": "Um the next thing we want to do is set up authentication. Uh so this is uh pretty quick but I'll walk you through exactly how to do it. >> I'll quickly interrupt you. Sorry. So um in one of these links you sent um it's instructions right? So if somebody is feeling a bit overwhelmed we can follow these instructions right? Um >> later. So this one one of the files is exactly says step by step what exactly we should do right? >> Yes. Yeah. Exactly. So in that that first link uh this is all uh listed kind of uh very step by step. >> Yeah. Thank you. >> Mhm. So the the next thing we want to run is we want to grab this alter account settings.sql file and then grab that and also paste it into our Snowflake account. So again creating a new SQL file. I'll rename it to make it clear and zoom in bit as well. And then here I'm going to do a couple things. Um, so here I'm enabling cross region inference, which just means no matter where you selected that cloud region, uh, when you signed up for the Snowflake account, uh, you're going to be able to access Cloud Sonet 45, so there's not like region restrictions there. Um, and then we're also going to open up the network policy, uh, so we can allow uh different IPs. Um, if you know what your IP address is, you can also like plug it in here and do that. Um, but for the lab person purposes and especially since this is just a a a trial account we just set up for uh learning, we're just going to create this allow all network policy allowing any IP to hit the Snowflake account. >> That's interesting how much you can do with SQL. >> Yeah, it is for sure. A lot more than select for sure. And then the last thing we want to do when we're setting up our authentication um is we want to create our authentication token. Uh so there's two ways to do this. I'll show you both. Um so one you can do it in SQL with this create pat.sql file. Um, so I'll copy that and then I'll just paste it in the same ex same SQL file and I can just use the play button to run it. Uh, so that is creating a new uh, authentication token and you see it outputed right here. So I can copy it. And then the other way to do it here is you can choose your profile on the left and then choose settings and then authentication and you can choose generate token. Uh so two ways to do it both equivalent. Um if you want to do it in SQL or if you want to do it in the UI both are good. Uh so we have the authentication token in the clipboard now uh from when I created it in SQL. Uh so we're going to open in the notebook and paste it there. So again we're using this uh notebook that ends with dash true lint. Um and if if you're following along I know this is uh like a lot of steps in the beginning. Once we get the authentication set up, we'll be kind of running the the notebook step by step. So, it'll be a lot easier to kind of follow along once we get the connection set up. Um, so you've got the authentication token in the clipboard. You're just going to paste it right here into Snowflake uh PAT environment variable. >> And we should probably mention that we're not supposed to commit it, right? Yes, definitely don't commit your keys. Don't commit commit your account ids and so on. Uh so in addition to the key, we also want the account ID and the username. So I'll show you how to get those from the snowflake account. So again, you're going to choose on this left user profile uh with your initials. Um and then you're going to choose connect a tool to Snowflake. And you'll get this nice dialogue box here with a bunch of information about your account. So you want to copy this first row called account identifier and choose the little copy button. And then we're going to paste that into our notebook. And we're going to paste it in two places. We're going to paste it in the Snowflake account. And then we're also going to paste it in the MTP server URL including the the carrots. So you'll have the account ID and then it'll be snowflake computing. Um, and I'll show you what the rest of this MTP server look URL looks like as well. Um, so in this URL, we're also specifying the database uh that the MTP server is sitting. We set this when we run the create MTP server uh SQL. We're also setting the the schema which is that public schema. Um, and then the name of the MCP server, health MTP server. Um the last thing we need uh is the username. Um so you can see that in two places or you can see that in the login name in the dialogue box and this is this is also something you chose when you signed up for the snowflake account. So you can grab your login name here and then go back to the notebook and paste it in here. So once you've done that and we'll go up to the top. We'll install all of the libraries we need for the lab. Uh so we're installing some True Lens libraries. Um we're installing Langchain um to uh use as our agent framework and then we're installing Snowflake uh to connect to Snowflake both for the MTP server and to use some LMS. Whilst while while this is installing um there is a question that uh the PubMed data the get button is not clickable. What could be the problem? Do you know should they just retry later or um if the get button is not clickable there might be perhaps there is a region restriction. Um, if if you're seeing the get button not clickable, um, create an sign up for a second snowflake account using the same link. Um, and then choose the like US- West Oregon. >> That's like the safest region to choose. >> So, for me, I used the EU Central one, which is Frankfurt. Um, also works. >> Okay, great. Yeah. So, either of those two. Um, I'm sure there's some other ones that work, but there might be some region restrictions on the data set itself. Oh, thanks thanks for whoever asked that. Um so once the libraries have finished installing and we've run also the cell with our credentials um we can set them and create our snowpark session which is connecting to snowflake with these different credentials. Um, so we just have a a date uh with the different credentials you set along with a warehouse, database, and schema that are are the ones associated with our MCP server. Uh, the next thing we want to do as we're uh to set up and connect to our MTP server is we want to import the langu multi-erver MCP client. Uh so very simple setup here. Um we're going to use streamable HTTP as our transport type. Uh we already set the URL above. So we're going to use that. And then we're going to pass that authentication token as a bearer um in this uh authorization piece here.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 2436.88,
+      "end": 2439.88,
+      "text": "Um"
+    },
+    {
+      "start": 2440.88,
+      "end": 2445.119,
+      "text": "the next thing we want to do is set up"
+    },
+    {
+      "start": 2442.64,
+      "end": 2447.5989999999997,
+      "text": "authentication. Uh so this is uh pretty"
+    },
+    {
+      "start": 2445.119,
+      "end": 2450.1600000000003,
+      "text": "quick but I'll walk you through exactly"
+    },
+    {
+      "start": 2447.599,
+      "end": 2452.4,
+      "text": "how to do it."
+    },
+    {
+      "start": 2450.16,
+      "end": 2455.839,
+      "text": ">> I'll quickly interrupt you. Sorry. So um"
+    },
+    {
+      "start": 2452.4,
+      "end": 2458.2400000000002,
+      "text": "in one of these links you sent um it's"
+    },
+    {
+      "start": 2455.839,
+      "end": 2460.64,
+      "text": "instructions right? So if somebody is"
+    },
+    {
+      "start": 2458.24,
+      "end": 2464.319,
+      "text": "feeling a bit overwhelmed we can follow"
+    },
+    {
+      "start": 2460.64,
+      "end": 2466.7999999999997,
+      "text": "these instructions right? Um"
+    },
+    {
+      "start": 2464.319,
+      "end": 2469.2,
+      "text": ">> later. So this one one of the files is"
+    },
+    {
+      "start": 2466.8,
+      "end": 2470.319,
+      "text": "exactly says step by step what exactly"
+    },
+    {
+      "start": 2469.2,
+      "end": 2472.48,
+      "text": "we should do right?"
+    },
+    {
+      "start": 2470.319,
+      "end": 2475.2,
+      "text": ">> Yes. Yeah. Exactly. So in that that"
+    },
+    {
+      "start": 2472.48,
+      "end": 2477.599,
+      "text": "first link uh this is all uh listed kind"
+    },
+    {
+      "start": 2475.2,
+      "end": 2479.4399999999996,
+      "text": "of uh very step by step."
+    },
+    {
+      "start": 2477.599,
+      "end": 2482.44,
+      "text": ">> Yeah. Thank you."
+    },
+    {
+      "start": 2479.44,
+      "end": 2482.44,
+      "text": ">> Mhm."
+    },
+    {
+      "start": 2484.0,
+      "end": 2489.28,
+      "text": "So the the next thing"
+    },
+    {
+      "start": 2487.44,
+      "end": 2493.16,
+      "text": "we want to run is we want to grab this"
+    },
+    {
+      "start": 2489.28,
+      "end": 2493.1600000000003,
+      "text": "alter account settings.sql"
+    },
+    {
+      "start": 2493.839,
+      "end": 2501.0,
+      "text": "file and then grab that and also paste"
+    },
+    {
+      "start": 2496.56,
+      "end": 2501.0,
+      "text": "it into our Snowflake account."
+    },
+    {
+      "start": 2505.44,
+      "end": 2515.16,
+      "text": "So again creating a new SQL file."
+    },
+    {
+      "start": 2509.68,
+      "end": 2515.16,
+      "text": "I'll rename it to make it clear"
+    },
+    {
+      "start": 2517.28,
+      "end": 2524.0400000000004,
+      "text": "and zoom in"
+    },
+    {
+      "start": 2520.64,
+      "end": 2524.04,
+      "text": "bit as well."
+    },
+    {
+      "start": 2524.8,
+      "end": 2529.599,
+      "text": "And then here I'm going to do a couple"
+    },
+    {
+      "start": 2526.319,
+      "end": 2531.7599999999998,
+      "text": "things. Um, so here I'm enabling cross"
+    },
+    {
+      "start": 2529.599,
+      "end": 2533.76,
+      "text": "region inference, which just means no"
+    },
+    {
+      "start": 2531.76,
+      "end": 2536.1600000000003,
+      "text": "matter where you selected that cloud"
+    },
+    {
+      "start": 2533.76,
+      "end": 2537.6800000000003,
+      "text": "region, uh, when you signed up for the"
+    },
+    {
+      "start": 2536.16,
+      "end": 2540.3999999999996,
+      "text": "Snowflake account, uh, you're going to"
+    },
+    {
+      "start": 2537.68,
+      "end": 2542.16,
+      "text": "be able to access Cloud Sonet 45, so"
+    },
+    {
+      "start": 2540.4,
+      "end": 2545.76,
+      "text": "there's not like region restrictions"
+    },
+    {
+      "start": 2542.16,
+      "end": 2548.72,
+      "text": "there. Um, and then we're also going to"
+    },
+    {
+      "start": 2545.76,
+      "end": 2553.0400000000004,
+      "text": "open up the network policy, uh, so we"
+    },
+    {
+      "start": 2548.72,
+      "end": 2554.64,
+      "text": "can allow uh different IPs. Um, if you"
+    },
+    {
+      "start": 2553.04,
+      "end": 2557.119,
+      "text": "know what your IP address is, you can"
+    },
+    {
+      "start": 2554.64,
+      "end": 2560.24,
+      "text": "also like plug it in here and do that."
+    },
+    {
+      "start": 2557.119,
+      "end": 2562.56,
+      "text": "Um, but for the lab person purposes and"
+    },
+    {
+      "start": 2560.24,
+      "end": 2564.9599999999996,
+      "text": "especially since this is just a a a"
+    },
+    {
+      "start": 2562.56,
+      "end": 2566.319,
+      "text": "trial account we just set up for uh"
+    },
+    {
+      "start": 2564.96,
+      "end": 2568.56,
+      "text": "learning, we're just going to create"
+    },
+    {
+      "start": 2566.319,
+      "end": 2571.359,
+      "text": "this allow all network policy allowing"
+    },
+    {
+      "start": 2568.56,
+      "end": 2572.64,
+      "text": "any IP to hit the Snowflake account."
+    },
+    {
+      "start": 2571.359,
+      "end": 2574.319,
+      "text": ">> That's interesting how much you can do"
+    },
+    {
+      "start": 2572.64,
+      "end": 2576.64,
+      "text": "with SQL."
+    },
+    {
+      "start": 2574.319,
+      "end": 2581.0,
+      "text": ">> Yeah, it is for sure."
+    },
+    {
+      "start": 2576.64,
+      "end": 2581.0,
+      "text": "A lot more than select for sure."
+    },
+    {
+      "start": 2584.24,
+      "end": 2588.64,
+      "text": "And then the last thing we want to do"
+    },
+    {
+      "start": 2585.839,
+      "end": 2590.88,
+      "text": "when we're setting up our authentication"
+    },
+    {
+      "start": 2588.64,
+      "end": 2592.96,
+      "text": "um is we want to create our"
+    },
+    {
+      "start": 2590.88,
+      "end": 2595.359,
+      "text": "authentication token. Uh so there's two"
+    },
+    {
+      "start": 2592.96,
+      "end": 2597.44,
+      "text": "ways to do this. I'll show you both. Um"
+    },
+    {
+      "start": 2595.359,
+      "end": 2600.56,
+      "text": "so one you can do it in SQL with this"
+    },
+    {
+      "start": 2597.44,
+      "end": 2604.68,
+      "text": "create pat.sql file."
+    },
+    {
+      "start": 2600.56,
+      "end": 2604.68,
+      "text": "Um, so I'll copy that"
+    },
+    {
+      "start": 2608.16,
+      "end": 2613.7599999999998,
+      "text": "and then I'll just paste it in the same"
+    },
+    {
+      "start": 2610.079,
+      "end": 2617.28,
+      "text": "ex same SQL file and I can just use the"
+    },
+    {
+      "start": 2613.76,
+      "end": 2620.48,
+      "text": "play button to run it. Uh, so that is"
+    },
+    {
+      "start": 2617.28,
+      "end": 2623.2000000000003,
+      "text": "creating a new uh, authentication token"
+    },
+    {
+      "start": 2620.48,
+      "end": 2625.2,
+      "text": "and you see it outputed right here. So I"
+    },
+    {
+      "start": 2623.2,
+      "end": 2627.52,
+      "text": "can copy it."
+    },
+    {
+      "start": 2625.2,
+      "end": 2631.1189999999997,
+      "text": "And then the other way to do it here is"
+    },
+    {
+      "start": 2627.52,
+      "end": 2634.56,
+      "text": "you can choose your profile on the left"
+    },
+    {
+      "start": 2631.119,
+      "end": 2637.52,
+      "text": "and then choose settings"
+    },
+    {
+      "start": 2634.56,
+      "end": 2639.92,
+      "text": "and then authentication"
+    },
+    {
+      "start": 2637.52,
+      "end": 2643.2,
+      "text": "and you can choose generate token. Uh so"
+    },
+    {
+      "start": 2639.92,
+      "end": 2644.64,
+      "text": "two ways to do it both equivalent. Um if"
+    },
+    {
+      "start": 2643.2,
+      "end": 2649.04,
+      "text": "you want to do it in SQL or if you want"
+    },
+    {
+      "start": 2644.64,
+      "end": 2651.44,
+      "text": "to do it in the UI both are good."
+    },
+    {
+      "start": 2649.04,
+      "end": 2653.68,
+      "text": "Uh so we have the authentication token"
+    },
+    {
+      "start": 2651.44,
+      "end": 2656.0,
+      "text": "in the clipboard now uh from when I"
+    },
+    {
+      "start": 2653.68,
+      "end": 2657.44,
+      "text": "created it in SQL."
+    },
+    {
+      "start": 2656.0,
+      "end": 2661.04,
+      "text": "Uh so we're going to open in the"
+    },
+    {
+      "start": 2657.44,
+      "end": 2663.2000000000003,
+      "text": "notebook and paste it there."
+    },
+    {
+      "start": 2661.04,
+      "end": 2667.72,
+      "text": "So again we're using this uh notebook"
+    },
+    {
+      "start": 2663.2,
+      "end": 2667.72,
+      "text": "that ends with dash true lint."
+    },
+    {
+      "start": 2669.599,
+      "end": 2673.76,
+      "text": "Um and if if you're following along I"
+    },
+    {
+      "start": 2671.839,
+      "end": 2675.119,
+      "text": "know this is uh like a lot of steps in"
+    },
+    {
+      "start": 2673.76,
+      "end": 2676.96,
+      "text": "the beginning. Once we get the"
+    },
+    {
+      "start": 2675.119,
+      "end": 2678.88,
+      "text": "authentication set up, we'll be kind of"
+    },
+    {
+      "start": 2676.96,
+      "end": 2680.88,
+      "text": "running the the notebook step by step."
+    },
+    {
+      "start": 2678.88,
+      "end": 2682.7200000000003,
+      "text": "So, it'll be a lot easier to kind of"
+    },
+    {
+      "start": 2680.88,
+      "end": 2685.88,
+      "text": "follow along once we get the connection"
+    },
+    {
+      "start": 2682.72,
+      "end": 2685.8799999999997,
+      "text": "set up."
+    },
+    {
+      "start": 2687.44,
+      "end": 2691.839,
+      "text": "Um, so you've got the authentication"
+    },
+    {
+      "start": 2689.52,
+      "end": 2694.24,
+      "text": "token in the clipboard. You're just"
+    },
+    {
+      "start": 2691.839,
+      "end": 2698.24,
+      "text": "going to paste it right here into"
+    },
+    {
+      "start": 2694.24,
+      "end": 2700.24,
+      "text": "Snowflake uh PAT environment variable."
+    },
+    {
+      "start": 2698.24,
+      "end": 2702.7999999999997,
+      "text": ">> And we should probably mention that"
+    },
+    {
+      "start": 2700.24,
+      "end": 2705.52,
+      "text": "we're not supposed to commit it, right?"
+    },
+    {
+      "start": 2702.8,
+      "end": 2707.76,
+      "text": "Yes, definitely don't commit your keys."
+    },
+    {
+      "start": 2705.52,
+      "end": 2710.92,
+      "text": "Don't commit commit your account ids and"
+    },
+    {
+      "start": 2707.76,
+      "end": 2710.92,
+      "text": "so on."
+    },
+    {
+      "start": 2712.72,
+      "end": 2717.4399999999996,
+      "text": "Uh so in addition to the key, we also"
+    },
+    {
+      "start": 2714.8,
+      "end": 2718.96,
+      "text": "want the account ID and the username. So"
+    },
+    {
+      "start": 2717.44,
+      "end": 2722.52,
+      "text": "I'll show you how to get those from the"
+    },
+    {
+      "start": 2718.96,
+      "end": 2722.52,
+      "text": "snowflake account."
+    },
+    {
+      "start": 2725.28,
+      "end": 2729.92,
+      "text": "So again, you're going to choose on this"
+    },
+    {
+      "start": 2727.119,
+      "end": 2732.1600000000003,
+      "text": "left user profile"
+    },
+    {
+      "start": 2729.92,
+      "end": 2733.44,
+      "text": "uh with your initials."
+    },
+    {
+      "start": 2732.16,
+      "end": 2736.48,
+      "text": "Um and then you're going to choose"
+    },
+    {
+      "start": 2733.44,
+      "end": 2738.48,
+      "text": "connect a tool to Snowflake."
+    },
+    {
+      "start": 2736.48,
+      "end": 2740.0,
+      "text": "And you'll get this nice dialogue box"
+    },
+    {
+      "start": 2738.48,
+      "end": 2741.839,
+      "text": "here"
+    },
+    {
+      "start": 2740.0,
+      "end": 2744.88,
+      "text": "with a bunch of information about your"
+    },
+    {
+      "start": 2741.839,
+      "end": 2747.2,
+      "text": "account. So you want to copy this first"
+    },
+    {
+      "start": 2744.88,
+      "end": 2750.92,
+      "text": "row called account identifier and choose"
+    },
+    {
+      "start": 2747.2,
+      "end": 2750.9199999999996,
+      "text": "the little copy button."
+    },
+    {
+      "start": 2754.16,
+      "end": 2758.24,
+      "text": "And then we're going to paste that into"
+    },
+    {
+      "start": 2756.0,
+      "end": 2759.76,
+      "text": "our notebook. And we're going to paste"
+    },
+    {
+      "start": 2758.24,
+      "end": 2762.56,
+      "text": "it in two places. We're going to paste"
+    },
+    {
+      "start": 2759.76,
+      "end": 2764.4,
+      "text": "it in the Snowflake account."
+    },
+    {
+      "start": 2762.56,
+      "end": 2767.52,
+      "text": "And then we're also going to paste it in"
+    },
+    {
+      "start": 2764.4,
+      "end": 2770.1600000000003,
+      "text": "the MTP server URL"
+    },
+    {
+      "start": 2767.52,
+      "end": 2771.68,
+      "text": "including the the carrots."
+    },
+    {
+      "start": 2770.16,
+      "end": 2775.1189999999997,
+      "text": "So you'll have the account ID and then"
+    },
+    {
+      "start": 2771.68,
+      "end": 2777.1189999999997,
+      "text": "it'll be snowflake computing."
+    },
+    {
+      "start": 2775.119,
+      "end": 2779.599,
+      "text": "Um, and I'll show you what the rest of"
+    },
+    {
+      "start": 2777.119,
+      "end": 2782.7200000000003,
+      "text": "this MTP server look URL looks like as"
+    },
+    {
+      "start": 2779.599,
+      "end": 2785.599,
+      "text": "well. Um, so in this URL, we're also"
+    },
+    {
+      "start": 2782.72,
+      "end": 2788.0,
+      "text": "specifying the database uh that the MTP"
+    },
+    {
+      "start": 2785.599,
+      "end": 2791.6800000000003,
+      "text": "server is sitting. We set this when we"
+    },
+    {
+      "start": 2788.0,
+      "end": 2793.44,
+      "text": "run the create MTP server uh SQL. We're"
+    },
+    {
+      "start": 2791.68,
+      "end": 2795.52,
+      "text": "also setting the the schema which is"
+    },
+    {
+      "start": 2793.44,
+      "end": 2798.0,
+      "text": "that public schema."
+    },
+    {
+      "start": 2795.52,
+      "end": 2801.839,
+      "text": "Um, and then the name of the MCP server,"
+    },
+    {
+      "start": 2798.0,
+      "end": 2804.72,
+      "text": "health MTP server."
+    },
+    {
+      "start": 2801.839,
+      "end": 2807.72,
+      "text": "Um the last thing we need uh is the"
+    },
+    {
+      "start": 2804.72,
+      "end": 2807.72,
+      "text": "username."
+    },
+    {
+      "start": 2809.68,
+      "end": 2814.96,
+      "text": "Um so you can see that in two places or"
+    },
+    {
+      "start": 2812.16,
+      "end": 2817.2,
+      "text": "you can see that in the login name in"
+    },
+    {
+      "start": 2814.96,
+      "end": 2820.079,
+      "text": "the dialogue box and this is this is"
+    },
+    {
+      "start": 2817.2,
+      "end": 2822.7999999999997,
+      "text": "also something you chose when you signed"
+    },
+    {
+      "start": 2820.079,
+      "end": 2825.44,
+      "text": "up for the snowflake account. So you can"
+    },
+    {
+      "start": 2822.8,
+      "end": 2828.8,
+      "text": "grab"
+    },
+    {
+      "start": 2825.44,
+      "end": 2832.64,
+      "text": "your login name here"
+    },
+    {
+      "start": 2828.8,
+      "end": 2836.6800000000003,
+      "text": "and then go back to the notebook"
+    },
+    {
+      "start": 2832.64,
+      "end": 2836.68,
+      "text": "and paste it in here."
+    },
+    {
+      "start": 2838.0,
+      "end": 2842.88,
+      "text": "So once you've done that"
+    },
+    {
+      "start": 2840.8,
+      "end": 2845.44,
+      "text": "and we'll go up to the top. We'll"
+    },
+    {
+      "start": 2842.88,
+      "end": 2849.52,
+      "text": "install"
+    },
+    {
+      "start": 2845.44,
+      "end": 2851.44,
+      "text": "all of the libraries we need"
+    },
+    {
+      "start": 2849.52,
+      "end": 2853.68,
+      "text": "for the lab. Uh so we're installing some"
+    },
+    {
+      "start": 2851.44,
+      "end": 2856.4,
+      "text": "True Lens libraries."
+    },
+    {
+      "start": 2853.68,
+      "end": 2859.5989999999997,
+      "text": "Um we're installing Langchain"
+    },
+    {
+      "start": 2856.4,
+      "end": 2862.1600000000003,
+      "text": "um to uh use as our agent framework and"
+    },
+    {
+      "start": 2859.599,
+      "end": 2864.2400000000002,
+      "text": "then we're installing Snowflake uh to"
+    },
+    {
+      "start": 2862.16,
+      "end": 2868.44,
+      "text": "connect to Snowflake both for the MTP"
+    },
+    {
+      "start": 2864.24,
+      "end": 2868.4399999999996,
+      "text": "server and to use some LMS."
+    },
+    {
+      "start": 2873.359,
+      "end": 2877.92,
+      "text": "Whilst while while this is installing um"
+    },
+    {
+      "start": 2875.68,
+      "end": 2880.64,
+      "text": "there is a question that uh the PubMed"
+    },
+    {
+      "start": 2877.92,
+      "end": 2882.7200000000003,
+      "text": "data the get button is not clickable."
+    },
+    {
+      "start": 2880.64,
+      "end": 2886.4,
+      "text": "What could be the problem? Do you know"
+    },
+    {
+      "start": 2882.72,
+      "end": 2889.3999999999996,
+      "text": "should they just retry later or"
+    },
+    {
+      "start": 2886.4,
+      "end": 2889.4,
+      "text": "um"
+    },
+    {
+      "start": 2891.44,
+      "end": 2897.52,
+      "text": "if the get button is not clickable"
+    },
+    {
+      "start": 2895.2,
+      "end": 2900.0,
+      "text": "there might be"
+    },
+    {
+      "start": 2897.52,
+      "end": 2902.64,
+      "text": "perhaps there is a region restriction."
+    },
+    {
+      "start": 2900.0,
+      "end": 2904.64,
+      "text": "Um, if if you're seeing the get button"
+    },
+    {
+      "start": 2902.64,
+      "end": 2906.16,
+      "text": "not clickable,"
+    },
+    {
+      "start": 2904.64,
+      "end": 2908.48,
+      "text": "um,"
+    },
+    {
+      "start": 2906.16,
+      "end": 2911.1189999999997,
+      "text": "create an sign up for a second snowflake"
+    },
+    {
+      "start": 2908.48,
+      "end": 2915.359,
+      "text": "account using the same link. Um, and"
+    },
+    {
+      "start": 2911.119,
+      "end": 2917.44,
+      "text": "then choose the like US- West Oregon."
+    },
+    {
+      "start": 2915.359,
+      "end": 2920.88,
+      "text": ">> That's like the safest region to choose."
+    },
+    {
+      "start": 2917.44,
+      "end": 2924.0,
+      "text": ">> So, for me, I used the EU Central one,"
+    },
+    {
+      "start": 2920.88,
+      "end": 2925.839,
+      "text": "which is Frankfurt. Um, also works."
+    },
+    {
+      "start": 2924.0,
+      "end": 2927.68,
+      "text": ">> Okay, great. Yeah. So, either of those"
+    },
+    {
+      "start": 2925.839,
+      "end": 2929.52,
+      "text": "two. Um, I'm sure there's some other"
+    },
+    {
+      "start": 2927.68,
+      "end": 2931.359,
+      "text": "ones that work, but there might be some"
+    },
+    {
+      "start": 2929.52,
+      "end": 2934.079,
+      "text": "region restrictions on the data set"
+    },
+    {
+      "start": 2931.359,
+      "end": 2935.68,
+      "text": "itself."
+    },
+    {
+      "start": 2934.079,
+      "end": 2938.6800000000003,
+      "text": "Oh, thanks thanks for whoever asked"
+    },
+    {
+      "start": 2935.68,
+      "end": 2938.68,
+      "text": "that."
+    },
+    {
+      "start": 2942.24,
+      "end": 2946.7999999999997,
+      "text": "Um so once the libraries have finished"
+    },
+    {
+      "start": 2945.119,
+      "end": 2949.28,
+      "text": "installing"
+    },
+    {
+      "start": 2946.8,
+      "end": 2951.3590000000004,
+      "text": "and we've run also the cell with our"
+    },
+    {
+      "start": 2949.28,
+      "end": 2954.0,
+      "text": "credentials"
+    },
+    {
+      "start": 2951.359,
+      "end": 2956.0789999999997,
+      "text": "um we can set them and create our"
+    },
+    {
+      "start": 2954.0,
+      "end": 2957.92,
+      "text": "snowpark session which is connecting to"
+    },
+    {
+      "start": 2956.079,
+      "end": 2960.1600000000003,
+      "text": "snowflake with these different"
+    },
+    {
+      "start": 2957.92,
+      "end": 2964.0,
+      "text": "credentials."
+    },
+    {
+      "start": 2960.16,
+      "end": 2966.0,
+      "text": "Um, so we just have a a date uh with the"
+    },
+    {
+      "start": 2964.0,
+      "end": 2968.559,
+      "text": "different credentials you set along with"
+    },
+    {
+      "start": 2966.0,
+      "end": 2971.52,
+      "text": "a warehouse, database, and schema that"
+    },
+    {
+      "start": 2968.559,
+      "end": 2974.52,
+      "text": "are are the ones associated with our MCP"
+    },
+    {
+      "start": 2971.52,
+      "end": 2974.52,
+      "text": "server."
+    },
+    {
+      "start": 2976.48,
+      "end": 2982.079,
+      "text": "Uh, the next thing we want to do as"
+    },
+    {
+      "start": 2978.319,
+      "end": 2986.0,
+      "text": "we're uh to set up and connect to our"
+    },
+    {
+      "start": 2982.079,
+      "end": 2990.079,
+      "text": "MTP server is we want to import the"
+    },
+    {
+      "start": 2986.0,
+      "end": 2992.4,
+      "text": "langu multi-erver MCP client. Uh so very"
+    },
+    {
+      "start": 2990.079,
+      "end": 2996.079,
+      "text": "simple setup here. Um we're going to use"
+    },
+    {
+      "start": 2992.4,
+      "end": 2998.559,
+      "text": "streamable HTTP as our transport type."
+    },
+    {
+      "start": 2996.079,
+      "end": 3000.0,
+      "text": "Uh we already set the URL above. So"
+    },
+    {
+      "start": 2998.559,
+      "end": 3002.2400000000002,
+      "text": "we're going to use that. And then we're"
+    },
+    {
+      "start": 3000.0,
+      "end": 3005.76,
+      "text": "going to pass that authentication token"
+    },
+    {
+      "start": 3002.24,
+      "end": 3009.16,
+      "text": "as a bearer um in this uh authorization"
+    },
+    {
+      "start": 3005.76,
+      "end": 3009.1600000000003,
+      "text": "piece here."
+    }
+  ]
+}

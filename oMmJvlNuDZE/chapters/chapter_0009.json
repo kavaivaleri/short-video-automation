@@ -1,0 +1,403 @@
+{
+  "chapter": {
+    "index": 9,
+    "start": 1211.76,
+    "end": 1426.559,
+    "title": "Tool sprawl, MCP servers & tool‑use metrics",
+    "summary": "Why tool selection is hard with MCP servers—tool sprawl and overlapping tool descriptions—and the three core metrics to evaluate tool use: selection, calling (parameters/output use), and execution efficiency.",
+    "text": "Uh so um why does this matter for MCP? Um the the like big big reason you see in in red here is that tool use is actually like pretty hard. Um especially uh a lot of times now uh you can see MTP servers that are are like really really bloated. we see lots of tool sprawl uh where you connect to an MTP server um and it's made available every tool uh under the sun and it's really hard for the agent to determine uh across many different uh potentially overlapping tool descriptions um exactly which tools it should call at which specific time, how it should use these tools and so on. Um so just because the the uh connection is standardized doesn't mean uh that how the agent actually uses it is standardized enough. Um and this is actually turns into a a pretty tricky problem. Is this why it's very helpful to have a very detailed plan of what exactly you want to execute in which order which tool to use because when we have MCP or MCP servers plural then it becomes a problem that we the agent may feel uh how to say like cuz there are too many of them like how do we choose uh which one to use right so the planning mode the plan detail plan helps here >> yeah yeah the the detail plan helps here uh definitely ly then very precise like tool descriptions helps here a lot. >> Mhm. No, sometimes you don't really control this, right? Like if you're using third party MCP server. >> Yeah, I think it it depends on how the like third party uh lets you set it up. But um sometimes that's true. I think in some cases uh like we'll do in the lab today, you can like kind of declare the MTV server and say I want like these specific tools made available with these specific tools. >> Oh, that's cool. Um, and so when we're when we're talking about uh kind of tool use and and how do we understand how well the agent is using our tools, um, we'll focus on two specific metrics. Um, and then I'll mention a third one as a bonus. Uh, so the first one is tool selection. So are we are we choosing the right tools at the right time? Um, and then the second is tool calling. Uh so did the agent pass the right par parameters? Uh did it understand exactly how to use this uh particular tool or um and did it pass the the meaningful input or or search query uh that it needed needed to to the the tool. Um so these are are two uh like very foundational metrics uh that we can think about when we're evaluating tool use. And then the third one uh not on the slide but that we'll see in the lab is execution efficiency. Again super useful for evaluating uh tool calls um because we can see uh in a more holistic way um is the agent uh unnecessarily making unnecessarily making tool calls. Is it making only the set of tool calls if needed and so on.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 1211.76,
+      "end": 1217.2,
+      "text": "Uh so"
+    },
+    {
+      "start": 1213.679,
+      "end": 1219.8400000000001,
+      "text": "um why does this matter for MCP? Um the"
+    },
+    {
+      "start": 1217.2,
+      "end": 1221.76,
+      "text": "the like big big reason you see in in"
+    },
+    {
+      "start": 1219.84,
+      "end": 1226.48,
+      "text": "red here is that tool use is actually"
+    },
+    {
+      "start": 1221.76,
+      "end": 1229.44,
+      "text": "like pretty hard. Um especially uh a lot"
+    },
+    {
+      "start": 1226.48,
+      "end": 1232.48,
+      "text": "of times now uh you can see MTP servers"
+    },
+    {
+      "start": 1229.44,
+      "end": 1235.28,
+      "text": "that are are like really really bloated."
+    },
+    {
+      "start": 1232.48,
+      "end": 1240.799,
+      "text": "we see lots of tool sprawl uh where you"
+    },
+    {
+      "start": 1235.28,
+      "end": 1243.28,
+      "text": "connect to an MTP server um and it's"
+    },
+    {
+      "start": 1240.799,
+      "end": 1245.84,
+      "text": "made available every tool uh under the"
+    },
+    {
+      "start": 1243.28,
+      "end": 1249.12,
+      "text": "sun and it's really hard for the agent"
+    },
+    {
+      "start": 1245.84,
+      "end": 1250.559,
+      "text": "to determine uh across many different uh"
+    },
+    {
+      "start": 1249.12,
+      "end": 1252.2399999999998,
+      "text": "potentially overlapping tool"
+    },
+    {
+      "start": 1250.559,
+      "end": 1255.6,
+      "text": "descriptions"
+    },
+    {
+      "start": 1252.24,
+      "end": 1258.559,
+      "text": "um exactly which tools it should call at"
+    },
+    {
+      "start": 1255.6,
+      "end": 1262.24,
+      "text": "which specific time, how it should use"
+    },
+    {
+      "start": 1258.559,
+      "end": 1265.2,
+      "text": "these tools and so on. Um so just"
+    },
+    {
+      "start": 1262.24,
+      "end": 1267.679,
+      "text": "because the the uh connection is"
+    },
+    {
+      "start": 1265.2,
+      "end": 1269.52,
+      "text": "standardized doesn't mean uh that how"
+    },
+    {
+      "start": 1267.679,
+      "end": 1271.3600000000001,
+      "text": "the agent actually uses it is"
+    },
+    {
+      "start": 1269.52,
+      "end": 1273.84,
+      "text": "standardized enough. Um and this is"
+    },
+    {
+      "start": 1271.36,
+      "end": 1276.32,
+      "text": "actually turns into a a pretty tricky"
+    },
+    {
+      "start": 1273.84,
+      "end": 1278.32,
+      "text": "problem. Is this why it's very helpful"
+    },
+    {
+      "start": 1276.32,
+      "end": 1280.24,
+      "text": "to have a very detailed plan of what"
+    },
+    {
+      "start": 1278.32,
+      "end": 1282.96,
+      "text": "exactly you want to execute in which"
+    },
+    {
+      "start": 1280.24,
+      "end": 1286.64,
+      "text": "order which tool to use because when we"
+    },
+    {
+      "start": 1282.96,
+      "end": 1289.6000000000001,
+      "text": "have MCP or MCP servers plural then it"
+    },
+    {
+      "start": 1286.64,
+      "end": 1292.7990000000002,
+      "text": "becomes a problem that we the agent may"
+    },
+    {
+      "start": 1289.6,
+      "end": 1294.7199999999998,
+      "text": "feel uh how to say like cuz there are"
+    },
+    {
+      "start": 1292.799,
+      "end": 1296.48,
+      "text": "too many of them like how do we choose"
+    },
+    {
+      "start": 1294.72,
+      "end": 1299.28,
+      "text": "uh which one to use right so the"
+    },
+    {
+      "start": 1296.48,
+      "end": 1300.48,
+      "text": "planning mode the plan detail plan helps"
+    },
+    {
+      "start": 1299.28,
+      "end": 1303.84,
+      "text": "here"
+    },
+    {
+      "start": 1300.48,
+      "end": 1306.32,
+      "text": ">> yeah yeah the the detail plan helps here"
+    },
+    {
+      "start": 1303.84,
+      "end": 1307.9189999999999,
+      "text": "uh definitely ly then very precise like"
+    },
+    {
+      "start": 1306.32,
+      "end": 1310.32,
+      "text": "tool descriptions helps here a lot."
+    },
+    {
+      "start": 1307.919,
+      "end": 1311.76,
+      "text": ">> Mhm. No, sometimes you don't really"
+    },
+    {
+      "start": 1310.32,
+      "end": 1315.28,
+      "text": "control this, right? Like if you're"
+    },
+    {
+      "start": 1311.76,
+      "end": 1319.039,
+      "text": "using third party MCP server."
+    },
+    {
+      "start": 1315.28,
+      "end": 1322.08,
+      "text": ">> Yeah, I think it it depends on how the"
+    },
+    {
+      "start": 1319.039,
+      "end": 1325.919,
+      "text": "like third party uh lets you set it up."
+    },
+    {
+      "start": 1322.08,
+      "end": 1327.6,
+      "text": "But um sometimes that's true. I think in"
+    },
+    {
+      "start": 1325.919,
+      "end": 1329.44,
+      "text": "some cases"
+    },
+    {
+      "start": 1327.6,
+      "end": 1331.76,
+      "text": "uh like we'll do in the lab today, you"
+    },
+    {
+      "start": 1329.44,
+      "end": 1334.96,
+      "text": "can like"
+    },
+    {
+      "start": 1331.76,
+      "end": 1336.8799999999999,
+      "text": "kind of declare the MTV server and say I"
+    },
+    {
+      "start": 1334.96,
+      "end": 1338.24,
+      "text": "want like these specific tools made"
+    },
+    {
+      "start": 1336.88,
+      "end": 1341.5590000000002,
+      "text": "available with these specific tools."
+    },
+    {
+      "start": 1338.24,
+      "end": 1341.559,
+      "text": ">> Oh, that's cool."
+    },
+    {
+      "start": 1345.44,
+      "end": 1351.76,
+      "text": "Um, and so when we're when we're talking"
+    },
+    {
+      "start": 1349.44,
+      "end": 1353.919,
+      "text": "about uh kind of tool use and and how do"
+    },
+    {
+      "start": 1351.76,
+      "end": 1356.96,
+      "text": "we understand how well the agent is"
+    },
+    {
+      "start": 1353.919,
+      "end": 1359.2800000000002,
+      "text": "using our tools, um, we'll focus on two"
+    },
+    {
+      "start": 1356.96,
+      "end": 1361.44,
+      "text": "specific metrics. Um, and then I'll"
+    },
+    {
+      "start": 1359.28,
+      "end": 1363.52,
+      "text": "mention a third one as a bonus. Uh, so"
+    },
+    {
+      "start": 1361.44,
+      "end": 1365.3600000000001,
+      "text": "the first one is tool selection. So are"
+    },
+    {
+      "start": 1363.52,
+      "end": 1367.28,
+      "text": "we are we choosing the right tools at"
+    },
+    {
+      "start": 1365.36,
+      "end": 1369.4399999999998,
+      "text": "the right time?"
+    },
+    {
+      "start": 1367.28,
+      "end": 1371.6,
+      "text": "Um, and then the second is tool calling."
+    },
+    {
+      "start": 1369.44,
+      "end": 1374.799,
+      "text": "Uh so did the agent pass the right par"
+    },
+    {
+      "start": 1371.6,
+      "end": 1378.3999999999999,
+      "text": "parameters? Uh did it understand exactly"
+    },
+    {
+      "start": 1374.799,
+      "end": 1381.6,
+      "text": "how to use this uh particular tool or um"
+    },
+    {
+      "start": 1378.4,
+      "end": 1384.72,
+      "text": "and did it pass the the meaningful input"
+    },
+    {
+      "start": 1381.6,
+      "end": 1387.4399999999998,
+      "text": "or or search query"
+    },
+    {
+      "start": 1384.72,
+      "end": 1389.039,
+      "text": "uh that it needed needed to to the the"
+    },
+    {
+      "start": 1387.44,
+      "end": 1392.3200000000002,
+      "text": "tool."
+    },
+    {
+      "start": 1389.039,
+      "end": 1394.8799999999999,
+      "text": "Um so these are are two uh like very"
+    },
+    {
+      "start": 1392.32,
+      "end": 1397.039,
+      "text": "foundational metrics uh that we can"
+    },
+    {
+      "start": 1394.88,
+      "end": 1400.3200000000002,
+      "text": "think about when we're evaluating tool"
+    },
+    {
+      "start": 1397.039,
+      "end": 1402.1589999999999,
+      "text": "use. And then the third one uh not on"
+    },
+    {
+      "start": 1400.32,
+      "end": 1405.039,
+      "text": "the slide but that we'll see in the lab"
+    },
+    {
+      "start": 1402.159,
+      "end": 1408.3200000000002,
+      "text": "is execution efficiency. Again super"
+    },
+    {
+      "start": 1405.039,
+      "end": 1412.0,
+      "text": "useful for evaluating uh tool calls um"
+    },
+    {
+      "start": 1408.32,
+      "end": 1416.3999999999999,
+      "text": "because we can see uh in a more holistic"
+    },
+    {
+      "start": 1412.0,
+      "end": 1418.72,
+      "text": "way um is the agent uh unnecessarily"
+    },
+    {
+      "start": 1416.4,
+      "end": 1420.96,
+      "text": "making unnecessarily making tool calls."
+    },
+    {
+      "start": 1418.72,
+      "end": 1424.84,
+      "text": "Is it making only the set of tool calls"
+    },
+    {
+      "start": 1420.96,
+      "end": 1424.8400000000001,
+      "text": "if needed and so on."
+    }
+  ]
+}

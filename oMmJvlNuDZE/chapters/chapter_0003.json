@@ -1,0 +1,363 @@
+{
+  "chapter": {
+    "index": 3,
+    "start": 118.56,
+    "end": 302.88,
+    "title": "TrueEra origin & explainability approach",
+    "summary": "Story of TrueEra: founding, shap-like explainability techniques for ML, transition to RAG and agent trace analysis, and how those ideas drove automated debugging and LM judge use.",
+    "text": "working at this startup called True Era. Um T R U E R A. Uh so we were originally founded um by uh a professor named Don Pamatada and his uh uh PhD student at the time Shai Xen. Um and uh it was all focused around uh explaining machine learning systems. So uh they we had um a proprietary shaplike algorithm uh that allowed us to understand uh how moving the features and and changing the feature values uh would uh be um influence the the outcome um of the machine learning prediction. And then you can do all sorts of interesting things like this. Uh not just explaining the features but also uh doing things like understanding if the model is fair and and using the features as do you expect it to or using it to debug uh machine learning system output. Um and then when the GI wave started around 2023, uh we took a lot of the same sort of learning and approaches uh but then applied it to um at that time primarily rag. So then eventually AI agents where we can look at the entire uh agent trace or the everything that's happening in a rag um or even like a summarization app and then use that trace to uh uh combined with an LM judge to figure out exactly what's going wrong in the application and use that to uh improve and iterate faster. >> Mhm. Um so working on that at startup uh for a few years. Um we did a lot of uh fun stuff in open source that you'll also get to get your hands on today uh in True Lens and then eventually uh in 2025 we got acquired by Snowflake. Um and we're still continuing to build uh the same open source project. Uh >> that's really cool. And thanks for telling uh the story. I just quickly want to read the answers for you to give some um idea of um who is joining us today. Um so I see uh one comment that I'm really interested in this topic but I haven't really um learn anything about evaluation. So I'm really interested in learning how to do agents and how to create judges and how to have great output quality. Then another comment is I read a lot of articles bit number build a number of um so there are people who already um deep in into this topic um and um yeah we also see that somebody is taking courses from Google ADK from Google about ADK and they also cover uh these topics there. >> Okay, this is great. So we we've got a mix some some folks just learning about evaluations and some people that have been pretty hands-on. >> Yeah. >> Awesome.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 118.56,
+      "end": 123.92,
+      "text": "working at this startup called True Era."
+    },
+    {
+      "start": 120.64,
+      "end": 125.43900000000001,
+      "text": "Um T R U E R A. Uh so we were originally"
+    },
+    {
+      "start": 123.92,
+      "end": 127.60000000000001,
+      "text": "founded"
+    },
+    {
+      "start": 125.439,
+      "end": 129.84,
+      "text": "um by"
+    },
+    {
+      "start": 127.6,
+      "end": 133.76,
+      "text": "uh a professor named Don Pamatada and"
+    },
+    {
+      "start": 129.84,
+      "end": 138.4,
+      "text": "his uh uh PhD student at the time Shai"
+    },
+    {
+      "start": 133.76,
+      "end": 140.959,
+      "text": "Xen. Um and uh it was all focused around"
+    },
+    {
+      "start": 138.4,
+      "end": 144.16,
+      "text": "uh explaining machine learning systems."
+    },
+    {
+      "start": 140.959,
+      "end": 146.8,
+      "text": "So uh they we had um a proprietary"
+    },
+    {
+      "start": 144.16,
+      "end": 149.28,
+      "text": "shaplike algorithm uh that allowed us to"
+    },
+    {
+      "start": 146.8,
+      "end": 152.16000000000003,
+      "text": "understand uh how moving the features"
+    },
+    {
+      "start": 149.28,
+      "end": 155.12,
+      "text": "and and changing the feature values uh"
+    },
+    {
+      "start": 152.16,
+      "end": 158.56,
+      "text": "would uh be"
+    },
+    {
+      "start": 155.12,
+      "end": 161.28,
+      "text": "um influence the the outcome"
+    },
+    {
+      "start": 158.56,
+      "end": 162.56,
+      "text": "um of the machine learning prediction."
+    },
+    {
+      "start": 161.28,
+      "end": 165.04,
+      "text": "And then you can do all sorts of"
+    },
+    {
+      "start": 162.56,
+      "end": 166.879,
+      "text": "interesting things like this. Uh not"
+    },
+    {
+      "start": 165.04,
+      "end": 169.92,
+      "text": "just explaining"
+    },
+    {
+      "start": 166.879,
+      "end": 172.0,
+      "text": "the features but also uh doing things"
+    },
+    {
+      "start": 169.92,
+      "end": 174.95899999999997,
+      "text": "like understanding if the model is fair"
+    },
+    {
+      "start": 172.0,
+      "end": 178.4,
+      "text": "and and using the features as do you"
+    },
+    {
+      "start": 174.959,
+      "end": 181.519,
+      "text": "expect it to or using it to debug uh"
+    },
+    {
+      "start": 178.4,
+      "end": 183.92000000000002,
+      "text": "machine learning system output. Um and"
+    },
+    {
+      "start": 181.519,
+      "end": 186.87900000000002,
+      "text": "then when the GI wave started around"
+    },
+    {
+      "start": 183.92,
+      "end": 188.79999999999998,
+      "text": "2023, uh we took a lot of the same sort"
+    },
+    {
+      "start": 186.879,
+      "end": 192.48,
+      "text": "of learning and approaches uh but then"
+    },
+    {
+      "start": 188.8,
+      "end": 194.959,
+      "text": "applied it to um at that time primarily"
+    },
+    {
+      "start": 192.48,
+      "end": 198.07999999999998,
+      "text": "rag. So then eventually AI agents where"
+    },
+    {
+      "start": 194.959,
+      "end": 199.92000000000002,
+      "text": "we can look at the entire uh agent trace"
+    },
+    {
+      "start": 198.08,
+      "end": 204.4,
+      "text": "or the everything that's happening in a"
+    },
+    {
+      "start": 199.92,
+      "end": 208.319,
+      "text": "rag um or even like a summarization app"
+    },
+    {
+      "start": 204.4,
+      "end": 211.20000000000002,
+      "text": "and then use that trace to uh uh"
+    },
+    {
+      "start": 208.319,
+      "end": 213.2,
+      "text": "combined with an LM judge to figure out"
+    },
+    {
+      "start": 211.2,
+      "end": 216.79899999999998,
+      "text": "exactly what's going wrong in the"
+    },
+    {
+      "start": 213.2,
+      "end": 218.56,
+      "text": "application and use that to uh improve"
+    },
+    {
+      "start": 216.799,
+      "end": 222.56,
+      "text": "and iterate faster."
+    },
+    {
+      "start": 218.56,
+      "end": 224.959,
+      "text": ">> Mhm. Um so working on that at startup uh"
+    },
+    {
+      "start": 222.56,
+      "end": 226.64000000000001,
+      "text": "for a few years. Um we did a lot of uh"
+    },
+    {
+      "start": 224.959,
+      "end": 228.72,
+      "text": "fun stuff in open source that you'll"
+    },
+    {
+      "start": 226.64,
+      "end": 230.72,
+      "text": "also get to get your hands on today uh"
+    },
+    {
+      "start": 228.72,
+      "end": 233.92,
+      "text": "in True Lens"
+    },
+    {
+      "start": 230.72,
+      "end": 236.4,
+      "text": "and then eventually uh in 2025 we got"
+    },
+    {
+      "start": 233.92,
+      "end": 238.39999999999998,
+      "text": "acquired by Snowflake. Um and we're"
+    },
+    {
+      "start": 236.4,
+      "end": 240.08,
+      "text": "still continuing to build uh the same"
+    },
+    {
+      "start": 238.4,
+      "end": 242.08,
+      "text": "open source project. Uh"
+    },
+    {
+      "start": 240.08,
+      "end": 244.4,
+      "text": ">> that's really cool. And thanks for"
+    },
+    {
+      "start": 242.08,
+      "end": 247.20000000000002,
+      "text": "telling uh the story. I just quickly"
+    },
+    {
+      "start": 244.4,
+      "end": 249.76000000000002,
+      "text": "want to read the answers for you to give"
+    },
+    {
+      "start": 247.2,
+      "end": 253.2,
+      "text": "some um idea of um who is joining us"
+    },
+    {
+      "start": 249.76,
+      "end": 255.2,
+      "text": "today. Um so I see uh one comment that"
+    },
+    {
+      "start": 253.2,
+      "end": 258.479,
+      "text": "I'm really interested in this topic but"
+    },
+    {
+      "start": 255.2,
+      "end": 260.32,
+      "text": "I haven't really um learn anything about"
+    },
+    {
+      "start": 258.479,
+      "end": 263.28,
+      "text": "evaluation. So I'm really interested in"
+    },
+    {
+      "start": 260.32,
+      "end": 266.08,
+      "text": "learning how to do agents and how to"
+    },
+    {
+      "start": 263.28,
+      "end": 268.23999999999995,
+      "text": "create judges and how to have great"
+    },
+    {
+      "start": 266.08,
+      "end": 269.919,
+      "text": "output quality. Then another comment is"
+    },
+    {
+      "start": 268.24,
+      "end": 272.40000000000003,
+      "text": "I read a lot of articles bit number"
+    },
+    {
+      "start": 269.919,
+      "end": 276.15999999999997,
+      "text": "build a number of"
+    },
+    {
+      "start": 272.4,
+      "end": 282.0,
+      "text": "um so there are people who already um"
+    },
+    {
+      "start": 276.16,
+      "end": 284.96000000000004,
+      "text": "deep in into this topic um and um"
+    },
+    {
+      "start": 282.0,
+      "end": 287.04,
+      "text": "yeah we also see that somebody is taking"
+    },
+    {
+      "start": 284.96,
+      "end": 290.71999999999997,
+      "text": "courses from Google ADK from Google"
+    },
+    {
+      "start": 287.04,
+      "end": 293.04,
+      "text": "about ADK and they also cover uh these"
+    },
+    {
+      "start": 290.72,
+      "end": 294.639,
+      "text": "topics there."
+    },
+    {
+      "start": 293.04,
+      "end": 296.47900000000004,
+      "text": ">> Okay, this is great. So we we've got a"
+    },
+    {
+      "start": 294.639,
+      "end": 298.40000000000003,
+      "text": "mix some some folks just learning about"
+    },
+    {
+      "start": 296.479,
+      "end": 301.75899999999996,
+      "text": "evaluations and some people that have"
+    },
+    {
+      "start": 298.4,
+      "end": 302.479,
+      "text": "been pretty hands-on."
+    },
+    {
+      "start": 301.759,
+      "end": 302.88,
+      "text": ">> Yeah."
+    },
+    {
+      "start": 302.479,
+      "end": 304.88,
+      "text": ">> Awesome."
+    }
+  ]
+}

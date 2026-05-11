@@ -1,0 +1,1123 @@
+{
+  "chapter": {
+    "index": 20,
+    "start": 3792.24,
+    "end": 4378.719,
+    "title": "Explore evaluation dashboard: findings & localization",
+    "summary": "Open the TrueLens dashboard, inspect per‑record evaluation scores, view detailed trace spans and judge explanations that localize failures (redundant tool calls, poor output interpretation, etc.).",
+    "text": "Um while we wait for it uh in the um in the repository you'll also see this view pre-built true lens results uh notebook. Um, so if you uh were unable to uh kind of follow along so far, uh that's okay. You'll still be able to res view the evaluation results and kind of get the the key takeaways from what we're doing here. Um so there's only two cells in this notebook. Um, and you can just do run all. And this will just connect to a specific database uh that's already in the GitHub repo for you called pre-evaluated.sqlite. And it'll launch a dashboard uh that you can check out. And also, sorry, I will interrupt you again. Um so I just asked lot code to figure out how to get it running for Windows and there were a few libraries that are missing. I if somebody is also facing the same issue I first of all added this to live chat the libraries I needed to install plus I added this to the description of this video. So if you any of you come across this problem um yeah check the the description of this video and um I hope for you it works. >> Oh fantastic. >> For me it works. So I'm already executing the agent and um I'm already at the where we define the judge. >> Okay, that's great. Very good. Um and for me I've I've like computed the evaluation results so far here as well. Um so I now I can launch my tools dashboard and we can explore how well the agent is performing. Um because I'm using cursor it likes to do this kind of in ID browser which I find very small. So I'm just going to copy the link and open up a separate browser uh so we can explore the evalu hidden results but if you like the ID browser like however you want to open this dashboard that works. Uh so it's just running on local host uh here. Um, and I'll zoom in a little bit so you can see it. So, so far we've we've created one version of our agent uh with this app version base and we can see the valuation results along with the cost metrics here. Uh, so we've cost ourselves about uh 0.05 snowflake credits. Um and then we see that the tool selection uh result is pretty good. Um or perfect in actually and then the tool calling result is not quite as good 778 and then the execution efficiency result overall is is pretty low here.33. Um so let's choose examine records and see exactly which records are having issues. Um so we see all of our eval evaluation results here. Um, so we can click on one that is performing the worst. So this bottom record. Um, and we see a few different things here now that we've clicked our record. So we have the total tokens involved with this particular trace. We have the input and the output uh for that this particular uh question. We see some evaluation results here. our tool calling, our execution efficiency and our tool selection. And then below we also see all of the details of the agent trace. Um so we have the compiled graph and then the agent is um calling an LLM um through this cortex chat SQL uh generate function. You'll see the generation span type uh labeled here. Um we also see our MCP tools. So we can see here it's calling uh both tools uh the clinical trial search and the PubMed search. Um and it's actually calling them a bunch of times. We have a bunch of different MCP calls happening in this agent uh execution. Um and then if we click on the evaluation results here uh we can actually explore more and understand what's going wrong. Um, so we clicked on this uh execution efficiency pill uh right here and then we'll open up this explanation and let me zoom in a bit. Um, so here the LM judge is looking at the agent trace um and comparing it to the rubric of what good and bad execution efficiency looks like and calling out the key issues that the agent is facing. Um so here the LM judge determines that the agent is doing excessive looping with five different rounds of tool calls. Um totaling 10 tool invocations where each round it's like doing slightly reac queries. Um it's doing a bunch of redundant query reformulations. Um escalating token cost with no benefit and so on. So it's not really doing a good good job of adapting and using the errors that it's receiving. So that's one issue we see. And then the second issue we see we can look at this one as well which is the tool calling evaluation. Uh so if you look here um the PubMed search uh was relevant um and it's making uh kind of this so these first tool two tool calls were relevant and then it's making additional subsequent unnecessary relevant calls. Uh but really the the biggest issue here that this tool calling calls out is that is the output interpretation. Um and that there's not as enough substantive data in the tool call output. So overall what we see is that we have a bunch of unnecessary tool calls. We're not really handling the output well. Um and we're doing a lot of unnecessary tool calls which is driving up the the token cost uh for the agent. You understand correctly that for this particular evalation having the two call output is actually required because otherwise how well how else we would evaluate that agent use the everything in the two call output >> right cuz this is what was one of the checks. >> Yeah there there are some like smart ways to do the compression to like preserve the output. So, like that's kind of one of the hardest parts of that compression is like figuring out what is the like metadata that you can get rid of that like the LM judge wouldn't really use anyway. Um, and what is like the key stuff that you want to leave in. Um, the plan is also like really important to leave in and very like critical to the the evaluations working well. >> Yeah, thank you. >> Mhm. >> It took for me some time, but now I also see the dashboard. >> Okay, awesome. That's great. Um, so now we've done our first eval round of evaluation. Um, and we've like got a good understanding of what the problem is. Um, >> I'm sorry, I'll interrupt you again. Uh, we're probably going to improve it. But I was wondering, um, so when we evaluate, we need to have some sort of rubric, right? And you hinted that there is this rubric, the evalation criteria and instructions for the judge. Um maybe you mentioned this while I was trying to fight this uh issue I had uh but if you haven't can you tell us a bit more like what exactly these judges are evaluating what are the criteria they use? >> Yeah. Yeah definitely. So >> cuz now we have the score right so for me correctness is uh 22% or execution efficiency sorry or tool calling 66 but like what does it really mean 66%. >> Yeah. Yeah. Yeah. So, so all of the LM judges here, uh, the LM judge is rating on a a 0 to three liyker scale. So, the LM judge can score 0, 1, two, or three. >> Um, and then that score is like normalized from 0 to one. Um, so one is perfect, zero is is the worst possible, and then higher higher is better. Um and when we like look at the rubric it's like useful to think about like where in this like chart the particular metric is is sitting. So uh the execution efficiency uh sits kind of in between all three the goal the plan and the action and it's looking for those like redundant tool call issues and things like that. Um so really holistically looking at the agent trace and then the tool selection um is looking more closely at the plan and the tool calling is looking more closely and when the agent actually gets called um so between the the plan and the action. >> So in my case tool selection is one tool calling is 66% and uh execution efficiency is 22. So I definitely need to look into this 22. Mhm. >> It's obvious but I want to know what exactly evolated like what are the um what are the criteria so I can understand it better what to fix.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 3792.24,
+      "end": 3799.52,
+      "text": "Um while we wait for it uh in the um in"
+    },
+    {
+      "start": 3797.28,
+      "end": 3802.4,
+      "text": "the repository you'll also see this view"
+    },
+    {
+      "start": 3799.52,
+      "end": 3805.599,
+      "text": "pre-built true lens results"
+    },
+    {
+      "start": 3802.4,
+      "end": 3808.319,
+      "text": "uh notebook. Um, so if you uh were"
+    },
+    {
+      "start": 3805.599,
+      "end": 3810.079,
+      "text": "unable to uh kind of follow along so"
+    },
+    {
+      "start": 3808.319,
+      "end": 3812.799,
+      "text": "far, uh that's okay. You'll still be"
+    },
+    {
+      "start": 3810.079,
+      "end": 3814.96,
+      "text": "able to res view the evaluation results"
+    },
+    {
+      "start": 3812.799,
+      "end": 3818.72,
+      "text": "and kind of get the the key takeaways"
+    },
+    {
+      "start": 3814.96,
+      "end": 3821.839,
+      "text": "from what we're doing here. Um so"
+    },
+    {
+      "start": 3818.72,
+      "end": 3827.0789999999997,
+      "text": "there's only two cells in this notebook."
+    },
+    {
+      "start": 3821.839,
+      "end": 3827.0789999999997,
+      "text": "Um, and you can just do run all."
+    },
+    {
+      "start": 3827.599,
+      "end": 3832.2400000000002,
+      "text": "And this will just connect to a specific"
+    },
+    {
+      "start": 3829.599,
+      "end": 3833.92,
+      "text": "database uh that's already in the GitHub"
+    },
+    {
+      "start": 3832.24,
+      "end": 3836.319,
+      "text": "repo for you called"
+    },
+    {
+      "start": 3833.92,
+      "end": 3838.799,
+      "text": "pre-evaluated.sqlite."
+    },
+    {
+      "start": 3836.319,
+      "end": 3842.119,
+      "text": "And it'll launch a dashboard uh that you"
+    },
+    {
+      "start": 3838.799,
+      "end": 3842.119,
+      "text": "can check out."
+    },
+    {
+      "start": 3844.72,
+      "end": 3849.0389999999998,
+      "text": "And also, sorry, I will interrupt you"
+    },
+    {
+      "start": 3846.559,
+      "end": 3851.039,
+      "text": "again. Um so I just asked lot code to"
+    },
+    {
+      "start": 3849.039,
+      "end": 3852.7990000000004,
+      "text": "figure out how to get it running for"
+    },
+    {
+      "start": 3851.039,
+      "end": 3855.039,
+      "text": "Windows and there were a few libraries"
+    },
+    {
+      "start": 3852.799,
+      "end": 3857.52,
+      "text": "that are missing. I if somebody is also"
+    },
+    {
+      "start": 3855.039,
+      "end": 3859.76,
+      "text": "facing the same issue I first of all"
+    },
+    {
+      "start": 3857.52,
+      "end": 3861.92,
+      "text": "added this to live chat the libraries I"
+    },
+    {
+      "start": 3859.76,
+      "end": 3864.7990000000004,
+      "text": "needed to install plus I added this to"
+    },
+    {
+      "start": 3861.92,
+      "end": 3867.599,
+      "text": "the description of this video. So if you"
+    },
+    {
+      "start": 3864.799,
+      "end": 3869.359,
+      "text": "any of you come across this problem um"
+    },
+    {
+      "start": 3867.599,
+      "end": 3872.6400000000003,
+      "text": "yeah check the the description of this"
+    },
+    {
+      "start": 3869.359,
+      "end": 3873.2,
+      "text": "video and um I hope for you it works."
+    },
+    {
+      "start": 3872.64,
+      "end": 3874.48,
+      "text": ">> Oh fantastic."
+    },
+    {
+      "start": 3873.2,
+      "end": 3876.96,
+      "text": ">> For me it works. So I'm already"
+    },
+    {
+      "start": 3874.48,
+      "end": 3879.68,
+      "text": "executing the agent and um I'm already"
+    },
+    {
+      "start": 3876.96,
+      "end": 3883.799,
+      "text": "at the where we define the judge."
+    },
+    {
+      "start": 3879.68,
+      "end": 3883.799,
+      "text": ">> Okay, that's great. Very good."
+    },
+    {
+      "start": 3884.079,
+      "end": 3888.48,
+      "text": "Um and for me I've I've like computed"
+    },
+    {
+      "start": 3886.72,
+      "end": 3891.68,
+      "text": "the evaluation results so far here as"
+    },
+    {
+      "start": 3888.48,
+      "end": 3893.359,
+      "text": "well. Um so I now I can launch my tools"
+    },
+    {
+      "start": 3891.68,
+      "end": 3898.44,
+      "text": "dashboard and we can explore how well"
+    },
+    {
+      "start": 3893.359,
+      "end": 3898.44,
+      "text": "the agent is performing. Um"
+    },
+    {
+      "start": 3899.359,
+      "end": 3904.24,
+      "text": "because I'm using cursor it likes to do"
+    },
+    {
+      "start": 3901.839,
+      "end": 3905.839,
+      "text": "this kind of in ID browser which I find"
+    },
+    {
+      "start": 3904.24,
+      "end": 3909.7599999999998,
+      "text": "very small. So I'm just going to copy"
+    },
+    {
+      "start": 3905.839,
+      "end": 3911.839,
+      "text": "the link and open up a separate browser"
+    },
+    {
+      "start": 3909.76,
+      "end": 3914.559,
+      "text": "uh so we can explore the evalu hidden"
+    },
+    {
+      "start": 3911.839,
+      "end": 3915.7599999999998,
+      "text": "results but if you like the ID browser"
+    },
+    {
+      "start": 3914.559,
+      "end": 3918.0,
+      "text": "like however you want to open this"
+    },
+    {
+      "start": 3915.76,
+      "end": 3920.559,
+      "text": "dashboard that works. Uh so it's just"
+    },
+    {
+      "start": 3918.0,
+      "end": 3923.799,
+      "text": "running on local host"
+    },
+    {
+      "start": 3920.559,
+      "end": 3923.799,
+      "text": "uh here."
+    },
+    {
+      "start": 3928.4,
+      "end": 3934.319,
+      "text": "Um, and I'll zoom in a little bit so you"
+    },
+    {
+      "start": 3932.0,
+      "end": 3936.24,
+      "text": "can see it."
+    },
+    {
+      "start": 3934.319,
+      "end": 3938.48,
+      "text": "So, so far we've we've created one"
+    },
+    {
+      "start": 3936.24,
+      "end": 3940.64,
+      "text": "version of our agent uh with this app"
+    },
+    {
+      "start": 3938.48,
+      "end": 3943.28,
+      "text": "version base"
+    },
+    {
+      "start": 3940.64,
+      "end": 3945.359,
+      "text": "and we can see the valuation results"
+    },
+    {
+      "start": 3943.28,
+      "end": 3948.96,
+      "text": "along with the cost metrics here. Uh, so"
+    },
+    {
+      "start": 3945.359,
+      "end": 3952.5589999999997,
+      "text": "we've cost ourselves about uh 0.05"
+    },
+    {
+      "start": 3948.96,
+      "end": 3955.2,
+      "text": "snowflake credits. Um and then we see"
+    },
+    {
+      "start": 3952.559,
+      "end": 3959.52,
+      "text": "that the tool selection uh result is"
+    },
+    {
+      "start": 3955.2,
+      "end": 3961.68,
+      "text": "pretty good. Um or perfect in actually"
+    },
+    {
+      "start": 3959.52,
+      "end": 3964.799,
+      "text": "and then the tool calling result is not"
+    },
+    {
+      "start": 3961.68,
+      "end": 3966.8799999999997,
+      "text": "quite as good 778 and then the execution"
+    },
+    {
+      "start": 3964.799,
+      "end": 3969.2,
+      "text": "efficiency result overall is is pretty"
+    },
+    {
+      "start": 3966.88,
+      "end": 3971.76,
+      "text": "low here.33."
+    },
+    {
+      "start": 3969.2,
+      "end": 3973.5989999999997,
+      "text": "Um so let's choose examine records and"
+    },
+    {
+      "start": 3971.76,
+      "end": 3975.92,
+      "text": "see exactly which records are having"
+    },
+    {
+      "start": 3973.599,
+      "end": 3979.039,
+      "text": "issues."
+    },
+    {
+      "start": 3975.92,
+      "end": 3980.96,
+      "text": "Um so we see all of our eval evaluation"
+    },
+    {
+      "start": 3979.039,
+      "end": 3983.44,
+      "text": "results here."
+    },
+    {
+      "start": 3980.96,
+      "end": 3985.599,
+      "text": "Um, so we can click on one that is"
+    },
+    {
+      "start": 3983.44,
+      "end": 3988.4,
+      "text": "performing the worst. So this bottom"
+    },
+    {
+      "start": 3985.599,
+      "end": 3990.2400000000002,
+      "text": "record."
+    },
+    {
+      "start": 3988.4,
+      "end": 3992.4,
+      "text": "Um, and we see a few different things"
+    },
+    {
+      "start": 3990.24,
+      "end": 3994.4799999999996,
+      "text": "here now that we've clicked our record."
+    },
+    {
+      "start": 3992.4,
+      "end": 3997.039,
+      "text": "So we have the total tokens involved"
+    },
+    {
+      "start": 3994.48,
+      "end": 4001.119,
+      "text": "with this particular trace. We have the"
+    },
+    {
+      "start": 3997.039,
+      "end": 4004.1600000000003,
+      "text": "input and the output uh for that this"
+    },
+    {
+      "start": 4001.119,
+      "end": 4006.6400000000003,
+      "text": "particular uh question."
+    },
+    {
+      "start": 4004.16,
+      "end": 4009.359,
+      "text": "We see some evaluation results here. our"
+    },
+    {
+      "start": 4006.64,
+      "end": 4012.0789999999997,
+      "text": "tool calling, our execution efficiency"
+    },
+    {
+      "start": 4009.359,
+      "end": 4013.92,
+      "text": "and our tool selection. And then below"
+    },
+    {
+      "start": 4012.079,
+      "end": 4016.88,
+      "text": "we also see all of the details of the"
+    },
+    {
+      "start": 4013.92,
+      "end": 4021.039,
+      "text": "agent trace. Um so we have the compiled"
+    },
+    {
+      "start": 4016.88,
+      "end": 4024.559,
+      "text": "graph and then the agent is um calling"
+    },
+    {
+      "start": 4021.039,
+      "end": 4027.039,
+      "text": "an LLM um through this cortex chat SQL"
+    },
+    {
+      "start": 4024.559,
+      "end": 4030.88,
+      "text": "uh generate function. You'll see the"
+    },
+    {
+      "start": 4027.039,
+      "end": 4033.28,
+      "text": "generation span type uh labeled here. Um"
+    },
+    {
+      "start": 4030.88,
+      "end": 4036.6400000000003,
+      "text": "we also see our MCP tools. So we can see"
+    },
+    {
+      "start": 4033.28,
+      "end": 4038.6400000000003,
+      "text": "here it's calling uh both tools uh the"
+    },
+    {
+      "start": 4036.64,
+      "end": 4041.0389999999998,
+      "text": "clinical trial search and the PubMed"
+    },
+    {
+      "start": 4038.64,
+      "end": 4042.72,
+      "text": "search. Um and it's actually calling"
+    },
+    {
+      "start": 4041.039,
+      "end": 4045.8390000000004,
+      "text": "them a bunch of times. We have a bunch"
+    },
+    {
+      "start": 4042.72,
+      "end": 4047.52,
+      "text": "of different MCP calls happening in this"
+    },
+    {
+      "start": 4045.839,
+      "end": 4050.7599999999998,
+      "text": "agent"
+    },
+    {
+      "start": 4047.52,
+      "end": 4050.7599999999998,
+      "text": "uh execution."
+    },
+    {
+      "start": 4052.319,
+      "end": 4056.64,
+      "text": "Um and then if we click on the"
+    },
+    {
+      "start": 4054.319,
+      "end": 4058.24,
+      "text": "evaluation results here uh we can"
+    },
+    {
+      "start": 4056.64,
+      "end": 4060.72,
+      "text": "actually explore more and understand"
+    },
+    {
+      "start": 4058.24,
+      "end": 4063.839,
+      "text": "what's going wrong. Um, so we clicked on"
+    },
+    {
+      "start": 4060.72,
+      "end": 4066.319,
+      "text": "this uh execution efficiency pill uh"
+    },
+    {
+      "start": 4063.839,
+      "end": 4067.92,
+      "text": "right here and then we'll open up this"
+    },
+    {
+      "start": 4066.319,
+      "end": 4073.0,
+      "text": "explanation"
+    },
+    {
+      "start": 4067.92,
+      "end": 4073.0,
+      "text": "and let me zoom in a bit."
+    },
+    {
+      "start": 4074.559,
+      "end": 4079.28,
+      "text": "Um, so here the LM judge is looking at"
+    },
+    {
+      "start": 4077.039,
+      "end": 4081.2000000000003,
+      "text": "the agent trace"
+    },
+    {
+      "start": 4079.28,
+      "end": 4083.8390000000004,
+      "text": "um and comparing it to the rubric of"
+    },
+    {
+      "start": 4081.2,
+      "end": 4086.0789999999997,
+      "text": "what good and bad execution efficiency"
+    },
+    {
+      "start": 4083.839,
+      "end": 4088.799,
+      "text": "looks like and calling out the key"
+    },
+    {
+      "start": 4086.079,
+      "end": 4091.039,
+      "text": "issues that the agent is facing. Um so"
+    },
+    {
+      "start": 4088.799,
+      "end": 4093.119,
+      "text": "here the LM judge determines that the"
+    },
+    {
+      "start": 4091.039,
+      "end": 4097.92,
+      "text": "agent is doing excessive looping with"
+    },
+    {
+      "start": 4093.119,
+      "end": 4100.4800000000005,
+      "text": "five different rounds of tool calls. Um"
+    },
+    {
+      "start": 4097.92,
+      "end": 4102.96,
+      "text": "totaling 10 tool invocations where each"
+    },
+    {
+      "start": 4100.48,
+      "end": 4106.3189999999995,
+      "text": "round it's like doing slightly reac"
+    },
+    {
+      "start": 4102.96,
+      "end": 4109.679,
+      "text": "queries. Um it's doing a bunch of"
+    },
+    {
+      "start": 4106.319,
+      "end": 4112.88,
+      "text": "redundant query reformulations."
+    },
+    {
+      "start": 4109.679,
+      "end": 4114.4800000000005,
+      "text": "Um escalating token cost with no benefit"
+    },
+    {
+      "start": 4112.88,
+      "end": 4116.719,
+      "text": "and so on. So it's not really doing a"
+    },
+    {
+      "start": 4114.48,
+      "end": 4120.799,
+      "text": "good good job of adapting and using the"
+    },
+    {
+      "start": 4116.719,
+      "end": 4123.92,
+      "text": "errors that it's receiving."
+    },
+    {
+      "start": 4120.799,
+      "end": 4125.92,
+      "text": "So that's one issue we see."
+    },
+    {
+      "start": 4123.92,
+      "end": 4127.52,
+      "text": "And then the second issue we see we can"
+    },
+    {
+      "start": 4125.92,
+      "end": 4131.319,
+      "text": "look at this one as well which is the"
+    },
+    {
+      "start": 4127.52,
+      "end": 4131.319,
+      "text": "tool calling evaluation."
+    },
+    {
+      "start": 4134.56,
+      "end": 4138.52,
+      "text": "Uh so if you look here"
+    },
+    {
+      "start": 4138.719,
+      "end": 4148.719,
+      "text": "um the PubMed search uh was relevant"
+    },
+    {
+      "start": 4143.839,
+      "end": 4151.12,
+      "text": "um and it's making uh kind of this"
+    },
+    {
+      "start": 4148.719,
+      "end": 4153.279,
+      "text": "so these first tool two tool calls were"
+    },
+    {
+      "start": 4151.12,
+      "end": 4156.0,
+      "text": "relevant and then it's making additional"
+    },
+    {
+      "start": 4153.279,
+      "end": 4158.159000000001,
+      "text": "subsequent unnecessary"
+    },
+    {
+      "start": 4156.0,
+      "end": 4159.92,
+      "text": "relevant calls. Uh but really the the"
+    },
+    {
+      "start": 4158.159,
+      "end": 4163.5199999999995,
+      "text": "biggest issue here that this tool"
+    },
+    {
+      "start": 4159.92,
+      "end": 4165.12,
+      "text": "calling calls out is that is the output"
+    },
+    {
+      "start": 4163.52,
+      "end": 4167.120000000001,
+      "text": "interpretation."
+    },
+    {
+      "start": 4165.12,
+      "end": 4169.2789999999995,
+      "text": "Um and that there's not as enough"
+    },
+    {
+      "start": 4167.12,
+      "end": 4170.96,
+      "text": "substantive data in the tool call"
+    },
+    {
+      "start": 4169.279,
+      "end": 4173.679,
+      "text": "output."
+    },
+    {
+      "start": 4170.96,
+      "end": 4175.44,
+      "text": "So overall what we see is that we have a"
+    },
+    {
+      "start": 4173.679,
+      "end": 4177.92,
+      "text": "bunch of unnecessary tool calls. We're"
+    },
+    {
+      "start": 4175.44,
+      "end": 4179.678999999999,
+      "text": "not really handling the output well. Um"
+    },
+    {
+      "start": 4177.92,
+      "end": 4182.08,
+      "text": "and we're doing a lot of unnecessary"
+    },
+    {
+      "start": 4179.679,
+      "end": 4184.799,
+      "text": "tool calls which is driving up the the"
+    },
+    {
+      "start": 4182.08,
+      "end": 4186.08,
+      "text": "token cost uh for the agent. You"
+    },
+    {
+      "start": 4184.799,
+      "end": 4188.239,
+      "text": "understand correctly that for this"
+    },
+    {
+      "start": 4186.08,
+      "end": 4190.5599999999995,
+      "text": "particular evalation having the two call"
+    },
+    {
+      "start": 4188.239,
+      "end": 4192.718999999999,
+      "text": "output is actually required because"
+    },
+    {
+      "start": 4190.56,
+      "end": 4195.360000000001,
+      "text": "otherwise how well how else we would"
+    },
+    {
+      "start": 4192.719,
+      "end": 4197.6,
+      "text": "evaluate that agent use the everything"
+    },
+    {
+      "start": 4195.36,
+      "end": 4200.4,
+      "text": "in the two call output"
+    },
+    {
+      "start": 4197.6,
+      "end": 4201.92,
+      "text": ">> right cuz this is what was one of the"
+    },
+    {
+      "start": 4200.4,
+      "end": 4204.4,
+      "text": "checks."
+    },
+    {
+      "start": 4201.92,
+      "end": 4206.56,
+      "text": ">> Yeah there there are some like smart"
+    },
+    {
+      "start": 4204.4,
+      "end": 4210.96,
+      "text": "ways to do the compression to like"
+    },
+    {
+      "start": 4206.56,
+      "end": 4212.8,
+      "text": "preserve the output. So, like that's"
+    },
+    {
+      "start": 4210.96,
+      "end": 4214.96,
+      "text": "kind of one of the hardest parts of that"
+    },
+    {
+      "start": 4212.8,
+      "end": 4216.56,
+      "text": "compression is like figuring out what is"
+    },
+    {
+      "start": 4214.96,
+      "end": 4218.159,
+      "text": "the like metadata that you can get rid"
+    },
+    {
+      "start": 4216.56,
+      "end": 4220.64,
+      "text": "of that like the LM judge wouldn't"
+    },
+    {
+      "start": 4218.159,
+      "end": 4222.96,
+      "text": "really use anyway. Um, and what is like"
+    },
+    {
+      "start": 4220.64,
+      "end": 4224.88,
+      "text": "the key stuff that you want to leave in."
+    },
+    {
+      "start": 4222.96,
+      "end": 4226.8,
+      "text": "Um, the plan is also like really"
+    },
+    {
+      "start": 4224.88,
+      "end": 4229.6,
+      "text": "important to leave in and very like"
+    },
+    {
+      "start": 4226.8,
+      "end": 4231.76,
+      "text": "critical to the the evaluations working"
+    },
+    {
+      "start": 4229.6,
+      "end": 4233.120000000001,
+      "text": "well."
+    },
+    {
+      "start": 4231.76,
+      "end": 4233.76,
+      "text": ">> Yeah, thank you."
+    },
+    {
+      "start": 4233.12,
+      "end": 4235.679,
+      "text": ">> Mhm."
+    },
+    {
+      "start": 4233.76,
+      "end": 4236.96,
+      "text": ">> It took for me some time, but now I also"
+    },
+    {
+      "start": 4235.679,
+      "end": 4240.64,
+      "text": "see the dashboard."
+    },
+    {
+      "start": 4236.96,
+      "end": 4243.12,
+      "text": ">> Okay, awesome. That's great."
+    },
+    {
+      "start": 4240.64,
+      "end": 4246.159000000001,
+      "text": "Um, so now we've done our first eval"
+    },
+    {
+      "start": 4243.12,
+      "end": 4247.76,
+      "text": "round of evaluation. Um, and we've like"
+    },
+    {
+      "start": 4246.159,
+      "end": 4249.839999999999,
+      "text": "got a good understanding of what the"
+    },
+    {
+      "start": 4247.76,
+      "end": 4252.56,
+      "text": "problem is. Um,"
+    },
+    {
+      "start": 4249.84,
+      "end": 4254.2390000000005,
+      "text": ">> I'm sorry, I'll interrupt you again. Uh,"
+    },
+    {
+      "start": 4252.56,
+      "end": 4256.080000000001,
+      "text": "we're probably going to improve it. But"
+    },
+    {
+      "start": 4254.239,
+      "end": 4258.0,
+      "text": "I was wondering, um, so when we"
+    },
+    {
+      "start": 4256.08,
+      "end": 4260.239,
+      "text": "evaluate, we need to have some sort of"
+    },
+    {
+      "start": 4258.0,
+      "end": 4262.48,
+      "text": "rubric, right? And you hinted that there"
+    },
+    {
+      "start": 4260.239,
+      "end": 4265.04,
+      "text": "is this rubric, the evalation criteria"
+    },
+    {
+      "start": 4262.48,
+      "end": 4266.799999999999,
+      "text": "and instructions for the judge. Um maybe"
+    },
+    {
+      "start": 4265.04,
+      "end": 4270.4,
+      "text": "you mentioned this while I was trying to"
+    },
+    {
+      "start": 4266.8,
+      "end": 4272.4800000000005,
+      "text": "fight this uh issue I had uh but if you"
+    },
+    {
+      "start": 4270.4,
+      "end": 4274.32,
+      "text": "haven't can you tell us a bit more like"
+    },
+    {
+      "start": 4272.48,
+      "end": 4277.599999999999,
+      "text": "what exactly these judges are evaluating"
+    },
+    {
+      "start": 4274.32,
+      "end": 4280.08,
+      "text": "what are the criteria they use?"
+    },
+    {
+      "start": 4277.6,
+      "end": 4281.84,
+      "text": ">> Yeah. Yeah definitely. So"
+    },
+    {
+      "start": 4280.08,
+      "end": 4285.28,
+      "text": ">> cuz now we have the score right so for"
+    },
+    {
+      "start": 4281.84,
+      "end": 4288.32,
+      "text": "me correctness is uh 22% or execution"
+    },
+    {
+      "start": 4285.28,
+      "end": 4292.159,
+      "text": "efficiency sorry or tool calling 66 but"
+    },
+    {
+      "start": 4288.32,
+      "end": 4294.639999999999,
+      "text": "like what does it really mean 66%."
+    },
+    {
+      "start": 4292.159,
+      "end": 4297.759999999999,
+      "text": ">> Yeah. Yeah. Yeah. So, so all of the LM"
+    },
+    {
+      "start": 4294.64,
+      "end": 4300.400000000001,
+      "text": "judges here, uh, the LM judge is rating"
+    },
+    {
+      "start": 4297.76,
+      "end": 4304.2390000000005,
+      "text": "on a a 0 to three liyker scale. So, the"
+    },
+    {
+      "start": 4300.4,
+      "end": 4305.839999999999,
+      "text": "LM judge can score 0, 1, two, or three."
+    },
+    {
+      "start": 4304.239,
+      "end": 4308.5599999999995,
+      "text": ">> Um, and then that score is like"
+    },
+    {
+      "start": 4305.84,
+      "end": 4311.76,
+      "text": "normalized from 0 to one. Um, so one is"
+    },
+    {
+      "start": 4308.56,
+      "end": 4316.8,
+      "text": "perfect, zero is is the worst possible,"
+    },
+    {
+      "start": 4311.76,
+      "end": 4320.0,
+      "text": "and then higher higher is better. Um"
+    },
+    {
+      "start": 4316.8,
+      "end": 4322.8,
+      "text": "and when we like look at the rubric it's"
+    },
+    {
+      "start": 4320.0,
+      "end": 4325.44,
+      "text": "like useful to think about like where in"
+    },
+    {
+      "start": 4322.8,
+      "end": 4328.159000000001,
+      "text": "this like chart the particular metric is"
+    },
+    {
+      "start": 4325.44,
+      "end": 4331.04,
+      "text": "is sitting. So uh the execution"
+    },
+    {
+      "start": 4328.159,
+      "end": 4332.639999999999,
+      "text": "efficiency uh sits kind of in between"
+    },
+    {
+      "start": 4331.04,
+      "end": 4335.199,
+      "text": "all three the goal the plan and the"
+    },
+    {
+      "start": 4332.64,
+      "end": 4336.96,
+      "text": "action and it's looking for those like"
+    },
+    {
+      "start": 4335.199,
+      "end": 4338.639999999999,
+      "text": "redundant tool call issues and things"
+    },
+    {
+      "start": 4336.96,
+      "end": 4340.719,
+      "text": "like that."
+    },
+    {
+      "start": 4338.64,
+      "end": 4342.96,
+      "text": "Um so really holistically looking at the"
+    },
+    {
+      "start": 4340.719,
+      "end": 4346.08,
+      "text": "agent trace"
+    },
+    {
+      "start": 4342.96,
+      "end": 4349.199,
+      "text": "and then the tool selection um is"
+    },
+    {
+      "start": 4346.08,
+      "end": 4351.6,
+      "text": "looking more closely at the plan and the"
+    },
+    {
+      "start": 4349.199,
+      "end": 4354.32,
+      "text": "tool calling is looking more closely and"
+    },
+    {
+      "start": 4351.6,
+      "end": 4356.8,
+      "text": "when the agent actually gets called um"
+    },
+    {
+      "start": 4354.32,
+      "end": 4359.04,
+      "text": "so between the the plan and the action."
+    },
+    {
+      "start": 4356.8,
+      "end": 4362.2390000000005,
+      "text": ">> So in my case tool selection is one tool"
+    },
+    {
+      "start": 4359.04,
+      "end": 4364.239,
+      "text": "calling is 66% and uh execution"
+    },
+    {
+      "start": 4362.239,
+      "end": 4367.678999999999,
+      "text": "efficiency is 22. So I definitely need"
+    },
+    {
+      "start": 4364.239,
+      "end": 4369.678999999999,
+      "text": "to look into this 22. Mhm."
+    },
+    {
+      "start": 4367.679,
+      "end": 4373.679,
+      "text": ">> It's obvious but I want to know what"
+    },
+    {
+      "start": 4369.679,
+      "end": 4375.1990000000005,
+      "text": "exactly evolated like what are the um"
+    },
+    {
+      "start": 4373.679,
+      "end": 4378.719,
+      "text": "what are the criteria so I can"
+    },
+    {
+      "start": 4375.199,
+      "end": 4381.12,
+      "text": "understand it better what to fix."
+    }
+  ]
+}

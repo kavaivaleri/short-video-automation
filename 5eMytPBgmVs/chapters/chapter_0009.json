@@ -1,0 +1,1567 @@
+{
+  "chapter": {
+    "index": 9,
+    "start": 2663.839,
+    "end": 3436.24,
+    "title": "Live demo: scaffolds, Cursor, and MCP setup",
+    "summary": "The presenter opens the scaffold page, initializes a project from the template, explains the generated files, rules, and YAML context, and sets up the MCP server inside the IDE.",
+    "text": "So this is the website and I'm going to show you uh I think the link to the specific template, the scaffold for uh our specific API has already been shared. So, what I'm going to do is I'll scroll down here and I'll search for my um particular uh API source and I'm going to select it. I think some of you might be wondering what happens if you you know if you're working with a source that um doesn't have a a template. I think I can get to that a bit later on, but yeah, um a hint that's something your homework will require. So, this is essentially what a template basically looks like. It sets the premise and then in the bottom it also gives you step-by-step instructions to follow for any setup for any you know project um any installations and yeah uh as you can see it's in this case it's literally one install and one init command and then you can already get to prompting so it's really straightforward. So this is exactly what I'm going to do now. I'm just going to be following these instructions. So, I'm gonna hop over to my cursor. Um, oops. No, not yet. Um, Alexa, can you confirm you can see? >> Yes, I can see your cursor. I have a quick question. Do we have to use cursor? Can I use code or anti-gravity? >> Um, you can u just that my uh I guess from now on everything is going to be more um I guess cursor like the instructions are more specific to cursor. But if it's things like >> um so for example things like setting up the MCP server I guess things uh it'll be a bit different but overall it's you know uh it should be the same whether you're using VS code if you're using cloud or things like that. So, >> and if you use uh copilot VS code, I think the instructions the way you configure MCP is one to one. Mapping is one to one except instead of cursor the folder is dot uh what is it? VS code I think. >> Right. Right. But like when you use the keyboard shortcuts like it'll do it'll send it to the respective file anyway. So you wouldn't have to worry about that if you're using VS Code. >> Um but yeah. Um so here's our and can you like read the text? um legibly. >> Yeah. Well, maybe when you show the code, I'll tell you if it's >> good. Um Yep. So, let's start with some of the prerequisites. Um of course, you know, um an AI powered IDE would help um this AI workshop. So, that's number one. Number two is, you know, you can use pip just for the scaffolds, but um later on I will be using the MTP server. So for that you would require to have the UV package manager. Um if you don't have it then you know that would just um then you can quickly set it up. I think I have the instructions in the repository but at the very least you would still be able to follow along with the u most of the instructions in the scaffold. So the next thing is of course setting up the MCP server. Of course >> I'm sorry I have to interrupt you again. I cannot find the link to the scaffolding for this project. Um, >> okay. >> You can show us again where it is. I might >> sure >> it's very possible I may have forgotten it. Uh, but it should be in the bottom here. Yeah. Uh, >> yeah. Second link. >> Okay, got it. Thank you. I'll share it now with everyone cuz I I now shared the link, but it turned out that the link is wrong. So, I'll share the right one now. >> Oh, okay. Apologies. Okay. Strange. Yeah. Yeah, there are a lot of links um going around. So anyway, uh let's go back. Okay, lost my train of thought. Um yes, so UV I'll is what we'll be using here. So let's start with the um MCP server setup. So in my case, I'm on cursor, but uh and if you're on cursor, then you know, you can just follow this one to one or if you're using VS Code. So, I'm going to go to settings with command shiftp and I'll go to settings. Um, and the this should also be in the repo. U, but yeah, once you're in settings, you can go to tools and mcp. So, in your case, you haven't set anything up. So, you wouldn't have this DTMC server. But, um, what you can do is you can just click on this. And what this does is like Alex said, it would just create this file called mcp.json. Um in my case this is residing in my [clears throat] cursor directory. So um all you all you need to do is you can just copy the config from again the repo and just paste it here and save and it'll take like a minute. Um and then you know it should when it goes green like this it means that you have access to all the tools. Um so let me just quickly uh talk about you know how this kind of helps. So LLMs as you know as sophisticated as they are are quite simple in that they're you know texted text out models. You know they input text and they spit out text as a result and that kind of inherently limits their functionality. You know you're limited to um running code and u sorry reading writing code and like debugging. But you know that doesn't necessarily like help us completely in this context because we don't just want to run code. We want to understand our pipelines. We want to understand our data. So what uh what we are doing uh with MCP is we're basically extending the uh capabilities of our uh LLM agents beyond you know text and textile. We've now uh created basically these functions that you know you can see the description by hovering on it but you can see you can provide it with additional functions which uh add to what it is able to do. So you know very simply if you want for example to know the schema of a table you know your LLM agent now using uh the MCP server will be able to use this function and get that information for you. So again, just a quick um intro to that, but you'll see um how MCP helps throughout this project. So that's I think everything for the prerequisites. I think I can get started with my project. So I'll close all of this and I will open up a terminal. And again, I'm using a UV. So I'm going to create a project here. Oops. UV in it. And Alexa, you can see the terminal. Yes. Yes, maybe you can make it a tiny bit larger. >> How's this? >> Yeah, that's large enough. >> Okay, I think I might need to zoom out when we start the actual coding, but yeah, this is fine. >> Um, sure. So, we got our UV in it. Um, and all I want to see here is the Pi project. So, the first thing I'm going to do is I'm going to make our one single install, which is DT Workspace. Again, this instruction I'm getting straight from the um scaffold. So, there we go. So, now um that's command number one. Now, our second and last command is to create our DT uh project with DT in it. So, I'm going to go back and copy and paste it. Okay. And this is technically just one command, but a lot is happening here. So I would want to break this down. Let me start with UV run. But a lot of Sorry, let me try that again. A lot is happening in this one command. So once I've done running this, I'm actually going to break it down before we get onto the actual prompting. So this will take just a minute because it's going to uh create a couple of files. I'll just press enter and yes. Okay, as you can see on the left, you know, one command, but quite a lot has happened here. Um, I'll go over the main, you know, changes. The first, of course, this is a a DT init command. By default, we'll create this DT project, uh, which includes some necessary files like the config and secrets TOML files. And then, um, I want to show you this Python script right here. Now, here's where I zoom out just a bit. Now here is um our uh py python script where our pipeline will later be run. So uh again I think you guys would be getting used to it by now. You know here we're defining the source in the bottom here we define our pipeline and then here we run the pipeline. So um again we're not nothing new going on here. It's all the same. It's the same three-step process, but if you let me zoom in a bit. If you look closer at the config, you'll notice that, you know, there aren't any actual configurations provided. So everything is a placeholder. So the base URL is just not a real URL. You know, our resources are blank. So this code as in its as it is won't be able to run. And that's because this script um is basically just our blank canvas that we'll later be filling out with the right configuration and then running. So to help us with this um configuration, we'll actually be using the LM agent um to do it for us. And to make sure that it's doing its job properly, uh we're including additional files that can ensure it, you know, doesn't hallucinate or do anything of the sort. So the first thing uh it uses to you know mitigate that kind of risk is it uses these cursor rules. So I'll just click on one of for an example. Uh rules u just as an overview are basically supplemental instructions that you provide to your agent alongside your actual query. So if you were to ask any question like you know what is DT these files will be provided alongside them and these aren't >> automatically create this corser rules >> uh I'm sorry >> or you did did it automatically this comment when you run DTN did it automatically create the rules because I don't see this in my case >> that's strange yeah it should create it with this command right here it'll always create for no matter what scaffold you use this is something that is always added >> maybe I didn't do something. Oh, I'll check. Thank you. >> Okay. Yeah. Yeah, actually we can. Yeah. Um, get back to me on that. But yeah, no matter what um scaffold you use, I was actually going to say the cursor rules will be created uh no matter what. And yeah, these aren't um these aren't like Yeah, these are like tried and trusted uh and like really carefully crafted rules that have been gone through that have like gone through a lot of iterations. So it's designed to like you know elicit a strong performance. So you don't need to worry about them, but again I'm letting you know that they're there for a reason. Um, another file is basically this one right here. And this is the last one we'll go over. This is a YAML file. Now, up till now, all of the files that have been created are going to be provided no matter what, you know, scaffold you use. So, there is the DT project, you have your cursed rules, you know, you have the sample Python script which will always be the same, but what's different is the YAML file that'll be provided. So um depending on the you know scaffold there might be supplementary in information for a given source that will be provided in the YAML file. So when you ask your you know agent later on to run to configure your pipeline and then later run it well this is one resource it can use to um get what it needs. So again, uh if you're having trouble making sense of this file, it's because this file is meant to be LLM readable, not human readable. You don't even have to open and read this file yourself. Uh I'm just letting you know that this file exists and it exists for a reason. So um that's uh that's it for the explanation. You know, it was just one command, but a lot is happening there. And it's basically um adding additional context to make sure that your agent is you know uh running adequately. So yeah, now we can actually get to prompting. Um so I'm going to hide this for a minute and I'll open up our chat."
+  },
+  "segments": [
+    {
+      "start": 2663.839,
+      "end": 2668.48,
+      "text": "So this is the website and I'm going to"
+    },
+    {
+      "start": 2666.319,
+      "end": 2671.68,
+      "text": "show you uh I think the link to the"
+    },
+    {
+      "start": 2668.48,
+      "end": 2673.359,
+      "text": "specific template, the scaffold for uh"
+    },
+    {
+      "start": 2671.68,
+      "end": 2675.5989999999997,
+      "text": "our specific API has already been"
+    },
+    {
+      "start": 2673.359,
+      "end": 2678.56,
+      "text": "shared. So, what I'm going to do is I'll"
+    },
+    {
+      "start": 2675.599,
+      "end": 2681.839,
+      "text": "scroll down here and I'll search for my"
+    },
+    {
+      "start": 2678.56,
+      "end": 2683.839,
+      "text": "um particular uh API source and I'm"
+    },
+    {
+      "start": 2681.839,
+      "end": 2685.7599999999998,
+      "text": "going to select it. I think some of you"
+    },
+    {
+      "start": 2683.839,
+      "end": 2687.119,
+      "text": "might be wondering what happens if you"
+    },
+    {
+      "start": 2685.76,
+      "end": 2690.48,
+      "text": "you know if you're working with a source"
+    },
+    {
+      "start": 2687.119,
+      "end": 2693.28,
+      "text": "that um doesn't have a a template. I"
+    },
+    {
+      "start": 2690.48,
+      "end": 2695.839,
+      "text": "think I can get to that a bit later on,"
+    },
+    {
+      "start": 2693.28,
+      "end": 2699.2000000000003,
+      "text": "but yeah, um a hint that's something"
+    },
+    {
+      "start": 2695.839,
+      "end": 2701.599,
+      "text": "your homework will require. So, this is"
+    },
+    {
+      "start": 2699.2,
+      "end": 2703.9199999999996,
+      "text": "essentially what a template basically"
+    },
+    {
+      "start": 2701.599,
+      "end": 2705.6800000000003,
+      "text": "looks like. It sets the premise and then"
+    },
+    {
+      "start": 2703.92,
+      "end": 2708.16,
+      "text": "in the bottom it also gives you"
+    },
+    {
+      "start": 2705.68,
+      "end": 2712.319,
+      "text": "step-by-step instructions to follow for"
+    },
+    {
+      "start": 2708.16,
+      "end": 2715.52,
+      "text": "any setup for any you know project um"
+    },
+    {
+      "start": 2712.319,
+      "end": 2718.48,
+      "text": "any installations and yeah uh as you can"
+    },
+    {
+      "start": 2715.52,
+      "end": 2720.4,
+      "text": "see it's in this case it's literally one"
+    },
+    {
+      "start": 2718.48,
+      "end": 2723.839,
+      "text": "install and one init command and then"
+    },
+    {
+      "start": 2720.4,
+      "end": 2725.119,
+      "text": "you can already get to prompting so it's"
+    },
+    {
+      "start": 2723.839,
+      "end": 2726.88,
+      "text": "really straightforward. So this is"
+    },
+    {
+      "start": 2725.119,
+      "end": 2727.839,
+      "text": "exactly what I'm going to do now. I'm"
+    },
+    {
+      "start": 2726.88,
+      "end": 2730.56,
+      "text": "just going to be following these"
+    },
+    {
+      "start": 2727.839,
+      "end": 2733.2,
+      "text": "instructions. So, I'm gonna hop over to"
+    },
+    {
+      "start": 2730.56,
+      "end": 2736.88,
+      "text": "my cursor."
+    },
+    {
+      "start": 2733.2,
+      "end": 2738.48,
+      "text": "Um, oops. No, not yet. Um, Alexa, can"
+    },
+    {
+      "start": 2736.88,
+      "end": 2740.56,
+      "text": "you confirm you can see?"
+    },
+    {
+      "start": 2738.48,
+      "end": 2741.68,
+      "text": ">> Yes, I can see your cursor. I have a"
+    },
+    {
+      "start": 2740.56,
+      "end": 2745.599,
+      "text": "quick question. Do we have to use"
+    },
+    {
+      "start": 2741.68,
+      "end": 2748.8799999999997,
+      "text": "cursor? Can I use code or anti-gravity?"
+    },
+    {
+      "start": 2745.599,
+      "end": 2750.4,
+      "text": ">> Um, you can u just that my uh I guess"
+    },
+    {
+      "start": 2748.88,
+      "end": 2753.04,
+      "text": "from now on everything is going to be"
+    },
+    {
+      "start": 2750.4,
+      "end": 2754.1600000000003,
+      "text": "more um I guess cursor like the"
+    },
+    {
+      "start": 2753.04,
+      "end": 2756.72,
+      "text": "instructions are more specific to"
+    },
+    {
+      "start": 2754.16,
+      "end": 2758.64,
+      "text": "cursor. But if it's things like"
+    },
+    {
+      "start": 2756.72,
+      "end": 2761.52,
+      "text": ">> um so for example things like setting up"
+    },
+    {
+      "start": 2758.64,
+      "end": 2763.68,
+      "text": "the MCP server I guess things uh it'll"
+    },
+    {
+      "start": 2761.52,
+      "end": 2765.839,
+      "text": "be a bit different but overall it's you"
+    },
+    {
+      "start": 2763.68,
+      "end": 2767.359,
+      "text": "know uh it should be the same whether"
+    },
+    {
+      "start": 2765.839,
+      "end": 2769.68,
+      "text": "you're using VS code if you're using"
+    },
+    {
+      "start": 2767.359,
+      "end": 2772.319,
+      "text": "cloud or things like that. So,"
+    },
+    {
+      "start": 2769.68,
+      "end": 2774.3999999999996,
+      "text": ">> and if you use uh copilot VS code, I"
+    },
+    {
+      "start": 2772.319,
+      "end": 2776.88,
+      "text": "think the instructions the way you"
+    },
+    {
+      "start": 2774.4,
+      "end": 2780.8,
+      "text": "configure MCP is one to one. Mapping is"
+    },
+    {
+      "start": 2776.88,
+      "end": 2784.8,
+      "text": "one to one except instead of cursor the"
+    },
+    {
+      "start": 2780.8,
+      "end": 2785.04,
+      "text": "folder is dot uh what is it? VS code I"
+    },
+    {
+      "start": 2784.8,
+      "end": 2786.96,
+      "text": "think."
+    },
+    {
+      "start": 2785.04,
+      "end": 2789.92,
+      "text": ">> Right. Right. But like when you use the"
+    },
+    {
+      "start": 2786.96,
+      "end": 2791.68,
+      "text": "keyboard shortcuts like it'll do it'll"
+    },
+    {
+      "start": 2789.92,
+      "end": 2792.8,
+      "text": "send it to the respective file anyway."
+    },
+    {
+      "start": 2791.68,
+      "end": 2794.3999999999996,
+      "text": "So you wouldn't have to worry about that"
+    },
+    {
+      "start": 2792.8,
+      "end": 2797.2000000000003,
+      "text": "if you're using VS Code."
+    },
+    {
+      "start": 2794.4,
+      "end": 2800.56,
+      "text": ">> Um but yeah. Um so here's our and can"
+    },
+    {
+      "start": 2797.2,
+      "end": 2802.72,
+      "text": "you like read the text? um legibly."
+    },
+    {
+      "start": 2800.56,
+      "end": 2804.56,
+      "text": ">> Yeah. Well, maybe when you show the"
+    },
+    {
+      "start": 2802.72,
+      "end": 2808.3999999999996,
+      "text": "code, I'll tell you if it's"
+    },
+    {
+      "start": 2804.56,
+      "end": 2811.359,
+      "text": ">> good. Um Yep. So, let's start with some"
+    },
+    {
+      "start": 2808.4,
+      "end": 2816.48,
+      "text": "of the prerequisites. Um of course, you"
+    },
+    {
+      "start": 2811.359,
+      "end": 2820.0,
+      "text": "know, um an AI powered IDE would help um"
+    },
+    {
+      "start": 2816.48,
+      "end": 2823.2,
+      "text": "this AI workshop. So, that's number one."
+    },
+    {
+      "start": 2820.0,
+      "end": 2825.92,
+      "text": "Number two is, you know, you can use pip"
+    },
+    {
+      "start": 2823.2,
+      "end": 2828.319,
+      "text": "just for the scaffolds, but um later on"
+    },
+    {
+      "start": 2825.92,
+      "end": 2831.04,
+      "text": "I will be using the MTP server. So for"
+    },
+    {
+      "start": 2828.319,
+      "end": 2833.92,
+      "text": "that you would require to have the UV"
+    },
+    {
+      "start": 2831.04,
+      "end": 2836.88,
+      "text": "package manager. Um if you don't have it"
+    },
+    {
+      "start": 2833.92,
+      "end": 2838.7200000000003,
+      "text": "then you know that would just um then"
+    },
+    {
+      "start": 2836.88,
+      "end": 2841.52,
+      "text": "you can quickly set it up. I think I"
+    },
+    {
+      "start": 2838.72,
+      "end": 2842.8799999999997,
+      "text": "have the instructions in the repository"
+    },
+    {
+      "start": 2841.52,
+      "end": 2846.16,
+      "text": "but at the very least you would still be"
+    },
+    {
+      "start": 2842.88,
+      "end": 2849.76,
+      "text": "able to follow along with the u most of"
+    },
+    {
+      "start": 2846.16,
+      "end": 2851.04,
+      "text": "the instructions in the scaffold. So the"
+    },
+    {
+      "start": 2849.76,
+      "end": 2852.96,
+      "text": "next thing is of course setting up the"
+    },
+    {
+      "start": 2851.04,
+      "end": 2854.72,
+      "text": "MCP server. Of course"
+    },
+    {
+      "start": 2852.96,
+      "end": 2857.28,
+      "text": ">> I'm sorry I have to interrupt you again."
+    },
+    {
+      "start": 2854.72,
+      "end": 2859.7599999999998,
+      "text": "I cannot find the link to the"
+    },
+    {
+      "start": 2857.28,
+      "end": 2860.1600000000003,
+      "text": "scaffolding for this project. Um,"
+    },
+    {
+      "start": 2859.76,
+      "end": 2862.4,
+      "text": ">> okay."
+    },
+    {
+      "start": 2860.16,
+      "end": 2863.1189999999997,
+      "text": ">> You can show us again where it is. I"
+    },
+    {
+      "start": 2862.4,
+      "end": 2864.48,
+      "text": "might"
+    },
+    {
+      "start": 2863.119,
+      "end": 2866.7200000000003,
+      "text": ">> sure"
+    },
+    {
+      "start": 2864.48,
+      "end": 2869.52,
+      "text": ">> it's very possible I may have forgotten"
+    },
+    {
+      "start": 2866.72,
+      "end": 2871.52,
+      "text": "it. Uh, but it should be in the bottom"
+    },
+    {
+      "start": 2869.52,
+      "end": 2873.92,
+      "text": "here. Yeah. Uh,"
+    },
+    {
+      "start": 2871.52,
+      "end": 2875.839,
+      "text": ">> yeah. Second link."
+    },
+    {
+      "start": 2873.92,
+      "end": 2878.16,
+      "text": ">> Okay, got it. Thank you. I'll share it"
+    },
+    {
+      "start": 2875.839,
+      "end": 2879.599,
+      "text": "now with everyone cuz I I now shared the"
+    },
+    {
+      "start": 2878.16,
+      "end": 2881.04,
+      "text": "link, but it turned out that the link is"
+    },
+    {
+      "start": 2879.599,
+      "end": 2884.2400000000002,
+      "text": "wrong. So, I'll share the right one now."
+    },
+    {
+      "start": 2881.04,
+      "end": 2887.119,
+      "text": ">> Oh, okay. Apologies. Okay. Strange."
+    },
+    {
+      "start": 2884.24,
+      "end": 2889.839,
+      "text": "Yeah. Yeah, there are a lot of links um"
+    },
+    {
+      "start": 2887.119,
+      "end": 2893.28,
+      "text": "going around. So anyway,"
+    },
+    {
+      "start": 2889.839,
+      "end": 2898.16,
+      "text": "uh let's go back. Okay, lost my train of"
+    },
+    {
+      "start": 2893.28,
+      "end": 2900.4,
+      "text": "thought. Um yes, so UV I'll is what"
+    },
+    {
+      "start": 2898.16,
+      "end": 2905.2799999999997,
+      "text": "we'll be using here. So let's start with"
+    },
+    {
+      "start": 2900.4,
+      "end": 2908.0,
+      "text": "the um MCP server setup. So in my case,"
+    },
+    {
+      "start": 2905.28,
+      "end": 2909.2000000000003,
+      "text": "I'm on cursor, but uh and if you're on"
+    },
+    {
+      "start": 2908.0,
+      "end": 2910.559,
+      "text": "cursor, then you know, you can just"
+    },
+    {
+      "start": 2909.2,
+      "end": 2911.839,
+      "text": "follow this one to one or if you're"
+    },
+    {
+      "start": 2910.559,
+      "end": 2914.88,
+      "text": "using VS Code. So, I'm going to go to"
+    },
+    {
+      "start": 2911.839,
+      "end": 2916.72,
+      "text": "settings with command shiftp and I'll go"
+    },
+    {
+      "start": 2914.88,
+      "end": 2919.28,
+      "text": "to settings."
+    },
+    {
+      "start": 2916.72,
+      "end": 2921.7599999999998,
+      "text": "Um, and the this should also be in the"
+    },
+    {
+      "start": 2919.28,
+      "end": 2924.0,
+      "text": "repo. U, but yeah, once you're in"
+    },
+    {
+      "start": 2921.76,
+      "end": 2925.599,
+      "text": "settings, you can go to tools and mcp."
+    },
+    {
+      "start": 2924.0,
+      "end": 2927.92,
+      "text": "So, in your case, you haven't set"
+    },
+    {
+      "start": 2925.599,
+      "end": 2932.1600000000003,
+      "text": "anything up. So, you wouldn't have this"
+    },
+    {
+      "start": 2927.92,
+      "end": 2934.2400000000002,
+      "text": "DTMC server. But, um, what you can do is"
+    },
+    {
+      "start": 2932.16,
+      "end": 2936.3999999999996,
+      "text": "you can just click on this. And what"
+    },
+    {
+      "start": 2934.24,
+      "end": 2939.2799999999997,
+      "text": "this does is like Alex said, it would"
+    },
+    {
+      "start": 2936.4,
+      "end": 2942.293,
+      "text": "just create this file called mcp.json."
+    },
+    {
+      "start": 2939.28,
+      "end": 2943.0400000000004,
+      "text": "Um in my case this is residing in my"
+    },
+    {
+      "start": 2942.293,
+      "end": 2944.96,
+      "text": "[clears throat]"
+    },
+    {
+      "start": 2943.04,
+      "end": 2948.0,
+      "text": "cursor directory."
+    },
+    {
+      "start": 2944.96,
+      "end": 2951.44,
+      "text": "So um all you all you need to do is you"
+    },
+    {
+      "start": 2948.0,
+      "end": 2954.16,
+      "text": "can just copy the config from again the"
+    },
+    {
+      "start": 2951.44,
+      "end": 2957.599,
+      "text": "repo and just paste it here and save and"
+    },
+    {
+      "start": 2954.16,
+      "end": 2959.2799999999997,
+      "text": "it'll take like a minute. Um and then"
+    },
+    {
+      "start": 2957.599,
+      "end": 2960.8,
+      "text": "you know it should when it goes green"
+    },
+    {
+      "start": 2959.28,
+      "end": 2962.96,
+      "text": "like this it means that you have access"
+    },
+    {
+      "start": 2960.8,
+      "end": 2965.92,
+      "text": "to all the tools."
+    },
+    {
+      "start": 2962.96,
+      "end": 2969.76,
+      "text": "Um so let me just quickly uh talk about"
+    },
+    {
+      "start": 2965.92,
+      "end": 2971.92,
+      "text": "you know how this kind of helps. So LLMs"
+    },
+    {
+      "start": 2969.76,
+      "end": 2974.2400000000002,
+      "text": "as you know as sophisticated as they are"
+    },
+    {
+      "start": 2971.92,
+      "end": 2976.079,
+      "text": "are quite simple in that they're you"
+    },
+    {
+      "start": 2974.24,
+      "end": 2977.7599999999998,
+      "text": "know texted text out models. You know"
+    },
+    {
+      "start": 2976.079,
+      "end": 2980.319,
+      "text": "they input text and they spit out text"
+    },
+    {
+      "start": 2977.76,
+      "end": 2982.1600000000003,
+      "text": "as a result and that kind of inherently"
+    },
+    {
+      "start": 2980.319,
+      "end": 2987.2,
+      "text": "limits their functionality. You know"
+    },
+    {
+      "start": 2982.16,
+      "end": 2989.52,
+      "text": "you're limited to um running code and u"
+    },
+    {
+      "start": 2987.2,
+      "end": 2992.16,
+      "text": "sorry reading writing code and like"
+    },
+    {
+      "start": 2989.52,
+      "end": 2995.119,
+      "text": "debugging. But you know that doesn't"
+    },
+    {
+      "start": 2992.16,
+      "end": 2997.04,
+      "text": "necessarily like help us completely in"
+    },
+    {
+      "start": 2995.119,
+      "end": 2999.119,
+      "text": "this context because we don't just want"
+    },
+    {
+      "start": 2997.04,
+      "end": 3000.48,
+      "text": "to run code. We want to understand our"
+    },
+    {
+      "start": 2999.119,
+      "end": 3004.1600000000003,
+      "text": "pipelines. We want to understand our"
+    },
+    {
+      "start": 3000.48,
+      "end": 3007.119,
+      "text": "data. So what uh what we are doing uh"
+    },
+    {
+      "start": 3004.16,
+      "end": 3011.92,
+      "text": "with MCP is we're basically extending"
+    },
+    {
+      "start": 3007.119,
+      "end": 3014.2400000000002,
+      "text": "the uh capabilities of our uh LLM agents"
+    },
+    {
+      "start": 3011.92,
+      "end": 3017.119,
+      "text": "beyond you know text and textile. We've"
+    },
+    {
+      "start": 3014.24,
+      "end": 3018.24,
+      "text": "now uh created basically these functions"
+    },
+    {
+      "start": 3017.119,
+      "end": 3019.76,
+      "text": "that you know you can see the"
+    },
+    {
+      "start": 3018.24,
+      "end": 3021.68,
+      "text": "description by hovering on it but you"
+    },
+    {
+      "start": 3019.76,
+      "end": 3024.079,
+      "text": "can see you can provide it with"
+    },
+    {
+      "start": 3021.68,
+      "end": 3027.44,
+      "text": "additional functions which uh add to"
+    },
+    {
+      "start": 3024.079,
+      "end": 3029.119,
+      "text": "what it is able to do. So you know very"
+    },
+    {
+      "start": 3027.44,
+      "end": 3032.319,
+      "text": "simply if you want for example to know"
+    },
+    {
+      "start": 3029.119,
+      "end": 3034.88,
+      "text": "the schema of a table you know your LLM"
+    },
+    {
+      "start": 3032.319,
+      "end": 3036.16,
+      "text": "agent now using uh the MCP server will"
+    },
+    {
+      "start": 3034.88,
+      "end": 3039.04,
+      "text": "be able to use this function and get"
+    },
+    {
+      "start": 3036.16,
+      "end": 3042.64,
+      "text": "that information for you. So again, just"
+    },
+    {
+      "start": 3039.04,
+      "end": 3045.04,
+      "text": "a quick um intro to that, but you'll see"
+    },
+    {
+      "start": 3042.64,
+      "end": 3047.44,
+      "text": "um how MCP helps throughout this"
+    },
+    {
+      "start": 3045.04,
+      "end": 3049.2799999999997,
+      "text": "project. So that's I think everything"
+    },
+    {
+      "start": 3047.44,
+      "end": 3052.4,
+      "text": "for the prerequisites. I think I can get"
+    },
+    {
+      "start": 3049.28,
+      "end": 3055.0400000000004,
+      "text": "started with my project. So I'll close"
+    },
+    {
+      "start": 3052.4,
+      "end": 3056.64,
+      "text": "all of this and I will open up a"
+    },
+    {
+      "start": 3055.04,
+      "end": 3059.599,
+      "text": "terminal."
+    },
+    {
+      "start": 3056.64,
+      "end": 3062.96,
+      "text": "And again, I'm using a UV. So I'm going"
+    },
+    {
+      "start": 3059.599,
+      "end": 3065.3590000000004,
+      "text": "to create a project here. Oops. UV in"
+    },
+    {
+      "start": 3062.96,
+      "end": 3068.16,
+      "text": "it. And Alexa, you can see the terminal."
+    },
+    {
+      "start": 3065.359,
+      "end": 3070.72,
+      "text": "Yes."
+    },
+    {
+      "start": 3068.16,
+      "end": 3071.839,
+      "text": "Yes, maybe you can make it a tiny bit"
+    },
+    {
+      "start": 3070.72,
+      "end": 3073.2,
+      "text": "larger."
+    },
+    {
+      "start": 3071.839,
+      "end": 3074.48,
+      "text": ">> How's this?"
+    },
+    {
+      "start": 3073.2,
+      "end": 3076.24,
+      "text": ">> Yeah, that's large enough."
+    },
+    {
+      "start": 3074.48,
+      "end": 3078.16,
+      "text": ">> Okay, I think I might need to zoom out"
+    },
+    {
+      "start": 3076.24,
+      "end": 3079.52,
+      "text": "when we start the actual coding, but"
+    },
+    {
+      "start": 3078.16,
+      "end": 3082.8799999999997,
+      "text": "yeah, this is fine."
+    },
+    {
+      "start": 3079.52,
+      "end": 3084.8,
+      "text": ">> Um, sure. So, we got our UV in it. Um,"
+    },
+    {
+      "start": 3082.88,
+      "end": 3086.8,
+      "text": "and all I want to see here is the Pi"
+    },
+    {
+      "start": 3084.8,
+      "end": 3088.96,
+      "text": "project. So, the first thing I'm going"
+    },
+    {
+      "start": 3086.8,
+      "end": 3092.319,
+      "text": "to do is I'm going to make our one"
+    },
+    {
+      "start": 3088.96,
+      "end": 3094.079,
+      "text": "single install, which is DT Workspace."
+    },
+    {
+      "start": 3092.319,
+      "end": 3099.599,
+      "text": "Again, this instruction I'm getting"
+    },
+    {
+      "start": 3094.079,
+      "end": 3102.559,
+      "text": "straight from the um scaffold."
+    },
+    {
+      "start": 3099.599,
+      "end": 3106.0,
+      "text": "So,"
+    },
+    {
+      "start": 3102.559,
+      "end": 3109.28,
+      "text": "there we go."
+    },
+    {
+      "start": 3106.0,
+      "end": 3111.119,
+      "text": "So, now um that's command number one."
+    },
+    {
+      "start": 3109.28,
+      "end": 3114.7200000000003,
+      "text": "Now, our second and last command is to"
+    },
+    {
+      "start": 3111.119,
+      "end": 3116.079,
+      "text": "create our DT uh project with DT in it."
+    },
+    {
+      "start": 3114.72,
+      "end": 3119.319,
+      "text": "So, I'm going to go back and copy and"
+    },
+    {
+      "start": 3116.079,
+      "end": 3119.319,
+      "text": "paste it."
+    },
+    {
+      "start": 3121.52,
+      "end": 3127.52,
+      "text": "Okay. And this is technically just one"
+    },
+    {
+      "start": 3124.8,
+      "end": 3130.88,
+      "text": "command, but a lot is happening here. So"
+    },
+    {
+      "start": 3127.52,
+      "end": 3133.68,
+      "text": "I would want to break this down. Let me"
+    },
+    {
+      "start": 3130.88,
+      "end": 3135.04,
+      "text": "start with UV run. But a lot of Sorry,"
+    },
+    {
+      "start": 3133.68,
+      "end": 3137.04,
+      "text": "let me try that again. A lot is"
+    },
+    {
+      "start": 3135.04,
+      "end": 3138.64,
+      "text": "happening in this one command. So once"
+    },
+    {
+      "start": 3137.04,
+      "end": 3140.64,
+      "text": "I've done running this, I'm actually"
+    },
+    {
+      "start": 3138.64,
+      "end": 3142.8799999999997,
+      "text": "going to break it down before we get"
+    },
+    {
+      "start": 3140.64,
+      "end": 3144.48,
+      "text": "onto the actual prompting. So this will"
+    },
+    {
+      "start": 3142.88,
+      "end": 3146.7200000000003,
+      "text": "take just a minute because it's going to"
+    },
+    {
+      "start": 3144.48,
+      "end": 3150.319,
+      "text": "uh create a couple of files. I'll just"
+    },
+    {
+      "start": 3146.72,
+      "end": 3150.319,
+      "text": "press enter and yes."
+    },
+    {
+      "start": 3150.4,
+      "end": 3154.8,
+      "text": "Okay, as you can see on the left, you"
+    },
+    {
+      "start": 3152.72,
+      "end": 3157.1189999999997,
+      "text": "know, one command, but quite a lot has"
+    },
+    {
+      "start": 3154.8,
+      "end": 3159.76,
+      "text": "happened here. Um, I'll go over the"
+    },
+    {
+      "start": 3157.119,
+      "end": 3162.2400000000002,
+      "text": "main, you know, changes. The first, of"
+    },
+    {
+      "start": 3159.76,
+      "end": 3165.2000000000003,
+      "text": "course, this is a a DT init command. By"
+    },
+    {
+      "start": 3162.24,
+      "end": 3167.52,
+      "text": "default, we'll create this DT project,"
+    },
+    {
+      "start": 3165.2,
+      "end": 3170.24,
+      "text": "uh, which includes some necessary files"
+    },
+    {
+      "start": 3167.52,
+      "end": 3174.079,
+      "text": "like the config and secrets TOML files."
+    },
+    {
+      "start": 3170.24,
+      "end": 3175.52,
+      "text": "And then, um, I want to show you this"
+    },
+    {
+      "start": 3174.079,
+      "end": 3178.8,
+      "text": "Python script right here. Now, here's"
+    },
+    {
+      "start": 3175.52,
+      "end": 3183.359,
+      "text": "where I zoom out just a bit."
+    },
+    {
+      "start": 3178.8,
+      "end": 3188.88,
+      "text": "Now here is um our uh py python script"
+    },
+    {
+      "start": 3183.359,
+      "end": 3191.359,
+      "text": "where our pipeline will later be run. So"
+    },
+    {
+      "start": 3188.88,
+      "end": 3193.119,
+      "text": "uh again I think you guys would be"
+    },
+    {
+      "start": 3191.359,
+      "end": 3195.5989999999997,
+      "text": "getting used to it by now. You know here"
+    },
+    {
+      "start": 3193.119,
+      "end": 3197.359,
+      "text": "we're defining the source"
+    },
+    {
+      "start": 3195.599,
+      "end": 3199.92,
+      "text": "in the bottom here we define our"
+    },
+    {
+      "start": 3197.359,
+      "end": 3203.119,
+      "text": "pipeline and then here we run the"
+    },
+    {
+      "start": 3199.92,
+      "end": 3205.359,
+      "text": "pipeline. So um again we're not nothing"
+    },
+    {
+      "start": 3203.119,
+      "end": 3207.839,
+      "text": "new going on here. It's all the same."
+    },
+    {
+      "start": 3205.359,
+      "end": 3210.5589999999997,
+      "text": "It's the same three-step process, but if"
+    },
+    {
+      "start": 3207.839,
+      "end": 3212.72,
+      "text": "you let me zoom in a bit. If you look"
+    },
+    {
+      "start": 3210.559,
+      "end": 3215.28,
+      "text": "closer at the config, you'll notice"
+    },
+    {
+      "start": 3212.72,
+      "end": 3216.9599999999996,
+      "text": "that, you know, there aren't any actual"
+    },
+    {
+      "start": 3215.28,
+      "end": 3219.8390000000004,
+      "text": "configurations provided. So everything"
+    },
+    {
+      "start": 3216.96,
+      "end": 3223.2,
+      "text": "is a placeholder. So the base URL is"
+    },
+    {
+      "start": 3219.839,
+      "end": 3226.48,
+      "text": "just not a real URL. You know, our"
+    },
+    {
+      "start": 3223.2,
+      "end": 3228.7999999999997,
+      "text": "resources are blank. So this code as in"
+    },
+    {
+      "start": 3226.48,
+      "end": 3231.2,
+      "text": "its as it is won't be able to run. And"
+    },
+    {
+      "start": 3228.8,
+      "end": 3233.3590000000004,
+      "text": "that's because this script um is"
+    },
+    {
+      "start": 3231.2,
+      "end": 3235.52,
+      "text": "basically just our blank canvas that"
+    },
+    {
+      "start": 3233.359,
+      "end": 3238.4,
+      "text": "we'll later be filling out with the"
+    },
+    {
+      "start": 3235.52,
+      "end": 3241.28,
+      "text": "right configuration and then running."
+    },
+    {
+      "start": 3238.4,
+      "end": 3242.559,
+      "text": "So to help us with this um"
+    },
+    {
+      "start": 3241.28,
+      "end": 3246.4,
+      "text": "configuration, we'll actually be using"
+    },
+    {
+      "start": 3242.559,
+      "end": 3247.6800000000003,
+      "text": "the LM agent um to do it for us. And to"
+    },
+    {
+      "start": 3246.4,
+      "end": 3250.48,
+      "text": "make sure that it's doing its job"
+    },
+    {
+      "start": 3247.68,
+      "end": 3253.04,
+      "text": "properly, uh we're including additional"
+    },
+    {
+      "start": 3250.48,
+      "end": 3255.2,
+      "text": "files that can ensure it, you know,"
+    },
+    {
+      "start": 3253.04,
+      "end": 3258.16,
+      "text": "doesn't hallucinate or do anything of"
+    },
+    {
+      "start": 3255.2,
+      "end": 3260.96,
+      "text": "the sort. So the first thing uh it uses"
+    },
+    {
+      "start": 3258.16,
+      "end": 3263.839,
+      "text": "to you know mitigate that kind of risk"
+    },
+    {
+      "start": 3260.96,
+      "end": 3266.7200000000003,
+      "text": "is it uses these cursor rules. So I'll"
+    },
+    {
+      "start": 3263.839,
+      "end": 3269.119,
+      "text": "just click on one of for an example."
+    },
+    {
+      "start": 3266.72,
+      "end": 3271.5989999999997,
+      "text": "Uh rules u just as an overview are"
+    },
+    {
+      "start": 3269.119,
+      "end": 3274.88,
+      "text": "basically supplemental instructions that"
+    },
+    {
+      "start": 3271.599,
+      "end": 3277.2000000000003,
+      "text": "you provide to your agent alongside your"
+    },
+    {
+      "start": 3274.88,
+      "end": 3279.6800000000003,
+      "text": "actual query. So if you were to ask any"
+    },
+    {
+      "start": 3277.2,
+      "end": 3283.04,
+      "text": "question like you know what is DT these"
+    },
+    {
+      "start": 3279.68,
+      "end": 3284.16,
+      "text": "files will be provided alongside them"
+    },
+    {
+      "start": 3283.04,
+      "end": 3286.88,
+      "text": "and these aren't"
+    },
+    {
+      "start": 3284.16,
+      "end": 3287.359,
+      "text": ">> automatically create this corser rules"
+    },
+    {
+      "start": 3286.88,
+      "end": 3289.92,
+      "text": ">> uh I'm sorry"
+    },
+    {
+      "start": 3287.359,
+      "end": 3291.7599999999998,
+      "text": ">> or you did did it automatically this"
+    },
+    {
+      "start": 3289.92,
+      "end": 3293.839,
+      "text": "comment when you run DTN did it"
+    },
+    {
+      "start": 3291.76,
+      "end": 3295.5200000000004,
+      "text": "automatically create the rules because I"
+    },
+    {
+      "start": 3293.839,
+      "end": 3297.359,
+      "text": "don't see this in my case"
+    },
+    {
+      "start": 3295.52,
+      "end": 3299.599,
+      "text": ">> that's strange yeah it should create it"
+    },
+    {
+      "start": 3297.359,
+      "end": 3301.04,
+      "text": "with this command right here it'll"
+    },
+    {
+      "start": 3299.599,
+      "end": 3302.48,
+      "text": "always create for no matter what"
+    },
+    {
+      "start": 3301.04,
+      "end": 3304.64,
+      "text": "scaffold you use this is something that"
+    },
+    {
+      "start": 3302.48,
+      "end": 3306.88,
+      "text": "is always added"
+    },
+    {
+      "start": 3304.64,
+      "end": 3307.7599999999998,
+      "text": ">> maybe I didn't do something. Oh, I'll"
+    },
+    {
+      "start": 3306.88,
+      "end": 3310.319,
+      "text": "check. Thank you."
+    },
+    {
+      "start": 3307.76,
+      "end": 3312.559,
+      "text": ">> Okay. Yeah. Yeah, actually we can. Yeah."
+    },
+    {
+      "start": 3310.319,
+      "end": 3315.68,
+      "text": "Um, get back to me on that. But yeah, no"
+    },
+    {
+      "start": 3312.559,
+      "end": 3317.2000000000003,
+      "text": "matter what um scaffold you use, I was"
+    },
+    {
+      "start": 3315.68,
+      "end": 3319.839,
+      "text": "actually going to say the cursor rules"
+    },
+    {
+      "start": 3317.2,
+      "end": 3326.5989999999997,
+      "text": "will be created uh no matter what. And"
+    },
+    {
+      "start": 3319.839,
+      "end": 3326.599,
+      "text": "yeah, these aren't um these aren't like"
+    },
+    {
+      "start": 3326.8,
+      "end": 3332.0,
+      "text": "Yeah, these are like tried and trusted"
+    },
+    {
+      "start": 3329.2,
+      "end": 3333.7599999999998,
+      "text": "uh and like really carefully crafted"
+    },
+    {
+      "start": 3332.0,
+      "end": 3334.96,
+      "text": "rules that have been gone through that"
+    },
+    {
+      "start": 3333.76,
+      "end": 3337.5200000000004,
+      "text": "have like gone through a lot of"
+    },
+    {
+      "start": 3334.96,
+      "end": 3340.96,
+      "text": "iterations. So it's designed to like you"
+    },
+    {
+      "start": 3337.52,
+      "end": 3342.319,
+      "text": "know elicit a strong performance. So you"
+    },
+    {
+      "start": 3340.96,
+      "end": 3343.599,
+      "text": "don't need to worry about them, but"
+    },
+    {
+      "start": 3342.319,
+      "end": 3349.04,
+      "text": "again I'm letting you know that they're"
+    },
+    {
+      "start": 3343.599,
+      "end": 3351.52,
+      "text": "there for a reason. Um, another file is"
+    },
+    {
+      "start": 3349.04,
+      "end": 3353.92,
+      "text": "basically this one right here. And this"
+    },
+    {
+      "start": 3351.52,
+      "end": 3356.079,
+      "text": "is the last one we'll go over. This is a"
+    },
+    {
+      "start": 3353.92,
+      "end": 3358.559,
+      "text": "YAML file. Now, up till now, all of the"
+    },
+    {
+      "start": 3356.079,
+      "end": 3360.319,
+      "text": "files that have been created are going"
+    },
+    {
+      "start": 3358.559,
+      "end": 3363.3590000000004,
+      "text": "to be provided no matter what, you know,"
+    },
+    {
+      "start": 3360.319,
+      "end": 3365.359,
+      "text": "scaffold you use. So, there is the DT"
+    },
+    {
+      "start": 3363.359,
+      "end": 3367.2799999999997,
+      "text": "project, you have your cursed rules, you"
+    },
+    {
+      "start": 3365.359,
+      "end": 3369.2799999999997,
+      "text": "know, you have the sample Python script"
+    },
+    {
+      "start": 3367.28,
+      "end": 3371.0400000000004,
+      "text": "which will always be the same, but"
+    },
+    {
+      "start": 3369.28,
+      "end": 3374.0,
+      "text": "what's different is the YAML file"
+    },
+    {
+      "start": 3371.04,
+      "end": 3377.2799999999997,
+      "text": "that'll be provided. So um depending on"
+    },
+    {
+      "start": 3374.0,
+      "end": 3379.839,
+      "text": "the you know scaffold there might be"
+    },
+    {
+      "start": 3377.28,
+      "end": 3381.599,
+      "text": "supplementary in information for a given"
+    },
+    {
+      "start": 3379.839,
+      "end": 3385.44,
+      "text": "source that will be provided in the YAML"
+    },
+    {
+      "start": 3381.599,
+      "end": 3388.4,
+      "text": "file. So when you ask your you know"
+    },
+    {
+      "start": 3385.44,
+      "end": 3390.48,
+      "text": "agent later on to run to configure your"
+    },
+    {
+      "start": 3388.4,
+      "end": 3394.2400000000002,
+      "text": "pipeline and then later run it well this"
+    },
+    {
+      "start": 3390.48,
+      "end": 3397.92,
+      "text": "is one resource it can use to um get"
+    },
+    {
+      "start": 3394.24,
+      "end": 3399.2799999999997,
+      "text": "what it needs. So again, uh if you're"
+    },
+    {
+      "start": 3397.92,
+      "end": 3401.119,
+      "text": "having trouble making sense of this"
+    },
+    {
+      "start": 3399.28,
+      "end": 3403.52,
+      "text": "file, it's because this file is meant to"
+    },
+    {
+      "start": 3401.119,
+      "end": 3404.799,
+      "text": "be LLM readable, not human readable. You"
+    },
+    {
+      "start": 3403.52,
+      "end": 3406.64,
+      "text": "don't even have to open and read this"
+    },
+    {
+      "start": 3404.799,
+      "end": 3408.799,
+      "text": "file yourself. Uh I'm just letting you"
+    },
+    {
+      "start": 3406.64,
+      "end": 3413.52,
+      "text": "know that this file exists and it exists"
+    },
+    {
+      "start": 3408.799,
+      "end": 3415.52,
+      "text": "for a reason. So um that's uh that's it"
+    },
+    {
+      "start": 3413.52,
+      "end": 3418.319,
+      "text": "for the explanation. You know, it was"
+    },
+    {
+      "start": 3415.52,
+      "end": 3422.16,
+      "text": "just one command, but a lot is happening"
+    },
+    {
+      "start": 3418.319,
+      "end": 3423.839,
+      "text": "there. And it's basically um adding"
+    },
+    {
+      "start": 3422.16,
+      "end": 3426.96,
+      "text": "additional context to make sure that"
+    },
+    {
+      "start": 3423.839,
+      "end": 3430.24,
+      "text": "your agent is you know uh running"
+    },
+    {
+      "start": 3426.96,
+      "end": 3432.2400000000002,
+      "text": "adequately. So yeah, now we can actually"
+    },
+    {
+      "start": 3430.24,
+      "end": 3434.0789999999997,
+      "text": "get to prompting. Um so I'm going to"
+    },
+    {
+      "start": 3432.24,
+      "end": 3436.24,
+      "text": "hide this for a minute and I'll open up"
+    },
+    {
+      "start": 3434.079,
+      "end": 3439.119,
+      "text": "our chat."
+    }
+  ]
+}

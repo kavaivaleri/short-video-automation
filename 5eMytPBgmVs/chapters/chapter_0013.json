@@ -1,0 +1,617 @@
+{
+  "chapter": {
+    "index": 13,
+    "start": 5179.04,
+    "end": 5472.32,
+    "title": "Homework, responsible AI use, and wrap-up",
+    "summary": "The workshop closes with homework instructions, advice to use AI tools carefully while still understanding each step, pointers to the GitHub repo and community, and final thanks from the hosts.",
+    "text": "to prioritize the important stuff first. >> I will share the link to DT hub GitHub and then you will find the link to the community and other stuff. But yeah, let's talk about homework. >> Yeah, thank you. Yeah, sorry. If we had time, I would do all of that. But I think um I want to like talk about like you know uh what we would suggest like uh you to do going forward. So, we've uh created your our own homework for you and it's basically um you just copying exactly what we did, but this time with a custom API. Um so, it's something that you wouldn't find in a DT scaffold, but you'll be able to use work with it nonetheless. So, all of the instructions are here already. You just need to follow them and then once you follow them, you know, you can answer some questions and then yeah, you can, you know, submit your questions in the form. I guess we haven't yeah I guess the deadlines in the website but um yeah uh it's one thing to see but it's another thing to do um and once you actually kind of like get some hands-on experience both with the library the DT library as well as the workflow I think you will kind of get a better appreciation of you know like how easy it makes it to get closer to data in little time and it'll also you know kind of show you you know despite how convenient these AI agents make it your life, there's still things that we as humans need to do. So, I hope like this um homework can kind of give you um that needed experience. Um something that Alexi and I discussed is that you know this homework is actually quite easy. You can do this in like 5 minutes. Um but like especially with how advanced some of the new like AI assistant tools are like claude for instance um I would say that you know the way things are now like you can iterate so quickly with so little you know uh brain power but ultimately between each iteration in like a project you're you're going to have to glean insights you're going to have to you know make important decisions And that is something that can't be done on your behalf. So, you know, I'm sure you guys will be there there's a temptation, especially if you're, you know, just recently joining the workforce to like have all of this done for you with these tools. But, uh, you lose something just through sole reliance on these tools, right? you lose the ability to develop this um this foundation, this sense of judgment, this business and analytical acumen that can't really be um that can't really be built for you. So, um just a personal request from us, you know, uh we invite you and challenge you to take the hard way to take the hard road and it'll really pay off in the long run. So, yeah, that's kind of the message we wanted to deliver. Yeah. And maybe I'll add to that that I encourage everyone to use AI tools but don't just blindly rely on them. So like if you use them uh try to make sure that you understand every step try to like if you use clo code don't run it in with dangerous keep permission mode. approve every edit and then you understand what exactly the agent is doing, right? And then when you see all the edits and you don't understand something, then take a minute and try to figure out what is actually happening there cuz um like here on this course, you're not doing it to just finish the homework. You're doing it for yourself to learn something, right? So then take it slower, >> right? But yeah, I do think using this assistance is a really cool thing and we saw that um you can quickly create things um so they save a lot of time. >> Absolutely. Yeah. When used correctly, responsibly and with caution, yeah, these are excellent tools. But again, like there's a reason this workshop was 90 minutes long, a bit more than 90 minutes now, but there's a reason it's so long and it's not like a 10-minute workshop where I just say, you know, hey, you know, run these commands. The world is yours, you know. Uh we really want you to like be able to understand uh what's going on behind the curtain so that you can really take ownership of what you build. But yeah, that's kind of what I wanted to to um end off with. >> Hey Ashish, thanks a lot. Was really pleasure to have you here. Thanks everyone for joining us today. All the links we shared, I shared the links, the link to DT, you'll find the community there. Um, amazing t-shirt. I forgot I also have the same one, but I forgot to wear wear it today. Um, so yeah, cool. Always love having folks from uh DT here in Data Dogs Club. Um, so yeah, we also like threeletter abbreviations, DTC, DT. Anyway,"
+  },
+  "segments": [
+    {
+      "start": 5179.04,
+      "end": 5184.32,
+      "text": "to prioritize the important stuff first."
+    },
+    {
+      "start": 5181.6,
+      "end": 5186.0,
+      "text": ">> I will share the link to DT hub GitHub"
+    },
+    {
+      "start": 5184.32,
+      "end": 5188.32,
+      "text": "and then you will find the link to the"
+    },
+    {
+      "start": 5186.0,
+      "end": 5189.44,
+      "text": "community and other stuff. But yeah,"
+    },
+    {
+      "start": 5188.32,
+      "end": 5190.88,
+      "text": "let's talk about homework."
+    },
+    {
+      "start": 5189.44,
+      "end": 5192.638999999999,
+      "text": ">> Yeah, thank you. Yeah, sorry. If we had"
+    },
+    {
+      "start": 5190.88,
+      "end": 5194.96,
+      "text": "time, I would do all of that. But I"
+    },
+    {
+      "start": 5192.639,
+      "end": 5198.2390000000005,
+      "text": "think um I want to like talk about like"
+    },
+    {
+      "start": 5194.96,
+      "end": 5201.12,
+      "text": "you know uh what we would suggest like"
+    },
+    {
+      "start": 5198.239,
+      "end": 5203.12,
+      "text": "uh you to do going forward. So, we've uh"
+    },
+    {
+      "start": 5201.12,
+      "end": 5205.92,
+      "text": "created your our own homework for you"
+    },
+    {
+      "start": 5203.12,
+      "end": 5208.0,
+      "text": "and it's basically um you just copying"
+    },
+    {
+      "start": 5205.92,
+      "end": 5210.88,
+      "text": "exactly what we did, but this time with"
+    },
+    {
+      "start": 5208.0,
+      "end": 5213.199,
+      "text": "a custom API. Um so, it's something that"
+    },
+    {
+      "start": 5210.88,
+      "end": 5214.719,
+      "text": "you wouldn't find in a DT scaffold, but"
+    },
+    {
+      "start": 5213.199,
+      "end": 5217.199,
+      "text": "you'll be able to use work with it"
+    },
+    {
+      "start": 5214.719,
+      "end": 5218.639,
+      "text": "nonetheless. So, all of the instructions"
+    },
+    {
+      "start": 5217.199,
+      "end": 5220.32,
+      "text": "are here already. You just need to"
+    },
+    {
+      "start": 5218.639,
+      "end": 5222.0,
+      "text": "follow them and then once you follow"
+    },
+    {
+      "start": 5220.32,
+      "end": 5224.5599999999995,
+      "text": "them, you know, you can answer some"
+    },
+    {
+      "start": 5222.0,
+      "end": 5227.12,
+      "text": "questions and then yeah, you can, you"
+    },
+    {
+      "start": 5224.56,
+      "end": 5228.96,
+      "text": "know, submit your questions in the form."
+    },
+    {
+      "start": 5227.12,
+      "end": 5232.639,
+      "text": "I guess we haven't yeah I guess the"
+    },
+    {
+      "start": 5228.96,
+      "end": 5234.2390000000005,
+      "text": "deadlines in the website but um yeah uh"
+    },
+    {
+      "start": 5232.639,
+      "end": 5238.159000000001,
+      "text": "it's one thing to see but it's another"
+    },
+    {
+      "start": 5234.239,
+      "end": 5239.759999999999,
+      "text": "thing to do um and once you actually"
+    },
+    {
+      "start": 5238.159,
+      "end": 5242.159,
+      "text": "kind of like get some hands-on"
+    },
+    {
+      "start": 5239.76,
+      "end": 5244.159000000001,
+      "text": "experience both with the library the DT"
+    },
+    {
+      "start": 5242.159,
+      "end": 5245.92,
+      "text": "library as well as the workflow I think"
+    },
+    {
+      "start": 5244.159,
+      "end": 5249.199,
+      "text": "you will kind of get a better"
+    },
+    {
+      "start": 5245.92,
+      "end": 5252.2390000000005,
+      "text": "appreciation of you know like how easy"
+    },
+    {
+      "start": 5249.199,
+      "end": 5254.96,
+      "text": "it makes it to get closer to data in"
+    },
+    {
+      "start": 5252.239,
+      "end": 5257.199,
+      "text": "little time and it'll also you know kind"
+    },
+    {
+      "start": 5254.96,
+      "end": 5260.56,
+      "text": "of show you you know despite"
+    },
+    {
+      "start": 5257.199,
+      "end": 5262.48,
+      "text": "how convenient these AI agents make it"
+    },
+    {
+      "start": 5260.56,
+      "end": 5265.360000000001,
+      "text": "your life, there's still things that we"
+    },
+    {
+      "start": 5262.48,
+      "end": 5269.04,
+      "text": "as humans need to do. So, I hope like"
+    },
+    {
+      "start": 5265.36,
+      "end": 5272.159,
+      "text": "this um homework can kind of give you um"
+    },
+    {
+      "start": 5269.04,
+      "end": 5274.56,
+      "text": "that needed experience. Um something"
+    },
+    {
+      "start": 5272.159,
+      "end": 5276.638999999999,
+      "text": "that Alexi and I discussed is that you"
+    },
+    {
+      "start": 5274.56,
+      "end": 5278.96,
+      "text": "know this homework is actually quite"
+    },
+    {
+      "start": 5276.639,
+      "end": 5282.719,
+      "text": "easy. You can do this in like 5 minutes."
+    },
+    {
+      "start": 5278.96,
+      "end": 5285.28,
+      "text": "Um but like especially with how advanced"
+    },
+    {
+      "start": 5282.719,
+      "end": 5288.4800000000005,
+      "text": "some of the new like AI assistant tools"
+    },
+    {
+      "start": 5285.28,
+      "end": 5291.599999999999,
+      "text": "are like claude for instance um I would"
+    },
+    {
+      "start": 5288.48,
+      "end": 5295.839999999999,
+      "text": "say that you know the way things are now"
+    },
+    {
+      "start": 5291.6,
+      "end": 5299.04,
+      "text": "like you can iterate so quickly with so"
+    },
+    {
+      "start": 5295.84,
+      "end": 5301.4400000000005,
+      "text": "little you know uh brain power but"
+    },
+    {
+      "start": 5299.04,
+      "end": 5303.76,
+      "text": "ultimately between each iteration in"
+    },
+    {
+      "start": 5301.44,
+      "end": 5305.44,
+      "text": "like a project you're you're going to"
+    },
+    {
+      "start": 5303.76,
+      "end": 5307.52,
+      "text": "have to glean insights you're going to"
+    },
+    {
+      "start": 5305.44,
+      "end": 5308.719,
+      "text": "have to you know make important"
+    },
+    {
+      "start": 5307.52,
+      "end": 5310.4800000000005,
+      "text": "decisions"
+    },
+    {
+      "start": 5308.719,
+      "end": 5313.44,
+      "text": "And that is something that can't be done"
+    },
+    {
+      "start": 5310.48,
+      "end": 5315.04,
+      "text": "on your behalf. So, you know, I'm sure"
+    },
+    {
+      "start": 5313.44,
+      "end": 5316.96,
+      "text": "you guys will be there there's a"
+    },
+    {
+      "start": 5315.04,
+      "end": 5318.239,
+      "text": "temptation, especially if you're, you"
+    },
+    {
+      "start": 5316.96,
+      "end": 5320.96,
+      "text": "know, just recently joining the"
+    },
+    {
+      "start": 5318.239,
+      "end": 5324.0,
+      "text": "workforce to like have all of this done"
+    },
+    {
+      "start": 5320.96,
+      "end": 5326.4,
+      "text": "for you with these tools. But, uh, you"
+    },
+    {
+      "start": 5324.0,
+      "end": 5327.92,
+      "text": "lose something just through sole"
+    },
+    {
+      "start": 5326.4,
+      "end": 5331.12,
+      "text": "reliance on these tools, right? you lose"
+    },
+    {
+      "start": 5327.92,
+      "end": 5333.1990000000005,
+      "text": "the ability to develop this um this"
+    },
+    {
+      "start": 5331.12,
+      "end": 5335.92,
+      "text": "foundation, this sense of judgment, this"
+    },
+    {
+      "start": 5333.199,
+      "end": 5339.44,
+      "text": "business and analytical acumen that"
+    },
+    {
+      "start": 5335.92,
+      "end": 5342.0,
+      "text": "can't really be um that can't really be"
+    },
+    {
+      "start": 5339.44,
+      "end": 5344.48,
+      "text": "built for you. So, um just a personal"
+    },
+    {
+      "start": 5342.0,
+      "end": 5346.32,
+      "text": "request from us, you know, uh we invite"
+    },
+    {
+      "start": 5344.48,
+      "end": 5348.799999999999,
+      "text": "you and challenge you to take the hard"
+    },
+    {
+      "start": 5346.32,
+      "end": 5350.799999999999,
+      "text": "way to take the hard road and it'll"
+    },
+    {
+      "start": 5348.8,
+      "end": 5352.400000000001,
+      "text": "really pay off in the long run. So,"
+    },
+    {
+      "start": 5350.8,
+      "end": 5355.52,
+      "text": "yeah, that's kind of the message we"
+    },
+    {
+      "start": 5352.4,
+      "end": 5359.199,
+      "text": "wanted to deliver. Yeah. And maybe I'll"
+    },
+    {
+      "start": 5355.52,
+      "end": 5362.8,
+      "text": "add to that that I encourage everyone to"
+    },
+    {
+      "start": 5359.199,
+      "end": 5366.239,
+      "text": "use AI tools but don't just blindly"
+    },
+    {
+      "start": 5362.8,
+      "end": 5367.6,
+      "text": "rely on them. So like if you use them uh"
+    },
+    {
+      "start": 5366.239,
+      "end": 5370.239,
+      "text": "try to make sure that you understand"
+    },
+    {
+      "start": 5367.6,
+      "end": 5373.360000000001,
+      "text": "every step try to like if you use clo"
+    },
+    {
+      "start": 5370.239,
+      "end": 5375.599999999999,
+      "text": "code don't run it in with dangerous keep"
+    },
+    {
+      "start": 5373.36,
+      "end": 5377.199,
+      "text": "permission mode. approve every edit and"
+    },
+    {
+      "start": 5375.6,
+      "end": 5378.88,
+      "text": "then you understand what exactly the"
+    },
+    {
+      "start": 5377.199,
+      "end": 5381.5199999999995,
+      "text": "agent is doing, right? And then when you"
+    },
+    {
+      "start": 5378.88,
+      "end": 5383.76,
+      "text": "see all the edits and you don't"
+    },
+    {
+      "start": 5381.52,
+      "end": 5385.52,
+      "text": "understand something, then take a minute"
+    },
+    {
+      "start": 5383.76,
+      "end": 5388.88,
+      "text": "and try to figure out what is actually"
+    },
+    {
+      "start": 5385.52,
+      "end": 5391.120000000001,
+      "text": "happening there cuz um like here on this"
+    },
+    {
+      "start": 5388.88,
+      "end": 5393.28,
+      "text": "course, you're not doing it to just"
+    },
+    {
+      "start": 5391.12,
+      "end": 5395.04,
+      "text": "finish the homework. You're doing it for"
+    },
+    {
+      "start": 5393.28,
+      "end": 5397.04,
+      "text": "yourself to learn something, right? So"
+    },
+    {
+      "start": 5395.04,
+      "end": 5399.679,
+      "text": "then take it slower,"
+    },
+    {
+      "start": 5397.04,
+      "end": 5402.88,
+      "text": ">> right? But yeah, I do think using this"
+    },
+    {
+      "start": 5399.679,
+      "end": 5406.08,
+      "text": "assistance is a really cool thing and we"
+    },
+    {
+      "start": 5402.88,
+      "end": 5409.92,
+      "text": "saw that um you can quickly create"
+    },
+    {
+      "start": 5406.08,
+      "end": 5413.04,
+      "text": "things um so they save a lot of time."
+    },
+    {
+      "start": 5409.92,
+      "end": 5414.56,
+      "text": ">> Absolutely. Yeah. When used correctly,"
+    },
+    {
+      "start": 5413.04,
+      "end": 5416.719,
+      "text": "responsibly and with caution, yeah,"
+    },
+    {
+      "start": 5414.56,
+      "end": 5418.4800000000005,
+      "text": "these are excellent tools. But again,"
+    },
+    {
+      "start": 5416.719,
+      "end": 5420.159,
+      "text": "like there's a reason this workshop was"
+    },
+    {
+      "start": 5418.48,
+      "end": 5422.0,
+      "text": "90 minutes long, a bit more than 90"
+    },
+    {
+      "start": 5420.159,
+      "end": 5424.0,
+      "text": "minutes now, but there's a reason it's"
+    },
+    {
+      "start": 5422.0,
+      "end": 5425.44,
+      "text": "so long and it's not like a 10-minute"
+    },
+    {
+      "start": 5424.0,
+      "end": 5427.28,
+      "text": "workshop where I just say, you know,"
+    },
+    {
+      "start": 5425.44,
+      "end": 5429.12,
+      "text": "hey, you know, run these commands. The"
+    },
+    {
+      "start": 5427.28,
+      "end": 5431.84,
+      "text": "world is yours, you know. Uh we really"
+    },
+    {
+      "start": 5429.12,
+      "end": 5433.36,
+      "text": "want you to like be able to understand"
+    },
+    {
+      "start": 5431.84,
+      "end": 5435.04,
+      "text": "uh what's going on behind the curtain so"
+    },
+    {
+      "start": 5433.36,
+      "end": 5437.44,
+      "text": "that you can really take ownership of"
+    },
+    {
+      "start": 5435.04,
+      "end": 5439.84,
+      "text": "what you build. But yeah, that's kind of"
+    },
+    {
+      "start": 5437.44,
+      "end": 5442.48,
+      "text": "what I wanted to to um end off with."
+    },
+    {
+      "start": 5439.84,
+      "end": 5444.8,
+      "text": ">> Hey Ashish, thanks a lot. Was really"
+    },
+    {
+      "start": 5442.48,
+      "end": 5447.44,
+      "text": "pleasure to have you here. Thanks"
+    },
+    {
+      "start": 5444.8,
+      "end": 5449.360000000001,
+      "text": "everyone for joining us today. All the"
+    },
+    {
+      "start": 5447.44,
+      "end": 5451.04,
+      "text": "links we shared, I shared the links, the"
+    },
+    {
+      "start": 5449.36,
+      "end": 5454.08,
+      "text": "link to DT, you'll find the community"
+    },
+    {
+      "start": 5451.04,
+      "end": 5456.0,
+      "text": "there. Um, amazing t-shirt. I forgot I"
+    },
+    {
+      "start": 5454.08,
+      "end": 5459.28,
+      "text": "also have the same one, but I forgot to"
+    },
+    {
+      "start": 5456.0,
+      "end": 5462.0,
+      "text": "wear wear it today. Um, so yeah, cool."
+    },
+    {
+      "start": 5459.28,
+      "end": 5466.08,
+      "text": "Always love having folks from uh DT here"
+    },
+    {
+      "start": 5462.0,
+      "end": 5469.36,
+      "text": "in Data Dogs Club. Um, so yeah, we also"
+    },
+    {
+      "start": 5466.08,
+      "end": 5472.32,
+      "text": "like threeletter abbreviations, DTC, DT."
+    },
+    {
+      "start": 5469.36,
+      "end": 5472.32,
+      "text": "Anyway,"
+    }
+  ]
+}

@@ -1,0 +1,1283 @@
+{
+  "chapter": {
+    "index": 24,
+    "start": 5253.52,
+    "end": 5888.719,
+    "title": "Wrap‑up, community & next steps",
+    "summary": "Live Q&A and closing: answers about Windows issues, Snowflake/Cortex agents, how to use credits, links to TrueLens GitHub, community/discussion forum and LinkedIn for follow-up.",
+    "text": "So in this case um we can see that the in our second version of the agent the agent is correctly identifying uh the need for uh the clinical search clinical trial search tool and it's not making unnecessary tool calls or attempt to use non-existent tool calls. Uh so we're pretty happy with the tool selection result here. Is it always structured in the same way like uh sections and points the this explanation? >> Um it depends a bit on the LM judge you choose. Um you'll always see like a criteria block and then uh like supporting evidence block. >> Um and then uh typically it it should you'll see it kind of break it down by like issue. Um, but the like exact format can depend a bit on >> Got it. >> the eagerness or laziness of the model. >> It seems pretty detailed from what I see. >> Yeah. Um, so I I know we're just about at time. Uh, but and and I've like mentioned this like workflow a a bit earlier. Um, but this I've like found when I'm building my agents, I find this like LM judge explanation to be like super useful when to like feedback um and kind of directly improve the agent. And you can see all sorts of improvements from like changing prompts um changing the list of tools, changing the tool descriptions as we did in this example and so on. So, >> Mhm. >> Um, >> yeah, it was a good call to um use pre-safety results. Do you have uh more uh a bit of more time to answer questions? >> Yeah. Yeah, definitely. >> Yeah. Cuz u now we have access to the snowflake account. Um what else can we do to experiment? Uh cuz I understand that it comes with some u snowflake credits that we can use for experimenting with agents with building some more stuff, right? um what kind of projects what kind of um mini projects can we do to take most of uh this offer that we get? >> Yeah. Yeah, that's a great question. So, I'll I'll like pop back over to the Snowflake account >> cuz I saw it was like $400, right? I think it's pretty generous. Like, we need to make use of this. >> Yeah, that's that's a good point. That's a good point. Um, so I'll I'll share my screen again and show you just like a couple other things I'll I'll point out. So, if we I'll go over to your AI icon, which is kind of the same little magic twinkle thing you see in like lots of AI products. Uh, there's a like a few different things you can play with here. So, Cortex agents is one. Um so this is like what we mentioned earlier easy way to >> like write your instructions and set your setup set of tools um and then um create an agent that way. So like very easy way to create an agent. Um, and then one nice thing, uh, since this is a brand new trial account, I don't know, I don't have it like added here, but there is a like an evaluation, um, UI that you can also play with as you're building the agent. Um, so that's something you would see uh, also on this like agents page. Um, that lets you do that. Um in the like workspaces uh you can create like Python uh and Python notebooks, SQL files. Um you can create streamlit apps um so lots of you can have uh like data pipelines um and so on. So lots of like different fun things you >> So this is just a usual snowflake account. So we can also let's say if we want to um do a bit of experimenting with data engineering and have a data warehouse there and perhaps then later add AI on top of that to communicate with our warehouse through uh MCP this is also possible. >> Yeah. Yeah. Exactly. >> Good. And for how long is it? >> Uh you get 30 days and credits. >> Yep. Um then um the person who had issues with the pub pub pubmet data they say that it's still like even with a new account a different account still doesn't work. So I don't know what um you can recommend them to try. >> Um yeah if that person wants to send me a message on LinkedIn I'm like happy to look at their case. >> So at the beginning when we just started the stream you shared your LinkedIn profile. There was a QR code right? So um >> yeah I can share that again. >> Yeah please do. So that could be helpful while you're sharing um yeah thanks um another question for you about MCP. Um so the question is just a second I'm starting uh using MCP u MCP servers like player right uh but most of the time it's not working in the way that is expected like how to extract how to instruct the agent properly use these MCP servers I guess this is what we've been we we did today right so uh we adjusted the instructions well maybe you can share more information about that >> yeah I guess this is like I think the like way forward there is to like learn more about how the like playright MCP server is working. Um and then like try to connect connect the dots there. Um I think like using the evaluation I think would help a lot. Uh because the LM judge like you yourself looking at the agent trace there's like a lot of information. It's hard to like parse exactly what's going wrong. But the LM judge usually does a pretty good job in figuring out uh why is it not reaching or like expectedly calling the like playright MCP server in the way that you think it should. >> Mhm. And uh what's your experience with MCP in general? So there is this debate um that maybe you saw in social media that MCP is not really needed if we give our agency CLI access and I personally kind of agree with that. So I found it sometimes easier uh than to implement um to have MCP. I just have like a skills uh file that I explain hey I have this common line utility this is how you do this or this is how you send HTTP requests to my service rather than having MCP but I imagine there are some cases where MCP is useful. So I'm just curious to know what you think about uh this whole discussion. >> Yeah. Yeah. It's certainly been a a big debate. I think Like the way the way I think about it is that uh like the CLI tools are great for developers and like when you're working with coding agents. Um uh but like first of all like CLI don't like exist for everything and then second uh like agents that are not coding agents uh >> like the one we had, right? >> Yeah. Yeah. Yeah. Or like clog desktop or like something uh a bit more like consumerf facing the MCP is like a easier >> Mhm. >> less less danger full path. >> Yeah. Okay. And if we talk about Snowflake, right, so a lot of people who are analysts or product analysts or business analysts, um for them it's easier, right, to set up a tool like that that connects to uh Snowflake through MCP and fetches all the data they need, right? >> Yeah. Yeah. So, so, uh, like we did in the in the session today, you can like create an MCP server that connects like a an analyst can connect to any set of like search or analyst tools like text to SQL tools. Um so you're like being very explicit in defining exactly which tools are available in the MTP server and there's are like ro scoped so you can say um only the like HR analyst has access to these specific tools the finance people have access to these tools and so on. Uh so uh much safer than kind of a wild west of saying here's an MTP server that accesses everything in the snowflake account like good luck. >> Mhm. Yeah. Thank you. Uh well last one one last question before we wrap it up. Um if people want to uh follow well if people want to follow you uh personally we have um this car code on LinkedIn but if you want to know like what's happening uh when it comes to snowflake evaluations AI do you have like a newsletter or maybe like a community that people can join if they're interested in learning more about true lens about um this cordex about uh MCP servers and this kind of stuff that you're working on. >> Um yeah, there there that's a good question. Um there is a community I can I can drop the the link um a discourse forum um that I can pass you the link Alexi and and link there >> and yeah LinkedIn LinkedIn's a great place and then also like true lens GitHub is also a good place to you can create discussions check out issues Give it a star. >> Yeah. Yeah, definitely give it a star. Star is always appreciated. >> Okay, Josh, thanks a lot and thanks everyone who joined us today. Um, so again, like for me, uh, the setup wasn't like super smooth. I at the end got it working, but if you have any questions, you have um the contact information for Josh, you can also contact me. Um but yeah u let us know what you experiment with also after so you can post a message on LinkedIn um tag Josh tag me um saying what you um how you are going to use this um genius offer that we got from Snowflake now. So thanks everyone. Thanks Rush. Asen.",
+    "standalone_post_candidate": "no"
+  },
+  "segments": [
+    {
+      "start": 5253.52,
+      "end": 5259.84,
+      "text": "So in this case"
+    },
+    {
+      "start": 5256.8,
+      "end": 5261.1990000000005,
+      "text": "um we can see that the in our second"
+    },
+    {
+      "start": 5259.84,
+      "end": 5264.719,
+      "text": "version of the agent the agent is"
+    },
+    {
+      "start": 5261.199,
+      "end": 5266.638999999999,
+      "text": "correctly identifying uh the need for uh"
+    },
+    {
+      "start": 5264.719,
+      "end": 5268.719,
+      "text": "the clinical search clinical trial"
+    },
+    {
+      "start": 5266.639,
+      "end": 5270.96,
+      "text": "search tool and it's not making"
+    },
+    {
+      "start": 5268.719,
+      "end": 5274.0,
+      "text": "unnecessary tool calls or attempt to use"
+    },
+    {
+      "start": 5270.96,
+      "end": 5275.52,
+      "text": "non-existent tool calls. Uh so we're"
+    },
+    {
+      "start": 5274.0,
+      "end": 5277.679,
+      "text": "pretty happy with the tool selection"
+    },
+    {
+      "start": 5275.52,
+      "end": 5282.4800000000005,
+      "text": "result here. Is it always structured in"
+    },
+    {
+      "start": 5277.679,
+      "end": 5285.52,
+      "text": "the same way like uh sections and points"
+    },
+    {
+      "start": 5282.48,
+      "end": 5289.44,
+      "text": "the this explanation?"
+    },
+    {
+      "start": 5285.52,
+      "end": 5292.0,
+      "text": ">> Um it depends a bit on the LM judge you"
+    },
+    {
+      "start": 5289.44,
+      "end": 5294.159,
+      "text": "choose. Um you'll always see like a"
+    },
+    {
+      "start": 5292.0,
+      "end": 5296.4,
+      "text": "criteria block and then uh like"
+    },
+    {
+      "start": 5294.159,
+      "end": 5299.12,
+      "text": "supporting evidence block."
+    },
+    {
+      "start": 5296.4,
+      "end": 5302.638999999999,
+      "text": ">> Um and then"
+    },
+    {
+      "start": 5299.12,
+      "end": 5305.76,
+      "text": "uh typically it it should you'll see it"
+    },
+    {
+      "start": 5302.639,
+      "end": 5308.88,
+      "text": "kind of break it down by like issue. Um,"
+    },
+    {
+      "start": 5305.76,
+      "end": 5309.84,
+      "text": "but the like exact format can depend a"
+    },
+    {
+      "start": 5308.88,
+      "end": 5310.56,
+      "text": "bit on"
+    },
+    {
+      "start": 5309.84,
+      "end": 5315.04,
+      "text": ">> Got it."
+    },
+    {
+      "start": 5310.56,
+      "end": 5316.639,
+      "text": ">> the eagerness or laziness of the model."
+    },
+    {
+      "start": 5315.04,
+      "end": 5317.36,
+      "text": ">> It seems pretty detailed from what I"
+    },
+    {
+      "start": 5316.639,
+      "end": 5319.28,
+      "text": "see."
+    },
+    {
+      "start": 5317.36,
+      "end": 5322.239,
+      "text": ">> Yeah."
+    },
+    {
+      "start": 5319.28,
+      "end": 5324.5599999999995,
+      "text": "Um, so I I know we're just about at"
+    },
+    {
+      "start": 5322.239,
+      "end": 5327.5199999999995,
+      "text": "time. Uh, but and and I've like"
+    },
+    {
+      "start": 5324.56,
+      "end": 5330.2390000000005,
+      "text": "mentioned this like workflow a a bit"
+    },
+    {
+      "start": 5327.52,
+      "end": 5332.2390000000005,
+      "text": "earlier. Um, but this I've like found"
+    },
+    {
+      "start": 5330.239,
+      "end": 5335.28,
+      "text": "when I'm building my agents, I find this"
+    },
+    {
+      "start": 5332.239,
+      "end": 5338.638999999999,
+      "text": "like LM judge explanation to be like"
+    },
+    {
+      "start": 5335.28,
+      "end": 5341.36,
+      "text": "super useful when to like feedback"
+    },
+    {
+      "start": 5338.639,
+      "end": 5343.28,
+      "text": "um and kind of directly improve the"
+    },
+    {
+      "start": 5341.36,
+      "end": 5346.32,
+      "text": "agent. And you can see all sorts of"
+    },
+    {
+      "start": 5343.28,
+      "end": 5349.44,
+      "text": "improvements from like changing prompts"
+    },
+    {
+      "start": 5346.32,
+      "end": 5351.199,
+      "text": "um changing the list of tools, changing"
+    },
+    {
+      "start": 5349.44,
+      "end": 5352.638999999999,
+      "text": "the tool descriptions as we did in this"
+    },
+    {
+      "start": 5351.199,
+      "end": 5352.96,
+      "text": "example and so on. So,"
+    },
+    {
+      "start": 5352.639,
+      "end": 5353.28,
+      "text": ">> Mhm."
+    },
+    {
+      "start": 5352.96,
+      "end": 5356.719,
+      "text": ">> Um,"
+    },
+    {
+      "start": 5353.28,
+      "end": 5360.0,
+      "text": ">> yeah, it was a good call to um use"
+    },
+    {
+      "start": 5356.719,
+      "end": 5362.32,
+      "text": "pre-safety results. Do you have uh more"
+    },
+    {
+      "start": 5360.0,
+      "end": 5363.12,
+      "text": "uh a bit of more time to answer"
+    },
+    {
+      "start": 5362.32,
+      "end": 5364.159,
+      "text": "questions?"
+    },
+    {
+      "start": 5363.12,
+      "end": 5366.4,
+      "text": ">> Yeah. Yeah, definitely."
+    },
+    {
+      "start": 5364.159,
+      "end": 5369.759999999999,
+      "text": ">> Yeah. Cuz u now we have access to the"
+    },
+    {
+      "start": 5366.4,
+      "end": 5372.48,
+      "text": "snowflake account. Um what else can we"
+    },
+    {
+      "start": 5369.76,
+      "end": 5375.360000000001,
+      "text": "do to experiment? Uh cuz I understand"
+    },
+    {
+      "start": 5372.48,
+      "end": 5376.4,
+      "text": "that it comes with some u snowflake"
+    },
+    {
+      "start": 5375.36,
+      "end": 5378.639,
+      "text": "credits that we can use for"
+    },
+    {
+      "start": 5376.4,
+      "end": 5382.159,
+      "text": "experimenting with agents with building"
+    },
+    {
+      "start": 5378.639,
+      "end": 5384.88,
+      "text": "some more stuff, right? um what kind of"
+    },
+    {
+      "start": 5382.159,
+      "end": 5388.96,
+      "text": "projects what kind of um mini projects"
+    },
+    {
+      "start": 5384.88,
+      "end": 5390.639,
+      "text": "can we do to take most of uh this offer"
+    },
+    {
+      "start": 5388.96,
+      "end": 5392.4800000000005,
+      "text": "that we get?"
+    },
+    {
+      "start": 5390.639,
+      "end": 5394.96,
+      "text": ">> Yeah. Yeah, that's a great question. So,"
+    },
+    {
+      "start": 5392.48,
+      "end": 5397.28,
+      "text": "I'll I'll like pop back over to the"
+    },
+    {
+      "start": 5394.96,
+      "end": 5399.84,
+      "text": "Snowflake account"
+    },
+    {
+      "start": 5397.28,
+      "end": 5401.36,
+      "text": ">> cuz I saw it was like $400, right? I"
+    },
+    {
+      "start": 5399.84,
+      "end": 5404.56,
+      "text": "think it's pretty generous. Like, we"
+    },
+    {
+      "start": 5401.36,
+      "end": 5405.92,
+      "text": "need to make use of this."
+    },
+    {
+      "start": 5404.56,
+      "end": 5408.2390000000005,
+      "text": ">> Yeah, that's that's a good point. That's"
+    },
+    {
+      "start": 5405.92,
+      "end": 5410.4,
+      "text": "a good point. Um, so I'll I'll share my"
+    },
+    {
+      "start": 5408.239,
+      "end": 5412.159,
+      "text": "screen again and show you just like a"
+    },
+    {
+      "start": 5410.4,
+      "end": 5417.28,
+      "text": "couple other things I'll I'll point out."
+    },
+    {
+      "start": 5412.159,
+      "end": 5419.839999999999,
+      "text": "So, if we I'll go over to your AI icon,"
+    },
+    {
+      "start": 5417.28,
+      "end": 5422.96,
+      "text": "which is kind of the same little magic"
+    },
+    {
+      "start": 5419.84,
+      "end": 5426.159000000001,
+      "text": "twinkle thing you see in like lots of AI"
+    },
+    {
+      "start": 5422.96,
+      "end": 5427.92,
+      "text": "products. Uh, there's a like a few"
+    },
+    {
+      "start": 5426.159,
+      "end": 5431.599999999999,
+      "text": "different things you can play with here."
+    },
+    {
+      "start": 5427.92,
+      "end": 5433.6,
+      "text": "So, Cortex agents is one. Um so this is"
+    },
+    {
+      "start": 5431.6,
+      "end": 5434.400000000001,
+      "text": "like what we mentioned earlier easy way"
+    },
+    {
+      "start": 5433.6,
+      "end": 5437.280000000001,
+      "text": "to"
+    },
+    {
+      "start": 5434.4,
+      "end": 5440.4,
+      "text": ">> like write your instructions and set"
+    },
+    {
+      "start": 5437.28,
+      "end": 5443.679,
+      "text": "your setup set of tools"
+    },
+    {
+      "start": 5440.4,
+      "end": 5446.239,
+      "text": "um and then"
+    },
+    {
+      "start": 5443.679,
+      "end": 5451.36,
+      "text": "um create an agent that way. So like"
+    },
+    {
+      "start": 5446.239,
+      "end": 5453.759999999999,
+      "text": "very easy way to create an agent. Um,"
+    },
+    {
+      "start": 5451.36,
+      "end": 5456.32,
+      "text": "and then one nice thing, uh, since this"
+    },
+    {
+      "start": 5453.76,
+      "end": 5459.04,
+      "text": "is a brand new trial account, I don't"
+    },
+    {
+      "start": 5456.32,
+      "end": 5463.44,
+      "text": "know, I don't have it like added here,"
+    },
+    {
+      "start": 5459.04,
+      "end": 5465.6,
+      "text": "but there is a like an evaluation,"
+    },
+    {
+      "start": 5463.44,
+      "end": 5467.44,
+      "text": "um, UI that you can also play with as"
+    },
+    {
+      "start": 5465.6,
+      "end": 5470.2390000000005,
+      "text": "you're building the agent. Um, so that's"
+    },
+    {
+      "start": 5467.44,
+      "end": 5473.04,
+      "text": "something you would see uh, also on this"
+    },
+    {
+      "start": 5470.239,
+      "end": 5475.44,
+      "text": "like agents page. Um, that lets you do"
+    },
+    {
+      "start": 5473.04,
+      "end": 5478.08,
+      "text": "that. Um"
+    },
+    {
+      "start": 5475.44,
+      "end": 5481.839999999999,
+      "text": "in the like workspaces uh you can create"
+    },
+    {
+      "start": 5478.08,
+      "end": 5485.76,
+      "text": "like Python uh and Python notebooks, SQL"
+    },
+    {
+      "start": 5481.84,
+      "end": 5490.2390000000005,
+      "text": "files. Um you can create streamlit apps"
+    },
+    {
+      "start": 5485.76,
+      "end": 5493.12,
+      "text": "um so lots of you can have uh like data"
+    },
+    {
+      "start": 5490.239,
+      "end": 5494.5599999999995,
+      "text": "pipelines um and so on. So lots of like"
+    },
+    {
+      "start": 5493.12,
+      "end": 5496.5599999999995,
+      "text": "different fun things you"
+    },
+    {
+      "start": 5494.56,
+      "end": 5498.719,
+      "text": ">> So this is just a usual snowflake"
+    },
+    {
+      "start": 5496.56,
+      "end": 5501.280000000001,
+      "text": "account. So we can also let's say if we"
+    },
+    {
+      "start": 5498.719,
+      "end": 5503.04,
+      "text": "want to um do a bit of experimenting"
+    },
+    {
+      "start": 5501.28,
+      "end": 5504.88,
+      "text": "with data engineering and have a data"
+    },
+    {
+      "start": 5503.04,
+      "end": 5507.199,
+      "text": "warehouse there and perhaps then later"
+    },
+    {
+      "start": 5504.88,
+      "end": 5510.32,
+      "text": "add AI on top of that to communicate"
+    },
+    {
+      "start": 5507.199,
+      "end": 5511.839999999999,
+      "text": "with our warehouse through uh MCP this"
+    },
+    {
+      "start": 5510.32,
+      "end": 5513.04,
+      "text": "is also possible."
+    },
+    {
+      "start": 5511.84,
+      "end": 5515.52,
+      "text": ">> Yeah. Yeah. Exactly."
+    },
+    {
+      "start": 5513.04,
+      "end": 5519.199,
+      "text": ">> Good. And for how long is it?"
+    },
+    {
+      "start": 5515.52,
+      "end": 5521.1990000000005,
+      "text": ">> Uh you get 30 days and credits."
+    },
+    {
+      "start": 5519.199,
+      "end": 5524.4,
+      "text": ">> Yep."
+    },
+    {
+      "start": 5521.199,
+      "end": 5527.759999999999,
+      "text": "Um then um the person who had issues"
+    },
+    {
+      "start": 5524.4,
+      "end": 5529.839999999999,
+      "text": "with the pub pub pubmet data they say"
+    },
+    {
+      "start": 5527.76,
+      "end": 5531.76,
+      "text": "that it's still like even with a new"
+    },
+    {
+      "start": 5529.84,
+      "end": 5534.4800000000005,
+      "text": "account a different account still"
+    },
+    {
+      "start": 5531.76,
+      "end": 5536.56,
+      "text": "doesn't work. So"
+    },
+    {
+      "start": 5534.48,
+      "end": 5537.839999999999,
+      "text": "I don't know what um you can recommend"
+    },
+    {
+      "start": 5536.56,
+      "end": 5540.0,
+      "text": "them to try."
+    },
+    {
+      "start": 5537.84,
+      "end": 5541.84,
+      "text": ">> Um yeah if that person wants to send me"
+    },
+    {
+      "start": 5540.0,
+      "end": 5542.719,
+      "text": "a message on LinkedIn I'm like happy to"
+    },
+    {
+      "start": 5541.84,
+      "end": 5544.88,
+      "text": "look at their case."
+    },
+    {
+      "start": 5542.719,
+      "end": 5547.679,
+      "text": ">> So at the beginning when we just started"
+    },
+    {
+      "start": 5544.88,
+      "end": 5550.400000000001,
+      "text": "the stream you shared your LinkedIn"
+    },
+    {
+      "start": 5547.679,
+      "end": 5550.88,
+      "text": "profile. There was a QR code right? So"
+    },
+    {
+      "start": 5550.4,
+      "end": 5552.799999999999,
+      "text": "um"
+    },
+    {
+      "start": 5550.88,
+      "end": 5555.92,
+      "text": ">> yeah I can share that again."
+    },
+    {
+      "start": 5552.8,
+      "end": 5559.6,
+      "text": ">> Yeah please do. So that could be helpful"
+    },
+    {
+      "start": 5555.92,
+      "end": 5564.0,
+      "text": "while you're sharing um yeah thanks um"
+    },
+    {
+      "start": 5559.6,
+      "end": 5566.8,
+      "text": "another question for you about MCP. Um"
+    },
+    {
+      "start": 5564.0,
+      "end": 5570.4,
+      "text": "so the question is just a second I'm"
+    },
+    {
+      "start": 5566.8,
+      "end": 5572.8,
+      "text": "starting uh using MCP u MCP servers like"
+    },
+    {
+      "start": 5570.4,
+      "end": 5574.32,
+      "text": "player right uh but most of the time"
+    },
+    {
+      "start": 5572.8,
+      "end": 5576.400000000001,
+      "text": "it's not working in the way that is"
+    },
+    {
+      "start": 5574.32,
+      "end": 5579.36,
+      "text": "expected like how to extract how to"
+    },
+    {
+      "start": 5576.4,
+      "end": 5582.159,
+      "text": "instruct the agent properly use these"
+    },
+    {
+      "start": 5579.36,
+      "end": 5584.239,
+      "text": "MCP servers"
+    },
+    {
+      "start": 5582.159,
+      "end": 5587.04,
+      "text": "I guess this is what we've been we we"
+    },
+    {
+      "start": 5584.239,
+      "end": 5588.879999999999,
+      "text": "did today right so uh we adjusted the"
+    },
+    {
+      "start": 5587.04,
+      "end": 5590.8,
+      "text": "instructions well maybe you can share"
+    },
+    {
+      "start": 5588.88,
+      "end": 5594.32,
+      "text": "more information about that"
+    },
+    {
+      "start": 5590.8,
+      "end": 5596.719,
+      "text": ">> yeah I guess this is like I think the"
+    },
+    {
+      "start": 5594.32,
+      "end": 5599.199,
+      "text": "like way forward there is to like learn"
+    },
+    {
+      "start": 5596.719,
+      "end": 5603.6,
+      "text": "more about how the like playright MCP"
+    },
+    {
+      "start": 5599.199,
+      "end": 5607.36,
+      "text": "server is working. Um and then like try"
+    },
+    {
+      "start": 5603.6,
+      "end": 5609.4400000000005,
+      "text": "to connect connect the dots there. Um I"
+    },
+    {
+      "start": 5607.36,
+      "end": 5611.759999999999,
+      "text": "think like using the evaluation I think"
+    },
+    {
+      "start": 5609.44,
+      "end": 5614.719,
+      "text": "would help a lot. Uh because the LM"
+    },
+    {
+      "start": 5611.76,
+      "end": 5616.08,
+      "text": "judge like you yourself looking at the"
+    },
+    {
+      "start": 5614.719,
+      "end": 5617.6,
+      "text": "agent trace there's like a lot of"
+    },
+    {
+      "start": 5616.08,
+      "end": 5620.239,
+      "text": "information. It's hard to like parse"
+    },
+    {
+      "start": 5617.6,
+      "end": 5622.0,
+      "text": "exactly what's going wrong. But the LM"
+    },
+    {
+      "start": 5620.239,
+      "end": 5625.44,
+      "text": "judge usually does a pretty good job in"
+    },
+    {
+      "start": 5622.0,
+      "end": 5628.0,
+      "text": "figuring out uh why is it not reaching"
+    },
+    {
+      "start": 5625.44,
+      "end": 5630.879999999999,
+      "text": "or like expectedly calling the like"
+    },
+    {
+      "start": 5628.0,
+      "end": 5633.199,
+      "text": "playright MCP server in the way that you"
+    },
+    {
+      "start": 5630.88,
+      "end": 5635.4400000000005,
+      "text": "think it should."
+    },
+    {
+      "start": 5633.199,
+      "end": 5638.32,
+      "text": ">> Mhm."
+    },
+    {
+      "start": 5635.44,
+      "end": 5640.96,
+      "text": "And uh what's your experience with MCP"
+    },
+    {
+      "start": 5638.32,
+      "end": 5643.44,
+      "text": "in general? So there is this debate um"
+    },
+    {
+      "start": 5640.96,
+      "end": 5646.4,
+      "text": "that maybe you saw in social media that"
+    },
+    {
+      "start": 5643.44,
+      "end": 5649.919999999999,
+      "text": "MCP is not really needed if we give our"
+    },
+    {
+      "start": 5646.4,
+      "end": 5651.679,
+      "text": "agency CLI access and I personally kind"
+    },
+    {
+      "start": 5649.92,
+      "end": 5655.679,
+      "text": "of agree with that. So I found it"
+    },
+    {
+      "start": 5651.679,
+      "end": 5658.56,
+      "text": "sometimes easier uh than to implement um"
+    },
+    {
+      "start": 5655.679,
+      "end": 5660.88,
+      "text": "to have MCP. I just have like a skills"
+    },
+    {
+      "start": 5658.56,
+      "end": 5662.96,
+      "text": "uh file that I explain hey I have this"
+    },
+    {
+      "start": 5660.88,
+      "end": 5665.36,
+      "text": "common line utility this is how you do"
+    },
+    {
+      "start": 5662.96,
+      "end": 5667.36,
+      "text": "this or this is how you send HTTP"
+    },
+    {
+      "start": 5665.36,
+      "end": 5670.32,
+      "text": "requests to my service rather than"
+    },
+    {
+      "start": 5667.36,
+      "end": 5672.4,
+      "text": "having MCP but I imagine there are some"
+    },
+    {
+      "start": 5670.32,
+      "end": 5674.239,
+      "text": "cases where MCP is useful. So I'm just"
+    },
+    {
+      "start": 5672.4,
+      "end": 5676.08,
+      "text": "curious to know what you think about uh"
+    },
+    {
+      "start": 5674.239,
+      "end": 5678.48,
+      "text": "this whole discussion."
+    },
+    {
+      "start": 5676.08,
+      "end": 5680.719,
+      "text": ">> Yeah. Yeah. It's certainly been a a big"
+    },
+    {
+      "start": 5678.48,
+      "end": 5682.48,
+      "text": "debate. I think"
+    },
+    {
+      "start": 5680.719,
+      "end": 5685.92,
+      "text": "Like the way the way I think about it is"
+    },
+    {
+      "start": 5682.48,
+      "end": 5687.599999999999,
+      "text": "that uh like the CLI tools are great for"
+    },
+    {
+      "start": 5685.92,
+      "end": 5690.96,
+      "text": "developers and like when you're working"
+    },
+    {
+      "start": 5687.6,
+      "end": 5692.88,
+      "text": "with coding agents. Um"
+    },
+    {
+      "start": 5690.96,
+      "end": 5694.56,
+      "text": "uh but"
+    },
+    {
+      "start": 5692.88,
+      "end": 5696.88,
+      "text": "like"
+    },
+    {
+      "start": 5694.56,
+      "end": 5699.84,
+      "text": "first of all like CLI don't like exist"
+    },
+    {
+      "start": 5696.88,
+      "end": 5701.679,
+      "text": "for everything and then second"
+    },
+    {
+      "start": 5699.84,
+      "end": 5704.2390000000005,
+      "text": "uh"
+    },
+    {
+      "start": 5701.679,
+      "end": 5704.88,
+      "text": "like agents that are not coding agents"
+    },
+    {
+      "start": 5704.239,
+      "end": 5706.718999999999,
+      "text": "uh"
+    },
+    {
+      "start": 5704.88,
+      "end": 5708.32,
+      "text": ">> like the one we had, right?"
+    },
+    {
+      "start": 5706.719,
+      "end": 5711.6,
+      "text": ">> Yeah. Yeah. Yeah. Or like clog desktop"
+    },
+    {
+      "start": 5708.32,
+      "end": 5714.159,
+      "text": "or like something uh a bit more like"
+    },
+    {
+      "start": 5711.6,
+      "end": 5714.96,
+      "text": "consumerf facing the MCP is like a"
+    },
+    {
+      "start": 5714.159,
+      "end": 5715.599999999999,
+      "text": "easier"
+    },
+    {
+      "start": 5714.96,
+      "end": 5718.4800000000005,
+      "text": ">> Mhm."
+    },
+    {
+      "start": 5715.6,
+      "end": 5720.8,
+      "text": ">> less less danger full path."
+    },
+    {
+      "start": 5718.48,
+      "end": 5722.879999999999,
+      "text": ">> Yeah. Okay. And if we talk about"
+    },
+    {
+      "start": 5720.8,
+      "end": 5724.56,
+      "text": "Snowflake, right, so a lot of people who"
+    },
+    {
+      "start": 5722.88,
+      "end": 5727.4400000000005,
+      "text": "are analysts or product analysts or"
+    },
+    {
+      "start": 5724.56,
+      "end": 5729.360000000001,
+      "text": "business analysts, um for them it's"
+    },
+    {
+      "start": 5727.44,
+      "end": 5731.599999999999,
+      "text": "easier, right, to set up a tool like"
+    },
+    {
+      "start": 5729.36,
+      "end": 5733.44,
+      "text": "that that connects to uh Snowflake"
+    },
+    {
+      "start": 5731.6,
+      "end": 5735.52,
+      "text": "through MCP and fetches all the data"
+    },
+    {
+      "start": 5733.44,
+      "end": 5738.32,
+      "text": "they need, right?"
+    },
+    {
+      "start": 5735.52,
+      "end": 5740.56,
+      "text": ">> Yeah. Yeah. So, so, uh, like we did in"
+    },
+    {
+      "start": 5738.32,
+      "end": 5743.92,
+      "text": "the in the session today, you can like"
+    },
+    {
+      "start": 5740.56,
+      "end": 5746.320000000001,
+      "text": "create an MCP server that connects like"
+    },
+    {
+      "start": 5743.92,
+      "end": 5748.639,
+      "text": "a an analyst can connect to any set of"
+    },
+    {
+      "start": 5746.32,
+      "end": 5751.92,
+      "text": "like search or analyst tools like text"
+    },
+    {
+      "start": 5748.639,
+      "end": 5754.400000000001,
+      "text": "to SQL tools. Um so you're like being"
+    },
+    {
+      "start": 5751.92,
+      "end": 5756.56,
+      "text": "very explicit in defining exactly which"
+    },
+    {
+      "start": 5754.4,
+      "end": 5758.799999999999,
+      "text": "tools are available in the MTP server"
+    },
+    {
+      "start": 5756.56,
+      "end": 5763.280000000001,
+      "text": "and there's are like ro scoped so you"
+    },
+    {
+      "start": 5758.8,
+      "end": 5765.52,
+      "text": "can say um only the like HR analyst has"
+    },
+    {
+      "start": 5763.28,
+      "end": 5767.12,
+      "text": "access to these specific tools the"
+    },
+    {
+      "start": 5765.52,
+      "end": 5771.4400000000005,
+      "text": "finance people have access to these"
+    },
+    {
+      "start": 5767.12,
+      "end": 5774.08,
+      "text": "tools and so on. Uh so uh much safer"
+    },
+    {
+      "start": 5771.44,
+      "end": 5775.919999999999,
+      "text": "than kind of a wild west of saying"
+    },
+    {
+      "start": 5774.08,
+      "end": 5778.32,
+      "text": "here's an MTP server that accesses"
+    },
+    {
+      "start": 5775.92,
+      "end": 5779.28,
+      "text": "everything in the snowflake account like"
+    },
+    {
+      "start": 5778.32,
+      "end": 5782.5599999999995,
+      "text": "good luck."
+    },
+    {
+      "start": 5779.28,
+      "end": 5784.8,
+      "text": ">> Mhm. Yeah. Thank you. Uh well last one"
+    },
+    {
+      "start": 5782.56,
+      "end": 5789.92,
+      "text": "one last question before we wrap it up."
+    },
+    {
+      "start": 5784.8,
+      "end": 5792.08,
+      "text": "Um if people want to uh follow well if"
+    },
+    {
+      "start": 5789.92,
+      "end": 5795.92,
+      "text": "people want to follow you uh personally"
+    },
+    {
+      "start": 5792.08,
+      "end": 5797.44,
+      "text": "we have um this car code on LinkedIn but"
+    },
+    {
+      "start": 5795.92,
+      "end": 5800.0,
+      "text": "if you want to know like what's"
+    },
+    {
+      "start": 5797.44,
+      "end": 5802.719,
+      "text": "happening uh when it comes to snowflake"
+    },
+    {
+      "start": 5800.0,
+      "end": 5805.119,
+      "text": "evaluations AI do you have like a"
+    },
+    {
+      "start": 5802.719,
+      "end": 5806.719,
+      "text": "newsletter or maybe like a community"
+    },
+    {
+      "start": 5805.119,
+      "end": 5809.36,
+      "text": "that people can join if they're"
+    },
+    {
+      "start": 5806.719,
+      "end": 5813.04,
+      "text": "interested in learning more about true"
+    },
+    {
+      "start": 5809.36,
+      "end": 5814.5599999999995,
+      "text": "lens about um this cordex about uh MCP"
+    },
+    {
+      "start": 5813.04,
+      "end": 5816.4,
+      "text": "servers and this kind of stuff that"
+    },
+    {
+      "start": 5814.56,
+      "end": 5818.719,
+      "text": "you're working on."
+    },
+    {
+      "start": 5816.4,
+      "end": 5821.28,
+      "text": ">> Um yeah, there there that's a good"
+    },
+    {
+      "start": 5818.719,
+      "end": 5823.76,
+      "text": "question. Um"
+    },
+    {
+      "start": 5821.28,
+      "end": 5828.88,
+      "text": "there is a community I can I can drop"
+    },
+    {
+      "start": 5823.76,
+      "end": 5831.4400000000005,
+      "text": "the the link um a discourse forum um"
+    },
+    {
+      "start": 5828.88,
+      "end": 5834.08,
+      "text": "that I can pass you the link Alexi and"
+    },
+    {
+      "start": 5831.44,
+      "end": 5836.08,
+      "text": "and link there"
+    },
+    {
+      "start": 5834.08,
+      "end": 5838.5599999999995,
+      "text": ">> and yeah LinkedIn LinkedIn's a great"
+    },
+    {
+      "start": 5836.08,
+      "end": 5840.96,
+      "text": "place and then also like true lens"
+    },
+    {
+      "start": 5838.56,
+      "end": 5844.080000000001,
+      "text": "GitHub is also a good place to you can"
+    },
+    {
+      "start": 5840.96,
+      "end": 5845.119,
+      "text": "create discussions check out issues Give"
+    },
+    {
+      "start": 5844.08,
+      "end": 5846.719,
+      "text": "it a star."
+    },
+    {
+      "start": 5845.119,
+      "end": 5849.199,
+      "text": ">> Yeah. Yeah, definitely give it a star."
+    },
+    {
+      "start": 5846.719,
+      "end": 5851.36,
+      "text": "Star is always appreciated."
+    },
+    {
+      "start": 5849.199,
+      "end": 5854.239,
+      "text": ">> Okay, Josh, thanks a lot and thanks"
+    },
+    {
+      "start": 5851.36,
+      "end": 5857.199,
+      "text": "everyone who joined us today. Um, so"
+    },
+    {
+      "start": 5854.239,
+      "end": 5859.678999999999,
+      "text": "again, like for me, uh, the setup wasn't"
+    },
+    {
+      "start": 5857.199,
+      "end": 5861.5199999999995,
+      "text": "like super smooth. I at the end got it"
+    },
+    {
+      "start": 5859.679,
+      "end": 5864.2390000000005,
+      "text": "working, but if you have any questions,"
+    },
+    {
+      "start": 5861.52,
+      "end": 5867.92,
+      "text": "you have um the contact information for"
+    },
+    {
+      "start": 5864.239,
+      "end": 5870.879999999999,
+      "text": "Josh, you can also contact me. Um but"
+    },
+    {
+      "start": 5867.92,
+      "end": 5873.119,
+      "text": "yeah u let us know what you experiment"
+    },
+    {
+      "start": 5870.88,
+      "end": 5876.639,
+      "text": "with also after so you can post a"
+    },
+    {
+      "start": 5873.119,
+      "end": 5880.32,
+      "text": "message on LinkedIn um tag Josh tag me"
+    },
+    {
+      "start": 5876.639,
+      "end": 5883.04,
+      "text": "um saying what you um how you are going"
+    },
+    {
+      "start": 5880.32,
+      "end": 5885.36,
+      "text": "to use this um genius offer that we got"
+    },
+    {
+      "start": 5883.04,
+      "end": 5888.719,
+      "text": "from Snowflake now. So thanks everyone."
+    },
+    {
+      "start": 5885.36,
+      "end": 5888.719,
+      "text": "Thanks Rush. Asen."
+    }
+  ]
+}

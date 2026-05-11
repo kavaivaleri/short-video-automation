@@ -1,0 +1,753 @@
+{
+  "chapter": {
+    "index": 5,
+    "start": 332.479,
+    "end": 724.72,
+    "title": "Why process-based evaluation for agents",
+    "summary": "Core takeaway: accuracy alone is insufficient—evaluate the agent's entire process (goal→plan→actions), including planning, tool calls, memory, reflection and collaboration.",
+    "text": "going to build uh evaluations for our agent, but we're going to look at specifically how we can use that uh for agents that are powered by MCP tools. Um, so I think this is like a a really useful uh way to take evaluations and and apply them. Um, because uh using MTP tools can be often tricky when you're building agents. How do you write the ideal tool description? What is the ideal set of uh tools or MTP servers you want to uh make available to the agent? These are all kind of hard problems to solve and we can make them a bit easier with evaluations. Um, I'll just like pause on this slide uh pretty briefly, but if you want to connect in on LinkedIn and and like follow up after the session, feel free to scan this QR code or like reach me and connect with me there. Um, and if you were to just have kind of one uh takeaway from the session today, it would be uh if I got to choose that accuracy is not enough when we're doing evaluations and we really need to look at the entire process that the agent is taking. We need to look at the the planning steps, all of the different tool calls that are made. uh we need to look at um really the entire execution trace of the agent to understand what's going wrong. So really taking this process-based approach uh to evaluation and by doing this we're going to be able to uncover a lot of interesting failure modes that we would not be able to see if we only looked at the answer. uh because we can see even if we did end up at the right answer. Uh did we take an inefficient path to get there? Um did we uh redundantly call tools um and things like that. And the way we're going to approach evaluation is really centered on how the agent itself is built. And so what when we think about uh kind of what are the some of the key building blocks that differentiate agents from uh simpler systems like rags uh we start to incorporate things like planning uh which is where the agent is looking uh to determine exactly what is the the sequence of tools uh it needs to call in order to accomplish some goal uh given it to by the user. Um it's of course calling these tools um and more more and more so uh these tools are uh using MCP servers. Agents also often have the ability to reflect and understand how uh the conversation is going and use or how even the internal session is going and use that to best determine what the next best action should be. Um, agents have also longer term memory, so they can reflect back on past conversations in past memory. Um, that might be stored somewhere like a a vector database or something like that. Um, and use that uh to inform and take better actions uh and return a response that's uh best for the user. And we're also seeing uh more and more occasions where agents are collaborating. We have different uh specialized agents um and and they might be in uh different setups uh such as a supervisor setup or more of a swarm where uh these special agents can work together to accomplish a task. And at a even more basic level, uh when an agent is receiving a question or a task from a user, uh the first thing it does is is that it it needs to formulate and determine the goal. Uh so it will do intent recognition. Um understand what the agent or what what the the user is really looking for and if it's something that the agent uh can accomplish. And if it is something the agent can accomplish, it'll often rewrite the question uh to make it even easier for the agent uh to uh proceed. And then once it's done that, it's going to start to write down an explicit plan. This is a really big uh improvement and leap forward in making agents effective is writing down this explicit plan. Uh and this split this plan uh often will give us a sequence of uh tool calls. uh some might be uh literally in sequence, some might be in parallel, but we'll say uh you know first I need to call tool X and then uh some other tool call Y and then maybe I need to take the outputs of those tool two two tool calls and then pass them to a third uh tool call and then last I'll take the final output um along with information from the other tool calls and then uh kind of summarize them and pass them to the user. So all of that will be written down explicitly into the agent's plan. And then once the plan is written down, the agent can start to take actions and make these different tool calls. And if it uncovers new information uh that it didn't expect uh as it's taking actions or perhaps maybe it it runs into issues as it's calling these different tools, it has the freedom to replan uh figure out new new uh paths to take, new tool calls to try or maybe different inputs to pass to the tools. Um and this can this flexibility is is really helpful when we're building agents. Um, and you'll see this a lot also uh if you've explored some of the coding agents as well. They're always replanning, right? They're always uh building new capabilities on the fly so that they can accomplish uh the user's goal. Um, and that would be a lot of times these new capabilities would be really hard to uh imagine when the the agent first received its request. Um but once it's started to execute uh then it can then it has a much better idea of what it needs to acco what it needs to do to accomplish the goal. >> I'm just curious about the plan. Uh so",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 332.479,
+      "end": 337.039,
+      "text": "going to build uh evaluations for our"
+    },
+    {
+      "start": 335.039,
+      "end": 339.59999999999997,
+      "text": "agent, but we're going to look at"
+    },
+    {
+      "start": 337.039,
+      "end": 342.0,
+      "text": "specifically how we can use that uh for"
+    },
+    {
+      "start": 339.6,
+      "end": 344.16,
+      "text": "agents that are powered by MCP tools."
+    },
+    {
+      "start": 342.0,
+      "end": 346.4,
+      "text": "Um, so"
+    },
+    {
+      "start": 344.16,
+      "end": 349.199,
+      "text": "I think this is like a a really useful"
+    },
+    {
+      "start": 346.4,
+      "end": 353.12,
+      "text": "uh way to take evaluations and and apply"
+    },
+    {
+      "start": 349.199,
+      "end": 354.8,
+      "text": "them. Um, because uh using MTP tools can"
+    },
+    {
+      "start": 353.12,
+      "end": 356.72,
+      "text": "be often tricky when you're building"
+    },
+    {
+      "start": 354.8,
+      "end": 359.759,
+      "text": "agents. How do you write the ideal tool"
+    },
+    {
+      "start": 356.72,
+      "end": 363.44000000000005,
+      "text": "description? What is the ideal set of uh"
+    },
+    {
+      "start": 359.759,
+      "end": 365.039,
+      "text": "tools or MTP servers you want to uh make"
+    },
+    {
+      "start": 363.44,
+      "end": 367.68,
+      "text": "available to the agent? These are all"
+    },
+    {
+      "start": 365.039,
+      "end": 369.12,
+      "text": "kind of hard problems to solve and we"
+    },
+    {
+      "start": 367.68,
+      "end": 372.08,
+      "text": "can make them a bit easier with"
+    },
+    {
+      "start": 369.12,
+      "end": 375.919,
+      "text": "evaluations."
+    },
+    {
+      "start": 372.08,
+      "end": 377.35999999999996,
+      "text": "Um, I'll just like pause on this slide"
+    },
+    {
+      "start": 375.919,
+      "end": 379.44,
+      "text": "uh pretty briefly, but if you want to"
+    },
+    {
+      "start": 377.36,
+      "end": 381.12,
+      "text": "connect in on LinkedIn and and like"
+    },
+    {
+      "start": 379.44,
+      "end": 383.68,
+      "text": "follow up after the session, feel free"
+    },
+    {
+      "start": 381.12,
+      "end": 387.639,
+      "text": "to scan this QR code or like reach me"
+    },
+    {
+      "start": 383.68,
+      "end": 387.639,
+      "text": "and connect with me there."
+    },
+    {
+      "start": 389.039,
+      "end": 394.56,
+      "text": "Um, and"
+    },
+    {
+      "start": 391.759,
+      "end": 398.24,
+      "text": "if you were to just have kind of one uh"
+    },
+    {
+      "start": 394.56,
+      "end": 400.72,
+      "text": "takeaway from the session today, it"
+    },
+    {
+      "start": 398.24,
+      "end": 402.8,
+      "text": "would be uh if I got to choose that"
+    },
+    {
+      "start": 400.72,
+      "end": 404.88000000000005,
+      "text": "accuracy is not enough when we're doing"
+    },
+    {
+      "start": 402.8,
+      "end": 407.12,
+      "text": "evaluations and we really need to look"
+    },
+    {
+      "start": 404.88,
+      "end": 410.479,
+      "text": "at the entire process that the agent is"
+    },
+    {
+      "start": 407.12,
+      "end": 412.8,
+      "text": "taking. We need to look at the the"
+    },
+    {
+      "start": 410.479,
+      "end": 415.59999999999997,
+      "text": "planning steps, all of the different"
+    },
+    {
+      "start": 412.8,
+      "end": 418.08,
+      "text": "tool calls that are made."
+    },
+    {
+      "start": 415.6,
+      "end": 422.0,
+      "text": "uh we need to look at um really the"
+    },
+    {
+      "start": 418.08,
+      "end": 425.039,
+      "text": "entire execution trace of the agent"
+    },
+    {
+      "start": 422.0,
+      "end": 426.8,
+      "text": "to understand what's going wrong. So"
+    },
+    {
+      "start": 425.039,
+      "end": 430.919,
+      "text": "really taking this process-based"
+    },
+    {
+      "start": 426.8,
+      "end": 430.919,
+      "text": "approach uh to evaluation"
+    },
+    {
+      "start": 431.28,
+      "end": 434.79999999999995,
+      "text": "and by doing this we're going to be able"
+    },
+    {
+      "start": 432.96,
+      "end": 436.71999999999997,
+      "text": "to uncover a lot of interesting failure"
+    },
+    {
+      "start": 434.8,
+      "end": 438.96000000000004,
+      "text": "modes that we would not be able to see"
+    },
+    {
+      "start": 436.72,
+      "end": 441.52000000000004,
+      "text": "if we only looked at the answer. uh"
+    },
+    {
+      "start": 438.96,
+      "end": 443.599,
+      "text": "because we can see even if we did end up"
+    },
+    {
+      "start": 441.52,
+      "end": 447.28,
+      "text": "at the right answer. Uh did we take an"
+    },
+    {
+      "start": 443.599,
+      "end": 450.88,
+      "text": "inefficient path to get there? Um did we"
+    },
+    {
+      "start": 447.28,
+      "end": 454.11999999999995,
+      "text": "uh redundantly call tools um and things"
+    },
+    {
+      "start": 450.88,
+      "end": 454.12,
+      "text": "like that."
+    },
+    {
+      "start": 455.68,
+      "end": 459.919,
+      "text": "And the way we're going to approach"
+    },
+    {
+      "start": 457.199,
+      "end": 462.96000000000004,
+      "text": "evaluation is really centered on how the"
+    },
+    {
+      "start": 459.919,
+      "end": 465.44,
+      "text": "agent itself is built."
+    },
+    {
+      "start": 462.96,
+      "end": 467.12,
+      "text": "And so what when we think about uh kind"
+    },
+    {
+      "start": 465.44,
+      "end": 471.84,
+      "text": "of what are the some of the key building"
+    },
+    {
+      "start": 467.12,
+      "end": 474.4,
+      "text": "blocks that differentiate agents from"
+    },
+    {
+      "start": 471.84,
+      "end": 477.19899999999996,
+      "text": "uh simpler systems like rags uh we start"
+    },
+    {
+      "start": 474.4,
+      "end": 479.67999999999995,
+      "text": "to incorporate things like planning uh"
+    },
+    {
+      "start": 477.199,
+      "end": 481.599,
+      "text": "which is where the agent is looking uh"
+    },
+    {
+      "start": 479.68,
+      "end": 484.96,
+      "text": "to determine exactly what is the the"
+    },
+    {
+      "start": 481.599,
+      "end": 487.44,
+      "text": "sequence of tools uh it needs to call in"
+    },
+    {
+      "start": 484.96,
+      "end": 489.599,
+      "text": "order to accomplish some goal uh given"
+    },
+    {
+      "start": 487.44,
+      "end": 492.639,
+      "text": "it to by the user. Um it's of course"
+    },
+    {
+      "start": 489.599,
+      "end": 496.08,
+      "text": "calling these tools um and more more and"
+    },
+    {
+      "start": 492.639,
+      "end": 497.919,
+      "text": "more so uh these tools are uh using MCP"
+    },
+    {
+      "start": 496.08,
+      "end": 500.15999999999997,
+      "text": "servers."
+    },
+    {
+      "start": 497.919,
+      "end": 502.479,
+      "text": "Agents also often have the ability to"
+    },
+    {
+      "start": 500.16,
+      "end": 505.84000000000003,
+      "text": "reflect and understand how uh the"
+    },
+    {
+      "start": 502.479,
+      "end": 508.87899999999996,
+      "text": "conversation is going and use or how"
+    },
+    {
+      "start": 505.84,
+      "end": 511.28,
+      "text": "even the internal session is going and"
+    },
+    {
+      "start": 508.879,
+      "end": 514.64,
+      "text": "use that to best determine what the next"
+    },
+    {
+      "start": 511.28,
+      "end": 516.959,
+      "text": "best action should be. Um, agents have"
+    },
+    {
+      "start": 514.64,
+      "end": 519.68,
+      "text": "also longer term memory, so they can"
+    },
+    {
+      "start": 516.959,
+      "end": 523.3599999999999,
+      "text": "reflect back on past conversations in"
+    },
+    {
+      "start": 519.68,
+      "end": 525.279,
+      "text": "past memory. Um, that might be stored"
+    },
+    {
+      "start": 523.36,
+      "end": 528.64,
+      "text": "somewhere like a a vector database or"
+    },
+    {
+      "start": 525.279,
+      "end": 532.24,
+      "text": "something like that. Um, and use that uh"
+    },
+    {
+      "start": 528.64,
+      "end": 535.76,
+      "text": "to inform and take better actions uh and"
+    },
+    {
+      "start": 532.24,
+      "end": 539.519,
+      "text": "return a response that's uh best for the"
+    },
+    {
+      "start": 535.76,
+      "end": 541.12,
+      "text": "user. And we're also seeing uh more and"
+    },
+    {
+      "start": 539.519,
+      "end": 542.88,
+      "text": "more occasions where agents are"
+    },
+    {
+      "start": 541.12,
+      "end": 546.48,
+      "text": "collaborating. We have different uh"
+    },
+    {
+      "start": 542.88,
+      "end": 549.4399999999999,
+      "text": "specialized agents um and and they might"
+    },
+    {
+      "start": 546.48,
+      "end": 552.72,
+      "text": "be in uh different setups"
+    },
+    {
+      "start": 549.44,
+      "end": 556.399,
+      "text": "uh such as a supervisor setup or more of"
+    },
+    {
+      "start": 552.72,
+      "end": 560.32,
+      "text": "a swarm where uh these special agents"
+    },
+    {
+      "start": 556.399,
+      "end": 563.76,
+      "text": "can work together to accomplish a task."
+    },
+    {
+      "start": 560.32,
+      "end": 566.32,
+      "text": "And at a even more basic level, uh when"
+    },
+    {
+      "start": 563.76,
+      "end": 568.64,
+      "text": "an agent is receiving a question or a"
+    },
+    {
+      "start": 566.32,
+      "end": 571.519,
+      "text": "task from a user, uh the first thing it"
+    },
+    {
+      "start": 568.64,
+      "end": 574.64,
+      "text": "does is is that it it needs to formulate"
+    },
+    {
+      "start": 571.519,
+      "end": 577.6,
+      "text": "and determine the goal."
+    },
+    {
+      "start": 574.64,
+      "end": 579.1999999999999,
+      "text": "Uh so it will do intent recognition. Um"
+    },
+    {
+      "start": 577.6,
+      "end": 582.32,
+      "text": "understand"
+    },
+    {
+      "start": 579.2,
+      "end": 583.76,
+      "text": "what the agent or what what the the user"
+    },
+    {
+      "start": 582.32,
+      "end": 585.6800000000001,
+      "text": "is really looking for and if it's"
+    },
+    {
+      "start": 583.76,
+      "end": 588.16,
+      "text": "something that the agent uh can"
+    },
+    {
+      "start": 585.68,
+      "end": 590.959,
+      "text": "accomplish."
+    },
+    {
+      "start": 588.16,
+      "end": 592.7199999999999,
+      "text": "And if it is something the agent can"
+    },
+    {
+      "start": 590.959,
+      "end": 594.88,
+      "text": "accomplish, it'll often rewrite the"
+    },
+    {
+      "start": 592.72,
+      "end": 598.9590000000001,
+      "text": "question uh to make it even easier for"
+    },
+    {
+      "start": 594.88,
+      "end": 600.32,
+      "text": "the agent uh to uh proceed. And then"
+    },
+    {
+      "start": 598.959,
+      "end": 602.64,
+      "text": "once it's done that, it's going to start"
+    },
+    {
+      "start": 600.32,
+      "end": 605.519,
+      "text": "to write down an explicit plan. This is"
+    },
+    {
+      "start": 602.64,
+      "end": 608.88,
+      "text": "a really big uh improvement and leap"
+    },
+    {
+      "start": 605.519,
+      "end": 611.92,
+      "text": "forward in making agents effective is"
+    },
+    {
+      "start": 608.88,
+      "end": 614.399,
+      "text": "writing down this explicit plan."
+    },
+    {
+      "start": 611.92,
+      "end": 616.7199999999999,
+      "text": "Uh and this split this plan uh often"
+    },
+    {
+      "start": 614.399,
+      "end": 620.079,
+      "text": "will give us a sequence of uh tool"
+    },
+    {
+      "start": 616.72,
+      "end": 622.64,
+      "text": "calls. uh some might be uh literally in"
+    },
+    {
+      "start": 620.079,
+      "end": 624.7199999999999,
+      "text": "sequence, some might be in parallel, but"
+    },
+    {
+      "start": 622.64,
+      "end": 627.68,
+      "text": "we'll say uh you know first I need to"
+    },
+    {
+      "start": 624.72,
+      "end": 630.399,
+      "text": "call tool X and then uh some other tool"
+    },
+    {
+      "start": 627.68,
+      "end": 632.959,
+      "text": "call Y and then maybe I need to take the"
+    },
+    {
+      "start": 630.399,
+      "end": 636.16,
+      "text": "outputs of those tool two two tool calls"
+    },
+    {
+      "start": 632.959,
+      "end": 638.64,
+      "text": "and then pass them to a third uh tool"
+    },
+    {
+      "start": 636.16,
+      "end": 641.6,
+      "text": "call and then last I'll take the final"
+    },
+    {
+      "start": 638.64,
+      "end": 643.76,
+      "text": "output um along with information from"
+    },
+    {
+      "start": 641.6,
+      "end": 645.279,
+      "text": "the other tool calls and then uh kind of"
+    },
+    {
+      "start": 643.76,
+      "end": 646.88,
+      "text": "summarize them and pass them to the"
+    },
+    {
+      "start": 645.279,
+      "end": 648.56,
+      "text": "user."
+    },
+    {
+      "start": 646.88,
+      "end": 652.399,
+      "text": "So all of that will be written down"
+    },
+    {
+      "start": 648.56,
+      "end": 653.92,
+      "text": "explicitly into the agent's plan."
+    },
+    {
+      "start": 652.399,
+      "end": 655.76,
+      "text": "And then once the plan is written down,"
+    },
+    {
+      "start": 653.92,
+      "end": 659.279,
+      "text": "the agent can start to take actions and"
+    },
+    {
+      "start": 655.76,
+      "end": 662.959,
+      "text": "make these different tool calls."
+    },
+    {
+      "start": 659.279,
+      "end": 665.4399999999999,
+      "text": "And if it uncovers new information"
+    },
+    {
+      "start": 662.959,
+      "end": 668.56,
+      "text": "uh that it didn't expect uh as it's"
+    },
+    {
+      "start": 665.44,
+      "end": 670.6400000000001,
+      "text": "taking actions or perhaps maybe it it"
+    },
+    {
+      "start": 668.56,
+      "end": 673.4399999999999,
+      "text": "runs into issues as it's calling these"
+    },
+    {
+      "start": 670.64,
+      "end": 678.0,
+      "text": "different tools, it has the freedom to"
+    },
+    {
+      "start": 673.44,
+      "end": 680.6400000000001,
+      "text": "replan uh figure out new new uh paths to"
+    },
+    {
+      "start": 678.0,
+      "end": 683.6,
+      "text": "take, new tool calls to try or maybe"
+    },
+    {
+      "start": 680.64,
+      "end": 686.56,
+      "text": "different inputs to pass to the tools."
+    },
+    {
+      "start": 683.6,
+      "end": 687.9200000000001,
+      "text": "Um and this can this flexibility is is"
+    },
+    {
+      "start": 686.56,
+      "end": 689.1999999999999,
+      "text": "really helpful when we're building"
+    },
+    {
+      "start": 687.92,
+      "end": 693.279,
+      "text": "agents."
+    },
+    {
+      "start": 689.2,
+      "end": 695.279,
+      "text": "Um, and you'll see this a lot also uh if"
+    },
+    {
+      "start": 693.279,
+      "end": 696.56,
+      "text": "you've explored some of the coding"
+    },
+    {
+      "start": 695.279,
+      "end": 699.2,
+      "text": "agents as well. They're always"
+    },
+    {
+      "start": 696.56,
+      "end": 701.3599999999999,
+      "text": "replanning, right? They're always uh"
+    },
+    {
+      "start": 699.2,
+      "end": 703.44,
+      "text": "building new capabilities on the fly so"
+    },
+    {
+      "start": 701.36,
+      "end": 706.0,
+      "text": "that they can accomplish uh the user's"
+    },
+    {
+      "start": 703.44,
+      "end": 708.1600000000001,
+      "text": "goal. Um, and that would be a lot of"
+    },
+    {
+      "start": 706.0,
+      "end": 711.36,
+      "text": "times these new capabilities would be"
+    },
+    {
+      "start": 708.16,
+      "end": 714.16,
+      "text": "really hard to uh imagine when the the"
+    },
+    {
+      "start": 711.36,
+      "end": 716.72,
+      "text": "agent first received its request. Um but"
+    },
+    {
+      "start": 714.16,
+      "end": 718.48,
+      "text": "once it's started to execute uh then it"
+    },
+    {
+      "start": 716.72,
+      "end": 720.72,
+      "text": "can then it has a much better idea of"
+    },
+    {
+      "start": 718.48,
+      "end": 722.0,
+      "text": "what it needs to acco what it needs to"
+    },
+    {
+      "start": 720.72,
+      "end": 724.72,
+      "text": "do to accomplish the goal."
+    },
+    {
+      "start": 722.0,
+      "end": 728.0,
+      "text": ">> I'm just curious about the plan. Uh so"
+    }
+  ]
+}

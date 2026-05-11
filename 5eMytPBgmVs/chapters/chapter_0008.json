@@ -1,0 +1,697 @@
+{
+  "chapter": {
+    "index": 8,
+    "start": 2321.68,
+    "end": 2663.839,
+    "title": "AI-assisted workflow with dlt Hub",
+    "summary": "He introduces the proposed three-step AI workflow: use LLM scaffolds to create ingestion projects, inspect and validate with the dashboard or MCP server, and optionally generate reports with Marimo and Ibis.",
+    "text": "So now that was the traditional way you know with or without you know LLMs. Now I want to introduce the you to the DT hub workspace workflow. This is again the workflow that we're proposing. We're saying that, you know, you would get the best experience if you um build your pipelines with LLMs this way. And they're b it's basically uh we're going to be covering the three steps u a three-step process. So the first step is basically using DTHub's LM scaffolds. And basically what these are are templates that Dub has created that you know give you step-by-step instructions for you know setting up your project and then writing prompts to run to sorry to create and run your DT pipelines. So now instead of like you know um interacting directly with an LLM um or you know copying and pasting you know codes from the code from the docs you can get instructions tailored for a specific source that can you know get you the best outcome with you know minimal debugging. So um that's step one and this is you know just ingesting the data with the scaffolds. Step two is of course kind of um touching on what we did in the collab notebook. Once you've run your notebook, you want to be able to perform your inspection and validation, you know, uh, basic checks. And I've shown you how you can do that with the Python interface, but there are other tools that are arguably more userfriendly. And I'll introduce two of them to you. Um, so the first is the DT dashboard, which is basically just a visual tool that you can you interact with that can, you know, just give you the basic um, metadata and data for a pipeline run. And then the second is the DTM MCP server. Um that is something I will touch on later. But basically um this enables you to use your LLM agent to do more than just you know reading and writing code. But I'll explain that a bit in a bit more detail a bit later. And the third step is, and this wasn't technically a part of, you know, the description of what was going to be covered in this workshop, but I find this really cool. Um, so this is basically report generation. So once we've performed our checks, we'd of course in data engineering want to kind of uh end it off with, you know, a dashboard with some analyses. Um, so if time allows it, I'll I'd like to do that as well here. And I want to show you how DT hub proposes that one uh create their reports. So DT proposes the combination of two tools. Uh you may have or may not have heard of them. So the first is Mimo or Mima notebooks. And if you haven't heard of Mima notebooks, well on on the surface, they're quite similar to you know a typical uh Python notebook. You've got kernels and you've got kernel outputs. But the special thing about Mimo notebooks is that they are reactive. And what that means is let's say that you know somewhere uh in some kernel you you know want to change your logic. Maybe you want to change your some variable some function something of the sort. As soon as you make that change all of the downstream tasks that hinge on this let's say variable or function will automatically be rerun. And what that basically means is you don't have any stale outdated outputs. Um and the other thing is that Mar notebooks behind the curtain are just Python scripts. So they're very easy to you know share and version. And so that's um that's the first half. The second half to this is the IBIS library. You know as I was joking with Alexa, this is basically another animal inspired data processing library. And basically what uh what ibis does great is that it creates an abstraction layer that helps you interact with your uh database of choice. So it doesn't matter if you're working with a local ductb database or if you're working with something in the cloud like Snowflake. All you have to do on your end as a user is just write your business logic, your Python or your SQL queries. ibis will handle the translation and it will enable you to make those reads um successfully. So just in short it is a um database agnostic uh tool. So, like I warned you in the beginning, you know, I'm coming at you with a lot of new things, but like I'll demo later on, um, it's you really don't need to know everything about everything to be able to execute this workflow, but I just want you to like keep these things in mind as we go forward. So, that is >> there is a question. >> Yes. >> Um, the question, what is the difference between regular scaffolding and LLM scaffolding? Um so in our scaffolding um so I'm not quite sure with um okay so I'll I'll give a quick look into um the >> maybe now when you start doing this uh it will become clear I think I think I think we'll actually get to that. So yeah you'll see what a scaffolding looks like and that'll probably answer your question. Yeah. Um so yeah um and yeah I think those are the three steps. So yeah, I think we can already get to our um our live demo. So I think we're done with slides for now. Let me head over to the next page. And yeah, I'll show you the actual page uh with all these templates."
+  },
+  "segments": [
+    {
+      "start": 2321.68,
+      "end": 2328.16,
+      "text": "So now that was the traditional way you"
+    },
+    {
+      "start": 2325.44,
+      "end": 2330.64,
+      "text": "know with or without you know LLMs. Now"
+    },
+    {
+      "start": 2328.16,
+      "end": 2332.56,
+      "text": "I want to introduce the you to the DT"
+    },
+    {
+      "start": 2330.64,
+      "end": 2334.4,
+      "text": "hub workspace workflow. This is again"
+    },
+    {
+      "start": 2332.56,
+      "end": 2336.0789999999997,
+      "text": "the workflow that we're proposing. We're"
+    },
+    {
+      "start": 2334.4,
+      "end": 2339.52,
+      "text": "saying that, you know, you would get the"
+    },
+    {
+      "start": 2336.079,
+      "end": 2342.8,
+      "text": "best experience if you um build your"
+    },
+    {
+      "start": 2339.52,
+      "end": 2344.72,
+      "text": "pipelines with LLMs this way. And"
+    },
+    {
+      "start": 2342.8,
+      "end": 2347.04,
+      "text": "they're b it's basically uh we're going"
+    },
+    {
+      "start": 2344.72,
+      "end": 2349.839,
+      "text": "to be covering the three steps"
+    },
+    {
+      "start": 2347.04,
+      "end": 2354.079,
+      "text": "u a three-step process. So the first"
+    },
+    {
+      "start": 2349.839,
+      "end": 2357.119,
+      "text": "step is basically using DTHub's LM"
+    },
+    {
+      "start": 2354.079,
+      "end": 2360.4,
+      "text": "scaffolds. And basically what these are"
+    },
+    {
+      "start": 2357.119,
+      "end": 2361.839,
+      "text": "are templates that Dub has created that"
+    },
+    {
+      "start": 2360.4,
+      "end": 2363.839,
+      "text": "you know give you step-by-step"
+    },
+    {
+      "start": 2361.839,
+      "end": 2366.64,
+      "text": "instructions for you know setting up"
+    },
+    {
+      "start": 2363.839,
+      "end": 2369.2799999999997,
+      "text": "your project and then writing prompts to"
+    },
+    {
+      "start": 2366.64,
+      "end": 2371.5989999999997,
+      "text": "run to sorry to create and run your DT"
+    },
+    {
+      "start": 2369.28,
+      "end": 2375.599,
+      "text": "pipelines. So now instead of like you"
+    },
+    {
+      "start": 2371.599,
+      "end": 2377.3590000000004,
+      "text": "know um interacting directly with an LLM"
+    },
+    {
+      "start": 2375.599,
+      "end": 2379.3590000000004,
+      "text": "um or you know copying and pasting you"
+    },
+    {
+      "start": 2377.359,
+      "end": 2382.56,
+      "text": "know codes from the code from the docs"
+    },
+    {
+      "start": 2379.359,
+      "end": 2384.96,
+      "text": "you can get instructions tailored for a"
+    },
+    {
+      "start": 2382.56,
+      "end": 2386.88,
+      "text": "specific source that can you know get"
+    },
+    {
+      "start": 2384.96,
+      "end": 2389.92,
+      "text": "you the best outcome with you know"
+    },
+    {
+      "start": 2386.88,
+      "end": 2391.76,
+      "text": "minimal debugging. So um that's step one"
+    },
+    {
+      "start": 2389.92,
+      "end": 2394.0,
+      "text": "and this is you know just ingesting the"
+    },
+    {
+      "start": 2391.76,
+      "end": 2396.0,
+      "text": "data with the scaffolds. Step two is of"
+    },
+    {
+      "start": 2394.0,
+      "end": 2398.079,
+      "text": "course kind of um touching on what we"
+    },
+    {
+      "start": 2396.0,
+      "end": 2400.32,
+      "text": "did in the collab notebook. Once you've"
+    },
+    {
+      "start": 2398.079,
+      "end": 2401.92,
+      "text": "run your notebook, you want to be able"
+    },
+    {
+      "start": 2400.32,
+      "end": 2405.44,
+      "text": "to perform your inspection and"
+    },
+    {
+      "start": 2401.92,
+      "end": 2406.64,
+      "text": "validation, you know, uh, basic checks."
+    },
+    {
+      "start": 2405.44,
+      "end": 2408.48,
+      "text": "And I've shown you how you can do that"
+    },
+    {
+      "start": 2406.64,
+      "end": 2410.56,
+      "text": "with the Python interface, but there are"
+    },
+    {
+      "start": 2408.48,
+      "end": 2412.079,
+      "text": "other tools that are arguably more"
+    },
+    {
+      "start": 2410.56,
+      "end": 2414.0,
+      "text": "userfriendly."
+    },
+    {
+      "start": 2412.079,
+      "end": 2416.7200000000003,
+      "text": "And I'll introduce two of them to you."
+    },
+    {
+      "start": 2414.0,
+      "end": 2418.72,
+      "text": "Um, so the first is the DT dashboard,"
+    },
+    {
+      "start": 2416.72,
+      "end": 2421.5989999999997,
+      "text": "which is basically just a visual tool"
+    },
+    {
+      "start": 2418.72,
+      "end": 2424.48,
+      "text": "that you can you interact with that can,"
+    },
+    {
+      "start": 2421.599,
+      "end": 2427.28,
+      "text": "you know, just give you the basic um,"
+    },
+    {
+      "start": 2424.48,
+      "end": 2430.079,
+      "text": "metadata and data for a pipeline run."
+    },
+    {
+      "start": 2427.28,
+      "end": 2432.8,
+      "text": "And then the second is the DTM MCP"
+    },
+    {
+      "start": 2430.079,
+      "end": 2436.8,
+      "text": "server. Um that is something I will"
+    },
+    {
+      "start": 2432.8,
+      "end": 2440.32,
+      "text": "touch on later. But basically um this"
+    },
+    {
+      "start": 2436.8,
+      "end": 2441.76,
+      "text": "enables you to use your LLM agent to do"
+    },
+    {
+      "start": 2440.32,
+      "end": 2444.48,
+      "text": "more than just you know reading and"
+    },
+    {
+      "start": 2441.76,
+      "end": 2446.5600000000004,
+      "text": "writing code. But I'll explain that a"
+    },
+    {
+      "start": 2444.48,
+      "end": 2449.599,
+      "text": "bit in a bit more detail a bit later."
+    },
+    {
+      "start": 2446.56,
+      "end": 2452.0,
+      "text": "And the third step is, and this wasn't"
+    },
+    {
+      "start": 2449.599,
+      "end": 2454.079,
+      "text": "technically a part of, you know, the"
+    },
+    {
+      "start": 2452.0,
+      "end": 2456.0,
+      "text": "description of what was going to be"
+    },
+    {
+      "start": 2454.079,
+      "end": 2458.0,
+      "text": "covered in this workshop, but I find"
+    },
+    {
+      "start": 2456.0,
+      "end": 2460.4,
+      "text": "this really cool. Um, so this is"
+    },
+    {
+      "start": 2458.0,
+      "end": 2462.56,
+      "text": "basically report generation. So once"
+    },
+    {
+      "start": 2460.4,
+      "end": 2464.2400000000002,
+      "text": "we've performed our checks, we'd of"
+    },
+    {
+      "start": 2462.56,
+      "end": 2466.4,
+      "text": "course in data engineering want to kind"
+    },
+    {
+      "start": 2464.24,
+      "end": 2469.04,
+      "text": "of uh end it off with, you know, a"
+    },
+    {
+      "start": 2466.4,
+      "end": 2472.4,
+      "text": "dashboard with some analyses."
+    },
+    {
+      "start": 2469.04,
+      "end": 2474.88,
+      "text": "Um, so if time allows it, I'll I'd like"
+    },
+    {
+      "start": 2472.4,
+      "end": 2478.8,
+      "text": "to do that as well here. And I want to"
+    },
+    {
+      "start": 2474.88,
+      "end": 2482.88,
+      "text": "show you how DT hub proposes that one uh"
+    },
+    {
+      "start": 2478.8,
+      "end": 2484.96,
+      "text": "create their reports. So DT proposes the"
+    },
+    {
+      "start": 2482.88,
+      "end": 2486.6400000000003,
+      "text": "combination of two tools. Uh you may"
+    },
+    {
+      "start": 2484.96,
+      "end": 2491.44,
+      "text": "have or may not have heard of them. So"
+    },
+    {
+      "start": 2486.64,
+      "end": 2493.04,
+      "text": "the first is Mimo or Mima notebooks. And"
+    },
+    {
+      "start": 2491.44,
+      "end": 2495.68,
+      "text": "if you haven't heard of Mima notebooks,"
+    },
+    {
+      "start": 2493.04,
+      "end": 2498.48,
+      "text": "well on on the surface, they're quite"
+    },
+    {
+      "start": 2495.68,
+      "end": 2500.319,
+      "text": "similar to you know a typical uh Python"
+    },
+    {
+      "start": 2498.48,
+      "end": 2502.72,
+      "text": "notebook. You've got kernels and you've"
+    },
+    {
+      "start": 2500.319,
+      "end": 2504.56,
+      "text": "got kernel outputs. But the special"
+    },
+    {
+      "start": 2502.72,
+      "end": 2506.9599999999996,
+      "text": "thing about Mimo notebooks is that they"
+    },
+    {
+      "start": 2504.56,
+      "end": 2510.0,
+      "text": "are reactive. And what that means is"
+    },
+    {
+      "start": 2506.96,
+      "end": 2512.0,
+      "text": "let's say that you know somewhere uh in"
+    },
+    {
+      "start": 2510.0,
+      "end": 2513.52,
+      "text": "some kernel you you know want to change"
+    },
+    {
+      "start": 2512.0,
+      "end": 2515.68,
+      "text": "your logic. Maybe you want to change"
+    },
+    {
+      "start": 2513.52,
+      "end": 2517.68,
+      "text": "your some variable some function"
+    },
+    {
+      "start": 2515.68,
+      "end": 2520.56,
+      "text": "something of the sort. As soon as you"
+    },
+    {
+      "start": 2517.68,
+      "end": 2523.52,
+      "text": "make that change all of the downstream"
+    },
+    {
+      "start": 2520.56,
+      "end": 2525.44,
+      "text": "tasks that hinge on this let's say"
+    },
+    {
+      "start": 2523.52,
+      "end": 2527.599,
+      "text": "variable or function will automatically"
+    },
+    {
+      "start": 2525.44,
+      "end": 2529.599,
+      "text": "be rerun. And what that basically means"
+    },
+    {
+      "start": 2527.599,
+      "end": 2531.44,
+      "text": "is you don't have any stale outdated"
+    },
+    {
+      "start": 2529.599,
+      "end": 2533.76,
+      "text": "outputs."
+    },
+    {
+      "start": 2531.44,
+      "end": 2535.28,
+      "text": "Um and the other thing is that Mar"
+    },
+    {
+      "start": 2533.76,
+      "end": 2537.8390000000004,
+      "text": "notebooks behind the curtain are just"
+    },
+    {
+      "start": 2535.28,
+      "end": 2540.2400000000002,
+      "text": "Python scripts. So they're very easy to"
+    },
+    {
+      "start": 2537.839,
+      "end": 2543.52,
+      "text": "you know share and version."
+    },
+    {
+      "start": 2540.24,
+      "end": 2545.52,
+      "text": "And so that's um that's the first half."
+    },
+    {
+      "start": 2543.52,
+      "end": 2547.68,
+      "text": "The second half to this is the IBIS"
+    },
+    {
+      "start": 2545.52,
+      "end": 2550.079,
+      "text": "library. You know as I was joking with"
+    },
+    {
+      "start": 2547.68,
+      "end": 2553.2799999999997,
+      "text": "Alexa, this is basically another animal"
+    },
+    {
+      "start": 2550.079,
+      "end": 2556.7200000000003,
+      "text": "inspired data processing library. And"
+    },
+    {
+      "start": 2553.28,
+      "end": 2558.7200000000003,
+      "text": "basically what uh what ibis does great"
+    },
+    {
+      "start": 2556.72,
+      "end": 2562.16,
+      "text": "is that it creates an abstraction layer"
+    },
+    {
+      "start": 2558.72,
+      "end": 2564.9599999999996,
+      "text": "that helps you interact with your uh"
+    },
+    {
+      "start": 2562.16,
+      "end": 2567.1189999999997,
+      "text": "database of choice. So it doesn't matter"
+    },
+    {
+      "start": 2564.96,
+      "end": 2568.319,
+      "text": "if you're working with a local ductb"
+    },
+    {
+      "start": 2567.119,
+      "end": 2570.8,
+      "text": "database or if you're working with"
+    },
+    {
+      "start": 2568.319,
+      "end": 2572.48,
+      "text": "something in the cloud like Snowflake."
+    },
+    {
+      "start": 2570.8,
+      "end": 2574.4,
+      "text": "All you have to do on your end as a user"
+    },
+    {
+      "start": 2572.48,
+      "end": 2577.44,
+      "text": "is just write your business logic, your"
+    },
+    {
+      "start": 2574.4,
+      "end": 2580.0,
+      "text": "Python or your SQL queries. ibis will"
+    },
+    {
+      "start": 2577.44,
+      "end": 2582.48,
+      "text": "handle the translation and it will"
+    },
+    {
+      "start": 2580.0,
+      "end": 2586.8,
+      "text": "enable you to make those reads um"
+    },
+    {
+      "start": 2582.48,
+      "end": 2591.68,
+      "text": "successfully. So just in short it is a"
+    },
+    {
+      "start": 2586.8,
+      "end": 2592.88,
+      "text": "um database agnostic uh tool. So, like I"
+    },
+    {
+      "start": 2591.68,
+      "end": 2594.3999999999996,
+      "text": "warned you in the beginning, you know,"
+    },
+    {
+      "start": 2592.88,
+      "end": 2598.1600000000003,
+      "text": "I'm coming at you with a lot of new"
+    },
+    {
+      "start": 2594.4,
+      "end": 2600.64,
+      "text": "things, but like I'll demo later on, um,"
+    },
+    {
+      "start": 2598.16,
+      "end": 2602.0789999999997,
+      "text": "it's you really don't need to know"
+    },
+    {
+      "start": 2600.64,
+      "end": 2604.24,
+      "text": "everything about everything to be able"
+    },
+    {
+      "start": 2602.079,
+      "end": 2605.599,
+      "text": "to execute this workflow, but I just"
+    },
+    {
+      "start": 2604.24,
+      "end": 2608.72,
+      "text": "want you to like keep these things in"
+    },
+    {
+      "start": 2605.599,
+      "end": 2610.1600000000003,
+      "text": "mind as we go forward. So, that is"
+    },
+    {
+      "start": 2608.72,
+      "end": 2610.64,
+      "text": ">> there is a question."
+    },
+    {
+      "start": 2610.16,
+      "end": 2612.319,
+      "text": ">> Yes."
+    },
+    {
+      "start": 2610.64,
+      "end": 2614.72,
+      "text": ">> Um, the question, what is the difference"
+    },
+    {
+      "start": 2612.319,
+      "end": 2617.52,
+      "text": "between regular scaffolding and LLM"
+    },
+    {
+      "start": 2614.72,
+      "end": 2622.8799999999997,
+      "text": "scaffolding?"
+    },
+    {
+      "start": 2617.52,
+      "end": 2627.52,
+      "text": "Um so in our scaffolding um so I'm not"
+    },
+    {
+      "start": 2622.88,
+      "end": 2631.119,
+      "text": "quite sure with um okay so I'll I'll"
+    },
+    {
+      "start": 2627.52,
+      "end": 2633.52,
+      "text": "give a quick look into um the"
+    },
+    {
+      "start": 2631.119,
+      "end": 2635.2000000000003,
+      "text": ">> maybe now when you start doing this uh"
+    },
+    {
+      "start": 2633.52,
+      "end": 2636.319,
+      "text": "it will become clear I think I think I"
+    },
+    {
+      "start": 2635.2,
+      "end": 2637.9199999999996,
+      "text": "think we'll actually get to that. So"
+    },
+    {
+      "start": 2636.319,
+      "end": 2639.2799999999997,
+      "text": "yeah you'll see what a scaffolding looks"
+    },
+    {
+      "start": 2637.92,
+      "end": 2643.6800000000003,
+      "text": "like and that'll probably answer your"
+    },
+    {
+      "start": 2639.28,
+      "end": 2645.0400000000004,
+      "text": "question. Yeah. Um so yeah um and yeah I"
+    },
+    {
+      "start": 2643.68,
+      "end": 2648.0,
+      "text": "think those are the three steps. So"
+    },
+    {
+      "start": 2645.04,
+      "end": 2651.7599999999998,
+      "text": "yeah, I think we can already get to our"
+    },
+    {
+      "start": 2648.0,
+      "end": 2655.68,
+      "text": "um our live demo. So I think we're done"
+    },
+    {
+      "start": 2651.76,
+      "end": 2659.28,
+      "text": "with slides for now. Let me head over to"
+    },
+    {
+      "start": 2655.68,
+      "end": 2660.8799999999997,
+      "text": "the next page. And yeah, I'll show you"
+    },
+    {
+      "start": 2659.28,
+      "end": 2663.8390000000004,
+      "text": "the"
+    },
+    {
+      "start": 2660.88,
+      "end": 2666.319,
+      "text": "actual page uh with all these templates."
+    }
+  ]
+}

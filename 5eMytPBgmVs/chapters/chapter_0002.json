@@ -1,0 +1,507 @@
+{
+  "chapter": {
+    "index": 2,
+    "start": 28.32,
+    "end": 269.68,
+    "title": "Workshop goals and agenda",
+    "summary": "Ashish introduces himself, explains the session format, sets expectations around breadth versus depth, points viewers to the repo and notebook, and previews the two demos plus Q&A.",
+    "text": ">> Not a problem. Uh thank you Alexa. So hi everyone. Uh my name is Ashish. I work at DT hub. I've been working there for about 10 months now and um under the go to marketing team. And yeah, welcome to our workshop on from APIs to warehouses AI assisted data ingestion with DT. That is a mouthful. So um there are a couple of things I want to preface this with. First of all, uh this is a uh 90-minute workshop. So uh throughout the 90 minutes I'll be covering you know I I'll be introducing a lot of you know new like terms or you know concepts to you and I realize that you know given the number of people who are watching this um you know given the different backgrounds you may have or different interests or goals um I'm going to try to accommodate you know uh you all the best as I can and for that reason I'll be mainly prioritizing breath over depth and what that means is that you know I'm not really going to stress too much over you know uh the minor details the syntax and the things of that nature. So if you are coming in uh someone new to you know maybe the DT um library or maybe if you're new to just you know uh using um AI assistant workflows in your projects then you know I think it's best if you just focus on the what and the why. Uh and if you're interested in the how that's something you can always you know pursue and learn more about in your own time. Um that's one thing. Uh the second is that everything I do now uh will uh all the details with regards to like what I cover in the demo is already um shown in our Zoom camp repository. So I'll switch over to that just for a moment. So everything I do now is the steps are all you know highlighted here in the readme. So if you for uh if you for example want to follow along with what I do or if you just want to replicate my uh my demo on your own time then all you would have to do is follow these instructions u the collab notebook that I'll be going over is also here so just letting you know I think Alex will be um sharing this uh >> I've already put it in the live chat and also for those who are watching this in recording it will be in the description to the video. >> Okay. Uh great. So with with that of the out of the way, we can finally get started. So um let's um let's move on from the intro. Oops. There we go. So just quickly talking about what we'll be covering. Um first it's going to be a quick introduction to DT um for those of you who are unfamiliar and then we'll immediately you know uh quit the slides and we'll start with our first DT demo which will just be focusing on you know uh the DT aspect and not so much on you know the AI assisted way. Uh I'm sure a lot of you are more uh interested in the uh AI element of you know what this workshop is going to cover but you know I promise you we're going to get there and when we get there you know a lot of a lot of things are going to happen really quickly and you know if you don't understand DT well enough you'll kind of struggle to understand everything that's being outputed. So for you know for the first part of the workshop you know just bear with me. I think um you'll gain a lot if you can kind of understand more about DT and how it works under the curtain. Um and then yeah once we do that we'll go over you know how you can you know um use library how you can you know build pipelines effectively um using you know LLM agents. So yeah, so we'll cover DT and then uh we'll quickly u give a brief overview of what the AI assisted way actually is and what it looks like and then we'll do our second demo which is actually going to be a live demo and then with whatever time we have remaining you know uh we can um you know get to any questions. So uh pretty straightforward. So let's officially get started with the content"
+  },
+  "segments": [
+    {
+      "start": 28.32,
+      "end": 33.92,
+      "text": ">> Not a problem. Uh thank you Alexa. So hi"
+    },
+    {
+      "start": 30.64,
+      "end": 36.239000000000004,
+      "text": "everyone. Uh my name is Ashish. I work"
+    },
+    {
+      "start": 33.92,
+      "end": 39.68,
+      "text": "at DT hub. I've been working there for"
+    },
+    {
+      "start": 36.239,
+      "end": 41.919999999999995,
+      "text": "about 10 months now and um under the go"
+    },
+    {
+      "start": 39.68,
+      "end": 44.399,
+      "text": "to marketing team. And yeah, welcome to"
+    },
+    {
+      "start": 41.92,
+      "end": 47.44,
+      "text": "our workshop on from APIs to warehouses"
+    },
+    {
+      "start": 44.399,
+      "end": 50.559,
+      "text": "AI assisted data ingestion with DT. That"
+    },
+    {
+      "start": 47.44,
+      "end": 53.199,
+      "text": "is a mouthful. So um there are a couple"
+    },
+    {
+      "start": 50.559,
+      "end": 57.36,
+      "text": "of things I want to preface this with."
+    },
+    {
+      "start": 53.199,
+      "end": 59.92,
+      "text": "First of all, uh this is a uh 90-minute"
+    },
+    {
+      "start": 57.36,
+      "end": 62.399,
+      "text": "workshop. So uh throughout the 90"
+    },
+    {
+      "start": 59.92,
+      "end": 64.799,
+      "text": "minutes I'll be covering you know I I'll"
+    },
+    {
+      "start": 62.399,
+      "end": 67.52,
+      "text": "be introducing a lot of you know new"
+    },
+    {
+      "start": 64.799,
+      "end": 69.28,
+      "text": "like terms or you know concepts to you"
+    },
+    {
+      "start": 67.52,
+      "end": 71.6,
+      "text": "and I realize that you know given the"
+    },
+    {
+      "start": 69.28,
+      "end": 72.799,
+      "text": "number of people who are watching this"
+    },
+    {
+      "start": 71.6,
+      "end": 74.08,
+      "text": "um you know given the different"
+    },
+    {
+      "start": 72.799,
+      "end": 76.47900000000001,
+      "text": "backgrounds you may have or different"
+    },
+    {
+      "start": 74.08,
+      "end": 79.2,
+      "text": "interests or goals um I'm going to try"
+    },
+    {
+      "start": 76.479,
+      "end": 81.759,
+      "text": "to accommodate you know uh you all the"
+    },
+    {
+      "start": 79.2,
+      "end": 85.60000000000001,
+      "text": "best as I can and for that reason I'll"
+    },
+    {
+      "start": 81.759,
+      "end": 87.52,
+      "text": "be mainly prioritizing breath over depth"
+    },
+    {
+      "start": 85.6,
+      "end": 89.91999999999999,
+      "text": "and what that means is that you know I'm"
+    },
+    {
+      "start": 87.52,
+      "end": 92.39999999999999,
+      "text": "not really going to stress too much over"
+    },
+    {
+      "start": 89.92,
+      "end": 95.04,
+      "text": "you know uh the minor details the syntax"
+    },
+    {
+      "start": 92.4,
+      "end": 98.07900000000001,
+      "text": "and the things of that nature. So if you"
+    },
+    {
+      "start": 95.04,
+      "end": 100.88000000000001,
+      "text": "are coming in uh someone new to you know"
+    },
+    {
+      "start": 98.079,
+      "end": 104.79899999999999,
+      "text": "maybe the DT um library or maybe if"
+    },
+    {
+      "start": 100.88,
+      "end": 107.119,
+      "text": "you're new to just you know uh using um"
+    },
+    {
+      "start": 104.799,
+      "end": 109.60000000000001,
+      "text": "AI assistant workflows in your projects"
+    },
+    {
+      "start": 107.119,
+      "end": 112.32,
+      "text": "then you know I think it's best if you"
+    },
+    {
+      "start": 109.6,
+      "end": 113.83999999999999,
+      "text": "just focus on the what and the why. Uh"
+    },
+    {
+      "start": 112.32,
+      "end": 115.36,
+      "text": "and if you're interested in the how"
+    },
+    {
+      "start": 113.84,
+      "end": 117.119,
+      "text": "that's something you can always you know"
+    },
+    {
+      "start": 115.36,
+      "end": 120.32,
+      "text": "pursue and learn more about in your own"
+    },
+    {
+      "start": 117.119,
+      "end": 123.759,
+      "text": "time. Um that's one thing. Uh the second"
+    },
+    {
+      "start": 120.32,
+      "end": 125.75899999999999,
+      "text": "is that everything I do now uh will uh"
+    },
+    {
+      "start": 123.759,
+      "end": 128.72,
+      "text": "all the details with regards to like"
+    },
+    {
+      "start": 125.759,
+      "end": 131.76,
+      "text": "what I cover in the demo is already um"
+    },
+    {
+      "start": 128.72,
+      "end": 133.2,
+      "text": "shown in our Zoom camp repository. So"
+    },
+    {
+      "start": 131.76,
+      "end": 135.04,
+      "text": "I'll switch over to that just for a"
+    },
+    {
+      "start": 133.2,
+      "end": 137.599,
+      "text": "moment."
+    },
+    {
+      "start": 135.04,
+      "end": 139.28,
+      "text": "So everything I do now is the steps are"
+    },
+    {
+      "start": 137.599,
+      "end": 141.67999999999998,
+      "text": "all you know highlighted here in the"
+    },
+    {
+      "start": 139.28,
+      "end": 143.2,
+      "text": "readme. So if you for uh if you for"
+    },
+    {
+      "start": 141.68,
+      "end": 145.76000000000002,
+      "text": "example want to follow along with what I"
+    },
+    {
+      "start": 143.2,
+      "end": 148.319,
+      "text": "do or if you just want to replicate my"
+    },
+    {
+      "start": 145.76,
+      "end": 149.51999999999998,
+      "text": "uh my demo on your own time then all you"
+    },
+    {
+      "start": 148.319,
+      "end": 151.44,
+      "text": "would have to do is follow these"
+    },
+    {
+      "start": 149.52,
+      "end": 154.56,
+      "text": "instructions u the collab notebook that"
+    },
+    {
+      "start": 151.44,
+      "end": 156.72,
+      "text": "I'll be going over is also here so just"
+    },
+    {
+      "start": 154.56,
+      "end": 158.48,
+      "text": "letting you know I think Alex will be um"
+    },
+    {
+      "start": 156.72,
+      "end": 160.4,
+      "text": "sharing this uh"
+    },
+    {
+      "start": 158.48,
+      "end": 162.64,
+      "text": ">> I've already put it in the live chat and"
+    },
+    {
+      "start": 160.4,
+      "end": 164.56,
+      "text": "also for those who are watching this in"
+    },
+    {
+      "start": 162.64,
+      "end": 166.72,
+      "text": "recording it will be in the description"
+    },
+    {
+      "start": 164.56,
+      "end": 169.36,
+      "text": "to the video."
+    },
+    {
+      "start": 166.72,
+      "end": 170.879,
+      "text": ">> Okay. Uh great. So with with that of the"
+    },
+    {
+      "start": 169.36,
+      "end": 175.59900000000002,
+      "text": "out of the way, we can finally get"
+    },
+    {
+      "start": 170.879,
+      "end": 178.56,
+      "text": "started. So um let's um let's move on"
+    },
+    {
+      "start": 175.599,
+      "end": 180.319,
+      "text": "from the intro. Oops. There we go. So"
+    },
+    {
+      "start": 178.56,
+      "end": 182.319,
+      "text": "just quickly talking about what we'll be"
+    },
+    {
+      "start": 180.319,
+      "end": 186.159,
+      "text": "covering. Um first it's going to be a"
+    },
+    {
+      "start": 182.319,
+      "end": 188.879,
+      "text": "quick introduction to DT um for those of"
+    },
+    {
+      "start": 186.159,
+      "end": 190.879,
+      "text": "you who are unfamiliar and then we'll"
+    },
+    {
+      "start": 188.879,
+      "end": 194.0,
+      "text": "immediately you know uh quit the slides"
+    },
+    {
+      "start": 190.879,
+      "end": 197.04,
+      "text": "and we'll start with our first DT demo"
+    },
+    {
+      "start": 194.0,
+      "end": 199.2,
+      "text": "which will just be focusing on you know"
+    },
+    {
+      "start": 197.04,
+      "end": 201.76,
+      "text": "uh the DT aspect and not so much on you"
+    },
+    {
+      "start": 199.2,
+      "end": 205.04,
+      "text": "know the AI assisted way. Uh I'm sure a"
+    },
+    {
+      "start": 201.76,
+      "end": 207.67999999999998,
+      "text": "lot of you are more uh interested in the"
+    },
+    {
+      "start": 205.04,
+      "end": 209.599,
+      "text": "uh AI element of you know what this"
+    },
+    {
+      "start": 207.68,
+      "end": 211.12,
+      "text": "workshop is going to cover but you know"
+    },
+    {
+      "start": 209.599,
+      "end": 213.11999999999998,
+      "text": "I promise you we're going to get there"
+    },
+    {
+      "start": 211.12,
+      "end": 214.64000000000001,
+      "text": "and when we get there you know a lot of"
+    },
+    {
+      "start": 213.12,
+      "end": 218.159,
+      "text": "a lot of things are going to happen"
+    },
+    {
+      "start": 214.64,
+      "end": 219.76,
+      "text": "really quickly and you know if you don't"
+    },
+    {
+      "start": 218.159,
+      "end": 221.599,
+      "text": "understand DT well enough you'll kind of"
+    },
+    {
+      "start": 219.76,
+      "end": 224.72,
+      "text": "struggle to understand everything that's"
+    },
+    {
+      "start": 221.599,
+      "end": 226.319,
+      "text": "being outputed. So for you know for the"
+    },
+    {
+      "start": 224.72,
+      "end": 229.28,
+      "text": "first part of the workshop you know just"
+    },
+    {
+      "start": 226.319,
+      "end": 230.95899999999997,
+      "text": "bear with me. I think um you'll gain a"
+    },
+    {
+      "start": 229.28,
+      "end": 232.799,
+      "text": "lot if you can kind of understand more"
+    },
+    {
+      "start": 230.959,
+      "end": 235.12,
+      "text": "about DT and how it works under the"
+    },
+    {
+      "start": 232.799,
+      "end": 237.84,
+      "text": "curtain. Um and then yeah once we do"
+    },
+    {
+      "start": 235.12,
+      "end": 240.31900000000002,
+      "text": "that we'll go over you know how you can"
+    },
+    {
+      "start": 237.84,
+      "end": 243.20000000000002,
+      "text": "you know um use library how you can you"
+    },
+    {
+      "start": 240.319,
+      "end": 246.95899999999997,
+      "text": "know build pipelines effectively um"
+    },
+    {
+      "start": 243.2,
+      "end": 249.92,
+      "text": "using you know LLM agents. So yeah, so"
+    },
+    {
+      "start": 246.959,
+      "end": 252.159,
+      "text": "we'll cover DT and then uh we'll quickly"
+    },
+    {
+      "start": 249.92,
+      "end": 253.76,
+      "text": "u give a brief overview of what the AI"
+    },
+    {
+      "start": 252.159,
+      "end": 255.76,
+      "text": "assisted way actually is and what it"
+    },
+    {
+      "start": 253.76,
+      "end": 256.959,
+      "text": "looks like and then we'll do our second"
+    },
+    {
+      "start": 255.76,
+      "end": 260.0,
+      "text": "demo which is actually going to be a"
+    },
+    {
+      "start": 256.959,
+      "end": 262.56,
+      "text": "live demo and then with whatever time we"
+    },
+    {
+      "start": 260.0,
+      "end": 264.88,
+      "text": "have remaining you know uh we can um you"
+    },
+    {
+      "start": 262.56,
+      "end": 267.44,
+      "text": "know get to any questions. So uh pretty"
+    },
+    {
+      "start": 264.88,
+      "end": 269.68,
+      "text": "straightforward. So let's officially get"
+    },
+    {
+      "start": 267.44,
+      "end": 275.199,
+      "text": "started with the content"
+    }
+  ]
+}

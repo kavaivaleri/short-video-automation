@@ -1,0 +1,138 @@
+{
+  "chapter": {
+    "index": 1,
+    "start": 0.0,
+    "end": 60.559,
+    "title": "Welcome & session opening",
+    "summary": "Alexi introduces the session and Joshua, outlines the topic of evaluating AI agents and invites audience participation.",
+    "text": "Hi everyone. Um so today we have uh Joshua um who is going to tell us about evaluating our AI agents. And for me the topic of evaluation is especially important cuz um like I already know how to create agents but evaluation is the tricky part. It's time consuming. Um so many things can go wrong there. And for me this is still the biggest um how to say pain point of development agents. And um I'm really I was really looking forward to having this session today where I can learn more about these things and um yeah see what things I can in incorporate in my workflow to make evaluations better. Uh with that um Josh the floor is yours. Uh please maybe tell us a few words about yourself and then we can start. >> Yeah fantastic. Thank you so much Alexi. Hopefully by the end of today we can turn it into from a painoint into something that actually helps you build agents even easier and even better. Um",
+    "standalone_post_candidate": "no"
+  },
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.0,
+      "text": "Hi everyone. Um so today we have uh"
+    },
+    {
+      "start": 2.48,
+      "end": 6.48,
+      "text": "Joshua"
+    },
+    {
+      "start": 4.0,
+      "end": 9.599,
+      "text": "um who is going to tell us about"
+    },
+    {
+      "start": 6.48,
+      "end": 11.120000000000001,
+      "text": "evaluating our AI agents. And for me the"
+    },
+    {
+      "start": 9.599,
+      "end": 14.32,
+      "text": "topic of evaluation is especially"
+    },
+    {
+      "start": 11.12,
+      "end": 17.919999999999998,
+      "text": "important cuz um like I already know how"
+    },
+    {
+      "start": 14.32,
+      "end": 20.88,
+      "text": "to create agents but evaluation is the"
+    },
+    {
+      "start": 17.92,
+      "end": 23.359,
+      "text": "tricky part. It's time consuming. Um so"
+    },
+    {
+      "start": 20.88,
+      "end": 25.68,
+      "text": "many things can go wrong there. And for"
+    },
+    {
+      "start": 23.359,
+      "end": 28.560000000000002,
+      "text": "me this is still the biggest um how to"
+    },
+    {
+      "start": 25.68,
+      "end": 30.56,
+      "text": "say pain point of development agents."
+    },
+    {
+      "start": 28.56,
+      "end": 32.8,
+      "text": "And um I'm really I was really looking"
+    },
+    {
+      "start": 30.56,
+      "end": 34.399,
+      "text": "forward to having this session today"
+    },
+    {
+      "start": 32.8,
+      "end": 38.399,
+      "text": "where I can learn more about these"
+    },
+    {
+      "start": 34.399,
+      "end": 40.879000000000005,
+      "text": "things and um yeah see what things I can"
+    },
+    {
+      "start": 38.399,
+      "end": 44.399,
+      "text": "in incorporate in my workflow to make"
+    },
+    {
+      "start": 40.879,
+      "end": 46.32,
+      "text": "evaluations better. Uh with that um Josh"
+    },
+    {
+      "start": 44.399,
+      "end": 48.079,
+      "text": "the floor is yours. Uh please maybe tell"
+    },
+    {
+      "start": 46.32,
+      "end": 49.6,
+      "text": "us a few words about yourself and then"
+    },
+    {
+      "start": 48.079,
+      "end": 51.52,
+      "text": "we can start."
+    },
+    {
+      "start": 49.6,
+      "end": 53.44,
+      "text": ">> Yeah fantastic. Thank you so much Alexi."
+    },
+    {
+      "start": 51.52,
+      "end": 55.92,
+      "text": "Hopefully by the end of today we can"
+    },
+    {
+      "start": 53.44,
+      "end": 57.36,
+      "text": "turn it into from a painoint into"
+    },
+    {
+      "start": 55.92,
+      "end": 60.559000000000005,
+      "text": "something that actually helps you build"
+    },
+    {
+      "start": 57.36,
+      "end": 62.96,
+      "text": "agents even easier and even better. Um"
+    }
+  ]
+}

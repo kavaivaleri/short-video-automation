@@ -1,0 +1,1067 @@
+{
+  "chapter": {
+    "index": 10,
+    "start": 3436.24,
+    "end": 3956.799,
+    "title": "Prompting the agent to generate the pipeline",
+    "summary": "Using the scaffold prompt, Ashish asks the IDE agent to configure the Open Library pipeline, reviews the produced code, and runs it successfully to ingest data.",
+    "text": "Now the scaffolds have a sample prompt which I can just copy off of. Let me head back. Okay. So again, um the prompts are going to be based on what you want and only know you know what you want. But uh this is something that can at least help you get started. I'll read this out loud. Um please generate a REST API source for open library API as specified in the YAML file. Start with endpoints books and skip incremental loading for now. Place the code in open library pipeline.py and name the pipeline open library pipeline. If the file exists, use it as a starting point. Do not add or modify any other files. Use at DT REST API as a tutorial. After adding the endpoints, allow the user to run the pipeline with Python uh open library pipeline.pay and await further instructions. So, it's a pretty comprehensive prompt, but in my case, this second line isn't really relevant to me. So, if you recall, I'm using the search API. And in my previous example, I was collecting Harry Potter books. That's kind of what I want to do now. So, I'm just going to copy this and I'm going to switch over and I'm going to paste this command here. And I'm basically going to just edit one that one line to what I want. So, I'll say use the search API and query Harry Potter books. Okay, I'll leave everything else the same. And yeah, uh let's see what happens here. >> Um now, just a quick question. So, are you on a plan for Corsor or um it's a free plan? >> It is not a free plan. No. Yeah. Do you think a free one will be enough? >> Uh, it's been a while since I've used a free one. Um, could you remind me the like the limitations? Like are there like >> I don't remember. >> Yeah, I don't think I guess you don't use if if >> No, I don't use Corsor now at all cuz I have copilot. Um, but um but I also don't have a free one. But I think with anti-gravity, so I used anti-gravity quite a lot, the free plan and anti-gravity. Um, yeah, they have generous free limits. But I don't know about if they support like these skills. >> Okay. I would say if yeah, if the um if the cloud free plan just limits the number of prompts you can make, then I would say it wouldn't be a problem because you can still make a project and then like configure your scripts. Um, but yeah, but then I guess you know, you'd you'd be on a leash and you wouldn't be able to experiment as much. And I'm also not sure if like if it allows you to use MCP server. So I would have to um revisit um the free plan for all of these um AI tools, not just cursor. But at the very least, if if you if you're allowed to, you know, submit prompts, then you should be able to follow along at least that much. Um yeah I stopped here because as you can see >> I just want to add sorry >> there is a two weeks uh free trial for Corsor and there is also one week free trial for copilot if you um have not used these tools and you want to try and you don't want to spend money you can use this free trial opportunity to cuz like free limits usually they are like you give up one prompt and you run out of your daily quarter right so I would suggest to check uh this free throws >> right now. These uh cursor and their lot they're very incentivized to win over their user base. So yeah, you're going to see a lot of free um free tier plans uh provided. So yeah, I'm sure there'll be something that um you can do at least on the short term to you know uh play around with. Uh are there any other questions? >> No. >> Okay, great. So yeah, we stopped here because and I've set my um agent to basically ask for permission for every you know everything it needs to run um just for the demo sake. So here it's actually asking uh it actually wants to run a specific function provided by the MCP server and this is basically you know the search docs function and yeah this is basic uhally going to give it uh information based on a specific uh DT you know concept. So in our case, it's REST API source. So I'm going to let it search it. And yep. Next, what it wants to do is uh I guess it deemed our YAML file to be insufficient for, you know, data. So it's actually, you know, trying to perform a search online. So I'll let it do that. And I think it's going to ask for one or two more things to get all the data it needs. But let's see. Oh, okay. Never mind. Um, it has everything. So yeah, it's writing its script. Let's let me finish let me let it finish first before we get to it. Okay, great. Let's talk about what what it's saying here. So first it created our script. We'll which we'll get to in a moment. It summarizes the configuration and again this is all uh how we have instructed the agent to present information based on the rules so that it's very clear and uh easy to interpret. And it also tells you that you know yeah there's no authentication required. So there's no need to like provide any secrets and that you can directly run um your pipeline. So if you're working with something like let's say Facebook or Stripe something that requires you know a key of some sort then here's probably where they'll say hey you know I I created the script but you still need to put your keys and it'll tell you where you can put your keys and then run the pipeline. But yeah, um let's hide this for now and I will open up the um script and let's go over all of these five changes that have been made. Some of them are cosmetic, so it's just the comments are being changed, but whereas others are more, you know, integral. So we're using a different import. Um, let's see. We're Yeah, we're completely replacing our our uh placeholders with the actual relevant API uh API config. So, all of that's being done here. So, I'll keep this as well. Um, we're replacing again more placeholders with the relevant um config. And then, yep, this is also pretty much the same. So, that's all done. Now, let's actually run this um and see if we're able to um get a functioning pipeline. Okay. Um I hope I haven't Okay, so as you can see on the bottom, um our pipeline is running and what you're seeing right now is the logs. So on the top you can see what phase of the pipeline run we're at. As if you recall we have extract, normalize and load and clearly we are in the extract phase. So um so after extract it's going to normalize and it's going to load but overall it looks like it got it right on the first try which is >> that's um I'm not that lucky like my agent is editing the pipeline. >> Okay. Okay. Well yeah so I was going to say these are quite these are ultimately you know non-deterministic. So you know um cuz I have like run similar pipelines before and some of them can like get around the first time others will require you know um some debugging. So in the event of debugging uh I hope actually I get one error just so I can show what you can do but okay I guess not maybe maybe later. Um it looks like it ran successfully but if you get an error you don't have to worry about like you know kind of inspecting the issue yourself and like tweaking it yourself. your agent is already armed with all the context it needs. It's got the MCP server. It's got the cursor rules. Um so it already knows how to handle these situations. You can just give that error to the um LM agent and let it, you know, propose a solution because it already has the sufficient context to perform well. I couldn't demo that, but that's fine. Um Alexa, how are we doing for time? >> Yeah, we have 20 minutes. >> Okay. Um, I'll try to go over the next parts a bit quicker. Um, so now that's step one. We've ingested all our data and from start to"
+  },
+  "segments": [
+    {
+      "start": 3436.24,
+      "end": 3441.7599999999998,
+      "text": "Now the scaffolds have a sample prompt"
+    },
+    {
+      "start": 3439.119,
+      "end": 3444.88,
+      "text": "which I can just copy off of. Let me"
+    },
+    {
+      "start": 3441.76,
+      "end": 3448.0,
+      "text": "head back."
+    },
+    {
+      "start": 3444.88,
+      "end": 3449.76,
+      "text": "Okay. So again, um the prompts are going"
+    },
+    {
+      "start": 3448.0,
+      "end": 3452.24,
+      "text": "to be based on what you want and only"
+    },
+    {
+      "start": 3449.76,
+      "end": 3453.5200000000004,
+      "text": "know you know what you want. But uh this"
+    },
+    {
+      "start": 3452.24,
+      "end": 3457.2,
+      "text": "is something that can at least help you"
+    },
+    {
+      "start": 3453.52,
+      "end": 3459.7599999999998,
+      "text": "get started. I'll read this out loud. Um"
+    },
+    {
+      "start": 3457.2,
+      "end": 3462.16,
+      "text": "please generate a REST API source for"
+    },
+    {
+      "start": 3459.76,
+      "end": 3465.0400000000004,
+      "text": "open library API as specified in the"
+    },
+    {
+      "start": 3462.16,
+      "end": 3466.96,
+      "text": "YAML file. Start with endpoints books"
+    },
+    {
+      "start": 3465.04,
+      "end": 3468.799,
+      "text": "and skip incremental loading for now."
+    },
+    {
+      "start": 3466.96,
+      "end": 3471.28,
+      "text": "Place the code in open library"
+    },
+    {
+      "start": 3468.799,
+      "end": 3473.92,
+      "text": "pipeline.py and name the pipeline open"
+    },
+    {
+      "start": 3471.28,
+      "end": 3476.079,
+      "text": "library pipeline. If the file exists,"
+    },
+    {
+      "start": 3473.92,
+      "end": 3479.359,
+      "text": "use it as a starting point. Do not add"
+    },
+    {
+      "start": 3476.079,
+      "end": 3482.2400000000002,
+      "text": "or modify any other files. Use at DT"
+    },
+    {
+      "start": 3479.359,
+      "end": 3484.0789999999997,
+      "text": "REST API as a tutorial. After adding the"
+    },
+    {
+      "start": 3482.24,
+      "end": 3486.799,
+      "text": "endpoints, allow the user to run the"
+    },
+    {
+      "start": 3484.079,
+      "end": 3488.319,
+      "text": "pipeline with Python uh open library"
+    },
+    {
+      "start": 3486.799,
+      "end": 3490.0,
+      "text": "pipeline.pay and await further"
+    },
+    {
+      "start": 3488.319,
+      "end": 3492.799,
+      "text": "instructions. So, it's a pretty"
+    },
+    {
+      "start": 3490.0,
+      "end": 3494.4,
+      "text": "comprehensive prompt, but in my case,"
+    },
+    {
+      "start": 3492.799,
+      "end": 3497.599,
+      "text": "this second line isn't really relevant"
+    },
+    {
+      "start": 3494.4,
+      "end": 3501.04,
+      "text": "to me. So, if you recall, I'm using the"
+    },
+    {
+      "start": 3497.599,
+      "end": 3503.3590000000004,
+      "text": "search API. And in my previous example,"
+    },
+    {
+      "start": 3501.04,
+      "end": 3505.52,
+      "text": "I was collecting Harry Potter books."
+    },
+    {
+      "start": 3503.359,
+      "end": 3508.0789999999997,
+      "text": "That's kind of what I want to do now."
+    },
+    {
+      "start": 3505.52,
+      "end": 3510.559,
+      "text": "So, I'm just going to copy this and I'm"
+    },
+    {
+      "start": 3508.079,
+      "end": 3511.8390000000004,
+      "text": "going to switch over"
+    },
+    {
+      "start": 3510.559,
+      "end": 3514.4,
+      "text": "and I'm going to paste this command"
+    },
+    {
+      "start": 3511.839,
+      "end": 3518.0789999999997,
+      "text": "here. And I'm basically going to just"
+    },
+    {
+      "start": 3514.4,
+      "end": 3523.359,
+      "text": "edit one that one line to what I want."
+    },
+    {
+      "start": 3518.079,
+      "end": 3528.48,
+      "text": "So, I'll say use the search API and"
+    },
+    {
+      "start": 3523.359,
+      "end": 3530.0789999999997,
+      "text": "query Harry Potter books. Okay, I'll"
+    },
+    {
+      "start": 3528.48,
+      "end": 3534.599,
+      "text": "leave everything else the same. And"
+    },
+    {
+      "start": 3530.079,
+      "end": 3534.599,
+      "text": "yeah, uh let's see what happens here."
+    },
+    {
+      "start": 3539.28,
+      "end": 3544.88,
+      "text": ">> Um now, just a quick question. So, are"
+    },
+    {
+      "start": 3541.599,
+      "end": 3545.92,
+      "text": "you on a plan for Corsor or um it's a"
+    },
+    {
+      "start": 3544.88,
+      "end": 3548.319,
+      "text": "free plan?"
+    },
+    {
+      "start": 3545.92,
+      "end": 3550.7200000000003,
+      "text": ">> It is not a free plan. No. Yeah. Do you"
+    },
+    {
+      "start": 3548.319,
+      "end": 3552.16,
+      "text": "think a free one will be enough?"
+    },
+    {
+      "start": 3550.72,
+      "end": 3554.319,
+      "text": ">> Uh, it's been a while since I've used a"
+    },
+    {
+      "start": 3552.16,
+      "end": 3555.839,
+      "text": "free one. Um, could you remind me the"
+    },
+    {
+      "start": 3554.319,
+      "end": 3556.24,
+      "text": "like the limitations? Like are there"
+    },
+    {
+      "start": 3555.839,
+      "end": 3557.599,
+      "text": "like"
+    },
+    {
+      "start": 3556.24,
+      "end": 3558.799,
+      "text": ">> I don't remember."
+    },
+    {
+      "start": 3557.599,
+      "end": 3560.559,
+      "text": ">> Yeah, I don't think I guess you don't"
+    },
+    {
+      "start": 3558.799,
+      "end": 3562.88,
+      "text": "use if if"
+    },
+    {
+      "start": 3560.559,
+      "end": 3565.8390000000004,
+      "text": ">> No, I don't use Corsor now at all cuz I"
+    },
+    {
+      "start": 3562.88,
+      "end": 3567.6800000000003,
+      "text": "have copilot. Um, but um but I also"
+    },
+    {
+      "start": 3565.839,
+      "end": 3569.44,
+      "text": "don't have a free one. But I think with"
+    },
+    {
+      "start": 3567.68,
+      "end": 3571.68,
+      "text": "anti-gravity, so I used anti-gravity"
+    },
+    {
+      "start": 3569.44,
+      "end": 3573.359,
+      "text": "quite a lot, the free plan and"
+    },
+    {
+      "start": 3571.68,
+      "end": 3575.2,
+      "text": "anti-gravity."
+    },
+    {
+      "start": 3573.359,
+      "end": 3577.04,
+      "text": "Um,"
+    },
+    {
+      "start": 3575.2,
+      "end": 3578.64,
+      "text": "yeah, they have generous free limits."
+    },
+    {
+      "start": 3577.04,
+      "end": 3580.4,
+      "text": "But I don't know about if they support"
+    },
+    {
+      "start": 3578.64,
+      "end": 3583.839,
+      "text": "like these skills."
+    },
+    {
+      "start": 3580.4,
+      "end": 3586.48,
+      "text": ">> Okay. I would say if yeah, if the um if"
+    },
+    {
+      "start": 3583.839,
+      "end": 3588.16,
+      "text": "the cloud free plan just limits the"
+    },
+    {
+      "start": 3586.48,
+      "end": 3589.359,
+      "text": "number of prompts you can make, then I"
+    },
+    {
+      "start": 3588.16,
+      "end": 3591.839,
+      "text": "would say it wouldn't be a problem"
+    },
+    {
+      "start": 3589.359,
+      "end": 3595.2799999999997,
+      "text": "because you can still make a project and"
+    },
+    {
+      "start": 3591.839,
+      "end": 3596.96,
+      "text": "then like configure your scripts. Um,"
+    },
+    {
+      "start": 3595.28,
+      "end": 3598.96,
+      "text": "but yeah, but then I guess you know,"
+    },
+    {
+      "start": 3596.96,
+      "end": 3600.2400000000002,
+      "text": "you'd you'd be on a leash and you"
+    },
+    {
+      "start": 3598.96,
+      "end": 3602.48,
+      "text": "wouldn't be able to experiment as much."
+    },
+    {
+      "start": 3600.24,
+      "end": 3605.1189999999997,
+      "text": "And I'm also not sure if like if it"
+    },
+    {
+      "start": 3602.48,
+      "end": 3608.48,
+      "text": "allows you to use MCP server. So I would"
+    },
+    {
+      "start": 3605.119,
+      "end": 3611.119,
+      "text": "have to um revisit um the free plan for"
+    },
+    {
+      "start": 3608.48,
+      "end": 3613.68,
+      "text": "all of these um AI tools, not just"
+    },
+    {
+      "start": 3611.119,
+      "end": 3615.44,
+      "text": "cursor. But at the very least, if if you"
+    },
+    {
+      "start": 3613.68,
+      "end": 3616.5589999999997,
+      "text": "if you're allowed to, you know, submit"
+    },
+    {
+      "start": 3615.44,
+      "end": 3619.44,
+      "text": "prompts, then you should be able to"
+    },
+    {
+      "start": 3616.559,
+      "end": 3621.76,
+      "text": "follow along at least that much. Um yeah"
+    },
+    {
+      "start": 3619.44,
+      "end": 3623.839,
+      "text": "I stopped here because as you can see"
+    },
+    {
+      "start": 3621.76,
+      "end": 3626.88,
+      "text": ">> I just want to add sorry"
+    },
+    {
+      "start": 3623.839,
+      "end": 3629.04,
+      "text": ">> there is a two weeks uh free trial for"
+    },
+    {
+      "start": 3626.88,
+      "end": 3632.4,
+      "text": "Corsor and there is also one week free"
+    },
+    {
+      "start": 3629.04,
+      "end": 3634.0,
+      "text": "trial for copilot if you um have not"
+    },
+    {
+      "start": 3632.4,
+      "end": 3636.079,
+      "text": "used these tools and you want to try and"
+    },
+    {
+      "start": 3634.0,
+      "end": 3638.559,
+      "text": "you don't want to spend money you can"
+    },
+    {
+      "start": 3636.079,
+      "end": 3641.3590000000004,
+      "text": "use this free trial opportunity to cuz"
+    },
+    {
+      "start": 3638.559,
+      "end": 3643.92,
+      "text": "like free limits usually they are like"
+    },
+    {
+      "start": 3641.359,
+      "end": 3646.64,
+      "text": "you give up one prompt and you run out"
+    },
+    {
+      "start": 3643.92,
+      "end": 3649.76,
+      "text": "of your daily quarter right so I would"
+    },
+    {
+      "start": 3646.64,
+      "end": 3652.8799999999997,
+      "text": "suggest to check uh this free throws"
+    },
+    {
+      "start": 3649.76,
+      "end": 3654.6400000000003,
+      "text": ">> right now. These uh cursor and their lot"
+    },
+    {
+      "start": 3652.88,
+      "end": 3656.799,
+      "text": "they're very incentivized to win over"
+    },
+    {
+      "start": 3654.64,
+      "end": 3660.4,
+      "text": "their user base. So yeah, you're going"
+    },
+    {
+      "start": 3656.799,
+      "end": 3662.16,
+      "text": "to see a lot of free um free tier plans"
+    },
+    {
+      "start": 3660.4,
+      "end": 3664.1600000000003,
+      "text": "uh provided. So yeah, I'm sure there'll"
+    },
+    {
+      "start": 3662.16,
+      "end": 3667.04,
+      "text": "be something that um you can do at least"
+    },
+    {
+      "start": 3664.16,
+      "end": 3669.359,
+      "text": "on the short term to you know uh play"
+    },
+    {
+      "start": 3667.04,
+      "end": 3671.92,
+      "text": "around with. Uh are there any other"
+    },
+    {
+      "start": 3669.359,
+      "end": 3672.5589999999997,
+      "text": "questions?"
+    },
+    {
+      "start": 3671.92,
+      "end": 3675.44,
+      "text": ">> No."
+    },
+    {
+      "start": 3672.559,
+      "end": 3678.6400000000003,
+      "text": ">> Okay, great. So yeah, we stopped here"
+    },
+    {
+      "start": 3675.44,
+      "end": 3680.799,
+      "text": "because and I've set my um agent to"
+    },
+    {
+      "start": 3678.64,
+      "end": 3682.8799999999997,
+      "text": "basically ask for permission for every"
+    },
+    {
+      "start": 3680.799,
+      "end": 3684.88,
+      "text": "you know everything it needs to run um"
+    },
+    {
+      "start": 3682.88,
+      "end": 3687.119,
+      "text": "just for the demo sake. So here it's"
+    },
+    {
+      "start": 3684.88,
+      "end": 3689.839,
+      "text": "actually asking uh it actually wants to"
+    },
+    {
+      "start": 3687.119,
+      "end": 3692.319,
+      "text": "run a specific function provided by the"
+    },
+    {
+      "start": 3689.839,
+      "end": 3694.799,
+      "text": "MCP server and this is basically you"
+    },
+    {
+      "start": 3692.319,
+      "end": 3698.16,
+      "text": "know the search docs function and yeah"
+    },
+    {
+      "start": 3694.799,
+      "end": 3701.28,
+      "text": "this is basic uhally going to give it uh"
+    },
+    {
+      "start": 3698.16,
+      "end": 3702.64,
+      "text": "information based on a specific uh DT"
+    },
+    {
+      "start": 3701.28,
+      "end": 3705.2000000000003,
+      "text": "you know concept. So in our case, it's"
+    },
+    {
+      "start": 3702.64,
+      "end": 3708.16,
+      "text": "REST API source. So I'm going to let it"
+    },
+    {
+      "start": 3705.2,
+      "end": 3710.64,
+      "text": "search it. And yep. Next, what it wants"
+    },
+    {
+      "start": 3708.16,
+      "end": 3712.8799999999997,
+      "text": "to do is uh I guess it deemed our YAML"
+    },
+    {
+      "start": 3710.64,
+      "end": 3715.52,
+      "text": "file to be insufficient for, you know,"
+    },
+    {
+      "start": 3712.88,
+      "end": 3717.44,
+      "text": "data. So it's actually, you know, trying"
+    },
+    {
+      "start": 3715.52,
+      "end": 3719.44,
+      "text": "to perform a search online. So I'll let"
+    },
+    {
+      "start": 3717.44,
+      "end": 3721.119,
+      "text": "it do that. And I think it's going to"
+    },
+    {
+      "start": 3719.44,
+      "end": 3726.119,
+      "text": "ask for one or two more things to get"
+    },
+    {
+      "start": 3721.119,
+      "end": 3726.119,
+      "text": "all the data it needs. But let's see."
+    },
+    {
+      "start": 3727.04,
+      "end": 3731.04,
+      "text": "Oh, okay. Never mind. Um, it has"
+    },
+    {
+      "start": 3729.2,
+      "end": 3734.0789999999997,
+      "text": "everything."
+    },
+    {
+      "start": 3731.04,
+      "end": 3735.839,
+      "text": "So yeah, it's writing its script. Let's"
+    },
+    {
+      "start": 3734.079,
+      "end": 3739.799,
+      "text": "let me finish let me let it finish first"
+    },
+    {
+      "start": 3735.839,
+      "end": 3739.799,
+      "text": "before we get to it."
+    },
+    {
+      "start": 3740.16,
+      "end": 3745.44,
+      "text": "Okay, great. Let's talk about what what"
+    },
+    {
+      "start": 3742.48,
+      "end": 3747.119,
+      "text": "it's saying here. So first it created"
+    },
+    {
+      "start": 3745.44,
+      "end": 3748.7200000000003,
+      "text": "our script. We'll which we'll get to in"
+    },
+    {
+      "start": 3747.119,
+      "end": 3751.599,
+      "text": "a moment. It summarizes the"
+    },
+    {
+      "start": 3748.72,
+      "end": 3754.0789999999997,
+      "text": "configuration and again this is all uh"
+    },
+    {
+      "start": 3751.599,
+      "end": 3756.0,
+      "text": "how we have instructed the agent to"
+    },
+    {
+      "start": 3754.079,
+      "end": 3759.119,
+      "text": "present information based on the rules"
+    },
+    {
+      "start": 3756.0,
+      "end": 3761.2,
+      "text": "so that it's very clear and uh easy to"
+    },
+    {
+      "start": 3759.119,
+      "end": 3762.7200000000003,
+      "text": "interpret. And it also tells you that"
+    },
+    {
+      "start": 3761.2,
+      "end": 3764.5589999999997,
+      "text": "you know yeah there's no authentication"
+    },
+    {
+      "start": 3762.72,
+      "end": 3766.24,
+      "text": "required. So there's no need to like"
+    },
+    {
+      "start": 3764.559,
+      "end": 3769.2000000000003,
+      "text": "provide any secrets and that you can"
+    },
+    {
+      "start": 3766.24,
+      "end": 3770.4799999999996,
+      "text": "directly run um your pipeline. So if"
+    },
+    {
+      "start": 3769.2,
+      "end": 3773.1189999999997,
+      "text": "you're working with something like let's"
+    },
+    {
+      "start": 3770.48,
+      "end": 3775.359,
+      "text": "say Facebook or Stripe something that"
+    },
+    {
+      "start": 3773.119,
+      "end": 3777.119,
+      "text": "requires you know a key of some sort"
+    },
+    {
+      "start": 3775.359,
+      "end": 3779.359,
+      "text": "then here's probably where they'll say"
+    },
+    {
+      "start": 3777.119,
+      "end": 3780.96,
+      "text": "hey you know I I created the script but"
+    },
+    {
+      "start": 3779.359,
+      "end": 3782.16,
+      "text": "you still need to put your keys and"
+    },
+    {
+      "start": 3780.96,
+      "end": 3784.4,
+      "text": "it'll tell you where you can put your"
+    },
+    {
+      "start": 3782.16,
+      "end": 3787.839,
+      "text": "keys and then run the pipeline. But"
+    },
+    {
+      "start": 3784.4,
+      "end": 3792.2400000000002,
+      "text": "yeah, um let's hide this for now and I"
+    },
+    {
+      "start": 3787.839,
+      "end": 3795.359,
+      "text": "will open up the"
+    },
+    {
+      "start": 3792.24,
+      "end": 3797.0389999999998,
+      "text": "um script and let's go over all of these"
+    },
+    {
+      "start": 3795.359,
+      "end": 3799.5989999999997,
+      "text": "five changes that have been made. Some"
+    },
+    {
+      "start": 3797.039,
+      "end": 3801.92,
+      "text": "of them are cosmetic, so it's just the"
+    },
+    {
+      "start": 3799.599,
+      "end": 3805.039,
+      "text": "comments are being changed, but whereas"
+    },
+    {
+      "start": 3801.92,
+      "end": 3807.92,
+      "text": "others are more, you know, integral. So"
+    },
+    {
+      "start": 3805.039,
+      "end": 3810.4,
+      "text": "we're using a different import. Um,"
+    },
+    {
+      "start": 3807.92,
+      "end": 3814.16,
+      "text": "let's see. We're Yeah, we're completely"
+    },
+    {
+      "start": 3810.4,
+      "end": 3818.7200000000003,
+      "text": "replacing our our uh placeholders with"
+    },
+    {
+      "start": 3814.16,
+      "end": 3821.7599999999998,
+      "text": "the actual relevant API uh API config."
+    },
+    {
+      "start": 3818.72,
+      "end": 3824.0789999999997,
+      "text": "So, all of that's being done here. So,"
+    },
+    {
+      "start": 3821.76,
+      "end": 3826.4,
+      "text": "I'll keep this as well. Um, we're"
+    },
+    {
+      "start": 3824.079,
+      "end": 3830.6400000000003,
+      "text": "replacing again more placeholders with"
+    },
+    {
+      "start": 3826.4,
+      "end": 3833.119,
+      "text": "the relevant um config. And then, yep,"
+    },
+    {
+      "start": 3830.64,
+      "end": 3836.0789999999997,
+      "text": "this is also pretty much the same. So,"
+    },
+    {
+      "start": 3833.119,
+      "end": 3838.559,
+      "text": "that's all done."
+    },
+    {
+      "start": 3836.079,
+      "end": 3842.079,
+      "text": "Now, let's actually run this um and see"
+    },
+    {
+      "start": 3838.559,
+      "end": 3845.079,
+      "text": "if we're able to um get a functioning"
+    },
+    {
+      "start": 3842.079,
+      "end": 3845.079,
+      "text": "pipeline."
+    },
+    {
+      "start": 3847.68,
+      "end": 3854.5589999999997,
+      "text": "Okay. Um I hope I haven't Okay, so as"
+    },
+    {
+      "start": 3852.079,
+      "end": 3857.119,
+      "text": "you can see on the bottom, um our"
+    },
+    {
+      "start": 3854.559,
+      "end": 3860.1600000000003,
+      "text": "pipeline is running and what you're"
+    },
+    {
+      "start": 3857.119,
+      "end": 3862.319,
+      "text": "seeing right now is the logs. So on the"
+    },
+    {
+      "start": 3860.16,
+      "end": 3864.24,
+      "text": "top you can see what phase of the"
+    },
+    {
+      "start": 3862.319,
+      "end": 3866.799,
+      "text": "pipeline run we're at. As if you recall"
+    },
+    {
+      "start": 3864.24,
+      "end": 3871.52,
+      "text": "we have extract, normalize and load and"
+    },
+    {
+      "start": 3866.799,
+      "end": 3873.119,
+      "text": "clearly we are in the extract phase. So"
+    },
+    {
+      "start": 3871.52,
+      "end": 3874.799,
+      "text": "um"
+    },
+    {
+      "start": 3873.119,
+      "end": 3877.039,
+      "text": "so after extract it's going to normalize"
+    },
+    {
+      "start": 3874.799,
+      "end": 3879.28,
+      "text": "and it's going to load but overall it"
+    },
+    {
+      "start": 3877.039,
+      "end": 3880.4,
+      "text": "looks like it got it right on the first"
+    },
+    {
+      "start": 3879.28,
+      "end": 3883.599,
+      "text": "try which is"
+    },
+    {
+      "start": 3880.4,
+      "end": 3885.839,
+      "text": ">> that's um I'm not that lucky like my"
+    },
+    {
+      "start": 3883.599,
+      "end": 3888.2400000000002,
+      "text": "agent is editing the pipeline."
+    },
+    {
+      "start": 3885.839,
+      "end": 3890.5589999999997,
+      "text": ">> Okay. Okay. Well yeah so I was going to"
+    },
+    {
+      "start": 3888.24,
+      "end": 3893.5989999999997,
+      "text": "say these are quite these are ultimately"
+    },
+    {
+      "start": 3890.559,
+      "end": 3895.599,
+      "text": "you know non-deterministic. So you know"
+    },
+    {
+      "start": 3893.599,
+      "end": 3897.44,
+      "text": "um cuz I have like run similar pipelines"
+    },
+    {
+      "start": 3895.599,
+      "end": 3899.3590000000004,
+      "text": "before and some of them can like get"
+    },
+    {
+      "start": 3897.44,
+      "end": 3902.64,
+      "text": "around the first time others will"
+    },
+    {
+      "start": 3899.359,
+      "end": 3904.5589999999997,
+      "text": "require you know um some debugging. So"
+    },
+    {
+      "start": 3902.64,
+      "end": 3906.5589999999997,
+      "text": "in the event of debugging uh I hope"
+    },
+    {
+      "start": 3904.559,
+      "end": 3909.28,
+      "text": "actually I get one error just so I can"
+    },
+    {
+      "start": 3906.559,
+      "end": 3912.1600000000003,
+      "text": "show what you can do but okay I guess"
+    },
+    {
+      "start": 3909.28,
+      "end": 3915.039,
+      "text": "not maybe maybe later. Um it looks like"
+    },
+    {
+      "start": 3912.16,
+      "end": 3916.8799999999997,
+      "text": "it ran successfully but if you get an"
+    },
+    {
+      "start": 3915.039,
+      "end": 3919.039,
+      "text": "error you don't have to worry about like"
+    },
+    {
+      "start": 3916.88,
+      "end": 3921.359,
+      "text": "you know kind of inspecting the issue"
+    },
+    {
+      "start": 3919.039,
+      "end": 3923.5200000000004,
+      "text": "yourself and like tweaking it yourself."
+    },
+    {
+      "start": 3921.359,
+      "end": 3925.2799999999997,
+      "text": "your agent is already armed with all the"
+    },
+    {
+      "start": 3923.52,
+      "end": 3927.92,
+      "text": "context it needs. It's got the MCP"
+    },
+    {
+      "start": 3925.28,
+      "end": 3929.2000000000003,
+      "text": "server. It's got the cursor rules. Um so"
+    },
+    {
+      "start": 3927.92,
+      "end": 3930.96,
+      "text": "it already knows how to handle these"
+    },
+    {
+      "start": 3929.2,
+      "end": 3934.16,
+      "text": "situations. You can just give that error"
+    },
+    {
+      "start": 3930.96,
+      "end": 3935.68,
+      "text": "to the um LM agent and let it, you know,"
+    },
+    {
+      "start": 3934.16,
+      "end": 3937.7599999999998,
+      "text": "propose a solution because it already"
+    },
+    {
+      "start": 3935.68,
+      "end": 3940.24,
+      "text": "has the sufficient context to perform"
+    },
+    {
+      "start": 3937.76,
+      "end": 3943.3590000000004,
+      "text": "well. I couldn't demo that, but that's"
+    },
+    {
+      "start": 3940.24,
+      "end": 3945.1189999999997,
+      "text": "fine. Um Alexa, how are we doing for"
+    },
+    {
+      "start": 3943.359,
+      "end": 3946.64,
+      "text": "time?"
+    },
+    {
+      "start": 3945.119,
+      "end": 3949.599,
+      "text": ">> Yeah, we have 20 minutes."
+    },
+    {
+      "start": 3946.64,
+      "end": 3952.0,
+      "text": ">> Okay. Um, I'll try to"
+    },
+    {
+      "start": 3949.599,
+      "end": 3954.799,
+      "text": "go over the next parts a bit quicker."
+    },
+    {
+      "start": 3952.0,
+      "end": 3956.799,
+      "text": "Um, so now that's step one. We've"
+    },
+    {
+      "start": 3954.799,
+      "end": 3958.48,
+      "text": "ingested all our data and from start to"
+    }
+  ]
+}

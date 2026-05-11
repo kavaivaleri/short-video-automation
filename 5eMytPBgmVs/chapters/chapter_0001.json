@@ -1,0 +1,62 @@
+{
+  "chapter": {
+    "index": 1,
+    "start": 0.08,
+    "end": 28.32,
+    "title": "Welcome and workshop setup",
+    "summary": "The hosts open the session, apologize for the delayed start, hand over to Ashish, and share links for the workshop materials and repository.",
+    "text": "Hi everyone, welcome to our workshop about DT and um I apologize for starting a bit later. I have a really crazy day today. So it's totally my fault. Apologies for that. I am going to share the link now everywhere but uh while I'm doing this um yeah we can start. So Ashish, the floor is yours. Uh please uh do and then I'll do all the other things in the background."
+  },
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 7.2,
+      "text": "Hi everyone, welcome to our workshop"
+    },
+    {
+      "start": 2.8,
+      "end": 9.04,
+      "text": "about DT and um I apologize for starting"
+    },
+    {
+      "start": 7.2,
+      "end": 10.719000000000001,
+      "text": "a bit later. I have a really crazy day"
+    },
+    {
+      "start": 9.04,
+      "end": 13.28,
+      "text": "today. So it's totally my fault."
+    },
+    {
+      "start": 10.719,
+      "end": 16.16,
+      "text": "Apologies for that. I am going to share"
+    },
+    {
+      "start": 13.28,
+      "end": 20.08,
+      "text": "the link now everywhere but uh while I'm"
+    },
+    {
+      "start": 16.16,
+      "end": 24.0,
+      "text": "doing this um yeah we can start. So"
+    },
+    {
+      "start": 20.08,
+      "end": 26.24,
+      "text": "Ashish, the floor is yours. Uh please uh"
+    },
+    {
+      "start": 24.0,
+      "end": 28.32,
+      "text": "do and then I'll do all the other things"
+    },
+    {
+      "start": 26.24,
+      "end": 30.64,
+      "text": "in the background."
+    }
+  ]
+}

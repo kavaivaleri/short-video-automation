@@ -1,0 +1,383 @@
+{
+  "chapter": {
+    "index": 14,
+    "start": 2215.599,
+    "end": 2436.88,
+    "title": "Create MCP server: YAML & SQL steps",
+    "summary": "Create an MCP server in Snowflake via SQL/YAML: define tools (PubMed search, clinical trial search), their types and descriptions, and grant public usage for the lab.",
+    "text": "Um, so to do that, we're going to open up back into the clone of our repo and we're going to going to grab the create MCP server.sql file, >> not V2, right? First one. >> Uh, yeah, you can just the the first version to start. Not not P2. And then we'll go into our Snowflake account and choose projects here on the left and then workspaces. Or if you just choose projects, that'll take you to workspaces. Um, and open a SQL file. I'll rename it just to make this really obvious. And I'll paste in my code here and then choose this drop down next to the play button and choose run all. And I'll go through this code. Um, so the first thing we're going to do here is just uh kind of create our our compute uh cluster which is called a warehouse here. And then we're going to let the public role uh access that that compute. And then we're going to create a new database that's going to use we're going to use to store our MTP server. Um and then we're going to use this create or replace MCP server uh health MTP server from this uh specification. Uh so we have our our YAML spec here that is defining what the MTP server should should look like. Um and in this MTP server we have two tools the PubMed search and the clinical trial search. Uh so the PubMed search um we're giving it this identifier which is the exact location uh that is connected to that marketplace data. Uh we're giving it a type. Uh so we're saying this is a search service uh which is different than uh maybe a text to SQL tool or a a SQL execution tool or uh some other uh generic tool type. Um we're saying this is exactly the the type of tool that we're using here and then we've written a description of of what the tool can do. Um so it's uh performing a search over a full text archive of both biomedical and life sciences journal articles and then we're saying a little bit about how to use it as well. So what um fields to return and so on. Um, and we're doing a similar setup exactly with the clinical trial search. Um, just a different identifier because the search service is stored in a different place. Um, and then a a description that describes this data. And then the last thing we do here is uh we grant usage on this MTP server to the public world. So this means uh not only are the surf services themselves. So the tools available to to any uh public role but also the MTP server itself uh that gates that access is also made available to the public role. Awesome. Uh so now we've created our MTP server.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 2215.599,
+      "end": 2221.599,
+      "text": "Um, so to do that,"
+    },
+    {
+      "start": 2218.32,
+      "end": 2224.2400000000002,
+      "text": "we're going to open up back into the"
+    },
+    {
+      "start": 2221.599,
+      "end": 2227.2000000000003,
+      "text": "clone of our repo"
+    },
+    {
+      "start": 2224.24,
+      "end": 2230.7999999999997,
+      "text": "and we're going to going to"
+    },
+    {
+      "start": 2227.2,
+      "end": 2233.7999999999997,
+      "text": "grab the create MCP server.sql"
+    },
+    {
+      "start": 2230.8,
+      "end": 2233.8,
+      "text": "file,"
+    },
+    {
+      "start": 2235.839,
+      "end": 2239.68,
+      "text": ">> not V2, right? First one."
+    },
+    {
+      "start": 2237.839,
+      "end": 2244.92,
+      "text": ">> Uh, yeah, you can just the the first"
+    },
+    {
+      "start": 2239.68,
+      "end": 2244.9199999999996,
+      "text": "version to start. Not not P2."
+    },
+    {
+      "start": 2246.24,
+      "end": 2250.16,
+      "text": "And then we'll go into our Snowflake"
+    },
+    {
+      "start": 2248.16,
+      "end": 2254.56,
+      "text": "account"
+    },
+    {
+      "start": 2250.16,
+      "end": 2256.96,
+      "text": "and choose projects here on the left"
+    },
+    {
+      "start": 2254.56,
+      "end": 2258.88,
+      "text": "and then workspaces."
+    },
+    {
+      "start": 2256.96,
+      "end": 2261.2,
+      "text": "Or if you just choose projects, that'll"
+    },
+    {
+      "start": 2258.88,
+      "end": 2266.119,
+      "text": "take you to workspaces."
+    },
+    {
+      "start": 2261.2,
+      "end": 2266.1189999999997,
+      "text": "Um, and open a SQL file."
+    },
+    {
+      "start": 2269.119,
+      "end": 2274.079,
+      "text": "I'll rename it just to make this"
+    },
+    {
+      "start": 2274.16,
+      "end": 2279.7999999999997,
+      "text": "really obvious. And I'll paste in my"
+    },
+    {
+      "start": 2276.48,
+      "end": 2279.8,
+      "text": "code here"
+    },
+    {
+      "start": 2279.92,
+      "end": 2287.599,
+      "text": "and then choose this drop down next to"
+    },
+    {
+      "start": 2283.359,
+      "end": 2290.4,
+      "text": "the play button and choose run all."
+    },
+    {
+      "start": 2287.599,
+      "end": 2292.8,
+      "text": "And I'll go through this code. Um, so"
+    },
+    {
+      "start": 2290.4,
+      "end": 2295.839,
+      "text": "the first thing we're going to do here"
+    },
+    {
+      "start": 2292.8,
+      "end": 2298.48,
+      "text": "is just uh kind of create our our"
+    },
+    {
+      "start": 2295.839,
+      "end": 2300.48,
+      "text": "compute uh cluster which is called a"
+    },
+    {
+      "start": 2298.48,
+      "end": 2303.359,
+      "text": "warehouse here. And then we're going to"
+    },
+    {
+      "start": 2300.48,
+      "end": 2304.96,
+      "text": "let the public role uh access that that"
+    },
+    {
+      "start": 2303.359,
+      "end": 2306.3199999999997,
+      "text": "compute."
+    },
+    {
+      "start": 2304.96,
+      "end": 2308.2400000000002,
+      "text": "And then we're going to create a new"
+    },
+    {
+      "start": 2306.32,
+      "end": 2311.599,
+      "text": "database that's going to use we're going"
+    },
+    {
+      "start": 2308.24,
+      "end": 2312.9599999999996,
+      "text": "to use to store our MTP server. Um and"
+    },
+    {
+      "start": 2311.599,
+      "end": 2316.56,
+      "text": "then we're going to use this create or"
+    },
+    {
+      "start": 2312.96,
+      "end": 2320.48,
+      "text": "replace MCP server uh health MTP server"
+    },
+    {
+      "start": 2316.56,
+      "end": 2323.359,
+      "text": "from this uh specification."
+    },
+    {
+      "start": 2320.48,
+      "end": 2325.68,
+      "text": "Uh so we have our our YAML spec here"
+    },
+    {
+      "start": 2323.359,
+      "end": 2328.48,
+      "text": "that is defining what the MTP server"
+    },
+    {
+      "start": 2325.68,
+      "end": 2331.2799999999997,
+      "text": "should should look like. Um and in this"
+    },
+    {
+      "start": 2328.48,
+      "end": 2335.359,
+      "text": "MTP server we have two tools the PubMed"
+    },
+    {
+      "start": 2331.28,
+      "end": 2338.5600000000004,
+      "text": "search and the clinical trial search. Uh"
+    },
+    {
+      "start": 2335.359,
+      "end": 2340.88,
+      "text": "so the PubMed search um we're giving it"
+    },
+    {
+      "start": 2338.56,
+      "end": 2343.68,
+      "text": "this identifier which is the exact"
+    },
+    {
+      "start": 2340.88,
+      "end": 2346.48,
+      "text": "location uh that is connected to that"
+    },
+    {
+      "start": 2343.68,
+      "end": 2348.96,
+      "text": "marketplace data."
+    },
+    {
+      "start": 2346.48,
+      "end": 2351.839,
+      "text": "Uh we're giving it a type. Uh so we're"
+    },
+    {
+      "start": 2348.96,
+      "end": 2355.119,
+      "text": "saying this is a search service uh which"
+    },
+    {
+      "start": 2351.839,
+      "end": 2359.2799999999997,
+      "text": "is different than uh maybe a text to SQL"
+    },
+    {
+      "start": 2355.119,
+      "end": 2362.56,
+      "text": "tool or a a SQL execution tool or uh"
+    },
+    {
+      "start": 2359.28,
+      "end": 2364.48,
+      "text": "some other uh generic tool type. Um"
+    },
+    {
+      "start": 2362.56,
+      "end": 2366.88,
+      "text": "we're saying this is exactly the the"
+    },
+    {
+      "start": 2364.48,
+      "end": 2368.8,
+      "text": "type of tool that we're using here and"
+    },
+    {
+      "start": 2366.88,
+      "end": 2371.28,
+      "text": "then we've written a description of of"
+    },
+    {
+      "start": 2368.8,
+      "end": 2374.7200000000003,
+      "text": "what the tool can do. Um so it's uh"
+    },
+    {
+      "start": 2371.28,
+      "end": 2377.119,
+      "text": "performing a search over a full text"
+    },
+    {
+      "start": 2374.72,
+      "end": 2381.64,
+      "text": "archive of both biomedical and life"
+    },
+    {
+      "start": 2377.119,
+      "end": 2381.6400000000003,
+      "text": "sciences journal articles"
+    },
+    {
+      "start": 2384.64,
+      "end": 2390.7999999999997,
+      "text": "and then we're saying a little bit about"
+    },
+    {
+      "start": 2386.32,
+      "end": 2393.92,
+      "text": "how to use it as well. So what um fields"
+    },
+    {
+      "start": 2390.8,
+      "end": 2395.8390000000004,
+      "text": "to return and so on. Um, and we're doing"
+    },
+    {
+      "start": 2393.92,
+      "end": 2398.88,
+      "text": "a similar setup exactly with the"
+    },
+    {
+      "start": 2395.839,
+      "end": 2401.119,
+      "text": "clinical trial search. Um, just a"
+    },
+    {
+      "start": 2398.88,
+      "end": 2403.119,
+      "text": "different identifier because the search"
+    },
+    {
+      "start": 2401.119,
+      "end": 2405.28,
+      "text": "service is stored in a different place."
+    },
+    {
+      "start": 2403.119,
+      "end": 2408.079,
+      "text": "Um, and then a a description that"
+    },
+    {
+      "start": 2405.28,
+      "end": 2410.4,
+      "text": "describes this data."
+    },
+    {
+      "start": 2408.079,
+      "end": 2413.599,
+      "text": "And then the last thing we do here is uh"
+    },
+    {
+      "start": 2410.4,
+      "end": 2416.8,
+      "text": "we grant usage on this MTP server to the"
+    },
+    {
+      "start": 2413.599,
+      "end": 2419.28,
+      "text": "public world. So this means uh not only"
+    },
+    {
+      "start": 2416.8,
+      "end": 2423.2000000000003,
+      "text": "are the surf services themselves. So the"
+    },
+    {
+      "start": 2419.28,
+      "end": 2425.92,
+      "text": "tools available to to any uh public role"
+    },
+    {
+      "start": 2423.2,
+      "end": 2427.839,
+      "text": "but also the MTP server itself uh that"
+    },
+    {
+      "start": 2425.92,
+      "end": 2431.48,
+      "text": "gates that access is also made available"
+    },
+    {
+      "start": 2427.839,
+      "end": 2431.48,
+      "text": "to the public role."
+    },
+    {
+      "start": 2432.0,
+      "end": 2436.88,
+      "text": "Awesome. Uh so now we've created our MTP"
+    },
+    {
+      "start": 2434.4,
+      "end": 2439.88,
+      "text": "server."
+    }
+  ]
+}

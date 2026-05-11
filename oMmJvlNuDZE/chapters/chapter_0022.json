@@ -1,0 +1,358 @@
+{
+  "chapter": {
+    "index": 22,
+    "start": 4474.88,
+    "end": 4681.76,
+    "title": "Iterate: update tool descriptions (MTP v2) & re‑register agent",
+    "summary": "Iterative fix: update MCP tool descriptions to include mandatory uses and explicit parameters (v2 SQL), re-create the MCP server, and register a new agent version using the improved descriptions.",
+    "text": "So, if we return to the notebook um a bit, we can go over to create our second version of the agent. Um, and the only difference we're going to change in the like between version one and version two is that we're going to update the tool descriptions. Um, so to do that, we want to grab this create MTP server uh v2 SQL file and copy it again and bring it back into our Snowflake account and run it. So again, you should already have um a workspace from before. Uh so we just clicked on this projects uh icon in the left. Kind of looks like a little command line icon. Um and then you can add a new SQL file into the workspace. Paste in the version two SQL. Um and the the key change here is the description. Um so in this new description of the different tools, we're telling it um very specifically exactly which types of questions that it should use this tool. Um so we're saying mandatory use for drug indications, efficacy, uh treatment comparisons, and medical effects. Um and then for the clinical trial search uh we're saying mandatory use um for drug approved indications uh trial designs um regulatory pathways and so on. Um so without this it was uh like very hard for the agent to understand uh when it should call which tool and instead it was just calling both uh uh too much uh or both unnecessarily. And then the other thing we've added um here is that uh exactly that it should only use this query parameter uh with the search terms when it's called visible. So we're g giving it the information it needs on how to call the tool correctly uh when it's uh reaching the search service. So we'll run the SQL file and then we'll see statement executed successfully and then we have now our second version of the MCP server and we can go back to the notebook and rerun our agent. So, all of this connection is going to be the same. We're still using our MCP client. Um, but the only difference is now we're pointing to the URL of our second uh version of the MTP server with those updated tool descriptions. And again, these updated tool descriptions are much more clear on when to use which tool. um and how to call them and we should see that translate into improved ability of the agent to uh call the tools. Uh we're going to build the graph. Um and the only difference again is going to be the MCP server we're using. Uh we're going to register a new version of the agent. Um and then in this new version of the agent, we've just iterated on the",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 4474.88,
+      "end": 4481.52,
+      "text": "So, if we return to the notebook um a"
+    },
+    {
+      "start": 4478.159,
+      "end": 4484.0,
+      "text": "bit, we can go over to create our second"
+    },
+    {
+      "start": 4481.52,
+      "end": 4486.159000000001,
+      "text": "version of the agent. Um, and the only"
+    },
+    {
+      "start": 4484.0,
+      "end": 4488.0,
+      "text": "difference we're going to change in the"
+    },
+    {
+      "start": 4486.159,
+      "end": 4489.759999999999,
+      "text": "like between version one and version two"
+    },
+    {
+      "start": 4488.0,
+      "end": 4491.28,
+      "text": "is that we're going to update the tool"
+    },
+    {
+      "start": 4489.76,
+      "end": 4493.6,
+      "text": "descriptions."
+    },
+    {
+      "start": 4491.28,
+      "end": 4496.0,
+      "text": "Um,"
+    },
+    {
+      "start": 4493.6,
+      "end": 4501.04,
+      "text": "so to do that, we want to grab this"
+    },
+    {
+      "start": 4496.0,
+      "end": 4503.6,
+      "text": "create MTP server uh v2 SQL file"
+    },
+    {
+      "start": 4501.04,
+      "end": 4508.5199999999995,
+      "text": "and copy it again and bring it back into"
+    },
+    {
+      "start": 4503.6,
+      "end": 4508.52,
+      "text": "our Snowflake account and run it."
+    },
+    {
+      "start": 4511.199,
+      "end": 4519.599999999999,
+      "text": "So again, you should already have"
+    },
+    {
+      "start": 4516.56,
+      "end": 4522.719,
+      "text": "um a workspace from before. Uh so we"
+    },
+    {
+      "start": 4519.6,
+      "end": 4524.320000000001,
+      "text": "just clicked on this projects uh icon in"
+    },
+    {
+      "start": 4522.719,
+      "end": 4528.64,
+      "text": "the left. Kind of looks like a little"
+    },
+    {
+      "start": 4524.32,
+      "end": 4533.599999999999,
+      "text": "command line icon. Um and then you can"
+    },
+    {
+      "start": 4528.64,
+      "end": 4537.52,
+      "text": "add a new SQL file into the workspace."
+    },
+    {
+      "start": 4533.6,
+      "end": 4539.84,
+      "text": "Paste in the version two SQL. Um and the"
+    },
+    {
+      "start": 4537.52,
+      "end": 4544.64,
+      "text": "the key change here is the description."
+    },
+    {
+      "start": 4539.84,
+      "end": 4547.04,
+      "text": "Um so in this new description of the"
+    },
+    {
+      "start": 4544.64,
+      "end": 4550.320000000001,
+      "text": "different tools, we're telling it um"
+    },
+    {
+      "start": 4547.04,
+      "end": 4552.08,
+      "text": "very specifically exactly which"
+    },
+    {
+      "start": 4550.32,
+      "end": 4555.36,
+      "text": "types of questions that it should use"
+    },
+    {
+      "start": 4552.08,
+      "end": 4559.199,
+      "text": "this tool. Um so we're saying mandatory"
+    },
+    {
+      "start": 4555.36,
+      "end": 4560.639999999999,
+      "text": "use for drug indications, efficacy, uh"
+    },
+    {
+      "start": 4559.199,
+      "end": 4564.639999999999,
+      "text": "treatment comparisons, and medical"
+    },
+    {
+      "start": 4560.64,
+      "end": 4567.04,
+      "text": "effects. Um and then for the clinical"
+    },
+    {
+      "start": 4564.64,
+      "end": 4571.52,
+      "text": "trial search uh we're saying mandatory"
+    },
+    {
+      "start": 4567.04,
+      "end": 4574.8,
+      "text": "use um for drug approved indications uh"
+    },
+    {
+      "start": 4571.52,
+      "end": 4578.64,
+      "text": "trial designs um regulatory pathways and"
+    },
+    {
+      "start": 4574.8,
+      "end": 4582.0,
+      "text": "so on. Um so without this it was uh like"
+    },
+    {
+      "start": 4578.64,
+      "end": 4583.679,
+      "text": "very hard for the agent to understand uh"
+    },
+    {
+      "start": 4582.0,
+      "end": 4587.199,
+      "text": "when it should call which tool and"
+    },
+    {
+      "start": 4583.679,
+      "end": 4591.679,
+      "text": "instead it was just calling both uh"
+    },
+    {
+      "start": 4587.199,
+      "end": 4594.0,
+      "text": "uh too much uh or both unnecessarily."
+    },
+    {
+      "start": 4591.679,
+      "end": 4596.64,
+      "text": "And then the other thing we've added um"
+    },
+    {
+      "start": 4594.0,
+      "end": 4599.52,
+      "text": "here is that uh exactly that it should"
+    },
+    {
+      "start": 4596.64,
+      "end": 4601.04,
+      "text": "only use this query parameter uh with"
+    },
+    {
+      "start": 4599.52,
+      "end": 4603.040000000001,
+      "text": "the search terms when it's called"
+    },
+    {
+      "start": 4601.04,
+      "end": 4605.36,
+      "text": "visible. So we're g giving it the"
+    },
+    {
+      "start": 4603.04,
+      "end": 4608.239,
+      "text": "information it needs on how to call the"
+    },
+    {
+      "start": 4605.36,
+      "end": 4611.199,
+      "text": "tool correctly uh when it's uh reaching"
+    },
+    {
+      "start": 4608.239,
+      "end": 4615.4,
+      "text": "the search service."
+    },
+    {
+      "start": 4611.199,
+      "end": 4615.4,
+      "text": "So we'll run the SQL file"
+    },
+    {
+      "start": 4615.52,
+      "end": 4619.6,
+      "text": "and then we'll see statement executed"
+    },
+    {
+      "start": 4617.28,
+      "end": 4622.719,
+      "text": "successfully and then we have now our"
+    },
+    {
+      "start": 4619.6,
+      "end": 4625.679,
+      "text": "second version of the MCP server and we"
+    },
+    {
+      "start": 4622.719,
+      "end": 4629.08,
+      "text": "can go back to the notebook and rerun"
+    },
+    {
+      "start": 4625.679,
+      "end": 4629.08,
+      "text": "our agent."
+    },
+    {
+      "start": 4637.199,
+      "end": 4642.48,
+      "text": "So, all of this connection is going to"
+    },
+    {
+      "start": 4639.36,
+      "end": 4644.96,
+      "text": "be the same. We're still using our MCP"
+    },
+    {
+      "start": 4642.48,
+      "end": 4646.959999999999,
+      "text": "client. Um, but the only difference is"
+    },
+    {
+      "start": 4644.96,
+      "end": 4650.2390000000005,
+      "text": "now we're pointing to the URL of our"
+    },
+    {
+      "start": 4646.96,
+      "end": 4652.64,
+      "text": "second uh version of the MTP server with"
+    },
+    {
+      "start": 4650.239,
+      "end": 4654.239,
+      "text": "those updated tool descriptions. And"
+    },
+    {
+      "start": 4652.64,
+      "end": 4656.88,
+      "text": "again, these updated tool descriptions"
+    },
+    {
+      "start": 4654.239,
+      "end": 4660.879999999999,
+      "text": "are much more clear on when to use which"
+    },
+    {
+      "start": 4656.88,
+      "end": 4663.92,
+      "text": "tool. um and how to call them and we"
+    },
+    {
+      "start": 4660.88,
+      "end": 4666.08,
+      "text": "should see that translate into improved"
+    },
+    {
+      "start": 4663.92,
+      "end": 4668.4,
+      "text": "ability of the agent to uh call the"
+    },
+    {
+      "start": 4666.08,
+      "end": 4670.239,
+      "text": "tools."
+    },
+    {
+      "start": 4668.4,
+      "end": 4671.679,
+      "text": "Uh we're going to build the graph. Um"
+    },
+    {
+      "start": 4670.239,
+      "end": 4674.639999999999,
+      "text": "and the only difference again is going"
+    },
+    {
+      "start": 4671.679,
+      "end": 4676.4,
+      "text": "to be the MCP server we're using. Uh"
+    },
+    {
+      "start": 4674.64,
+      "end": 4679.56,
+      "text": "we're going to register a new version of"
+    },
+    {
+      "start": 4676.4,
+      "end": 4679.5599999999995,
+      "text": "the agent."
+    },
+    {
+      "start": 4679.6,
+      "end": 4683.6,
+      "text": "Um and then in this new version of the"
+    },
+    {
+      "start": 4681.6,
+      "end": 4685.52,
+      "text": "agent, we've just iterated on the"
+    }
+  ]
+}

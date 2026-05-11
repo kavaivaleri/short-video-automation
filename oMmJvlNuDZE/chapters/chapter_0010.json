@@ -1,0 +1,448 @@
+{
+  "chapter": {
+    "index": 10,
+    "start": 1426.559,
+    "end": 1640.32,
+    "title": "Lab overview: health research agent & prerequisites",
+    "summary": "Outline of the hands‑on lab: build a health research agent using clinicaltrials.gov and PubMed data from Snowflake Marketplace; prerequisites include a Snowflake trial, Python environment and GitHub.",
+    "text": "Um, so from here, uh, we can start to get hands-on. So, I'll start to kind of describe the use case, um, and we can start to kind of get hands-on keyboard. Uh, but if there's any any questions so far conceptually, uh, with the lesson, I'd be happy to take them now. >> I think it's cool. Yeah. Uh, there's one question uh like uh, is true lens missing latency, token cost and so on. But I think this is the question is more like about monitoring platforms which true lens is not right. >> Um yeah that that's true. So so uh true lens does measure the like latency and cost of of your agent. >> Okay. You do. Okay. Cool. >> Yeah. And like the the way we look at that particularly is it's it's kind of one of the the trade-offs you want to make when you're in that like development cycle. So um as you measure the like quality of the response and quality of the the process that the agent is taking um you also want to know like at what cost uh can I get that performance and can I maybe use a cheaper LM get the similar uh quality scores. Am I correct in my assumption that uh true lens is not a monitoring platform right? So the focus is more on evaluation like collecting all these traces and running valves on them rather than um monitoring how the agent is doing in production or maybe you can also use it for that. >> Yeah, you you can also use it for production but the certainly the focus is on uh evaluation and >> kind of getting agents into production. >> Okay, thanks for correcting me. Yeah, thanks Lexi. Awesome. Uh, so from here, uh, let's get hands-on. Um, I will describe it in a slide or two. Um, so the the in the lab today, we're going to build a health research agent, uh, with two specific data sources. Uh, one is the a clinical trials database, which is structured, uh, trial data from clinical trials.gov. Um, and the second is the biomed research corpus from PubMed, which is a bunch of research abstracts and publication metadata. Um, and we're going to pull both of these uh from the Snowflake marketplace, which are available for free there um that you can check out. And the the prerequisites for the lab, one is a a free Snowflake trial account. Um, so I've got a special link uh for the lab that you'll see on the on the next slide. A fresh Python environment. Um, VS Code is great. Jupiter is great. Um, whatever you want to use there. If you're want to use cursor, that's good too. Um, and then a GitHub account uh so you can get the lab code. >> Can you send me the link so I share it with the the participants? >> I was trying to type it but then I realized I don't know if it's zero or O. Uh they're going to be uh more convenient if you just share. >> Yeah, let me find the Zoom chat. >> Okay, sorry. I I thought it would be easier. >> No, it's okay. >> Okay, thank you. >> Let me give you this one. So, that first one is to the the >> It was Oh, okay. So, I put zero actually. Um, okay. I'm going to Yeah, I'll put this in the in the live shot. >> Okay, great. Yeah. So, the first one is",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 1426.559,
+      "end": 1432.1589999999999,
+      "text": "Um, so from here, uh, we can start to"
+    },
+    {
+      "start": 1428.88,
+      "end": 1435.2,
+      "text": "get hands-on. So, I'll start to kind of"
+    },
+    {
+      "start": 1432.159,
+      "end": 1437.1200000000001,
+      "text": "describe the use case, um, and we can"
+    },
+    {
+      "start": 1435.2,
+      "end": 1439.44,
+      "text": "start to kind of get hands-on keyboard."
+    },
+    {
+      "start": 1437.12,
+      "end": 1441.84,
+      "text": "Uh, but if there's any any questions so"
+    },
+    {
+      "start": 1439.44,
+      "end": 1444.64,
+      "text": "far conceptually, uh, with the lesson,"
+    },
+    {
+      "start": 1441.84,
+      "end": 1447.6789999999999,
+      "text": "I'd be happy to take them now."
+    },
+    {
+      "start": 1444.64,
+      "end": 1450.96,
+      "text": ">> I think it's cool. Yeah. Uh, there's one"
+    },
+    {
+      "start": 1447.679,
+      "end": 1453.8400000000001,
+      "text": "question uh like uh, is true lens"
+    },
+    {
+      "start": 1450.96,
+      "end": 1455.679,
+      "text": "missing latency, token cost and so on."
+    },
+    {
+      "start": 1453.84,
+      "end": 1457.52,
+      "text": "But I think this is the question is more"
+    },
+    {
+      "start": 1455.679,
+      "end": 1460.96,
+      "text": "like about monitoring platforms which"
+    },
+    {
+      "start": 1457.52,
+      "end": 1465.2,
+      "text": "true lens is not right."
+    },
+    {
+      "start": 1460.96,
+      "end": 1467.1200000000001,
+      "text": ">> Um yeah that that's true. So so"
+    },
+    {
+      "start": 1465.2,
+      "end": 1470.88,
+      "text": "uh true lens does measure the like"
+    },
+    {
+      "start": 1467.12,
+      "end": 1472.4799999999998,
+      "text": "latency and cost of of your agent."
+    },
+    {
+      "start": 1470.88,
+      "end": 1475.7600000000002,
+      "text": ">> Okay. You do. Okay. Cool."
+    },
+    {
+      "start": 1472.48,
+      "end": 1478.159,
+      "text": ">> Yeah. And like the the way we look at"
+    },
+    {
+      "start": 1475.76,
+      "end": 1479.84,
+      "text": "that particularly is it's it's kind of"
+    },
+    {
+      "start": 1478.159,
+      "end": 1481.0390000000002,
+      "text": "one of the the trade-offs you want to"
+    },
+    {
+      "start": 1479.84,
+      "end": 1485.1999999999998,
+      "text": "make when you're in that like"
+    },
+    {
+      "start": 1481.039,
+      "end": 1487.36,
+      "text": "development cycle. So um as you measure"
+    },
+    {
+      "start": 1485.2,
+      "end": 1489.039,
+      "text": "the like quality of the response and"
+    },
+    {
+      "start": 1487.36,
+      "end": 1492.1589999999999,
+      "text": "quality of the the process that the"
+    },
+    {
+      "start": 1489.039,
+      "end": 1494.96,
+      "text": "agent is taking um you also want to know"
+    },
+    {
+      "start": 1492.159,
+      "end": 1496.64,
+      "text": "like at what cost uh can I get that"
+    },
+    {
+      "start": 1494.96,
+      "end": 1499.52,
+      "text": "performance and can I maybe use a"
+    },
+    {
+      "start": 1496.64,
+      "end": 1502.88,
+      "text": "cheaper LM get the similar uh quality"
+    },
+    {
+      "start": 1499.52,
+      "end": 1505.12,
+      "text": "scores. Am I correct in my assumption"
+    },
+    {
+      "start": 1502.88,
+      "end": 1507.2,
+      "text": "that uh true lens is not a monitoring"
+    },
+    {
+      "start": 1505.12,
+      "end": 1509.36,
+      "text": "platform right? So the focus is more on"
+    },
+    {
+      "start": 1507.2,
+      "end": 1512.0,
+      "text": "evaluation like collecting all these"
+    },
+    {
+      "start": 1509.36,
+      "end": 1515.6,
+      "text": "traces and running valves on them rather"
+    },
+    {
+      "start": 1512.0,
+      "end": 1517.36,
+      "text": "than um monitoring how the agent is"
+    },
+    {
+      "start": 1515.6,
+      "end": 1518.9599999999998,
+      "text": "doing in production or maybe you can"
+    },
+    {
+      "start": 1517.36,
+      "end": 1520.559,
+      "text": "also use it for that."
+    },
+    {
+      "start": 1518.96,
+      "end": 1522.32,
+      "text": ">> Yeah, you you can also use it for"
+    },
+    {
+      "start": 1520.559,
+      "end": 1524.96,
+      "text": "production but the certainly the focus"
+    },
+    {
+      "start": 1522.32,
+      "end": 1527.279,
+      "text": "is on uh evaluation and"
+    },
+    {
+      "start": 1524.96,
+      "end": 1529.44,
+      "text": ">> kind of getting agents into production."
+    },
+    {
+      "start": 1527.279,
+      "end": 1532.96,
+      "text": ">> Okay, thanks for correcting me. Yeah,"
+    },
+    {
+      "start": 1529.44,
+      "end": 1535.039,
+      "text": "thanks Lexi. Awesome. Uh, so from here,"
+    },
+    {
+      "start": 1532.96,
+      "end": 1538.08,
+      "text": "uh, let's get hands-on."
+    },
+    {
+      "start": 1535.039,
+      "end": 1540.8799999999999,
+      "text": "Um, I will describe it in a slide or"
+    },
+    {
+      "start": 1538.08,
+      "end": 1542.24,
+      "text": "two. Um, so the the in the lab today,"
+    },
+    {
+      "start": 1540.88,
+      "end": 1544.88,
+      "text": "we're going to build a health research"
+    },
+    {
+      "start": 1542.24,
+      "end": 1548.08,
+      "text": "agent, uh, with two specific data"
+    },
+    {
+      "start": 1544.88,
+      "end": 1550.3200000000002,
+      "text": "sources. Uh, one is the a clinical"
+    },
+    {
+      "start": 1548.08,
+      "end": 1553.1999999999998,
+      "text": "trials database, which is structured,"
+    },
+    {
+      "start": 1550.32,
+      "end": 1556.08,
+      "text": "uh, trial data from clinical trials.gov."
+    },
+    {
+      "start": 1553.2,
+      "end": 1558.32,
+      "text": "Um, and the second is the biomed"
+    },
+    {
+      "start": 1556.08,
+      "end": 1559.84,
+      "text": "research corpus from PubMed, which is a"
+    },
+    {
+      "start": 1558.32,
+      "end": 1562.3999999999999,
+      "text": "bunch of research abstracts and"
+    },
+    {
+      "start": 1559.84,
+      "end": 1564.1589999999999,
+      "text": "publication metadata. Um, and we're"
+    },
+    {
+      "start": 1562.4,
+      "end": 1565.8400000000001,
+      "text": "going to pull both of these uh from the"
+    },
+    {
+      "start": 1564.159,
+      "end": 1568.7990000000002,
+      "text": "Snowflake marketplace, which are"
+    },
+    {
+      "start": 1565.84,
+      "end": 1572.039,
+      "text": "available for free there um that you can"
+    },
+    {
+      "start": 1568.799,
+      "end": 1572.039,
+      "text": "check out."
+    },
+    {
+      "start": 1572.24,
+      "end": 1578.0,
+      "text": "And the the prerequisites for the lab,"
+    },
+    {
+      "start": 1575.2,
+      "end": 1580.48,
+      "text": "one is a a free Snowflake trial account."
+    },
+    {
+      "start": 1578.0,
+      "end": 1582.24,
+      "text": "Um, so I've got a special link uh for"
+    },
+    {
+      "start": 1580.48,
+      "end": 1583.76,
+      "text": "the lab"
+    },
+    {
+      "start": 1582.24,
+      "end": 1586.88,
+      "text": "that you'll see on the on the next"
+    },
+    {
+      "start": 1583.76,
+      "end": 1589.6,
+      "text": "slide. A fresh Python environment. Um,"
+    },
+    {
+      "start": 1586.88,
+      "end": 1591.0390000000002,
+      "text": "VS Code is great. Jupiter is great. Um,"
+    },
+    {
+      "start": 1589.6,
+      "end": 1592.799,
+      "text": "whatever you want to use there. If"
+    },
+    {
+      "start": 1591.039,
+      "end": 1594.48,
+      "text": "you're want to use cursor, that's good"
+    },
+    {
+      "start": 1592.799,
+      "end": 1596.8799999999999,
+      "text": "too."
+    },
+    {
+      "start": 1594.48,
+      "end": 1598.559,
+      "text": "Um, and then a GitHub account uh so you"
+    },
+    {
+      "start": 1596.88,
+      "end": 1600.48,
+      "text": "can get the lab code."
+    },
+    {
+      "start": 1598.559,
+      "end": 1603.52,
+      "text": ">> Can you send me the link so I share it"
+    },
+    {
+      "start": 1600.48,
+      "end": 1605.039,
+      "text": "with the the participants?"
+    },
+    {
+      "start": 1603.52,
+      "end": 1608.72,
+      "text": ">> I was trying to type it but then I"
+    },
+    {
+      "start": 1605.039,
+      "end": 1611.279,
+      "text": "realized I don't know if it's zero or O."
+    },
+    {
+      "start": 1608.72,
+      "end": 1613.279,
+      "text": "Uh they're going to be uh more"
+    },
+    {
+      "start": 1611.279,
+      "end": 1616.799,
+      "text": "convenient if you just share."
+    },
+    {
+      "start": 1613.279,
+      "end": 1619.36,
+      "text": ">> Yeah, let me find the Zoom chat."
+    },
+    {
+      "start": 1616.799,
+      "end": 1620.1589999999999,
+      "text": ">> Okay, sorry. I I thought it would be"
+    },
+    {
+      "start": 1619.36,
+      "end": 1620.8799999999999,
+      "text": "easier."
+    },
+    {
+      "start": 1620.159,
+      "end": 1621.679,
+      "text": ">> No, it's okay."
+    },
+    {
+      "start": 1620.88,
+      "end": 1624.0800000000002,
+      "text": ">> Okay, thank you."
+    },
+    {
+      "start": 1621.679,
+      "end": 1625.679,
+      "text": ">> Let me give you this one. So, that first"
+    },
+    {
+      "start": 1624.08,
+      "end": 1631.6,
+      "text": "one is to the the"
+    },
+    {
+      "start": 1625.679,
+      "end": 1635.44,
+      "text": ">> It was Oh, okay. So, I put zero"
+    },
+    {
+      "start": 1631.6,
+      "end": 1638.3999999999999,
+      "text": "actually. Um, okay. I'm going to Yeah,"
+    },
+    {
+      "start": 1635.44,
+      "end": 1640.3200000000002,
+      "text": "I'll put this in the in the live shot."
+    },
+    {
+      "start": 1638.4,
+      "end": 1645.1200000000001,
+      "text": ">> Okay, great. Yeah. So, the first one is"
+    }
+  ]
+}

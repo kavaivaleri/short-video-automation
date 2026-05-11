@@ -1,0 +1,47 @@
+00:00:00 Welcome & session opening
+00:01:00 Speaker background & experience
+00:01:58 TrueEra origin & explainability approach
+00:05:02 Session logistics & audience Q&A
+00:05:32 Why process-based evaluation for agents
+00:12:04 How detailed should an agent plan be?
+00:14:13 Evaluating agents: goal–plan–action framework & LM judges
+00:18:19 Benchmarking failure modes & localization
+00:20:11 Tool sprawl, MCP servers & tool‑use metrics
+00:23:46 Lab overview: health research agent & prerequisites
+00:27:20 Snowflake trial signup & repo links
+00:28:35 Clone repo & open notebooks
+00:32:30 Get data from Snowflake Marketplace (clinical trials & PubMed)
+00:36:55 Create MCP server: YAML & SQL steps
+00:40:36 Authentication & PAT tokens setup
+00:50:10 Connect to MCP client & list tools
+00:52:26 Build a Langraph agent and visualize graph
+00:53:31 Run the agent and capture traces with TrueLens
+01:00:13 Define LM judges & compute evaluation metrics
+01:03:12 Explore evaluation dashboard: findings & localization
+01:12:58 Rubrics & judge prompts Q&A
+01:14:34 Iterate: update tool descriptions (MTP v2) & re‑register agent
+01:18:01 Compare agent versions in dashboard
+01:27:33 Wrap‑up, community & next steps
+
+https://www.youtube.com/watch?v=oMmJvlNuDZE
+Commands:
+ffmpeg -ss 00:01:58 -to 00:05:02 -i input.mp4 -c copy chapter_0003.mp4
+ffmpeg -ss 00:05:32 -to 00:12:04 -i input.mp4 -c copy chapter_0005.mp4
+ffmpeg -ss 00:12:04 -to 00:14:13 -i input.mp4 -c copy chapter_0006.mp4
+ffmpeg -ss 00:14:13 -to 00:18:19 -i input.mp4 -c copy chapter_0007.mp4
+ffmpeg -ss 00:18:19 -to 00:20:11 -i input.mp4 -c copy chapter_0008.mp4
+ffmpeg -ss 00:20:11 -to 00:23:46 -i input.mp4 -c copy chapter_0009.mp4
+ffmpeg -ss 00:23:46 -to 00:27:20 -i input.mp4 -c copy chapter_0010.mp4
+ffmpeg -ss 00:27:20 -to 00:28:35 -i input.mp4 -c copy chapter_0011.mp4
+ffmpeg -ss 00:28:35 -to 00:32:30 -i input.mp4 -c copy chapter_0012.mp4
+ffmpeg -ss 00:32:30 -to 00:36:55 -i input.mp4 -c copy chapter_0013.mp4
+ffmpeg -ss 00:36:55 -to 00:40:36 -i input.mp4 -c copy chapter_0014.mp4
+ffmpeg -ss 00:40:36 -to 00:50:10 -i input.mp4 -c copy chapter_0015.mp4
+ffmpeg -ss 00:50:10 -to 00:52:26 -i input.mp4 -c copy chapter_0016.mp4
+ffmpeg -ss 00:52:26 -to 00:53:31 -i input.mp4 -c copy chapter_0017.mp4
+ffmpeg -ss 00:53:31 -to 01:00:13 -i input.mp4 -c copy chapter_0018.mp4
+ffmpeg -ss 01:00:13 -to 01:03:12 -i input.mp4 -c copy chapter_0019.mp4
+ffmpeg -ss 01:03:12 -to 01:12:58 -i input.mp4 -c copy chapter_0020.mp4
+ffmpeg -ss 01:12:58 -to 01:14:34 -i input.mp4 -c copy chapter_0021.mp4
+ffmpeg -ss 01:14:34 -to 01:18:01 -i input.mp4 -c copy chapter_0022.mp4
+ffmpeg -ss 01:18:01 -to 01:27:33 -i input.mp4 -c copy chapter_0023.mp4

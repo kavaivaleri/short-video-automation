@@ -1,0 +1,278 @@
+{
+  "chapter": {
+    "index": 6,
+    "start": 724.72,
+    "end": 853.76,
+    "title": "How detailed should an agent plan be?",
+    "summary": "Discussion and Q&A on plan granularity—include explicit sequence of tool calls and, ideally, preconditions/postconditions for each call to enable robust evaluation and debugging.",
+    "text": "of course the concept is uh quite um useful. I'm just curious like how detailed this plan should be. So from what I understood it should be pretty detailed. Maybe I'm wrong. Correct me if I'm wrong, but like you mentioned that the plan should actually include like the tool calls that it should be rather than instead of saying do this this this, it should include specific tool calls, right? >> Mhm. >> So it should be like very detailed like okay this is exactly the sequence of steps you need to execute now act. >> Yeah. And I think there's actually a lot of value in in getting even more detailed than the sequence of tool calls and actually including what are the pre and preconditions and postcond conditions for every tool call. So what what if I before the agent calls some tool what is the uh output uh that it expects to have available before it's ready to call that tool. uh so that when the agent goes to call that tool has it accomplished everything in the plan that it's expected to and then when it gets the tool response is is the tool response what the agent uh was expecting or is it like something else >> is it something you're going to show in more details later >> uh so I I won't show the the pre and post condition uh piece uh today um but um I think I've got a link I think that's kind of one of the the key improvements uh we make in in my deep learning AI course uh to the uh ling lingraph agent in that course. Um, so that's that's a a nice example where you get a a pretty good lift of the agent performance with the >> I was wondering maybe like if you're going to touch on these points a bit later. Maybe we should talk more about this later when you actually show us how to use some of these things rather than talking conceptually about this now. >> Yeah, I I think I think we can do a bit of both the the um Yeah, we'll we'll cover it later uh when we get taking a note. Awesome.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 724.72,
+      "end": 730.72,
+      "text": "of course the concept is uh quite um"
+    },
+    {
+      "start": 728.0,
+      "end": 732.8,
+      "text": "useful. I'm just curious like how"
+    },
+    {
+      "start": 730.72,
+      "end": 734.32,
+      "text": "detailed this plan should be. So from"
+    },
+    {
+      "start": 732.8,
+      "end": 736.56,
+      "text": "what I understood it should be pretty"
+    },
+    {
+      "start": 734.32,
+      "end": 738.32,
+      "text": "detailed. Maybe I'm wrong. Correct me if"
+    },
+    {
+      "start": 736.56,
+      "end": 739.8389999999999,
+      "text": "I'm wrong, but like you mentioned that"
+    },
+    {
+      "start": 738.32,
+      "end": 742.72,
+      "text": "the plan should actually include like"
+    },
+    {
+      "start": 739.839,
+      "end": 744.48,
+      "text": "the tool calls that it should be rather"
+    },
+    {
+      "start": 742.72,
+      "end": 746.1600000000001,
+      "text": "than instead of saying do this this"
+    },
+    {
+      "start": 744.48,
+      "end": 748.0,
+      "text": "this, it should include specific tool"
+    },
+    {
+      "start": 746.16,
+      "end": 748.959,
+      "text": "calls, right?"
+    },
+    {
+      "start": 748.0,
+      "end": 750.56,
+      "text": ">> Mhm."
+    },
+    {
+      "start": 748.959,
+      "end": 752.4799999999999,
+      "text": ">> So it should be like very detailed like"
+    },
+    {
+      "start": 750.56,
+      "end": 756.079,
+      "text": "okay this is exactly the sequence of"
+    },
+    {
+      "start": 752.48,
+      "end": 757.519,
+      "text": "steps you need to execute now act."
+    },
+    {
+      "start": 756.079,
+      "end": 759.4399999999999,
+      "text": ">> Yeah. And I think there's actually a lot"
+    },
+    {
+      "start": 757.519,
+      "end": 762.24,
+      "text": "of value in in getting even more"
+    },
+    {
+      "start": 759.44,
+      "end": 764.5600000000001,
+      "text": "detailed than the sequence of tool calls"
+    },
+    {
+      "start": 762.24,
+      "end": 766.24,
+      "text": "and actually including what are the pre"
+    },
+    {
+      "start": 764.56,
+      "end": 768.4799999999999,
+      "text": "and preconditions and postcond"
+    },
+    {
+      "start": 766.24,
+      "end": 771.839,
+      "text": "conditions for every tool call. So what"
+    },
+    {
+      "start": 768.48,
+      "end": 776.0790000000001,
+      "text": "what if I before the agent calls some"
+    },
+    {
+      "start": 771.839,
+      "end": 778.8000000000001,
+      "text": "tool what is the uh output uh that it"
+    },
+    {
+      "start": 776.079,
+      "end": 781.1999999999999,
+      "text": "expects to have available before it's"
+    },
+    {
+      "start": 778.8,
+      "end": 783.5999999999999,
+      "text": "ready to call that tool. uh so that when"
+    },
+    {
+      "start": 781.2,
+      "end": 785.12,
+      "text": "the agent goes to call that tool has it"
+    },
+    {
+      "start": 783.6,
+      "end": 787.6800000000001,
+      "text": "accomplished everything in the plan that"
+    },
+    {
+      "start": 785.12,
+      "end": 790.5600000000001,
+      "text": "it's expected to and then when it gets"
+    },
+    {
+      "start": 787.68,
+      "end": 793.04,
+      "text": "the tool response is is the tool"
+    },
+    {
+      "start": 790.56,
+      "end": 795.1199999999999,
+      "text": "response what the agent uh was expecting"
+    },
+    {
+      "start": 793.04,
+      "end": 796.639,
+      "text": "or is it like something else"
+    },
+    {
+      "start": 795.12,
+      "end": 799.12,
+      "text": ">> is it something you're going to show in"
+    },
+    {
+      "start": 796.639,
+      "end": 802.16,
+      "text": "more details later"
+    },
+    {
+      "start": 799.12,
+      "end": 807.6,
+      "text": ">> uh so I I won't show the the pre and"
+    },
+    {
+      "start": 802.16,
+      "end": 810.24,
+      "text": "post condition uh piece uh today um but"
+    },
+    {
+      "start": 807.6,
+      "end": 811.9200000000001,
+      "text": "um I think I've got a link I think"
+    },
+    {
+      "start": 810.24,
+      "end": 814.88,
+      "text": "that's kind of one of the the key"
+    },
+    {
+      "start": 811.92,
+      "end": 818.0,
+      "text": "improvements uh we make in in my deep"
+    },
+    {
+      "start": 814.88,
+      "end": 819.92,
+      "text": "learning AI course uh to the uh ling"
+    },
+    {
+      "start": 818.0,
+      "end": 822.56,
+      "text": "lingraph agent in that course. Um, so"
+    },
+    {
+      "start": 819.92,
+      "end": 824.959,
+      "text": "that's that's a a nice example where you"
+    },
+    {
+      "start": 822.56,
+      "end": 827.3599999999999,
+      "text": "get a a pretty good lift of the agent"
+    },
+    {
+      "start": 824.959,
+      "end": 828.8,
+      "text": "performance with the"
+    },
+    {
+      "start": 827.36,
+      "end": 831.04,
+      "text": ">> I was wondering maybe like if you're"
+    },
+    {
+      "start": 828.8,
+      "end": 832.8,
+      "text": "going to touch on these points a bit"
+    },
+    {
+      "start": 831.04,
+      "end": 834.48,
+      "text": "later. Maybe we should talk more about"
+    },
+    {
+      "start": 832.8,
+      "end": 836.639,
+      "text": "this later when you actually show us how"
+    },
+    {
+      "start": 834.48,
+      "end": 839.76,
+      "text": "to use some of these things rather than"
+    },
+    {
+      "start": 836.639,
+      "end": 842.0790000000001,
+      "text": "talking conceptually about this now."
+    },
+    {
+      "start": 839.76,
+      "end": 844.639,
+      "text": ">> Yeah, I I think I think we can do a bit"
+    },
+    {
+      "start": 842.079,
+      "end": 847.3599999999999,
+      "text": "of both the the"
+    },
+    {
+      "start": 844.639,
+      "end": 851.8,
+      "text": "um Yeah, we'll we'll cover it later uh"
+    },
+    {
+      "start": 847.36,
+      "end": 851.8000000000001,
+      "text": "when we get taking a note. Awesome."
+    }
+  ]
+}

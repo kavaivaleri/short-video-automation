@@ -1,0 +1,123 @@
+{
+  "chapter": {
+    "index": 17,
+    "start": 3146.48,
+    "end": 3211.44,
+    "title": "Build a Langraph agent and visualize graph",
+    "summary": "Construct a simple Langraph agent: LLM node + tools node, define edges (model → tools → model) and visualize the agent flow using mermaid for clarity.",
+    "text": "Um so the the setup is is pretty simple here. Um, so we're adding a few different nodes. Uh, one for calling our model and a second for tools. And then we're going to connect them. Uh, so our agent is always going to start with calling an LLM. Um, and then if the LM decides, it can choose to uh call tools, which is this tools condition. Um, we'll also have an edge to where once the tools are called, uh, we'll always go back to calling the model. Um, and that's the the end of the graph. And we can see a nice visualization of this using this draw mermaid png. Um, so again, very simple agent setup here. um because we're we really just want to focus on uh kind of the learnings from setting up the MCB server uh tool descriptions and how that translates uh into evaluation.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 3146.48,
+      "end": 3152.8,
+      "text": "Um so the the setup is is pretty simple"
+    },
+    {
+      "start": 3149.52,
+      "end": 3154.72,
+      "text": "here. Um, so we're adding a few"
+    },
+    {
+      "start": 3152.8,
+      "end": 3157.76,
+      "text": "different nodes."
+    },
+    {
+      "start": 3154.72,
+      "end": 3160.48,
+      "text": "Uh, one for calling our model and a"
+    },
+    {
+      "start": 3157.76,
+      "end": 3164.1600000000003,
+      "text": "second for tools. And then we're going"
+    },
+    {
+      "start": 3160.48,
+      "end": 3165.599,
+      "text": "to connect them. Uh, so our agent is"
+    },
+    {
+      "start": 3164.16,
+      "end": 3169.5989999999997,
+      "text": "always going to start with calling an"
+    },
+    {
+      "start": 3165.599,
+      "end": 3172.7200000000003,
+      "text": "LLM. Um, and then if the LM decides, it"
+    },
+    {
+      "start": 3169.599,
+      "end": 3176.28,
+      "text": "can choose to uh call tools, which is"
+    },
+    {
+      "start": 3172.72,
+      "end": 3176.2799999999997,
+      "text": "this tools condition."
+    },
+    {
+      "start": 3176.559,
+      "end": 3181.76,
+      "text": "Um, we'll also have an edge to where"
+    },
+    {
+      "start": 3179.76,
+      "end": 3184.8,
+      "text": "once the tools are called, uh, we'll"
+    },
+    {
+      "start": 3181.76,
+      "end": 3186.88,
+      "text": "always go back to calling the model. Um,"
+    },
+    {
+      "start": 3184.8,
+      "end": 3189.92,
+      "text": "and that's the the end of the graph. And"
+    },
+    {
+      "start": 3186.88,
+      "end": 3192.96,
+      "text": "we can see a nice visualization of this"
+    },
+    {
+      "start": 3189.92,
+      "end": 3196.4,
+      "text": "using this draw mermaid png. Um, so"
+    },
+    {
+      "start": 3192.96,
+      "end": 3198.16,
+      "text": "again, very simple agent setup here. um"
+    },
+    {
+      "start": 3196.4,
+      "end": 3200.559,
+      "text": "because we're we really just want to"
+    },
+    {
+      "start": 3198.16,
+      "end": 3203.2,
+      "text": "focus on uh kind of the learnings from"
+    },
+    {
+      "start": 3200.559,
+      "end": 3206.079,
+      "text": "setting up the MCB server uh tool"
+    },
+    {
+      "start": 3203.2,
+      "end": 3209.5589999999997,
+      "text": "descriptions and how that translates uh"
+    },
+    {
+      "start": 3206.079,
+      "end": 3209.559,
+      "text": "into evaluation."
+    }
+  ]
+}

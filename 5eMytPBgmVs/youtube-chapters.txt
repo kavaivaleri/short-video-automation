@@ -1,0 +1,14 @@
+0:00 Welcome and workshop setup
+0:28 Workshop goals and agenda
+4:29 What dlt is and how pipelines work
+8:22 API use case and ingestion challenges
+14:00 Notebook demo: building a dlt API pipeline
+22:07 Inside pipeline.run: extract, normalize, load
+30:47 Inspecting results and limits of the manual workflow
+38:42 AI-assisted workflow with dlt Hub
+44:24 Live demo: scaffolds, Cursor, and MCP setup
+57:16 Prompting the agent to generate the pipeline
+1:05:57 Validation with the dlt dashboard and MCP
+1:11:59 Quick report generation with Marimo and Ibis
+1:26:19 Homework, responsible AI use, and wrap-up
+

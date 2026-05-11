@@ -1,0 +1,478 @@
+{
+  "chapter": {
+    "index": 7,
+    "start": 853.76,
+    "end": 1099.76,
+    "title": "Evaluating agents: goal–plan–action framework & LM judges",
+    "summary": "Framework for metrics at intersections of goal, plan and actions: answer correctness, plan quality, tool selection, tool calling and execution efficiency; LM judges (rubrics) assess these dimensions.",
+    "text": "Yeah. So, so we've we've kind of talked about how the the agent uh kind of conceptually is working with this goal, plan, and action. And this is exactly the sort of approach uh that we think about when we formulated how to evaluate the agent. Um so when we're looking to evaluate the agent uh what we've done is looked at the intersection or the alignment between the agents goal plan and action and formulated metrics at each of these different intersection points. So when we're looking at the intersection between the agents goal and the actions, we can start to understand the agents uh how well it's completed these goals. Um so these are metrics that have existed and for a long time now. Uh things like answer correctness comparing against the ground truth. Um if the answer is relevant or if the answer is uh like grounded or faithful against uh some like retrieve context or knowledge source. Um and this is this is kind of the the basics. And then uh when we get to start really understanding the process then we can look at these additional intersections uh between the goal and the plan and the plan and the action. Um so um next in the purple here if we look at the intersection between the goal and the plan uh we're starting to understand how high quality was the plan that the agent uh formulated. Um, could we reasonably expect that this sequence of tool calls would actually uh accomplish the goal? Is it uh and is it choosing the right tools for the right tasks? Um, and we can do this by inspecting uh the agents plan and comparing it to the goal or rather the LM LM judge can do that. And then the last set of metrics um or the second set of metrics I'll point out here also is the intersection between the plan and the action. Uh so when we when the agent is actually executing is it uh calling the tools uh that were written down in the plan or is it deviating? And when it's making those tool calls, is it passing reasonable uh inputs into those tool calls? And is it um kind of doing it doing that in such a way uh that works well with the tools themselves? And then if we look at the intersection between all three in this uh kind of orange center, we can look at the entire agent trace and look to see if the agent is being logically logically consistent as it's acting or is it uh differing from the system instructions or like saying one thing and then doing another um in different parts of the trace. These are issues we can like commonly see uh when the agent is executing. And then we'll also commonly see uh times where uh the agent is being inefficient uh calling tools it shouldn't or calling tools uh too many times uh than what's necessary. And this is something we can catch with execution efficiency. Um so uh I think kind of the the useful like takeaway here is that uh when we uh kind of use LM judges to measure the alignment between uh these like core building blocks of how the agent is is operating. Then we get a really good sense of how well the agent is is actually performing and we can catch really unique interesting failure modes that help us build better agents. And all of these uh LM judge LM judges and and their rubrics are available all in open source in Trulance. So you can check them out uh GitHub uh or on on GitHub in the True Lens repo.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 853.76,
+      "end": 859.199,
+      "text": "Yeah. So, so we've we've kind of talked"
+    },
+    {
+      "start": 856.959,
+      "end": 861.04,
+      "text": "about how the the agent uh kind of"
+    },
+    {
+      "start": 859.199,
+      "end": 862.8,
+      "text": "conceptually is working with this goal,"
+    },
+    {
+      "start": 861.04,
+      "end": 865.199,
+      "text": "plan, and action. And this is exactly"
+    },
+    {
+      "start": 862.8,
+      "end": 867.68,
+      "text": "the sort of approach uh that we think"
+    },
+    {
+      "start": 865.199,
+      "end": 870.16,
+      "text": "about when we formulated how to evaluate"
+    },
+    {
+      "start": 867.68,
+      "end": 873.5999999999999,
+      "text": "the agent."
+    },
+    {
+      "start": 870.16,
+      "end": 876.079,
+      "text": "Um so when we're looking to evaluate the"
+    },
+    {
+      "start": 873.6,
+      "end": 878.32,
+      "text": "agent uh what we've done is looked at"
+    },
+    {
+      "start": 876.079,
+      "end": 881.12,
+      "text": "the intersection or the alignment"
+    },
+    {
+      "start": 878.32,
+      "end": 883.44,
+      "text": "between the agents goal plan and action"
+    },
+    {
+      "start": 881.12,
+      "end": 886.24,
+      "text": "and formulated metrics at each of these"
+    },
+    {
+      "start": 883.44,
+      "end": 887.9200000000001,
+      "text": "different intersection points."
+    },
+    {
+      "start": 886.24,
+      "end": 890.0,
+      "text": "So when we're looking at the"
+    },
+    {
+      "start": 887.92,
+      "end": 891.8389999999999,
+      "text": "intersection between the agents goal and"
+    },
+    {
+      "start": 890.0,
+      "end": 894.48,
+      "text": "the actions, we can start to understand"
+    },
+    {
+      "start": 891.839,
+      "end": 898.1600000000001,
+      "text": "the agents uh how well it's completed"
+    },
+    {
+      "start": 894.48,
+      "end": 900.639,
+      "text": "these goals. Um so these are metrics"
+    },
+    {
+      "start": 898.16,
+      "end": 903.279,
+      "text": "that have existed and for a long time"
+    },
+    {
+      "start": 900.639,
+      "end": 907.04,
+      "text": "now. Uh things like answer correctness"
+    },
+    {
+      "start": 903.279,
+      "end": 908.959,
+      "text": "comparing against the ground truth. Um"
+    },
+    {
+      "start": 907.04,
+      "end": 911.4399999999999,
+      "text": "if the answer is relevant or if the"
+    },
+    {
+      "start": 908.959,
+      "end": 913.76,
+      "text": "answer is uh like grounded or faithful"
+    },
+    {
+      "start": 911.44,
+      "end": 915.9200000000001,
+      "text": "against uh some like retrieve context or"
+    },
+    {
+      "start": 913.76,
+      "end": 918.3199999999999,
+      "text": "knowledge source."
+    },
+    {
+      "start": 915.92,
+      "end": 923.12,
+      "text": "Um and this is this is kind of the the"
+    },
+    {
+      "start": 918.32,
+      "end": 925.0400000000001,
+      "text": "basics. And then uh when we get to start"
+    },
+    {
+      "start": 923.12,
+      "end": 927.12,
+      "text": "really understanding the process then we"
+    },
+    {
+      "start": 925.04,
+      "end": 928.8,
+      "text": "can look at these additional"
+    },
+    {
+      "start": 927.12,
+      "end": 930.88,
+      "text": "intersections"
+    },
+    {
+      "start": 928.8,
+      "end": 935.12,
+      "text": "uh between the goal and the plan and the"
+    },
+    {
+      "start": 930.88,
+      "end": 936.56,
+      "text": "plan and the action. Um so um next in"
+    },
+    {
+      "start": 935.12,
+      "end": 938.16,
+      "text": "the purple here if we look at the"
+    },
+    {
+      "start": 936.56,
+      "end": 941.279,
+      "text": "intersection between the goal and the"
+    },
+    {
+      "start": 938.16,
+      "end": 943.6,
+      "text": "plan uh we're starting to understand how"
+    },
+    {
+      "start": 941.279,
+      "end": 946.8,
+      "text": "high quality was the plan that the agent"
+    },
+    {
+      "start": 943.6,
+      "end": 949.279,
+      "text": "uh formulated. Um, could we reasonably"
+    },
+    {
+      "start": 946.8,
+      "end": 952.3199999999999,
+      "text": "expect that this sequence of tool calls"
+    },
+    {
+      "start": 949.279,
+      "end": 954.639,
+      "text": "would actually uh accomplish the goal?"
+    },
+    {
+      "start": 952.32,
+      "end": 957.1990000000001,
+      "text": "Is it uh and is it choosing the right"
+    },
+    {
+      "start": 954.639,
+      "end": 961.04,
+      "text": "tools for the right tasks?"
+    },
+    {
+      "start": 957.199,
+      "end": 963.12,
+      "text": "Um, and we can do this by inspecting"
+    },
+    {
+      "start": 961.04,
+      "end": 965.12,
+      "text": "uh the agents plan and comparing it to"
+    },
+    {
+      "start": 963.12,
+      "end": 970.0,
+      "text": "the goal"
+    },
+    {
+      "start": 965.12,
+      "end": 972.9590000000001,
+      "text": "or rather the LM LM judge can do that."
+    },
+    {
+      "start": 970.0,
+      "end": 974.8,
+      "text": "And then the last set of metrics um or"
+    },
+    {
+      "start": 972.959,
+      "end": 976.88,
+      "text": "the second set of metrics I'll point out"
+    },
+    {
+      "start": 974.8,
+      "end": 979.92,
+      "text": "here also is the intersection between"
+    },
+    {
+      "start": 976.88,
+      "end": 982.16,
+      "text": "the plan and the action. Uh so when we"
+    },
+    {
+      "start": 979.92,
+      "end": 985.199,
+      "text": "when the agent is actually executing is"
+    },
+    {
+      "start": 982.16,
+      "end": 986.639,
+      "text": "it uh calling the tools uh that were"
+    },
+    {
+      "start": 985.199,
+      "end": 988.56,
+      "text": "written down in the plan or is it"
+    },
+    {
+      "start": 986.639,
+      "end": 990.32,
+      "text": "deviating?"
+    },
+    {
+      "start": 988.56,
+      "end": 993.92,
+      "text": "And when it's making those tool calls,"
+    },
+    {
+      "start": 990.32,
+      "end": 996.399,
+      "text": "is it passing reasonable uh inputs into"
+    },
+    {
+      "start": 993.92,
+      "end": 999.8389999999999,
+      "text": "those tool calls?"
+    },
+    {
+      "start": 996.399,
+      "end": 1002.24,
+      "text": "And is it um kind of doing it doing that"
+    },
+    {
+      "start": 999.839,
+      "end": 1005.44,
+      "text": "in such a way uh that works well with"
+    },
+    {
+      "start": 1002.24,
+      "end": 1006.88,
+      "text": "the tools themselves?"
+    },
+    {
+      "start": 1005.44,
+      "end": 1008.8000000000001,
+      "text": "And then if we look at the intersection"
+    },
+    {
+      "start": 1006.88,
+      "end": 1010.72,
+      "text": "between all three in this uh kind of"
+    },
+    {
+      "start": 1008.8,
+      "end": 1014.079,
+      "text": "orange center,"
+    },
+    {
+      "start": 1010.72,
+      "end": 1016.399,
+      "text": "we can look at the entire agent trace"
+    },
+    {
+      "start": 1014.079,
+      "end": 1019.519,
+      "text": "and look to see if the agent is being"
+    },
+    {
+      "start": 1016.399,
+      "end": 1023.04,
+      "text": "logically logically consistent as it's"
+    },
+    {
+      "start": 1019.519,
+      "end": 1024.799,
+      "text": "acting or is it uh differing from the"
+    },
+    {
+      "start": 1023.04,
+      "end": 1027.199,
+      "text": "system instructions or like saying one"
+    },
+    {
+      "start": 1024.799,
+      "end": 1029.6,
+      "text": "thing and then doing another um in"
+    },
+    {
+      "start": 1027.199,
+      "end": 1032.48,
+      "text": "different parts of the trace. These are"
+    },
+    {
+      "start": 1029.6,
+      "end": 1035.1989999999998,
+      "text": "issues we can like commonly see uh when"
+    },
+    {
+      "start": 1032.48,
+      "end": 1037.6,
+      "text": "the agent is executing."
+    },
+    {
+      "start": 1035.199,
+      "end": 1040.64,
+      "text": "And then we'll also commonly see uh"
+    },
+    {
+      "start": 1037.6,
+      "end": 1042.7199999999998,
+      "text": "times where uh the agent is being"
+    },
+    {
+      "start": 1040.64,
+      "end": 1045.039,
+      "text": "inefficient uh calling tools it"
+    },
+    {
+      "start": 1042.72,
+      "end": 1049.039,
+      "text": "shouldn't or calling tools uh too many"
+    },
+    {
+      "start": 1045.039,
+      "end": 1050.96,
+      "text": "times uh than what's necessary. And this"
+    },
+    {
+      "start": 1049.039,
+      "end": 1055.36,
+      "text": "is something we can catch with execution"
+    },
+    {
+      "start": 1050.96,
+      "end": 1059.1200000000001,
+      "text": "efficiency. Um so uh I think kind of the"
+    },
+    {
+      "start": 1055.36,
+      "end": 1063.6789999999999,
+      "text": "the useful like takeaway here is that uh"
+    },
+    {
+      "start": 1059.12,
+      "end": 1066.08,
+      "text": "when we uh kind of use LM judges to"
+    },
+    {
+      "start": 1063.679,
+      "end": 1068.0,
+      "text": "measure the alignment between uh these"
+    },
+    {
+      "start": 1066.08,
+      "end": 1070.559,
+      "text": "like core building blocks of how the"
+    },
+    {
+      "start": 1068.0,
+      "end": 1073.039,
+      "text": "agent is is operating."
+    },
+    {
+      "start": 1070.559,
+      "end": 1076.08,
+      "text": "Then we get a really good sense of how"
+    },
+    {
+      "start": 1073.039,
+      "end": 1078.0,
+      "text": "well the agent is is actually performing"
+    },
+    {
+      "start": 1076.08,
+      "end": 1079.76,
+      "text": "and we can catch really unique"
+    },
+    {
+      "start": 1078.0,
+      "end": 1082.48,
+      "text": "interesting failure modes that help us"
+    },
+    {
+      "start": 1079.76,
+      "end": 1086.4,
+      "text": "build better agents."
+    },
+    {
+      "start": 1082.48,
+      "end": 1088.32,
+      "text": "And all of these uh LM judge LM judges"
+    },
+    {
+      "start": 1086.4,
+      "end": 1090.0800000000002,
+      "text": "and and their rubrics are available all"
+    },
+    {
+      "start": 1088.32,
+      "end": 1093.6789999999999,
+      "text": "in open source in Trulance. So you can"
+    },
+    {
+      "start": 1090.08,
+      "end": 1098.1999999999998,
+      "text": "check them out uh GitHub uh or on on"
+    },
+    {
+      "start": 1093.679,
+      "end": 1098.2,
+      "text": "GitHub in the True Lens repo."
+    }
+  ]
+}

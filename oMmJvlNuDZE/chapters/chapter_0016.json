@@ -1,0 +1,238 @@
+{
+  "chapter": {
+    "index": 16,
+    "start": 3010.079,
+    "end": 3146.48,
+    "title": "Connect to MCP client & list tools",
+    "summary": "Install required Python libraries, initialize the MCP HTTP client from the notebook, authenticate with the PAT, and list/verify tools available on the MCP server.",
+    "text": "Uh so once we uh set the client uh we can uh get the tools uh by doing await uh client.get tools and then we can print the tools that are available um from our uh Snowflake MTP server. And so if you follow followed along and done this correctly so far uh you should see two uh tools outputed the PubMed search and the clinical trial search. Uh, so we didn't do anything in the notebook so far that would have uh uh included this information. So the only way you could have gotten this far is you've successfully set up your first MCP server uh connected it and uh we're able to describe it uh with this command. Awesome. Uh so now we want to initialize our LM. Um, so to uh make this work in trial accounts, I just did a I have a quick uh hack here um that's in the GitHub repo that's just going to patch over to uh the SQL calling of the LM. Uh so we're calling Cloud Sonnet 45 as our LM here um using this chat Cortex SQL um imported from the the repo. >> What's Cortex? I saw it when I signed up for Snowflake. that said, \"Hey, try Cortex code.\" What is Cortex? >> Cortex is just the um kind of bundle of all of the different AI products available in Snowflake. Um so here it's it's just the way uh we're calling LMS. Um but also includes uh like Cortex Search is like um like the retriever or search service. Uh we've got like text to SQL, Cordex code is uh like code generation and so on. Um but you can yeah broadly cortexes means AI. >> Okay. So this is a LLM geni product from snowflake right? >> Mhm. Yeah. Exactly. >> Uh so now we set our LM and we can build our langraph agent.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 3010.079,
+      "end": 3017.2000000000003,
+      "text": "Uh so once we uh set the client"
+    },
+    {
+      "start": 3014.079,
+      "end": 3020.88,
+      "text": "uh we can uh get the tools uh by doing"
+    },
+    {
+      "start": 3017.2,
+      "end": 3023.2799999999997,
+      "text": "await uh client.get tools"
+    },
+    {
+      "start": 3020.88,
+      "end": 3027.119,
+      "text": "and then we can print the tools that are"
+    },
+    {
+      "start": 3023.28,
+      "end": 3031.0400000000004,
+      "text": "available um from our uh Snowflake MTP"
+    },
+    {
+      "start": 3027.119,
+      "end": 3033.599,
+      "text": "server. And so if you follow followed"
+    },
+    {
+      "start": 3031.04,
+      "end": 3036.4,
+      "text": "along and done this correctly so far uh"
+    },
+    {
+      "start": 3033.599,
+      "end": 3038.96,
+      "text": "you should see two uh tools outputed the"
+    },
+    {
+      "start": 3036.4,
+      "end": 3042.0,
+      "text": "PubMed search and the clinical trial"
+    },
+    {
+      "start": 3038.96,
+      "end": 3044.88,
+      "text": "search. Uh, so we didn't do anything in"
+    },
+    {
+      "start": 3042.0,
+      "end": 3047.2,
+      "text": "the notebook so far that would have uh"
+    },
+    {
+      "start": 3044.88,
+      "end": 3048.559,
+      "text": "uh included this information. So the"
+    },
+    {
+      "start": 3047.2,
+      "end": 3050.8799999999997,
+      "text": "only way you could have gotten this far"
+    },
+    {
+      "start": 3048.559,
+      "end": 3054.8,
+      "text": "is you've successfully set up your first"
+    },
+    {
+      "start": 3050.88,
+      "end": 3056.559,
+      "text": "MCP server uh connected it and uh we're"
+    },
+    {
+      "start": 3054.8,
+      "end": 3059.559,
+      "text": "able to describe it uh with this"
+    },
+    {
+      "start": 3056.559,
+      "end": 3059.559,
+      "text": "command."
+    },
+    {
+      "start": 3062.16,
+      "end": 3067.1189999999997,
+      "text": "Awesome. Uh so now we want to initialize"
+    },
+    {
+      "start": 3065.2,
+      "end": 3069.9199999999996,
+      "text": "our LM."
+    },
+    {
+      "start": 3067.119,
+      "end": 3072.079,
+      "text": "Um, so to uh make this work in trial"
+    },
+    {
+      "start": 3069.92,
+      "end": 3076.559,
+      "text": "accounts, I just did a I have a quick uh"
+    },
+    {
+      "start": 3072.079,
+      "end": 3079.119,
+      "text": "hack here um that's in the GitHub repo"
+    },
+    {
+      "start": 3076.559,
+      "end": 3081.92,
+      "text": "that's just going to patch over to uh"
+    },
+    {
+      "start": 3079.119,
+      "end": 3085.599,
+      "text": "the SQL calling of the LM. Uh so we're"
+    },
+    {
+      "start": 3081.92,
+      "end": 3089.28,
+      "text": "calling Cloud Sonnet 45 as our LM here"
+    },
+    {
+      "start": 3085.599,
+      "end": 3091.76,
+      "text": "um using this chat Cortex SQL um"
+    },
+    {
+      "start": 3089.28,
+      "end": 3094.8,
+      "text": "imported from the the repo."
+    },
+    {
+      "start": 3091.76,
+      "end": 3097.44,
+      "text": ">> What's Cortex? I saw it when I signed up"
+    },
+    {
+      "start": 3094.8,
+      "end": 3099.92,
+      "text": "for Snowflake. that said, \"Hey, try"
+    },
+    {
+      "start": 3097.44,
+      "end": 3103.839,
+      "text": "Cortex code.\" What is Cortex?"
+    },
+    {
+      "start": 3099.92,
+      "end": 3105.6800000000003,
+      "text": ">> Cortex is just the um kind of bundle of"
+    },
+    {
+      "start": 3103.839,
+      "end": 3108.16,
+      "text": "all of the different AI products"
+    },
+    {
+      "start": 3105.68,
+      "end": 3111.52,
+      "text": "available in Snowflake. Um so here it's"
+    },
+    {
+      "start": 3108.16,
+      "end": 3114.5589999999997,
+      "text": "it's just the way uh we're calling LMS."
+    },
+    {
+      "start": 3111.52,
+      "end": 3117.359,
+      "text": "Um but also includes uh like Cortex"
+    },
+    {
+      "start": 3114.559,
+      "end": 3119.76,
+      "text": "Search is like um like the retriever or"
+    },
+    {
+      "start": 3117.359,
+      "end": 3122.4,
+      "text": "search service. Uh we've got like text"
+    },
+    {
+      "start": 3119.76,
+      "end": 3125.119,
+      "text": "to SQL, Cordex code is uh like code"
+    },
+    {
+      "start": 3122.4,
+      "end": 3128.4,
+      "text": "generation and so on. Um but you can"
+    },
+    {
+      "start": 3125.119,
+      "end": 3131.04,
+      "text": "yeah broadly cortexes means AI."
+    },
+    {
+      "start": 3128.4,
+      "end": 3132.1600000000003,
+      "text": ">> Okay. So this is a LLM geni product from"
+    },
+    {
+      "start": 3131.04,
+      "end": 3136.04,
+      "text": "snowflake right?"
+    },
+    {
+      "start": 3132.16,
+      "end": 3136.04,
+      "text": ">> Mhm. Yeah. Exactly."
+    },
+    {
+      "start": 3138.48,
+      "end": 3145.0,
+      "text": ">> Uh so now we set our LM and we can build"
+    },
+    {
+      "start": 3141.119,
+      "end": 3145.0,
+      "text": "our langraph agent."
+    }
+  ]
+}

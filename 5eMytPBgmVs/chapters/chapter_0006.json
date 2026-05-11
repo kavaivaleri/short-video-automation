@@ -1,0 +1,982 @@
+{
+  "chapter": {
+    "index": 6,
+    "start": 1327.28,
+    "end": 1847.679,
+    "title": "Inside pipeline.run: extract, normalize, load",
+    "summary": "The session breaks down what happens behind pipeline.run, including extraction, normalization of nested JSON into related tables, schema inference, metadata tables, and final loading into the destination.",
+    "text": "So if you think of an ETL you know uh pipeline uh this is um a comparison I like to do a lot in ETL pipelines you know it's pretty straightforward you extract your data you uh subject that data to some type of transformation or transformations and then you know you load transformed data somewhere. So in pipeline.run run we do something very similar in that you know the run function basically uh executes three different functions behind the curtain and all of these uh functions are aptly named. So when you do pipeline run you the first thing you do is you run extract. So um now I'm going to show you basically what basically the journey that your data goes through um for each phase of the pipeline run. So let's say now you have an API and you you know do your run. So the first thing that happens is it runs pipeline.extract and you give it the source. So what happens is and I've printed out basically some of um the outcome. So all that happens is you know when you extract it you get a table you know aptly named in this case books and it's pretty straightforward and the count would you know match the number of records you got. So not much to say here you know extract function extracts. So this is pretty self-explanatory. So in our case we got one table from one endpoint that makes a lot of sense. The next step is normalize. And this is the part um this is the part of the run that really needs a lot of explaining because there's quite a lot going on. I have you know a lot of it written in writing if you guys want to you know check it out. But I think for this workshop, you know, it would be better if I kind of just showed you what happens. So once you do pipeline.normalize here, um, you go from having one table to basically this, right? So this this is basically our data postnormalize. And this is probably visual overload. So I want to take a minute to talk about you know what's going on and where all this is coming from. So as you recall our um our table from extract is called books. That's the main table. So I'm going to start there. So I'm going to zoom in here. Um I'm hope I think you guys can read this right? Um yeah this should be big enough. So the first thing that happens is of course there's schema inference. The uh DLT will you know read all the keys in your JSON um response in this case it'll infer the columns and it'll infer the actual data types. So that's the first thing it does. The second thing it does is it will add its own uh fields automatically to the data. So in this case you can see uh all of the columns that are prefixed with an underscore. These are columns that are added by DT. So DT ID for one. Oops, didn't mean to do that. DT ID for once creates an ID column. So that's basically u comprising unique values. So if your data source didn't have a a unique um ID column, well it does now. And then it also adds this column called load ID which you can use to basically uh figure out what load a certain row came from. So if you're running a pipeline multiple times which people often do uh this can help you track you know where from which run each of these records are coming from. So that's pretty um straightforward and it helps uh a lot with tracking. So now let's let's now talk about the more apparent change which is the sheer number of tables that have been created. U yeah so let me explain where all this where all this is coming from. There are two main there are two main sources. Um the first is and I'll I'll close in on one of them as an example. So, going back to the API responses, if I can just scroll down here, sorry, did I did I go past it? Yeah, sorry. Don't know what that was. So, you know that based on the responses, some values can have a collection uh some columns, sorry, can have a collection of values. Well, what we want to do or at least what DT does by default um when it's working with such nested JSON formats is it wants to basically normalize it so that it is more compatible with a relational database. In our case, we're working with duct DB. So, DTS tries to make this uh duct DB compatible. So what it does is uh in the case of author name it's going to take this section of the response and it's basically going to flatten it out such that each row has just one value. So in this case uh one row would just have JR token and that would be it. And then it would just make a whole table out of it and this would basically be a child table. So that's what's going on here. We have um a table that's called books author name which is just DT's naming convention. And we're just flattening everything out and we're storing it in one table. And to establish a relationship, the child parent uh relationship between this and the u main table, we're using this foreign key called u DT parent ID. And that connects it to this main table right here. So basically that is exactly what's happening with every single table that has nested values. So in this case uh in the case I showed it was author name but all of these other tables you know um which had fields IIA IIA collection you know language all of these values with multiple um values are basically handled this way by default. So that's the first um reason for all these tables. The second is that in addition to creating I'll come over here for a second. In addition to creating you know DT um sorry in addition to creating fields um in the existing columns DT also creates its own metadata tables. So these tables basically catalog um different metadata. So we have one table for the DT loads itself which is contains all of the loads. We have one with the pipeline state and then we have one it's kind of hidden here but we've got also one that basically tracks the version. So all of this uh all of these uh additions the fields and the tables are added as you know a way to help with you know data governance and lineage so that you can actually track what's going on as you you know continuously run your pipeline. So this was just one part of the pipeline run. This is DT normalize sorry pipeline normalize. But a lot is going on in just this one phase. So I thought it was really important to kind of um go into detail because a lot of things happen here by default. But now later on when we get to the uh AI workflow and you see all these tables are being created now you'll know where it's all coming from. So yeah, I hope that kind of cleared that up. I'm going to move on to the next stage and that is I promise you the hard part's over. The next part is load. And you know there's nothing much to say here. This is self-explanatory. You just load the data u in your destination. So um that's basically what happens when you do pipeline.run. Uh in short, just doing this pipeline.run source is the equivalent of pipeline.extract, pipeline.normalize, and pipeline.load. Um and a lot of production pipelines, you know, people just use pipeline.run. That's that's totally sufficient. But again, this is an educational workshop. I think it's important you know what your data is actually going through um when until it gets to a specified destination."
+  },
+  "segments": [
+    {
+      "start": 1327.28,
+      "end": 1334.0,
+      "text": "So if you think of an ETL you know uh"
+    },
+    {
+      "start": 1330.159,
+      "end": 1335.679,
+      "text": "pipeline uh this is um a comparison I"
+    },
+    {
+      "start": 1334.0,
+      "end": 1337.039,
+      "text": "like to do a lot in ETL pipelines you"
+    },
+    {
+      "start": 1335.679,
+      "end": 1339.76,
+      "text": "know it's pretty straightforward you"
+    },
+    {
+      "start": 1337.039,
+      "end": 1342.08,
+      "text": "extract your data you uh subject that"
+    },
+    {
+      "start": 1339.76,
+      "end": 1344.48,
+      "text": "data to some type of transformation or"
+    },
+    {
+      "start": 1342.08,
+      "end": 1347.28,
+      "text": "transformations and then you know you"
+    },
+    {
+      "start": 1344.48,
+      "end": 1349.84,
+      "text": "load transformed data somewhere. So in"
+    },
+    {
+      "start": 1347.28,
+      "end": 1351.52,
+      "text": "pipeline.run run we do something very"
+    },
+    {
+      "start": 1349.84,
+      "end": 1353.76,
+      "text": "similar in that you know the run"
+    },
+    {
+      "start": 1351.52,
+      "end": 1355.84,
+      "text": "function basically uh executes three"
+    },
+    {
+      "start": 1353.76,
+      "end": 1358.72,
+      "text": "different functions behind the curtain"
+    },
+    {
+      "start": 1355.84,
+      "end": 1361.9189999999999,
+      "text": "and all of these uh functions are aptly"
+    },
+    {
+      "start": 1358.72,
+      "end": 1364.08,
+      "text": "named. So when you do pipeline run you"
+    },
+    {
+      "start": 1361.919,
+      "end": 1365.6000000000001,
+      "text": "the first thing you do is you run"
+    },
+    {
+      "start": 1364.08,
+      "end": 1368.3999999999999,
+      "text": "extract."
+    },
+    {
+      "start": 1365.6,
+      "end": 1371.36,
+      "text": "So um now I'm going to show you"
+    },
+    {
+      "start": 1368.4,
+      "end": 1374.5590000000002,
+      "text": "basically what basically the journey"
+    },
+    {
+      "start": 1371.36,
+      "end": 1377.039,
+      "text": "that your data goes through um for each"
+    },
+    {
+      "start": 1374.559,
+      "end": 1381.52,
+      "text": "phase of the pipeline run. So let's say"
+    },
+    {
+      "start": 1377.039,
+      "end": 1383.12,
+      "text": "now you have an API and you you know do"
+    },
+    {
+      "start": 1381.52,
+      "end": 1385.679,
+      "text": "your run. So the first thing that"
+    },
+    {
+      "start": 1383.12,
+      "end": 1387.84,
+      "text": "happens is it runs pipeline.extract and"
+    },
+    {
+      "start": 1385.679,
+      "end": 1389.919,
+      "text": "you give it the source. So what happens"
+    },
+    {
+      "start": 1387.84,
+      "end": 1392.6399999999999,
+      "text": "is and I've printed out basically some"
+    },
+    {
+      "start": 1389.919,
+      "end": 1394.48,
+      "text": "of um the outcome. So all that happens"
+    },
+    {
+      "start": 1392.64,
+      "end": 1396.64,
+      "text": "is you know when you extract it you get"
+    },
+    {
+      "start": 1394.48,
+      "end": 1398.72,
+      "text": "a table you know aptly named in this"
+    },
+    {
+      "start": 1396.64,
+      "end": 1400.72,
+      "text": "case books and it's pretty"
+    },
+    {
+      "start": 1398.72,
+      "end": 1402.4,
+      "text": "straightforward and the count would you"
+    },
+    {
+      "start": 1400.72,
+      "end": 1405.44,
+      "text": "know match the number of records you"
+    },
+    {
+      "start": 1402.4,
+      "end": 1407.8400000000001,
+      "text": "got. So not much to say here you know"
+    },
+    {
+      "start": 1405.44,
+      "end": 1409.679,
+      "text": "extract function extracts. So this is"
+    },
+    {
+      "start": 1407.84,
+      "end": 1412.1589999999999,
+      "text": "pretty self-explanatory."
+    },
+    {
+      "start": 1409.679,
+      "end": 1414.24,
+      "text": "So in our case we got one table from one"
+    },
+    {
+      "start": 1412.159,
+      "end": 1417.0390000000002,
+      "text": "endpoint that makes a lot of sense. The"
+    },
+    {
+      "start": 1414.24,
+      "end": 1419.919,
+      "text": "next step is normalize. And this is the"
+    },
+    {
+      "start": 1417.039,
+      "end": 1421.36,
+      "text": "part um this is the part of the run that"
+    },
+    {
+      "start": 1419.919,
+      "end": 1424.24,
+      "text": "really needs a lot of explaining because"
+    },
+    {
+      "start": 1421.36,
+      "end": 1426.6399999999999,
+      "text": "there's quite a lot going on. I have you"
+    },
+    {
+      "start": 1424.24,
+      "end": 1428.96,
+      "text": "know a lot of it written in writing if"
+    },
+    {
+      "start": 1426.64,
+      "end": 1430.88,
+      "text": "you guys want to you know check it out."
+    },
+    {
+      "start": 1428.96,
+      "end": 1432.24,
+      "text": "But I think for this workshop, you know,"
+    },
+    {
+      "start": 1430.88,
+      "end": 1435.919,
+      "text": "it would be better if I kind of just"
+    },
+    {
+      "start": 1432.24,
+      "end": 1439.44,
+      "text": "showed you what happens. So once you do"
+    },
+    {
+      "start": 1435.919,
+      "end": 1445.5200000000002,
+      "text": "pipeline.normalize here, um, you go from"
+    },
+    {
+      "start": 1439.44,
+      "end": 1449.1200000000001,
+      "text": "having one table to basically this,"
+    },
+    {
+      "start": 1445.52,
+      "end": 1453.279,
+      "text": "right? So this this is basically our"
+    },
+    {
+      "start": 1449.12,
+      "end": 1456.2399999999998,
+      "text": "data postnormalize. And this is probably"
+    },
+    {
+      "start": 1453.279,
+      "end": 1458.48,
+      "text": "visual overload. So I want to take a"
+    },
+    {
+      "start": 1456.24,
+      "end": 1460.64,
+      "text": "minute to talk about you know what's"
+    },
+    {
+      "start": 1458.48,
+      "end": 1466.08,
+      "text": "going on and where all this is coming"
+    },
+    {
+      "start": 1460.64,
+      "end": 1468.7990000000002,
+      "text": "from. So as you recall our um our table"
+    },
+    {
+      "start": 1466.08,
+      "end": 1470.1589999999999,
+      "text": "from extract is called books. That's the"
+    },
+    {
+      "start": 1468.799,
+      "end": 1473.36,
+      "text": "main table. So I'm going to start there."
+    },
+    {
+      "start": 1470.159,
+      "end": 1475.279,
+      "text": "So I'm going to zoom in here. Um I'm"
+    },
+    {
+      "start": 1473.36,
+      "end": 1477.36,
+      "text": "hope I think you guys can read this"
+    },
+    {
+      "start": 1475.279,
+      "end": 1480.799,
+      "text": "right?"
+    },
+    {
+      "start": 1477.36,
+      "end": 1482.9599999999998,
+      "text": "Um yeah this should be big enough. So"
+    },
+    {
+      "start": 1480.799,
+      "end": 1487.84,
+      "text": "the first thing that happens is of"
+    },
+    {
+      "start": 1482.96,
+      "end": 1490.4,
+      "text": "course there's schema inference. The uh"
+    },
+    {
+      "start": 1487.84,
+      "end": 1493.36,
+      "text": "DLT will you know read all the keys in"
+    },
+    {
+      "start": 1490.4,
+      "end": 1496.0800000000002,
+      "text": "your JSON um response in this case it'll"
+    },
+    {
+      "start": 1493.36,
+      "end": 1498.4799999999998,
+      "text": "infer the columns and it'll infer the"
+    },
+    {
+      "start": 1496.08,
+      "end": 1501.279,
+      "text": "actual data types. So that's the first"
+    },
+    {
+      "start": 1498.48,
+      "end": 1505.3600000000001,
+      "text": "thing it does. The second thing it does"
+    },
+    {
+      "start": 1501.279,
+      "end": 1507.76,
+      "text": "is it will add its own uh fields"
+    },
+    {
+      "start": 1505.36,
+      "end": 1510.559,
+      "text": "automatically to the data. So in this"
+    },
+    {
+      "start": 1507.76,
+      "end": 1512.799,
+      "text": "case you can see uh all of the columns"
+    },
+    {
+      "start": 1510.559,
+      "end": 1515.36,
+      "text": "that are prefixed with an underscore."
+    },
+    {
+      "start": 1512.799,
+      "end": 1517.52,
+      "text": "These are columns that are added by DT."
+    },
+    {
+      "start": 1515.36,
+      "end": 1521.6,
+      "text": "So DT ID for one. Oops, didn't mean to"
+    },
+    {
+      "start": 1517.52,
+      "end": 1523.12,
+      "text": "do that. DT ID for once creates an ID"
+    },
+    {
+      "start": 1521.6,
+      "end": 1526.799,
+      "text": "column."
+    },
+    {
+      "start": 1523.12,
+      "end": 1529.6,
+      "text": "So that's basically u comprising unique"
+    },
+    {
+      "start": 1526.799,
+      "end": 1533.2,
+      "text": "values. So if your data source didn't"
+    },
+    {
+      "start": 1529.6,
+      "end": 1536.559,
+      "text": "have a a unique um ID column, well it"
+    },
+    {
+      "start": 1533.2,
+      "end": 1539.279,
+      "text": "does now. And then it also adds this"
+    },
+    {
+      "start": 1536.559,
+      "end": 1543.52,
+      "text": "column called load ID which you can use"
+    },
+    {
+      "start": 1539.279,
+      "end": 1544.96,
+      "text": "to basically uh figure out what load a"
+    },
+    {
+      "start": 1543.52,
+      "end": 1547.36,
+      "text": "certain row came from. So if you're"
+    },
+    {
+      "start": 1544.96,
+      "end": 1549.679,
+      "text": "running a pipeline multiple times which"
+    },
+    {
+      "start": 1547.36,
+      "end": 1553.9189999999999,
+      "text": "people often do uh this can help you"
+    },
+    {
+      "start": 1549.679,
+      "end": 1556.64,
+      "text": "track you know where from which run each"
+    },
+    {
+      "start": 1553.919,
+      "end": 1559.279,
+      "text": "of these records are coming from. So"
+    },
+    {
+      "start": 1556.64,
+      "end": 1562.4,
+      "text": "that's pretty um straightforward and it"
+    },
+    {
+      "start": 1559.279,
+      "end": 1564.559,
+      "text": "helps uh a lot with tracking. So now"
+    },
+    {
+      "start": 1562.4,
+      "end": 1566.799,
+      "text": "let's let's now talk about the more"
+    },
+    {
+      "start": 1564.559,
+      "end": 1569.279,
+      "text": "apparent change which is the sheer"
+    },
+    {
+      "start": 1566.799,
+      "end": 1571.9189999999999,
+      "text": "number of tables that have been created."
+    },
+    {
+      "start": 1569.279,
+      "end": 1573.44,
+      "text": "U yeah so let me explain where all this"
+    },
+    {
+      "start": 1571.919,
+      "end": 1576.159,
+      "text": "where all this is coming from. There are"
+    },
+    {
+      "start": 1573.44,
+      "end": 1579.1200000000001,
+      "text": "two main there are two main sources. Um"
+    },
+    {
+      "start": 1576.159,
+      "end": 1582.159,
+      "text": "the first is and I'll I'll close in on"
+    },
+    {
+      "start": 1579.12,
+      "end": 1587.36,
+      "text": "one of them as an example."
+    },
+    {
+      "start": 1582.159,
+      "end": 1591.64,
+      "text": "So, going back to the API responses,"
+    },
+    {
+      "start": 1587.36,
+      "end": 1591.6399999999999,
+      "text": "if I can just scroll down here,"
+    },
+    {
+      "start": 1595.84,
+      "end": 1601.52,
+      "text": "sorry, did I did I go past it?"
+    },
+    {
+      "start": 1599.2,
+      "end": 1604.559,
+      "text": "Yeah, sorry. Don't know what that was."
+    },
+    {
+      "start": 1601.52,
+      "end": 1607.12,
+      "text": "So, you know that based on the"
+    },
+    {
+      "start": 1604.559,
+      "end": 1609.84,
+      "text": "responses, some values can have a"
+    },
+    {
+      "start": 1607.12,
+      "end": 1612.8799999999999,
+      "text": "collection uh some columns, sorry, can"
+    },
+    {
+      "start": 1609.84,
+      "end": 1615.12,
+      "text": "have a collection of values. Well, what"
+    },
+    {
+      "start": 1612.88,
+      "end": 1617.7600000000002,
+      "text": "we want to do or at least what DT does"
+    },
+    {
+      "start": 1615.12,
+      "end": 1622.0,
+      "text": "by default um when it's working with"
+    },
+    {
+      "start": 1617.76,
+      "end": 1624.8799999999999,
+      "text": "such nested JSON formats is it wants to"
+    },
+    {
+      "start": 1622.0,
+      "end": 1626.559,
+      "text": "basically normalize it so that it is"
+    },
+    {
+      "start": 1624.88,
+      "end": 1627.919,
+      "text": "more compatible with a relational"
+    },
+    {
+      "start": 1626.559,
+      "end": 1633.279,
+      "text": "database. In our case, we're working"
+    },
+    {
+      "start": 1627.919,
+      "end": 1635.76,
+      "text": "with duct DB. So, DTS tries to make this"
+    },
+    {
+      "start": 1633.279,
+      "end": 1639.12,
+      "text": "uh duct DB compatible. So what it does"
+    },
+    {
+      "start": 1635.76,
+      "end": 1641.12,
+      "text": "is uh in the case of author name it's"
+    },
+    {
+      "start": 1639.12,
+      "end": 1643.36,
+      "text": "going to take this section of the"
+    },
+    {
+      "start": 1641.12,
+      "end": 1646.0,
+      "text": "response and it's basically going to"
+    },
+    {
+      "start": 1643.36,
+      "end": 1649.84,
+      "text": "flatten it out such that each row has"
+    },
+    {
+      "start": 1646.0,
+      "end": 1651.76,
+      "text": "just one value. So in this case uh one"
+    },
+    {
+      "start": 1649.84,
+      "end": 1654.6399999999999,
+      "text": "row would just have JR token and that"
+    },
+    {
+      "start": 1651.76,
+      "end": 1656.24,
+      "text": "would be it. And then it would just make"
+    },
+    {
+      "start": 1654.64,
+      "end": 1659.039,
+      "text": "a whole table out of it and this would"
+    },
+    {
+      "start": 1656.24,
+      "end": 1662.96,
+      "text": "basically be a child table. So that's"
+    },
+    {
+      "start": 1659.039,
+      "end": 1664.48,
+      "text": "what's going on here. We have um a table"
+    },
+    {
+      "start": 1662.96,
+      "end": 1666.64,
+      "text": "that's"
+    },
+    {
+      "start": 1664.48,
+      "end": 1668.32,
+      "text": "called books"
+    },
+    {
+      "start": 1666.64,
+      "end": 1670.48,
+      "text": "author name which is just DT's naming"
+    },
+    {
+      "start": 1668.32,
+      "end": 1672.0,
+      "text": "convention. And we're just flattening"
+    },
+    {
+      "start": 1670.48,
+      "end": 1674.3990000000001,
+      "text": "everything out and we're storing it in"
+    },
+    {
+      "start": 1672.0,
+      "end": 1676.88,
+      "text": "one table. And to establish a"
+    },
+    {
+      "start": 1674.399,
+      "end": 1680.32,
+      "text": "relationship, the child parent uh"
+    },
+    {
+      "start": 1676.88,
+      "end": 1682.72,
+      "text": "relationship between this and the u main"
+    },
+    {
+      "start": 1680.32,
+      "end": 1686.559,
+      "text": "table, we're using this foreign key"
+    },
+    {
+      "start": 1682.72,
+      "end": 1690.559,
+      "text": "called u DT parent ID. And that connects"
+    },
+    {
+      "start": 1686.559,
+      "end": 1694.559,
+      "text": "it to this main table right here."
+    },
+    {
+      "start": 1690.559,
+      "end": 1696.32,
+      "text": "So basically that is exactly what's"
+    },
+    {
+      "start": 1694.559,
+      "end": 1699.279,
+      "text": "happening with every single table that"
+    },
+    {
+      "start": 1696.32,
+      "end": 1701.039,
+      "text": "has nested values. So in this case uh in"
+    },
+    {
+      "start": 1699.279,
+      "end": 1703.84,
+      "text": "the case I showed it was author name but"
+    },
+    {
+      "start": 1701.039,
+      "end": 1707.36,
+      "text": "all of these other tables you know um"
+    },
+    {
+      "start": 1703.84,
+      "end": 1709.84,
+      "text": "which had fields IIA IIA collection you"
+    },
+    {
+      "start": 1707.36,
+      "end": 1714.6399999999999,
+      "text": "know language all of these values with"
+    },
+    {
+      "start": 1709.84,
+      "end": 1717.039,
+      "text": "multiple um values are basically handled"
+    },
+    {
+      "start": 1714.64,
+      "end": 1719.279,
+      "text": "this way by default."
+    },
+    {
+      "start": 1717.039,
+      "end": 1721.52,
+      "text": "So that's the first um reason for all"
+    },
+    {
+      "start": 1719.279,
+      "end": 1723.84,
+      "text": "these tables. The second is that in"
+    },
+    {
+      "start": 1721.52,
+      "end": 1726.32,
+      "text": "addition to creating I'll come over here"
+    },
+    {
+      "start": 1723.84,
+      "end": 1729.84,
+      "text": "for a second. In addition to creating"
+    },
+    {
+      "start": 1726.32,
+      "end": 1733.12,
+      "text": "you know DT um sorry in addition to"
+    },
+    {
+      "start": 1729.84,
+      "end": 1736.399,
+      "text": "creating fields um in the existing"
+    },
+    {
+      "start": 1733.12,
+      "end": 1739.12,
+      "text": "columns DT also creates its own metadata"
+    },
+    {
+      "start": 1736.399,
+      "end": 1742.559,
+      "text": "tables. So these tables basically"
+    },
+    {
+      "start": 1739.12,
+      "end": 1744.559,
+      "text": "catalog um different metadata. So we"
+    },
+    {
+      "start": 1742.559,
+      "end": 1746.559,
+      "text": "have one table for the DT loads itself"
+    },
+    {
+      "start": 1744.559,
+      "end": 1749.2,
+      "text": "which is contains all of the loads. We"
+    },
+    {
+      "start": 1746.559,
+      "end": 1751.12,
+      "text": "have one with the pipeline state and"
+    },
+    {
+      "start": 1749.2,
+      "end": 1752.96,
+      "text": "then we have one it's kind of hidden"
+    },
+    {
+      "start": 1751.12,
+      "end": 1755.279,
+      "text": "here but we've got also one that"
+    },
+    {
+      "start": 1752.96,
+      "end": 1757.919,
+      "text": "basically tracks the version. So all of"
+    },
+    {
+      "start": 1755.279,
+      "end": 1761.52,
+      "text": "this uh all of these uh additions the"
+    },
+    {
+      "start": 1757.919,
+      "end": 1764.3200000000002,
+      "text": "fields and the tables are added as you"
+    },
+    {
+      "start": 1761.52,
+      "end": 1766.559,
+      "text": "know a way to help with you know data"
+    },
+    {
+      "start": 1764.32,
+      "end": 1770.1589999999999,
+      "text": "governance and lineage so that you can"
+    },
+    {
+      "start": 1766.559,
+      "end": 1773.76,
+      "text": "actually track what's going on as you"
+    },
+    {
+      "start": 1770.159,
+      "end": 1775.8400000000001,
+      "text": "you know continuously run your pipeline."
+    },
+    {
+      "start": 1773.76,
+      "end": 1778.48,
+      "text": "So this was just one part of the"
+    },
+    {
+      "start": 1775.84,
+      "end": 1781.52,
+      "text": "pipeline run. This is DT normalize sorry"
+    },
+    {
+      "start": 1778.48,
+      "end": 1783.44,
+      "text": "pipeline normalize. But a lot is going"
+    },
+    {
+      "start": 1781.52,
+      "end": 1786.559,
+      "text": "on in just this one phase. So I thought"
+    },
+    {
+      "start": 1783.44,
+      "end": 1788.96,
+      "text": "it was really important to kind of"
+    },
+    {
+      "start": 1786.559,
+      "end": 1792.0,
+      "text": "um go into detail because a lot of"
+    },
+    {
+      "start": 1788.96,
+      "end": 1794.3990000000001,
+      "text": "things happen here by default. But now"
+    },
+    {
+      "start": 1792.0,
+      "end": 1796.32,
+      "text": "later on when we get to the uh AI"
+    },
+    {
+      "start": 1794.399,
+      "end": 1797.9189999999999,
+      "text": "workflow and you see all these tables"
+    },
+    {
+      "start": 1796.32,
+      "end": 1800.24,
+      "text": "are being created now you'll know where"
+    },
+    {
+      "start": 1797.919,
+      "end": 1802.96,
+      "text": "it's all coming from. So yeah, I hope"
+    },
+    {
+      "start": 1800.24,
+      "end": 1805.919,
+      "text": "that kind of cleared that up. I'm going"
+    },
+    {
+      "start": 1802.96,
+      "end": 1808.08,
+      "text": "to move on to the next stage and that is"
+    },
+    {
+      "start": 1805.919,
+      "end": 1810.7990000000002,
+      "text": "I promise you the hard part's over. The"
+    },
+    {
+      "start": 1808.08,
+      "end": 1812.0,
+      "text": "next part is load. And you know there's"
+    },
+    {
+      "start": 1810.799,
+      "end": 1814.48,
+      "text": "nothing much to say here. This is"
+    },
+    {
+      "start": 1812.0,
+      "end": 1817.36,
+      "text": "self-explanatory. You just load the data"
+    },
+    {
+      "start": 1814.48,
+      "end": 1818.96,
+      "text": "u in your destination. So um that's"
+    },
+    {
+      "start": 1817.36,
+      "end": 1820.8799999999999,
+      "text": "basically what happens when you do"
+    },
+    {
+      "start": 1818.96,
+      "end": 1823.279,
+      "text": "pipeline.run."
+    },
+    {
+      "start": 1820.88,
+      "end": 1826.3990000000001,
+      "text": "Uh in short, just doing this"
+    },
+    {
+      "start": 1823.279,
+      "end": 1828.799,
+      "text": "pipeline.run source is the equivalent of"
+    },
+    {
+      "start": 1826.399,
+      "end": 1830.6399999999999,
+      "text": "pipeline.extract, pipeline.normalize,"
+    },
+    {
+      "start": 1828.799,
+      "end": 1832.48,
+      "text": "and pipeline.load."
+    },
+    {
+      "start": 1830.64,
+      "end": 1834.7990000000002,
+      "text": "Um and a lot of production pipelines,"
+    },
+    {
+      "start": 1832.48,
+      "end": 1837.1200000000001,
+      "text": "you know, people just use pipeline.run."
+    },
+    {
+      "start": 1834.799,
+      "end": 1839.279,
+      "text": "That's that's totally sufficient. But"
+    },
+    {
+      "start": 1837.12,
+      "end": 1840.7199999999998,
+      "text": "again, this is an educational workshop."
+    },
+    {
+      "start": 1839.279,
+      "end": 1843.52,
+      "text": "I think it's important you know what"
+    },
+    {
+      "start": 1840.72,
+      "end": 1846.159,
+      "text": "your data is actually going through um"
+    },
+    {
+      "start": 1843.52,
+      "end": 1847.679,
+      "text": "when until it gets to a specified"
+    },
+    {
+      "start": 1846.159,
+      "end": 1851.3600000000001,
+      "text": "destination."
+    }
+  ]
+}

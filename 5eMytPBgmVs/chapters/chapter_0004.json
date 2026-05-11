@@ -1,0 +1,627 @@
+{
+  "chapter": {
+    "index": 4,
+    "start": 501.919,
+    "end": 840.16,
+    "title": "API use case and ingestion challenges",
+    "summary": "Using the Open Library Search API, Ashish walks through common ingestion problems such as choosing parameters, handling pagination, retries, rate limits, nested JSON, and destination compatibility.",
+    "text": "Alexa. Um so can you see the docs page? >> Yes. Yeah. Open library. >> Great. Perfect. So let me introduce the use case for the two demos for this workshop. Uh we'll be working with a an uh an API from open library called the search API. And um in simple terms all this lets you do is you know query information on certain books. So this API is super um demo friendly because it's got decent documentation. Um, it's free. You know, uh, there's no API key, so you guys can all use it if you'd like. You know, everyone knows what a book is, I hope. Uh, so you can just, uh, follow along a lot easier. So, let's look at, you know, this API and consider first the normal challenges that, you know, you'd one would consider when, you know, working with something like this. So, firstly, um, you can see the parameters. You can see that you know uh for making a request you'd have to provide some query. Um there's some other fields that are optional that you can provide and then another detail which stands out is pageionation. So in some um APIs uh the responses are not provided all in one load rather there are basically chunked uh in different pages. So as someone collecting data from a specific uh API, you'd want to make sure that you are getting all those chunks um or pages so that you have all your data. So the first thing uh you'd have to do is you know if you're working with this API is well you'd have to figure out the right arguments for the key parameters. So for example, you know, you'd have to figure out what um parameters you'd want to use and what you know um values you'd assign to those parameters and then you would have to make sure that your pipeline logic is collecting all the data for u the given source. So in our case this API uses pageionation. We want to make sure that we are collecting all of the data i.e. the data from all the pages. So that's what you see on just in this section of the docs alone. But there's some logic that uh other logic that we have to account for. So for example, a lot of APIs um impose rate limits. So there are a limit of you know API requests you can make uh within a certain time period and and when you are building your pipeline logic you have to account for those rate limits and make sure that you're not exceeding them. You also have to account for retries. So uh in many cases for maybe they could be an issue client side or or server side but for whatever reason a request uh can fail at any given time and you would want to be able to redo that request that exact same request again um should such a thing happen. So you'd also want to take care of that. Um so a quick a quick uh you know recap just from this um just from this section alone we've established that we need to know you know what parameters to use for an API what arguments to use for such parameters we want to make sure that we're collecting everything we also want to make sure that we have um accounted for you know issues that can arise for um the given source of interest in this case it's API so we want to make sure that we can um account for you know rate limits as well as retries. So um that's a lot of things to think about and I'll show you you know later on how DT um handles it. So I'm going to scroll down now and I want to show you next what the response looks like for this particular API. So uh nothing crazy here. So this is a JSON a response with key value pairs. But you'll notice that this is actually a has a nested JSON format. So for some of these um values you actually see a collection of values um instead of just run values. So the JSONs basically have JSONs within. And in this case it's intuitive because for example author name can have uh multiple values because one book can have you know multiple authors. So that makes sense. But if you're working with, you know, certain like destinations, maybe relational databases, you wouldn't want your data to, you know, uh be in this format, right? You'd probably want to restructure it so it fits the uh destination of your choice. So in addition to actually getting all the data, you now want to make sure that all of the data is basically um transformed in a way that makes it compatible with your destination. So just from um so just from you know the the parameters as well as the sample JSON that the uh docs have provided we've already established the number of things that you would have to think about when working with this one particular API. So I'm going to switch over to the notebook. Alexa, can you confirm that you can see the notebook? >> Okay, great. So um this notebook is basically going to show you how uh you"
+  },
+  "segments": [
+    {
+      "start": 501.919,
+      "end": 507.84,
+      "text": "Alexa. Um so can you see the docs page?"
+    },
+    {
+      "start": 505.919,
+      "end": 511.28,
+      "text": ">> Yes. Yeah. Open library."
+    },
+    {
+      "start": 507.84,
+      "end": 513.519,
+      "text": ">> Great. Perfect. So let me introduce the"
+    },
+    {
+      "start": 511.28,
+      "end": 517.5989999999999,
+      "text": "use case for the two demos for this"
+    },
+    {
+      "start": 513.519,
+      "end": 520.32,
+      "text": "workshop. Uh we'll be working with a an"
+    },
+    {
+      "start": 517.599,
+      "end": 523.76,
+      "text": "uh an API from open library called the"
+    },
+    {
+      "start": 520.32,
+      "end": 525.839,
+      "text": "search API. And um in simple terms all"
+    },
+    {
+      "start": 523.76,
+      "end": 528.8,
+      "text": "this lets you do is you know query"
+    },
+    {
+      "start": 525.839,
+      "end": 531.0400000000001,
+      "text": "information on certain books. So this"
+    },
+    {
+      "start": 528.8,
+      "end": 533.92,
+      "text": "API is super um demo friendly because"
+    },
+    {
+      "start": 531.04,
+      "end": 537.1999999999999,
+      "text": "it's got decent documentation. Um, it's"
+    },
+    {
+      "start": 533.92,
+      "end": 538.88,
+      "text": "free. You know, uh, there's no API key,"
+    },
+    {
+      "start": 537.2,
+      "end": 540.5600000000001,
+      "text": "so you guys can all use it if you'd"
+    },
+    {
+      "start": 538.88,
+      "end": 544.8,
+      "text": "like. You know, everyone knows what a"
+    },
+    {
+      "start": 540.56,
+      "end": 547.8389999999999,
+      "text": "book is, I hope. Uh, so you can just,"
+    },
+    {
+      "start": 544.8,
+      "end": 551.5999999999999,
+      "text": "uh, follow along a lot easier. So, let's"
+    },
+    {
+      "start": 547.839,
+      "end": 553.839,
+      "text": "look at, you know, this API and consider"
+    },
+    {
+      "start": 551.6,
+      "end": 556.08,
+      "text": "first the normal challenges that, you"
+    },
+    {
+      "start": 553.839,
+      "end": 557.6800000000001,
+      "text": "know, you'd one would consider when, you"
+    },
+    {
+      "start": 556.08,
+      "end": 560.5600000000001,
+      "text": "know, working with something like this."
+    },
+    {
+      "start": 557.68,
+      "end": 562.8,
+      "text": "So, firstly, um, you can see the"
+    },
+    {
+      "start": 560.56,
+      "end": 564.56,
+      "text": "parameters. You can see that you know uh"
+    },
+    {
+      "start": 562.8,
+      "end": 566.8,
+      "text": "for making a request you'd have to"
+    },
+    {
+      "start": 564.56,
+      "end": 568.88,
+      "text": "provide some query. Um there's some"
+    },
+    {
+      "start": 566.8,
+      "end": 571.12,
+      "text": "other fields that are optional that you"
+    },
+    {
+      "start": 568.88,
+      "end": 574.64,
+      "text": "can provide and then another detail"
+    },
+    {
+      "start": 571.12,
+      "end": 578.64,
+      "text": "which stands out is pageionation."
+    },
+    {
+      "start": 574.64,
+      "end": 581.76,
+      "text": "So in some um APIs"
+    },
+    {
+      "start": 578.64,
+      "end": 584.64,
+      "text": "uh the responses are not provided all in"
+    },
+    {
+      "start": 581.76,
+      "end": 588.16,
+      "text": "one load rather there are basically"
+    },
+    {
+      "start": 584.64,
+      "end": 590.48,
+      "text": "chunked uh in different pages. So as"
+    },
+    {
+      "start": 588.16,
+      "end": 593.12,
+      "text": "someone collecting data from a specific"
+    },
+    {
+      "start": 590.48,
+      "end": 596.399,
+      "text": "uh API, you'd want to make sure that you"
+    },
+    {
+      "start": 593.12,
+      "end": 598.8,
+      "text": "are getting all those chunks um or pages"
+    },
+    {
+      "start": 596.399,
+      "end": 601.12,
+      "text": "so that you have all your data. So the"
+    },
+    {
+      "start": 598.8,
+      "end": 602.88,
+      "text": "first thing uh you'd have to do is you"
+    },
+    {
+      "start": 601.12,
+      "end": 605.12,
+      "text": "know if you're working with this API is"
+    },
+    {
+      "start": 602.88,
+      "end": 607.519,
+      "text": "well you'd have to figure out the right"
+    },
+    {
+      "start": 605.12,
+      "end": 609.04,
+      "text": "arguments for the key parameters. So for"
+    },
+    {
+      "start": 607.519,
+      "end": 611.92,
+      "text": "example, you know, you'd have to figure"
+    },
+    {
+      "start": 609.04,
+      "end": 615.1999999999999,
+      "text": "out what um parameters you'd want to use"
+    },
+    {
+      "start": 611.92,
+      "end": 618.16,
+      "text": "and what you know um values you'd assign"
+    },
+    {
+      "start": 615.2,
+      "end": 621.279,
+      "text": "to those parameters and then you would"
+    },
+    {
+      "start": 618.16,
+      "end": 625.1999999999999,
+      "text": "have to make sure that your pipeline"
+    },
+    {
+      "start": 621.279,
+      "end": 627.6,
+      "text": "logic is collecting all the data for u"
+    },
+    {
+      "start": 625.2,
+      "end": 630.0,
+      "text": "the given source. So in our case this"
+    },
+    {
+      "start": 627.6,
+      "end": 632.5600000000001,
+      "text": "API uses pageionation. We want to make"
+    },
+    {
+      "start": 630.0,
+      "end": 635.2,
+      "text": "sure that we are collecting all of the"
+    },
+    {
+      "start": 632.56,
+      "end": 638.4799999999999,
+      "text": "data i.e. the data from all the pages."
+    },
+    {
+      "start": 635.2,
+      "end": 640.88,
+      "text": "So that's what you see on just in this"
+    },
+    {
+      "start": 638.48,
+      "end": 643.04,
+      "text": "section of the docs alone. But there's"
+    },
+    {
+      "start": 640.88,
+      "end": 646.0,
+      "text": "some logic that uh other logic that we"
+    },
+    {
+      "start": 643.04,
+      "end": 649.68,
+      "text": "have to account for. So for example, a"
+    },
+    {
+      "start": 646.0,
+      "end": 653.04,
+      "text": "lot of APIs um impose rate limits. So"
+    },
+    {
+      "start": 649.68,
+      "end": 655.76,
+      "text": "there are a limit of you know API"
+    },
+    {
+      "start": 653.04,
+      "end": 659.36,
+      "text": "requests you can make uh within a"
+    },
+    {
+      "start": 655.76,
+      "end": 661.4399999999999,
+      "text": "certain time period and and when you are"
+    },
+    {
+      "start": 659.36,
+      "end": 663.2,
+      "text": "building your pipeline logic you have to"
+    },
+    {
+      "start": 661.44,
+      "end": 665.519,
+      "text": "account for those rate limits and make"
+    },
+    {
+      "start": 663.2,
+      "end": 668.9590000000001,
+      "text": "sure that you're not exceeding them. You"
+    },
+    {
+      "start": 665.519,
+      "end": 672.72,
+      "text": "also have to account for retries. So uh"
+    },
+    {
+      "start": 668.959,
+      "end": 675.04,
+      "text": "in many cases for maybe they could be an"
+    },
+    {
+      "start": 672.72,
+      "end": 677.76,
+      "text": "issue client side or or server side but"
+    },
+    {
+      "start": 675.04,
+      "end": 680.24,
+      "text": "for whatever reason a request uh can"
+    },
+    {
+      "start": 677.76,
+      "end": 682.56,
+      "text": "fail at any given time and you would"
+    },
+    {
+      "start": 680.24,
+      "end": 685.2,
+      "text": "want to be able to redo that request"
+    },
+    {
+      "start": 682.56,
+      "end": 688.3199999999999,
+      "text": "that exact same request again um should"
+    },
+    {
+      "start": 685.2,
+      "end": 692.5600000000001,
+      "text": "such a thing happen. So you'd also want"
+    },
+    {
+      "start": 688.32,
+      "end": 695.6,
+      "text": "to take care of that. Um so"
+    },
+    {
+      "start": 692.56,
+      "end": 698.64,
+      "text": "a quick a quick uh you know recap just"
+    },
+    {
+      "start": 695.6,
+      "end": 700.9590000000001,
+      "text": "from this um just from this section"
+    },
+    {
+      "start": 698.64,
+      "end": 703.1999999999999,
+      "text": "alone we've established that we need to"
+    },
+    {
+      "start": 700.959,
+      "end": 706.079,
+      "text": "know you know what parameters to use for"
+    },
+    {
+      "start": 703.2,
+      "end": 707.76,
+      "text": "an API what arguments to use for such"
+    },
+    {
+      "start": 706.079,
+      "end": 709.68,
+      "text": "parameters we want to make sure that"
+    },
+    {
+      "start": 707.76,
+      "end": 712.88,
+      "text": "we're collecting everything we also want"
+    },
+    {
+      "start": 709.68,
+      "end": 716.16,
+      "text": "to make sure that we have um accounted"
+    },
+    {
+      "start": 712.88,
+      "end": 718.56,
+      "text": "for you know issues that can arise for"
+    },
+    {
+      "start": 716.16,
+      "end": 720.48,
+      "text": "um the given source of interest in this"
+    },
+    {
+      "start": 718.56,
+      "end": 724.0,
+      "text": "case it's API so we want to make sure"
+    },
+    {
+      "start": 720.48,
+      "end": 727.04,
+      "text": "that we can um account for you know rate"
+    },
+    {
+      "start": 724.0,
+      "end": 729.36,
+      "text": "limits as well as retries."
+    },
+    {
+      "start": 727.04,
+      "end": 731.12,
+      "text": "So um that's a lot of things to think"
+    },
+    {
+      "start": 729.36,
+      "end": 735.76,
+      "text": "about and I'll show you you know later"
+    },
+    {
+      "start": 731.12,
+      "end": 738.8,
+      "text": "on how DT um handles it. So I'm going to"
+    },
+    {
+      "start": 735.76,
+      "end": 742.88,
+      "text": "scroll down now and I want to show you"
+    },
+    {
+      "start": 738.8,
+      "end": 746.639,
+      "text": "next what the response looks like for"
+    },
+    {
+      "start": 742.88,
+      "end": 748.88,
+      "text": "this particular API. So uh nothing crazy"
+    },
+    {
+      "start": 746.639,
+      "end": 751.76,
+      "text": "here. So this is a JSON a response with"
+    },
+    {
+      "start": 748.88,
+      "end": 754.72,
+      "text": "key value pairs. But you'll notice that"
+    },
+    {
+      "start": 751.76,
+      "end": 758.48,
+      "text": "this is actually a has a nested JSON"
+    },
+    {
+      "start": 754.72,
+      "end": 762.0,
+      "text": "format. So for some of these um values"
+    },
+    {
+      "start": 758.48,
+      "end": 765.6,
+      "text": "you actually see a collection of values"
+    },
+    {
+      "start": 762.0,
+      "end": 768.32,
+      "text": "um instead of just run values. So the"
+    },
+    {
+      "start": 765.6,
+      "end": 770.24,
+      "text": "JSONs basically have JSONs within. And"
+    },
+    {
+      "start": 768.32,
+      "end": 773.12,
+      "text": "in this case it's intuitive because for"
+    },
+    {
+      "start": 770.24,
+      "end": 775.04,
+      "text": "example author name can have uh multiple"
+    },
+    {
+      "start": 773.12,
+      "end": 776.72,
+      "text": "values because one book can have you"
+    },
+    {
+      "start": 775.04,
+      "end": 779.12,
+      "text": "know multiple authors. So that makes"
+    },
+    {
+      "start": 776.72,
+      "end": 781.6800000000001,
+      "text": "sense. But if you're working with, you"
+    },
+    {
+      "start": 779.12,
+      "end": 783.92,
+      "text": "know, certain like destinations, maybe"
+    },
+    {
+      "start": 781.68,
+      "end": 787.519,
+      "text": "relational databases, you wouldn't want"
+    },
+    {
+      "start": 783.92,
+      "end": 789.5999999999999,
+      "text": "your data to, you know, uh be in this"
+    },
+    {
+      "start": 787.519,
+      "end": 792.88,
+      "text": "format, right? You'd probably want to"
+    },
+    {
+      "start": 789.6,
+      "end": 795.6,
+      "text": "restructure it so it fits the uh"
+    },
+    {
+      "start": 792.88,
+      "end": 797.279,
+      "text": "destination of your choice. So in"
+    },
+    {
+      "start": 795.6,
+      "end": 799.36,
+      "text": "addition to actually getting all the"
+    },
+    {
+      "start": 797.279,
+      "end": 803.279,
+      "text": "data, you now want to make sure that all"
+    },
+    {
+      "start": 799.36,
+      "end": 805.36,
+      "text": "of the data is basically um transformed"
+    },
+    {
+      "start": 803.279,
+      "end": 809.12,
+      "text": "in a way that makes it compatible with"
+    },
+    {
+      "start": 805.36,
+      "end": 810.88,
+      "text": "your destination. So just from um so"
+    },
+    {
+      "start": 809.12,
+      "end": 814.8,
+      "text": "just from"
+    },
+    {
+      "start": 810.88,
+      "end": 818.639,
+      "text": "you know the the parameters as well as"
+    },
+    {
+      "start": 814.8,
+      "end": 820.399,
+      "text": "the sample JSON that the uh docs have"
+    },
+    {
+      "start": 818.639,
+      "end": 822.16,
+      "text": "provided we've already established the"
+    },
+    {
+      "start": 820.399,
+      "end": 824.88,
+      "text": "number of things that you would have to"
+    },
+    {
+      "start": 822.16,
+      "end": 826.8,
+      "text": "think about when working with this one"
+    },
+    {
+      "start": 824.88,
+      "end": 828.72,
+      "text": "particular API."
+    },
+    {
+      "start": 826.8,
+      "end": 831.1999999999999,
+      "text": "So I'm going to switch over to the"
+    },
+    {
+      "start": 828.72,
+      "end": 834.399,
+      "text": "notebook. Alexa, can you confirm that"
+    },
+    {
+      "start": 831.2,
+      "end": 837.839,
+      "text": "you can see the notebook?"
+    },
+    {
+      "start": 834.399,
+      "end": 840.16,
+      "text": ">> Okay, great. So um this notebook is"
+    },
+    {
+      "start": 837.839,
+      "end": 842.1600000000001,
+      "text": "basically going to show you how uh you"
+    }
+  ]
+}

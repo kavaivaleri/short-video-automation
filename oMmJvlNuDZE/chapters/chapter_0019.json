@@ -1,0 +1,343 @@
+{
+  "chapter": {
+    "index": 19,
+    "start": 3613.2,
+    "end": 3792.24,
+    "title": "Define LM judges & compute evaluation metrics",
+    "summary": "Configure LM judges (rubrics) to accept entire agent traces, choose models for judgment, register metrics (tool selection, tool calling, execution efficiency) and compute evaluations over recorded traces.",
+    "text": ">> Uh, if we wanted to remove two call outputs, um, would it be difficult? because sometimes like I don't know if our agent is exploring big JSON files, we don't necessarily want to send this out to the judge, right? Yeah. Yeah, that that's a a good point. So, um by by default um we have uh basically like a a compression algorithm that'll happens and to like reduce the size of the trace. Um so you can like toggle that on or off by by default it'll happen. So it'll compress some of those like tool call uh inputs and outputs um to like reduce the size of the context that's being sent. >> Does it uh how does it work like does it uh use an LM to compress it or there is some heristics that you see okay like there is a huge JSON file let's filter it off. >> Uh yeah a lot a lot of heristics and it's very framework dependent. So like the compression for a lane graph is different than um like the compression for a snowflake agent for example. >> Where we can can we see the frameworks that are supported? >> Um so langraph and snowflake are the only two with that'll have the like compression but any framework it would you would just get kind of the entire agent trace otherwise. >> Sure. So let's say if I use pidenti then I would need to um do some filtering myself right? >> Uh yeah you might need to do some thing uh yourself if you want to like reduce some of those like tool calls. >> Yeah. Um, and and if folks have like agent frameworks they're building with and they would like like to see additional improvements on like the compression, uh, just feel free to open up like GitHub issues and or like send PRs and we're happy to take a look. Uh, it's one of the reasons we love open source. Uh, so once I've set my metrics, uh, the next thing I want to do is I want to actually compute the evaluation metrics. Um so uh to do this I'm going to connect and uh get the uh agent traces uh from my database using this get events uh function. Um so here I'm saying uh I want want to get all of the events associated with this particular app name uh and app version and then I'm just going to compute uh the metrics against those agent traces. So I started uh this running. It should take maybe another minute and then it'll finish running and we will be able to explore the results in the dashboard.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 3613.2,
+      "end": 3617.9199999999996,
+      "text": ">> Uh, if we wanted to remove two call"
+    },
+    {
+      "start": 3615.92,
+      "end": 3619.28,
+      "text": "outputs, um, would it be difficult?"
+    },
+    {
+      "start": 3617.92,
+      "end": 3622.16,
+      "text": "because sometimes like I don't know if"
+    },
+    {
+      "start": 3619.28,
+      "end": 3623.76,
+      "text": "our agent is exploring big JSON files,"
+    },
+    {
+      "start": 3622.16,
+      "end": 3628.24,
+      "text": "we don't necessarily want to send this"
+    },
+    {
+      "start": 3623.76,
+      "end": 3630.48,
+      "text": "out to the judge, right?"
+    },
+    {
+      "start": 3628.24,
+      "end": 3636.3999999999996,
+      "text": "Yeah. Yeah, that that's a a good point."
+    },
+    {
+      "start": 3630.48,
+      "end": 3640.079,
+      "text": "So, um by by default um"
+    },
+    {
+      "start": 3636.4,
+      "end": 3642.64,
+      "text": "we have uh basically like a a"
+    },
+    {
+      "start": 3640.079,
+      "end": 3645.3590000000004,
+      "text": "compression algorithm that'll happens"
+    },
+    {
+      "start": 3642.64,
+      "end": 3648.72,
+      "text": "and to like reduce the size of the"
+    },
+    {
+      "start": 3645.359,
+      "end": 3650.64,
+      "text": "trace. Um so you can like toggle that on"
+    },
+    {
+      "start": 3648.72,
+      "end": 3652.48,
+      "text": "or off by by default it'll happen. So"
+    },
+    {
+      "start": 3650.64,
+      "end": 3656.24,
+      "text": "it'll compress some of those like tool"
+    },
+    {
+      "start": 3652.48,
+      "end": 3658.0,
+      "text": "call uh inputs and outputs um to like"
+    },
+    {
+      "start": 3656.24,
+      "end": 3658.72,
+      "text": "reduce the size of the context that's"
+    },
+    {
+      "start": 3658.0,
+      "end": 3660.799,
+      "text": "being sent."
+    },
+    {
+      "start": 3658.72,
+      "end": 3663.359,
+      "text": ">> Does it uh how does it work like does it"
+    },
+    {
+      "start": 3660.799,
+      "end": 3665.2,
+      "text": "uh use an LM to compress it or there is"
+    },
+    {
+      "start": 3663.359,
+      "end": 3667.2,
+      "text": "some heristics that you see okay like"
+    },
+    {
+      "start": 3665.2,
+      "end": 3668.3999999999996,
+      "text": "there is a huge JSON file let's filter"
+    },
+    {
+      "start": 3667.2,
+      "end": 3670.48,
+      "text": "it off."
+    },
+    {
+      "start": 3668.4,
+      "end": 3674.1600000000003,
+      "text": ">> Uh yeah a lot a lot of heristics and"
+    },
+    {
+      "start": 3670.48,
+      "end": 3676.16,
+      "text": "it's very framework dependent. So like"
+    },
+    {
+      "start": 3674.16,
+      "end": 3680.16,
+      "text": "the compression for a lane graph is"
+    },
+    {
+      "start": 3676.16,
+      "end": 3683.2,
+      "text": "different than um like the compression"
+    },
+    {
+      "start": 3680.16,
+      "end": 3686.0,
+      "text": "for a snowflake agent for example."
+    },
+    {
+      "start": 3683.2,
+      "end": 3688.5589999999997,
+      "text": ">> Where we can can we see the frameworks"
+    },
+    {
+      "start": 3686.0,
+      "end": 3692.16,
+      "text": "that are supported?"
+    },
+    {
+      "start": 3688.559,
+      "end": 3694.559,
+      "text": ">> Um so langraph and snowflake are the"
+    },
+    {
+      "start": 3692.16,
+      "end": 3697.68,
+      "text": "only two with that'll have the like"
+    },
+    {
+      "start": 3694.559,
+      "end": 3699.2000000000003,
+      "text": "compression but any framework it would"
+    },
+    {
+      "start": 3697.68,
+      "end": 3700.48,
+      "text": "you would just get kind of the entire"
+    },
+    {
+      "start": 3699.2,
+      "end": 3702.64,
+      "text": "agent trace otherwise."
+    },
+    {
+      "start": 3700.48,
+      "end": 3705.119,
+      "text": ">> Sure. So let's say if I use pidenti then"
+    },
+    {
+      "start": 3702.64,
+      "end": 3706.96,
+      "text": "I would need to um do some filtering"
+    },
+    {
+      "start": 3705.119,
+      "end": 3709.52,
+      "text": "myself right?"
+    },
+    {
+      "start": 3706.96,
+      "end": 3711.92,
+      "text": ">> Uh yeah you might need to do some thing"
+    },
+    {
+      "start": 3709.52,
+      "end": 3714.24,
+      "text": "uh yourself if you want to like reduce"
+    },
+    {
+      "start": 3711.92,
+      "end": 3717.2400000000002,
+      "text": "some of those like tool calls."
+    },
+    {
+      "start": 3714.24,
+      "end": 3717.24,
+      "text": ">> Yeah."
+    },
+    {
+      "start": 3719.04,
+      "end": 3723.2799999999997,
+      "text": "Um, and and if folks have like agent"
+    },
+    {
+      "start": 3721.839,
+      "end": 3727.119,
+      "text": "frameworks they're building with and"
+    },
+    {
+      "start": 3723.28,
+      "end": 3729.2000000000003,
+      "text": "they would like like to see additional"
+    },
+    {
+      "start": 3727.119,
+      "end": 3730.6400000000003,
+      "text": "improvements on like the compression,"
+    },
+    {
+      "start": 3729.2,
+      "end": 3733.52,
+      "text": "uh, just feel free to open up like"
+    },
+    {
+      "start": 3730.64,
+      "end": 3736.319,
+      "text": "GitHub issues and or like send PRs and"
+    },
+    {
+      "start": 3733.52,
+      "end": 3740.68,
+      "text": "we're happy to take a look. Uh, it's one"
+    },
+    {
+      "start": 3736.319,
+      "end": 3740.68,
+      "text": "of the reasons we love open source."
+    },
+    {
+      "start": 3740.799,
+      "end": 3744.72,
+      "text": "Uh, so once I've set my metrics, uh, the"
+    },
+    {
+      "start": 3743.28,
+      "end": 3747.52,
+      "text": "next thing I want to do is I want to"
+    },
+    {
+      "start": 3744.72,
+      "end": 3751.359,
+      "text": "actually compute the evaluation metrics."
+    },
+    {
+      "start": 3747.52,
+      "end": 3755.68,
+      "text": "Um so uh to do this I'm going to connect"
+    },
+    {
+      "start": 3751.359,
+      "end": 3758.5589999999997,
+      "text": "and uh get the uh agent traces uh from"
+    },
+    {
+      "start": 3755.68,
+      "end": 3761.5989999999997,
+      "text": "my database using this get events uh"
+    },
+    {
+      "start": 3758.559,
+      "end": 3763.52,
+      "text": "function. Um so here I'm saying uh I"
+    },
+    {
+      "start": 3761.599,
+      "end": 3766.4,
+      "text": "want want to get all of the events"
+    },
+    {
+      "start": 3763.52,
+      "end": 3769.599,
+      "text": "associated with this particular app name"
+    },
+    {
+      "start": 3766.4,
+      "end": 3771.76,
+      "text": "uh and app version"
+    },
+    {
+      "start": 3769.599,
+      "end": 3776.319,
+      "text": "and then I'm just going to compute uh"
+    },
+    {
+      "start": 3771.76,
+      "end": 3779.44,
+      "text": "the metrics against those agent traces."
+    },
+    {
+      "start": 3776.319,
+      "end": 3781.2799999999997,
+      "text": "So I started uh this running. It should"
+    },
+    {
+      "start": 3779.44,
+      "end": 3784.599,
+      "text": "take maybe another minute and then it'll"
+    },
+    {
+      "start": 3781.28,
+      "end": 3784.599,
+      "text": "finish running"
+    },
+    {
+      "start": 3786.72,
+      "end": 3792.24,
+      "text": "and we will be able to explore the"
+    },
+    {
+      "start": 3788.64,
+      "end": 3797.2799999999997,
+      "text": "results in the dashboard."
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "chapter": {
+    "index": 8,
+    "start": 1099.76,
+    "end": 1211.76,
+    "title": "Benchmarking failure modes & localization",
+    "summary": "Results from Trail/GAIA dataset: LM judges substantially improved error detection and localized mistakes in agent traces, enabling precise iteration and self-improvement loops.",
+    "text": "And so so I mentioned uh that we can kind of uncover these interesting failure modes. Uh but what would that be if we didn't benchmark it? Um so on the on the trail Gaia data set which is this open source data set of uh agent traces uh labeled by humans and with their different um errors we were able to cover 95% of the errors uh that were detected by humans u which was I think the the trail uh LM judge in the original trail paper was around uh 50%. a really big improvement compared to the previous state-of-the-art. Um, and uh, kind of speaking to not only are we able to kind of determine when the agent makes a mistake, but we can also determine exactly where in the agent trace that mistake is being made. Uh, we were able to catch 86% of the uh, localization u, meaning exactly which span in the agent reasoning traced what was the mistake made. So was the mistake made at a specific tool call or the planning step or the plan or so on. Um so by by being able to do this localization uh this dramatically improves our ability to uh determine the failure mode uh very precisely and use that to drive iteration and improvement of the agent itself. Um and this is really useful even when we get into start to get into like coding agent uh improvements. So we can actually take these LM judge outputs feed them into coding agents and we get this sort of like self-improvement loop.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 1099.76,
+      "end": 1104.96,
+      "text": "And so so I mentioned uh that we can"
+    },
+    {
+      "start": 1103.52,
+      "end": 1107.2,
+      "text": "kind of uncover these interesting"
+    },
+    {
+      "start": 1104.96,
+      "end": 1110.96,
+      "text": "failure modes. Uh but what would that be"
+    },
+    {
+      "start": 1107.2,
+      "end": 1113.2,
+      "text": "if we didn't benchmark it? Um so on the"
+    },
+    {
+      "start": 1110.96,
+      "end": 1117.76,
+      "text": "on the trail Gaia data set which is this"
+    },
+    {
+      "start": 1113.2,
+      "end": 1120.0,
+      "text": "open source data set of uh agent traces"
+    },
+    {
+      "start": 1117.76,
+      "end": 1122.32,
+      "text": "uh labeled by humans and with their"
+    },
+    {
+      "start": 1120.0,
+      "end": 1124.559,
+      "text": "different um errors we were able to"
+    },
+    {
+      "start": 1122.32,
+      "end": 1128.08,
+      "text": "cover 95%"
+    },
+    {
+      "start": 1124.559,
+      "end": 1132.24,
+      "text": "of the errors uh that were detected by"
+    },
+    {
+      "start": 1128.08,
+      "end": 1134.72,
+      "text": "humans u which was I think the the trail"
+    },
+    {
+      "start": 1132.24,
+      "end": 1138.08,
+      "text": "uh LM judge in the original trail paper"
+    },
+    {
+      "start": 1134.72,
+      "end": 1139.52,
+      "text": "was around uh 50%. a really big"
+    },
+    {
+      "start": 1138.08,
+      "end": 1143.12,
+      "text": "improvement compared to the previous"
+    },
+    {
+      "start": 1139.52,
+      "end": 1146.0,
+      "text": "state-of-the-art. Um, and uh, kind of"
+    },
+    {
+      "start": 1143.12,
+      "end": 1147.84,
+      "text": "speaking to not only are we able to kind"
+    },
+    {
+      "start": 1146.0,
+      "end": 1149.76,
+      "text": "of determine when the agent makes a"
+    },
+    {
+      "start": 1147.84,
+      "end": 1152.32,
+      "text": "mistake, but we can also determine"
+    },
+    {
+      "start": 1149.76,
+      "end": 1154.64,
+      "text": "exactly where in the agent trace that"
+    },
+    {
+      "start": 1152.32,
+      "end": 1160.32,
+      "text": "mistake is being made. Uh, we were able"
+    },
+    {
+      "start": 1154.64,
+      "end": 1162.7990000000002,
+      "text": "to catch 86% of the uh, localization"
+    },
+    {
+      "start": 1160.32,
+      "end": 1165.52,
+      "text": "u, meaning exactly which span in the"
+    },
+    {
+      "start": 1162.799,
+      "end": 1168.24,
+      "text": "agent reasoning traced what was the"
+    },
+    {
+      "start": 1165.52,
+      "end": 1170.08,
+      "text": "mistake made. So was the mistake made at"
+    },
+    {
+      "start": 1168.24,
+      "end": 1175.44,
+      "text": "a specific tool call or the planning"
+    },
+    {
+      "start": 1170.08,
+      "end": 1178.6399999999999,
+      "text": "step or the plan or so on. Um so by by"
+    },
+    {
+      "start": 1175.44,
+      "end": 1180.799,
+      "text": "being able to do this localization"
+    },
+    {
+      "start": 1178.64,
+      "end": 1183.919,
+      "text": "uh this dramatically improves our"
+    },
+    {
+      "start": 1180.799,
+      "end": 1186.08,
+      "text": "ability to uh"
+    },
+    {
+      "start": 1183.919,
+      "end": 1188.16,
+      "text": "determine the failure mode uh very"
+    },
+    {
+      "start": 1186.08,
+      "end": 1189.9189999999999,
+      "text": "precisely and use that to drive"
+    },
+    {
+      "start": 1188.16,
+      "end": 1192.0800000000002,
+      "text": "iteration and improvement of the agent"
+    },
+    {
+      "start": 1189.919,
+      "end": 1194.16,
+      "text": "itself."
+    },
+    {
+      "start": 1192.08,
+      "end": 1196.8799999999999,
+      "text": "Um and this is really useful even when"
+    },
+    {
+      "start": 1194.16,
+      "end": 1199.679,
+      "text": "we get into start to get into like"
+    },
+    {
+      "start": 1196.88,
+      "end": 1202.48,
+      "text": "coding agent uh improvements. So we can"
+    },
+    {
+      "start": 1199.679,
+      "end": 1204.16,
+      "text": "actually take these LM judge outputs"
+    },
+    {
+      "start": 1202.48,
+      "end": 1208.84,
+      "text": "feed them into coding agents and we get"
+    },
+    {
+      "start": 1204.16,
+      "end": 1208.8400000000001,
+      "text": "this sort of like self-improvement loop."
+    }
+  ]
+}

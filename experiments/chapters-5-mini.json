@@ -1,0 +1,99 @@
+{
+  "chapters": [
+    {
+      "start": 0.08,
+      "title": "Welcome & Workshop Overview",
+      "summary": "Introductions, apologies for the late start, hosts, workshop length and goals, format (breadth over depth), and links to the repo and notebook for follow-along."
+    },
+    {
+      "start": 269.68,
+      "title": "What is DT Hub & the dlt Library",
+      "summary": "DT Hub mission and the open-source dlt Python library: config-driven sources, pipeline object, and the simple three-step pattern—define source, define pipeline, run pipeline."
+    },
+    {
+      "start": 511.28,
+      "title": "Use Case: Open Library Search API",
+      "summary": "Introducing the demo API (Open Library search), its parameters and pagination, typical API challenges (pagination, rate limits, retries) and nested JSON responses."
+    },
+    {
+      "start": 831.2,
+      "title": "Notebook Demo — Defining a REST API Source",
+      "summary": "Walkthrough of the collab notebook: using dlt.rest_api_source, config-driven base URL and parameters (q, limit), and built-in pagination/retry handling."
+    },
+    {
+      "start": 999.839,
+      "title": "Defining the Pipeline & Destination",
+      "summary": "How to create a dlt.Pipeline with name, destination and dataset (demo uses duckdb), and running the pipeline via the pipeline.run one-liner."
+    },
+    {
+      "start": 1324.08,
+      "title": "pipeline.run Internals: Extract • Normalize • Load",
+      "summary": "Breaking down pipeline.run into the three phases it executes: extract (fetch tables), normalize (transform nested JSON), and load (write to destination)."
+    },
+    {
+      "start": 1417.039,
+      "title": "Normalization & Schema Inference Deep Dive",
+      "summary": "Detailed look at schema inference, DT-added metadata columns (_dlt_id, _dlt_load_id), JSON 'shredding' into child tables with parent foreign keys, and metadata tables for lineage."
+    },
+    {
+      "start": 1810.799,
+      "title": "Loading Results & Basic Validation",
+      "summary": "Load phase overview and inspecting results via the dlt Python interface (pipeline.data_set), converting to DataFrames and performing basic checks/validation."
+    },
+    {
+      "start": 2318.88,
+      "title": "AI-assisted Workflow Overview",
+      "summary": "Introduce the DT Hub AI workflow: LLM scaffolds/templates, MCP server and agent capabilities, the DT dashboard for inspection, and report generation options."
+    },
+    {
+      "start": 2666.319,
+      "title": "LM Scaffolds: Selecting & Using Templates",
+      "summary": "Choosing a scaffold/template for the source (Open Library example), what's included in a scaffold, and step-by-step setup instructions provided by the template."
+    },
+    {
+      "start": 2900.4,
+      "title": "MCP Server Setup & Cursor Rules",
+      "summary": "Configuring the MCP server in your IDE (mcp.json), installing required tooling, and using curated 'cursor rules' and YAML hints to provide reliable context to LLM agents."
+    },
+    {
+      "start": 3056.64,
+      "title": "Initialize Project from Scaffold",
+      "summary": "Running the scaffold init command (uv / dt init) to create the dlt project, config and placeholder pipeline script that the agent will fill in."
+    },
+    {
+      "start": 3436.24,
+      "title": "Prompting the Agent to Generate the Pipeline",
+      "summary": "Example scaffold prompt (edited to use the search API and 'Harry Potter' query), submitting the prompt to the agent and letting it compose the pipeline.py from available context."
+    },
+    {
+      "start": 3684.88,
+      "title": "Agent Writes Script & Executes Pipeline",
+      "summary": "Agent generates the pipeline script, summarizes configuration, and runs pipeline.run — viewing logs for extract, normalize, and load phases and diagnosing success or errors."
+    },
+    {
+      "start": 4017.359,
+      "title": "Inspecting Data with the DT Dashboard",
+      "summary": "Launching the dashboard to explore pipeline metadata, schema, table previews, run history and per-step timings to identify bottlenecks and review loads."
+    },
+    {
+      "start": 4310.8,
+      "title": "Interactive Inspection via MCP & LLM Agent",
+      "summary": "How MCP exposes functions to LLM agents so you can query pipeline state and data (e.g., table counts, schema, SQL queries) directly from the IDE/chat interface."
+    },
+    {
+      "start": 4563.84,
+      "title": "Report Generation: Mimo Notebooks + ibis",
+      "summary": "Using reactive Mimo notebooks plus the ibis abstraction to build reports and visualizations; agent-assisted notebook generation and fixing errors when libraries/syntax fail."
+    },
+    {
+      "start": 5194.96,
+      "title": "Homework & Next Steps",
+      "summary": "Assigned exercise: replicate the workflow with a custom API using the provided repo/scaffold, submit answers via the form, and recommended hands-on practice with caution around LLM edits."
+    },
+    {
+      "start": 5442.48,
+      "title": "Closing & Community Links",
+      "summary": "Final thanks, pointers to the DT GitHub repo and community Slack for follow-up, and encouragement to experiment responsibly with AI-assisted pipelines."
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "chapter": {
+    "index": 12,
+    "start": 1715.6,
+    "end": 1950.399,
+    "title": "Clone repo & open notebooks",
+    "summary": "Clone or fork the lab repository, open the provided notebooks (notably the notebook with TrueLens integration) and inspect the project files to prepare for the lab.",
+    "text": "I can I can sign it up. Okay. So which cloud provider should I choose Azure, AWS or Google Cloud? >> I think uh ADLPS is good. Um I think it should default you there. Um any any region is fine >> and snowflake edition standard enterprise or business critical? >> Um enterprise is also good. I can do this along with you. So you see what this looks like. Uh, so once I've kind of filled in this information, it'll say setting up your account for a minute or so. And then I can check my inbox to get to um, and I should receive an email for the lab for for my uh um, new account there. So, let me open that up. I got it immediately. >> You got the email? >> No. >> Okay, great. >> Yeah. So, for folks following along, once you've gotten your activation email, you can set a username and password. Okay, I'm in. Excellent. Awesome. So, we're into our Snowflake account. And then the second thing we wanted to do is uh clone the git repo. And so if we go to the that first link um just a little bit of the way down under create the MCP server, you'll see uh access the labs GitHub repository using this link. >> There's also a big fork repo button. Does it work? >> I think it's the same one. >> Yes, same. So that that's way easier. Yeah, just use the big fork repo button. Um, and then do code and copy the clipboard and then do get clone. So once you've cloned it, you can open it up in your IDE of choice and you'll see kind of roughly this set of files. So you'll see a couple notebooks, some SQL files, um, and so on here. >> Yep. And then the notebook we're going to use in the lab is the one that's dash true lens at the end. So build and evaluate legraph agents with mcb tools dash true lens. >> This is the first one, right? >> Yeah. >> Uh yeah. Yeah. The the one should be higher up on the list.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 1715.6,
+      "end": 1720.7199999999998,
+      "text": "I can I can"
+    },
+    {
+      "start": 1718.32,
+      "end": 1724.1589999999999,
+      "text": "sign it up. Okay."
+    },
+    {
+      "start": 1720.72,
+      "end": 1727.1200000000001,
+      "text": "So which cloud provider should I choose"
+    },
+    {
+      "start": 1724.159,
+      "end": 1730.48,
+      "text": "Azure, AWS or Google Cloud?"
+    },
+    {
+      "start": 1727.12,
+      "end": 1734.08,
+      "text": ">> I think uh ADLPS is good. Um I think it"
+    },
+    {
+      "start": 1730.48,
+      "end": 1737.72,
+      "text": "should default you there. Um any any"
+    },
+    {
+      "start": 1734.08,
+      "end": 1737.72,
+      "text": "region is fine"
+    },
+    {
+      "start": 1740.88,
+      "end": 1745.8400000000001,
+      "text": ">> and snowflake edition standard"
+    },
+    {
+      "start": 1742.88,
+      "end": 1748.3200000000002,
+      "text": "enterprise or business critical?"
+    },
+    {
+      "start": 1745.84,
+      "end": 1751.6789999999999,
+      "text": ">> Um enterprise is also good. I can do"
+    },
+    {
+      "start": 1748.32,
+      "end": 1755.24,
+      "text": "this along with you. So you see what"
+    },
+    {
+      "start": 1751.679,
+      "end": 1755.24,
+      "text": "this looks like."
+    },
+    {
+      "start": 1767.76,
+      "end": 1771.76,
+      "text": "Uh, so once I've kind of filled in this"
+    },
+    {
+      "start": 1769.679,
+      "end": 1775.1200000000001,
+      "text": "information, it'll say setting up your"
+    },
+    {
+      "start": 1771.76,
+      "end": 1778.24,
+      "text": "account for a minute or so. And then I"
+    },
+    {
+      "start": 1775.12,
+      "end": 1781.52,
+      "text": "can check my inbox"
+    },
+    {
+      "start": 1778.24,
+      "end": 1783.36,
+      "text": "to get to um,"
+    },
+    {
+      "start": 1781.52,
+      "end": 1789.6,
+      "text": "and I should receive an email for the"
+    },
+    {
+      "start": 1783.36,
+      "end": 1792.8799999999999,
+      "text": "lab for for my uh um, new account there."
+    },
+    {
+      "start": 1789.6,
+      "end": 1794.799,
+      "text": "So, let me open that up. I got it"
+    },
+    {
+      "start": 1792.88,
+      "end": 1796.0800000000002,
+      "text": "immediately."
+    },
+    {
+      "start": 1794.799,
+      "end": 1796.96,
+      "text": ">> You got the email?"
+    },
+    {
+      "start": 1796.08,
+      "end": 1800.279,
+      "text": ">> No."
+    },
+    {
+      "start": 1796.96,
+      "end": 1800.279,
+      "text": ">> Okay, great."
+    },
+    {
+      "start": 1809.2,
+      "end": 1813.919,
+      "text": ">> Yeah. So, for folks following along,"
+    },
+    {
+      "start": 1811.039,
+      "end": 1816.96,
+      "text": "once you've gotten your activation"
+    },
+    {
+      "start": 1813.919,
+      "end": 1819.96,
+      "text": "email, you can set a username and"
+    },
+    {
+      "start": 1816.96,
+      "end": 1819.96,
+      "text": "password."
+    },
+    {
+      "start": 1822.159,
+      "end": 1825.7990000000002,
+      "text": "Okay, I'm in."
+    },
+    {
+      "start": 1826.96,
+      "end": 1829.96,
+      "text": "Excellent."
+    },
+    {
+      "start": 1835.76,
+      "end": 1839.039,
+      "text": "Awesome. So, we're into our Snowflake"
+    },
+    {
+      "start": 1837.36,
+      "end": 1844.559,
+      "text": "account. And then the second thing we"
+    },
+    {
+      "start": 1839.039,
+      "end": 1848.1589999999999,
+      "text": "wanted to do is uh clone the git repo."
+    },
+    {
+      "start": 1844.559,
+      "end": 1852.6,
+      "text": "And so if we go to the that first link"
+    },
+    {
+      "start": 1848.159,
+      "end": 1852.6000000000001,
+      "text": "um just a little bit of the way down"
+    },
+    {
+      "start": 1852.799,
+      "end": 1858.0,
+      "text": "under create the MCP server, you'll see"
+    },
+    {
+      "start": 1855.76,
+      "end": 1860.32,
+      "text": "uh access the labs GitHub repository"
+    },
+    {
+      "start": 1858.0,
+      "end": 1863.039,
+      "text": "using this link."
+    },
+    {
+      "start": 1860.32,
+      "end": 1866.24,
+      "text": ">> There's also a big fork repo button."
+    },
+    {
+      "start": 1863.039,
+      "end": 1867.36,
+      "text": "Does it work?"
+    },
+    {
+      "start": 1866.24,
+      "end": 1869.679,
+      "text": ">> I think it's the same one."
+    },
+    {
+      "start": 1867.36,
+      "end": 1873.279,
+      "text": ">> Yes, same. So that that's way easier."
+    },
+    {
+      "start": 1869.679,
+      "end": 1877.039,
+      "text": "Yeah, just use the big fork repo button."
+    },
+    {
+      "start": 1873.279,
+      "end": 1881.76,
+      "text": "Um, and then"
+    },
+    {
+      "start": 1877.039,
+      "end": 1885.1589999999999,
+      "text": "do code and copy the clipboard and then"
+    },
+    {
+      "start": 1881.76,
+      "end": 1885.1589999999999,
+      "text": "do get clone."
+    },
+    {
+      "start": 1893.039,
+      "end": 1897.6,
+      "text": "So once you've cloned it, you can open"
+    },
+    {
+      "start": 1895.6,
+      "end": 1902.6789999999999,
+      "text": "it up"
+    },
+    {
+      "start": 1897.6,
+      "end": 1902.6789999999999,
+      "text": "in your IDE of choice"
+    },
+    {
+      "start": 1902.72,
+      "end": 1906.48,
+      "text": "and you'll see kind of roughly this set"
+    },
+    {
+      "start": 1905.12,
+      "end": 1909.6,
+      "text": "of files. So you'll see a couple"
+    },
+    {
+      "start": 1906.48,
+      "end": 1913.559,
+      "text": "notebooks, some SQL files,"
+    },
+    {
+      "start": 1909.6,
+      "end": 1913.559,
+      "text": "um, and so on"
+    },
+    {
+      "start": 1914.399,
+      "end": 1917.399,
+      "text": "here."
+    },
+    {
+      "start": 1918.0,
+      "end": 1920.96,
+      "text": ">> Yep."
+    },
+    {
+      "start": 1919.279,
+      "end": 1923.2,
+      "text": "And then the notebook we're going to use"
+    },
+    {
+      "start": 1920.96,
+      "end": 1925.2,
+      "text": "in the lab is the one that's dash true"
+    },
+    {
+      "start": 1923.2,
+      "end": 1928.72,
+      "text": "lens at the end. So build and evaluate"
+    },
+    {
+      "start": 1925.2,
+      "end": 1931.72,
+      "text": "legraph agents with mcb tools dash true"
+    },
+    {
+      "start": 1928.72,
+      "end": 1931.72,
+      "text": "lens."
+    },
+    {
+      "start": 1933.36,
+      "end": 1935.9189999999999,
+      "text": ">> This is the first one, right?"
+    },
+    {
+      "start": 1935.6,
+      "end": 1938.08,
+      "text": ">> Yeah."
+    },
+    {
+      "start": 1935.919,
+      "end": 1941.7990000000002,
+      "text": ">> Uh yeah. Yeah. The the one should be"
+    },
+    {
+      "start": 1938.08,
+      "end": 1941.799,
+      "text": "higher up on the list."
+    }
+  ]
+}

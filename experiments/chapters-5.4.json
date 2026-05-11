@@ -1,0 +1,69 @@
+{
+  "chapters": [
+    {
+      "start": 0.08,
+      "title": "Welcome and workshop setup",
+      "summary": "The hosts open the session, apologize for the delayed start, hand over to Ashish, and share links for the workshop materials and repository."
+    },
+    {
+      "start": 28.32,
+      "title": "Workshop goals and agenda",
+      "summary": "Ashish introduces himself, explains the session format, sets expectations around breadth versus depth, points viewers to the repo and notebook, and previews the two demos plus Q&A."
+    },
+    {
+      "start": 269.68,
+      "title": "What dlt is and how pipelines work",
+      "summary": "The presenter explains dlt's purpose, how it helps Python developers build data pipelines, and introduces the basic three-step pattern: define the source, define the pipeline, and run it."
+    },
+    {
+      "start": 501.919,
+      "title": "API use case and ingestion challenges",
+      "summary": "Using the Open Library Search API, Ashish walks through common ingestion problems such as choosing parameters, handling pagination, retries, rate limits, nested JSON, and destination compatibility."
+    },
+    {
+      "start": 840.16,
+      "title": "Notebook demo: building a dlt API pipeline",
+      "summary": "In the notebook, he configures a REST API source, defines a DuckDB pipeline, explains built-in retry and rate-limit handling, and shows how little code is needed to run ingestion."
+    },
+    {
+      "start": 1327.28,
+      "title": "Inside pipeline.run: extract, normalize, load",
+      "summary": "The session breaks down what happens behind pipeline.run, including extraction, normalization of nested JSON into related tables, schema inference, metadata tables, and final loading into the destination."
+    },
+    {
+      "start": 1847.679,
+      "title": "Inspecting results and limits of the manual workflow",
+      "summary": "Ashish shows how to inspect loaded data through the pipeline object, recaps what dlt automated well, and highlights remaining pain points when using raw LLM chat or manual back-and-forth for debugging and analysis."
+    },
+    {
+      "start": 2321.68,
+      "title": "AI-assisted workflow with dlt Hub",
+      "summary": "He introduces the proposed three-step AI workflow: use LLM scaffolds to create ingestion projects, inspect and validate with the dashboard or MCP server, and optionally generate reports with Marimo and Ibis."
+    },
+    {
+      "start": 2663.839,
+      "title": "Live demo: scaffolds, Cursor, and MCP setup",
+      "summary": "The presenter opens the scaffold page, initializes a project from the template, explains the generated files, rules, and YAML context, and sets up the MCP server inside the IDE."
+    },
+    {
+      "start": 3436.24,
+      "title": "Prompting the agent to generate the pipeline",
+      "summary": "Using the scaffold prompt, Ashish asks the IDE agent to configure the Open Library pipeline, reviews the produced code, and runs it successfully to ingest data."
+    },
+    {
+      "start": 3956.799,
+      "title": "Validation with the dlt dashboard and MCP",
+      "summary": "He demonstrates post-run inspection using the dlt dashboard, then shows how an MCP-enabled agent can query pipeline metadata and data directly from the IDE with natural-language questions."
+    },
+    {
+      "start": 4563.84,
+      "title": "Quick report generation with Marimo and Ibis",
+      "summary": "Ashish uses documentation as context for the agent to generate a simple reporting notebook, installs dependencies, fixes errors through the agent, and produces example charts from the ingested data."
+    },
+    {
+      "start": 5179.04,
+      "title": "Homework, responsible AI use, and wrap-up",
+      "summary": "The workshop closes with homework instructions, advice to use AI tools carefully while still understanding each step, pointers to the GitHub repo and community, and final thanks from the hosts."
+    }
+  ]
+}

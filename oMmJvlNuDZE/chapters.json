@@ -1,0 +1,148 @@
+{
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "Welcome & session opening",
+      "summary": "Alexi introduces the session and Joshua, outlines the topic of evaluating AI agents and invites audience participation.",
+      "standalone_post_candidate": "no"
+    },
+    {
+      "start": 60.559,
+      "title": "Speaker background & experience",
+      "summary": "Josh summarizes his professional background—data science, working at a startup focused on model explanations, and joining Snowflake after acquisition.",
+      "standalone_post_candidate": "no"
+    },
+    {
+      "start": 118.56,
+      "title": "TrueEra origin & explainability approach",
+      "summary": "Story of TrueEra: founding, shap-like explainability techniques for ML, transition to RAG and agent trace analysis, and how those ideas drove automated debugging and LM judge use.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 302.88,
+      "title": "Session logistics & audience Q&A",
+      "summary": "Housekeeping: how to ask questions during the live lab, what will be covered, and the interactive format.",
+      "standalone_post_candidate": "no"
+    },
+    {
+      "start": 332.479,
+      "title": "Why process-based evaluation for agents",
+      "summary": "Core takeaway: accuracy alone is insufficient—evaluate the agent's entire process (goal→plan→actions), including planning, tool calls, memory, reflection and collaboration.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 724.72,
+      "title": "How detailed should an agent plan be?",
+      "summary": "Discussion and Q&A on plan granularity—include explicit sequence of tool calls and, ideally, preconditions/postconditions for each call to enable robust evaluation and debugging.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 853.76,
+      "title": "Evaluating agents: goal–plan–action framework & LM judges",
+      "summary": "Framework for metrics at intersections of goal, plan and actions: answer correctness, plan quality, tool selection, tool calling and execution efficiency; LM judges (rubrics) assess these dimensions.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 1099.76,
+      "title": "Benchmarking failure modes & localization",
+      "summary": "Results from Trail/GAIA dataset: LM judges substantially improved error detection and localized mistakes in agent traces, enabling precise iteration and self-improvement loops.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 1211.76,
+      "title": "Tool sprawl, MCP servers & tool‑use metrics",
+      "summary": "Why tool selection is hard with MCP servers—tool sprawl and overlapping tool descriptions—and the three core metrics to evaluate tool use: selection, calling (parameters/output use), and execution efficiency.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 1426.559,
+      "title": "Lab overview: health research agent & prerequisites",
+      "summary": "Outline of the hands‑on lab: build a health research agent using clinicaltrials.gov and PubMed data from Snowflake Marketplace; prerequisites include a Snowflake trial, Python environment and GitHub.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 1640.32,
+      "title": "Snowflake trial signup & repo links",
+      "summary": "Instructions for signing up to the Snowflake free trial (special link/code provided) and access to the lab GitHub repository; troubleshooting tips for region issues.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 1715.6,
+      "title": "Clone repo & open notebooks",
+      "summary": "Clone or fork the lab repository, open the provided notebooks (notably the notebook with TrueLens integration) and inspect the project files to prepare for the lab.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 1950.399,
+      "title": "Get data from Snowflake Marketplace (clinical trials & PubMed)",
+      "summary": "Step‑by‑step to get two marketplace datasets (clinical trials and PubMed) including the prebuilt retrievers/serving functions that simplify retrieval and chunking.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 2215.599,
+      "title": "Create MCP server: YAML & SQL steps",
+      "summary": "Create an MCP server in Snowflake via SQL/YAML: define tools (PubMed search, clinical trial search), their types and descriptions, and grant public usage for the lab.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 2436.88,
+      "title": "Authentication & PAT tokens setup",
+      "summary": "Set Snowflake account settings, enable necessary features, create a Personal Access Token via SQL or UI, copy account ID and username, and store credentials securely to connect from the notebook.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 3010.079,
+      "title": "Connect to MCP client & list tools",
+      "summary": "Install required Python libraries, initialize the MCP HTTP client from the notebook, authenticate with the PAT, and list/verify tools available on the MCP server.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 3146.48,
+      "title": "Build a Langraph agent and visualize graph",
+      "summary": "Construct a simple Langraph agent: LLM node + tools node, define edges (model → tools → model) and visualize the agent flow using mermaid for clarity.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 3211.44,
+      "title": "Run the agent and capture traces with TrueLens",
+      "summary": "Execute the agent against the test queries, observe tool calls and outputs, and initialize a TrueLens session/context manager to record the agent execution trace for later evaluation.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 3613.2,
+      "title": "Define LM judges & compute evaluation metrics",
+      "summary": "Configure LM judges (rubrics) to accept entire agent traces, choose models for judgment, register metrics (tool selection, tool calling, execution efficiency) and compute evaluations over recorded traces.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 3792.24,
+      "title": "Explore evaluation dashboard: findings & localization",
+      "summary": "Open the TrueLens dashboard, inspect per‑record evaluation scores, view detailed trace spans and judge explanations that localize failures (redundant tool calls, poor output interpretation, etc.).",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 4378.719,
+      "title": "Rubrics & judge prompts Q&A",
+      "summary": "Q&A about judge scoring, rubrics (0–3 Likert normalized to 0–1), judge prompt details and trace compression strategies to reduce context size while preserving evaluation‑relevant content.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 4474.88,
+      "title": "Iterate: update tool descriptions (MTP v2) & re‑register agent",
+      "summary": "Iterative fix: update MCP tool descriptions to include mandatory uses and explicit parameters (v2 SQL), re-create the MCP server, and register a new agent version using the improved descriptions.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 4681.76,
+      "title": "Compare agent versions in dashboard",
+      "summary": "Re-run the agent with the updated tools, compute new metrics and use the dashboard to compare base vs. v2: observe changes in tool selection, tool calling, and execution efficiency and inspect per-record diffs.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 5253.52,
+      "title": "Wrap‑up, community & next steps",
+      "summary": "Live Q&A and closing: answers about Windows issues, Snowflake/Cortex agents, how to use credits, links to TrueLens GitHub, community/discussion forum and LinkedIn for follow-up.",
+      "standalone_post_candidate": "no"
+    }
+  ]
+}

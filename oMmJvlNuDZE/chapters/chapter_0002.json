@@ -1,0 +1,133 @@
+{
+  "chapter": {
+    "index": 2,
+    "start": 60.559,
+    "end": 118.56,
+    "title": "Speaker background & experience",
+    "summary": "Josh summarizes his professional background—data science, working at a startup focused on model explanations, and joining Snowflake after acquisition.",
+    "text": "so I'm Josh. I'm a developer advocate at Snowflake. I've been working on evaluations for several years now. Uh prior to Snowflake I was working on evaluations at a smaller startup uh that eventually got acquired into Snowflake. Um and then before that I was uh kind of building uh data science systems. um in in the federal government. Um so, lots of interesting work there and lots of like takeaways I've been able to uh uh kind of apply um and and help people build better systems and and use evaluations um to build better agents. >> You're very modest like small startup. Can you tell us more about this? Cuz like doesn't happen every day that uh Snowflake acquires a small startup, right? So, and to me, I already knew this startup existed. So, maybe can you tell us a bit more about it? >> Yeah. Yeah, totally. Yeah. So, so I was",
+    "standalone_post_candidate": "no"
+  },
+  "segments": [
+    {
+      "start": 60.559,
+      "end": 65.03999999999999,
+      "text": "so I'm Josh. I'm a developer advocate at"
+    },
+    {
+      "start": 62.96,
+      "end": 67.84,
+      "text": "Snowflake. I've been working on"
+    },
+    {
+      "start": 65.04,
+      "end": 69.52000000000001,
+      "text": "evaluations for several years now. Uh"
+    },
+    {
+      "start": 67.84,
+      "end": 72.24000000000001,
+      "text": "prior to Snowflake I was working on"
+    },
+    {
+      "start": 69.52,
+      "end": 75.119,
+      "text": "evaluations at a smaller startup uh that"
+    },
+    {
+      "start": 72.24,
+      "end": 77.28,
+      "text": "eventually got acquired into Snowflake."
+    },
+    {
+      "start": 75.119,
+      "end": 82.08,
+      "text": "Um and then before that I was uh kind of"
+    },
+    {
+      "start": 77.28,
+      "end": 85.2,
+      "text": "building uh data science systems. um in"
+    },
+    {
+      "start": 82.08,
+      "end": 86.88,
+      "text": "in the federal government. Um so, lots"
+    },
+    {
+      "start": 85.2,
+      "end": 89.92,
+      "text": "of interesting work there and lots of"
+    },
+    {
+      "start": 86.88,
+      "end": 92.0,
+      "text": "like takeaways I've been able to uh uh"
+    },
+    {
+      "start": 89.92,
+      "end": 95.119,
+      "text": "kind of apply"
+    },
+    {
+      "start": 92.0,
+      "end": 98.0,
+      "text": "um and and help people build better"
+    },
+    {
+      "start": 95.119,
+      "end": 100.64,
+      "text": "systems and and use evaluations"
+    },
+    {
+      "start": 98.0,
+      "end": 103.04,
+      "text": "um to build better agents."
+    },
+    {
+      "start": 100.64,
+      "end": 104.64,
+      "text": ">> You're very modest like small startup."
+    },
+    {
+      "start": 103.04,
+      "end": 106.24000000000001,
+      "text": "Can you tell us more about this? Cuz"
+    },
+    {
+      "start": 104.64,
+      "end": 108.479,
+      "text": "like"
+    },
+    {
+      "start": 106.24,
+      "end": 110.79899999999999,
+      "text": "doesn't happen every day that uh"
+    },
+    {
+      "start": 108.479,
+      "end": 113.03999999999999,
+      "text": "Snowflake acquires a small startup,"
+    },
+    {
+      "start": 110.799,
+      "end": 115.2,
+      "text": "right? So, and to me, I already knew"
+    },
+    {
+      "start": 113.04,
+      "end": 116.72000000000001,
+      "text": "this startup existed. So, maybe can you"
+    },
+    {
+      "start": 115.2,
+      "end": 118.56,
+      "text": "tell us a bit more about it?"
+    },
+    {
+      "start": 116.72,
+      "end": 120.64,
+      "text": ">> Yeah. Yeah, totally. Yeah. So, so I was"
+    }
+  ]
+}
