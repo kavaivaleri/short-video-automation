@@ -1,0 +1,843 @@
+{
+  "chapter": {
+    "index": 4,
+    "start": 498.64,
+    "end": 858.48,
+    "title": "What SWE-bench is: real GitHub issues as tasks",
+    "summary": "Walkthrough of the SWE-bench dataset: how it uses real GitHub issues, the associated PR (gold patch), hints, and test patches to create reproducible software-fixing tasks.",
+    "text": "to test how well a software development agent works. And even though it's not unit testing, if we look at it as we look a little bit, it looks an awful lot like unit testing. And so if we're going to talk about how evaluation works, I think it is actually really good to keep in mind a classic unit test has three stages. So we start with arranging, meaning we're setting up some data to feed to our application or test. At that point, we do an act and at that point we do an assert. Juni did not exactly structure these tests this way. I could probably ask it to do that, but let's just move forward. But I'm sure that if you've written unit tests, this is something which you may have seen before or maybe even used before. If I personally write unit tests, I actually really add little comments saying arrange, act, assert to structure my test in a way that I understand at what point I'm setting up the environment, at what point I'm um using the system under test to exercise it and then I will find I'm asserting that to make sure that the result that I see afterwards is what I expect. Now let's have a look at SWE bench and see what it does. So what SWE bench does in effect is it takes various GitHub issues and then follows that same structure. So what SWE bench does is it starts with um a repo at a specific commit, then it gives the AI agent a specific issue that was filed to that real life issue um tracker on GitHub. As the AI agent at that point fix that issue and then verifies whether or not the issue has been resolved in a satisfactory way. And um you see the data here. This is a small subset um of this SWE-bench. SWE-bench publishes several different versions of um this benchmark and this is all available on Hugging Face. Hugging Face is kind of like a GitHub for data and for models. So, you can go there and you can find um in this case this data set, which is then being used for agent evaluation. So, let's look into this in a little bit more detail. So, for example, here we see that um the repo that's being tested is PVLib Python and what we're seeing here is that is issue 1606. And if we now actually open GitHub and go to PVLib Python, github.com/pvlib pvlib pvlib python/issues/1606 we'll see that we have an issue, which if we then go back into the data explorer here uh this is the one that we're looking at, 1606. And now if we scroll to the right here, um one of the things that's on here is problem statement and the problem statement is golden section search fails when upper and lower bounds are equal, describe the bug and then it has all this text. Now, if we go here, this is the pull request that ended up being merged, but if we go here to um the issue that was fixed by this pull request, we see that the text is exactly the same. Like, this is the title, golden section search fails when upper and lower bounds are equal and then here is the body that is exactly the same as we're seeing here in the problem statement on SWE-bench. Then there's this thing called hints text um where it says confirm this appears to be an oversight in the data frame. And if we scroll down here that exact text is just the first comment on this issue. So what SWE-bench comes down to is they took a lot of um actual real-life issues from GitHub in open-source projects and then they're seeing how well AI agents are able to resolve these. However, if we want to do that, we're going to need a bit more than that, right? So, um let me scroll down on the home page here a little bit. They've actually defined here what all fields we have on the in each data item in that that that in their data. Um so, we have for each task, an instance, meaning this is a specific issue on GitHub. Then there is the the what is frequently called the ground truth in the in AI circles, the gold patch, the one that was actually submitted by the actual author who ended up resolving this issue on GitHub. The the repo itself, the base commit, meaning the the starting point where the agent's going to start trying to fix this, the very text we just looked at, but also um there's going to be a test patch, which are additional tests that were contributed by the final solution's PR. So, um in this case, if we go to uh 1606 and we look at the file change, we see among other things that there were tests that were being added here. And these are then also in SWE-bench to make sure that we can verify um after the model has done its thing whether or not it actually solved the problem that it was supposed to be solving. Do I understand correctly that the model will um look at the problem description, will try to solve this and then the the model does not see uh the agent does not see the tests, right? So, once the problem is solved, once the code is there, we run this test to actually confirm that the solution works. Yeah. Okay. And then like if all tests pass, we get one for this instance, right? If one of them fails, we get a zero or how does it work? Correct. And I'm already going to the to the next part that we're going to go into because like yeah, of course we have our data set here and our data set is basically a big table. That's all that it is. So, to get from this big table to the point that we have something that we can actually work with and and verify and get a percentage out of, we need the harness and the harness",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 498.64,
+      "end": 502.44,
+      "text": "to test how well a software development"
+    },
+    {
+      "start": 500.96,
+      "end": 503.35999999999996,
+      "text": "agent works."
+    },
+    {
+      "start": 502.44,
+      "end": 506.4,
+      "text": "And"
+    },
+    {
+      "start": 503.36,
+      "end": 507.52000000000004,
+      "text": "even though it's not unit testing, if we"
+    },
+    {
+      "start": 506.4,
+      "end": 509.2,
+      "text": "look at it as we look a little bit, it"
+    },
+    {
+      "start": 507.52,
+      "end": 510.56,
+      "text": "looks an awful lot like unit testing."
+    },
+    {
+      "start": 509.2,
+      "end": 511.76,
+      "text": "And so"
+    },
+    {
+      "start": 510.56,
+      "end": 513.76,
+      "text": "if we're going to talk about how"
+    },
+    {
+      "start": 511.76,
+      "end": 515.479,
+      "text": "evaluation works, I think it is actually"
+    },
+    {
+      "start": 513.76,
+      "end": 518.28,
+      "text": "really good to keep in mind"
+    },
+    {
+      "start": 515.479,
+      "end": 520.0,
+      "text": "a classic unit test has three stages. So"
+    },
+    {
+      "start": 518.28,
+      "end": 523.12,
+      "text": "we start with arranging, meaning we're"
+    },
+    {
+      "start": 520.0,
+      "end": 525.52,
+      "text": "setting up some data to feed to our"
+    },
+    {
+      "start": 523.12,
+      "end": 527.76,
+      "text": "application or test. At that point, we"
+    },
+    {
+      "start": 525.52,
+      "end": 530.16,
+      "text": "do an act and at that point we do an"
+    },
+    {
+      "start": 527.76,
+      "end": 531.72,
+      "text": "assert. Juni did not exactly structure"
+    },
+    {
+      "start": 530.16,
+      "end": 533.04,
+      "text": "these tests this way."
+    },
+    {
+      "start": 531.72,
+      "end": 534.88,
+      "text": "I could probably ask it to do that, but"
+    },
+    {
+      "start": 533.04,
+      "end": 536.76,
+      "text": "let's just move forward. But I'm sure"
+    },
+    {
+      "start": 534.88,
+      "end": 538.32,
+      "text": "that if you've written unit tests, this"
+    },
+    {
+      "start": 536.76,
+      "end": 540.4,
+      "text": "is something which you may have seen"
+    },
+    {
+      "start": 538.32,
+      "end": 541.8000000000001,
+      "text": "before or maybe even used before. If I"
+    },
+    {
+      "start": 540.4,
+      "end": 544.1999999999999,
+      "text": "personally write unit tests, I actually"
+    },
+    {
+      "start": 541.8,
+      "end": 545.9599999999999,
+      "text": "really add little comments saying"
+    },
+    {
+      "start": 544.2,
+      "end": 547.32,
+      "text": "arrange, act, assert to structure my"
+    },
+    {
+      "start": 545.96,
+      "end": 549.6800000000001,
+      "text": "test in a way that I understand at what"
+    },
+    {
+      "start": 547.32,
+      "end": 551.1600000000001,
+      "text": "point I'm setting up the environment, at"
+    },
+    {
+      "start": 549.68,
+      "end": 553.1999999999999,
+      "text": "what point I'm"
+    },
+    {
+      "start": 551.16,
+      "end": 553.1999999999999,
+      "text": "um"
+    },
+    {
+      "start": 553.28,
+      "end": 558.0799999999999,
+      "text": "using the system under test to"
+    },
+    {
+      "start": 556.36,
+      "end": 559.52,
+      "text": "exercise it and then I will find I'm"
+    },
+    {
+      "start": 558.08,
+      "end": 562.5200000000001,
+      "text": "asserting that to make sure that the"
+    },
+    {
+      "start": 559.52,
+      "end": 564.0,
+      "text": "result that I see afterwards is what I"
+    },
+    {
+      "start": 562.52,
+      "end": 565.12,
+      "text": "expect."
+    },
+    {
+      "start": 564.0,
+      "end": 568.0,
+      "text": "Now"
+    },
+    {
+      "start": 565.12,
+      "end": 569.16,
+      "text": "let's have a look at SWE bench and see"
+    },
+    {
+      "start": 568.0,
+      "end": 571.6,
+      "text": "what it does."
+    },
+    {
+      "start": 569.16,
+      "end": 574.4399999999999,
+      "text": "So what SWE bench does"
+    },
+    {
+      "start": 571.6,
+      "end": 576.96,
+      "text": "in effect is it takes various GitHub"
+    },
+    {
+      "start": 574.44,
+      "end": 579.08,
+      "text": "issues and then follows that same"
+    },
+    {
+      "start": 576.96,
+      "end": 582.8000000000001,
+      "text": "structure. So what"
+    },
+    {
+      "start": 579.08,
+      "end": 585.44,
+      "text": "SWE bench does is it starts with um"
+    },
+    {
+      "start": 582.8,
+      "end": 588.92,
+      "text": "a repo at a specific commit, then it"
+    },
+    {
+      "start": 585.44,
+      "end": 591.5200000000001,
+      "text": "gives the AI agent a specific issue that"
+    },
+    {
+      "start": 588.92,
+      "end": 593.28,
+      "text": "was filed to that real life issue um"
+    },
+    {
+      "start": 591.52,
+      "end": 595.64,
+      "text": "tracker on GitHub."
+    },
+    {
+      "start": 593.28,
+      "end": 597.8399999999999,
+      "text": "As the AI agent at that point fix that"
+    },
+    {
+      "start": 595.64,
+      "end": 599.72,
+      "text": "issue and then verifies whether or not"
+    },
+    {
+      "start": 597.84,
+      "end": 601.64,
+      "text": "the issue has been resolved in a"
+    },
+    {
+      "start": 599.72,
+      "end": 603.76,
+      "text": "satisfactory way."
+    },
+    {
+      "start": 601.64,
+      "end": 606.0,
+      "text": "And um"
+    },
+    {
+      "start": 603.76,
+      "end": 608.64,
+      "text": "you see the data here."
+    },
+    {
+      "start": 606.0,
+      "end": 611.48,
+      "text": "This is a small subset um of this"
+    },
+    {
+      "start": 608.64,
+      "end": 614.8,
+      "text": "SWE-bench. SWE-bench publishes several"
+    },
+    {
+      "start": 611.48,
+      "end": 616.48,
+      "text": "different versions of um this benchmark"
+    },
+    {
+      "start": 614.8,
+      "end": 617.88,
+      "text": "and this is all available on Hugging"
+    },
+    {
+      "start": 616.48,
+      "end": 620.4,
+      "text": "Face. Hugging Face is kind of like a"
+    },
+    {
+      "start": 617.88,
+      "end": 622.6,
+      "text": "GitHub for data and for models. So, you"
+    },
+    {
+      "start": 620.4,
+      "end": 624.68,
+      "text": "can go there and you can find um"
+    },
+    {
+      "start": 622.6,
+      "end": 627.72,
+      "text": "in this case this data set, which is"
+    },
+    {
+      "start": 624.68,
+      "end": 629.04,
+      "text": "then being used for agent evaluation."
+    },
+    {
+      "start": 627.72,
+      "end": 630.6,
+      "text": "So, let's look into this in a little bit"
+    },
+    {
+      "start": 629.04,
+      "end": 631.68,
+      "text": "more detail."
+    },
+    {
+      "start": 630.6,
+      "end": 633.76,
+      "text": "So,"
+    },
+    {
+      "start": 631.68,
+      "end": 636.8,
+      "text": "for example, here we see that um the"
+    },
+    {
+      "start": 633.76,
+      "end": 638.56,
+      "text": "repo that's being tested is PVLib Python"
+    },
+    {
+      "start": 636.8,
+      "end": 640.92,
+      "text": "and what we're seeing here is that is"
+    },
+    {
+      "start": 638.56,
+      "end": 643.0,
+      "text": "issue 1606."
+    },
+    {
+      "start": 640.92,
+      "end": 646.92,
+      "text": "And if we now actually open GitHub and"
+    },
+    {
+      "start": 643.0,
+      "end": 649.52,
+      "text": "go to PVLib Python, github.com/pvlib"
+    },
+    {
+      "start": 646.92,
+      "end": 649.52,
+      "text": "pvlib"
+    },
+    {
+      "start": 649.96,
+      "end": 654.36,
+      "text": "pvlib python/issues/1606"
+    },
+    {
+      "start": 655.52,
+      "end": 660.24,
+      "text": "we'll see that we have an issue, which"
+    },
+    {
+      "start": 657.52,
+      "end": 663.4399999999999,
+      "text": "if we then go back into the data"
+    },
+    {
+      "start": 660.24,
+      "end": 663.44,
+      "text": "explorer here"
+    },
+    {
+      "start": 663.839,
+      "end": 667.48,
+      "text": "uh this is the one that we're looking"
+    },
+    {
+      "start": 665.08,
+      "end": 669.36,
+      "text": "at, 1606. And now if we scroll to the"
+    },
+    {
+      "start": 667.48,
+      "end": 672.6800000000001,
+      "text": "right here, um one of the things that's"
+    },
+    {
+      "start": 669.36,
+      "end": 674.16,
+      "text": "on here is problem statement and"
+    },
+    {
+      "start": 672.68,
+      "end": 675.64,
+      "text": "the problem statement is golden section"
+    },
+    {
+      "start": 674.16,
+      "end": 677.24,
+      "text": "search fails when upper and lower bounds"
+    },
+    {
+      "start": 675.64,
+      "end": 680.0,
+      "text": "are equal, describe the bug and then it"
+    },
+    {
+      "start": 677.24,
+      "end": 681.64,
+      "text": "has all this text. Now, if we go here,"
+    },
+    {
+      "start": 680.0,
+      "end": 684.76,
+      "text": "this is the pull request that ended up"
+    },
+    {
+      "start": 681.64,
+      "end": 686.4,
+      "text": "being merged, but if we go here to um"
+    },
+    {
+      "start": 684.76,
+      "end": 687.56,
+      "text": "the issue that was fixed by this pull"
+    },
+    {
+      "start": 686.4,
+      "end": 688.8389999999999,
+      "text": "request,"
+    },
+    {
+      "start": 687.56,
+      "end": 691.1999999999999,
+      "text": "we see that the text is exactly the"
+    },
+    {
+      "start": 688.839,
+      "end": 692.44,
+      "text": "same. Like, this is the title, golden"
+    },
+    {
+      "start": 691.2,
+      "end": 694.96,
+      "text": "section search fails when upper and"
+    },
+    {
+      "start": 692.44,
+      "end": 697.48,
+      "text": "lower bounds are equal and then here is"
+    },
+    {
+      "start": 694.96,
+      "end": 698.9200000000001,
+      "text": "the body that is exactly the same as"
+    },
+    {
+      "start": 697.48,
+      "end": 700.6800000000001,
+      "text": "we're seeing here in the problem"
+    },
+    {
+      "start": 698.92,
+      "end": 701.88,
+      "text": "statement on SWE-bench."
+    },
+    {
+      "start": 700.68,
+      "end": 703.0,
+      "text": "Then there's this thing called hints"
+    },
+    {
+      "start": 701.88,
+      "end": 704.76,
+      "text": "text"
+    },
+    {
+      "start": 703.0,
+      "end": 707.24,
+      "text": "um where it says confirm this appears to"
+    },
+    {
+      "start": 704.76,
+      "end": 709.36,
+      "text": "be an oversight in the data frame."
+    },
+    {
+      "start": 707.24,
+      "end": 711.5600000000001,
+      "text": "And if we scroll down here"
+    },
+    {
+      "start": 709.36,
+      "end": 715.16,
+      "text": "that exact text"
+    },
+    {
+      "start": 711.56,
+      "end": 717.4,
+      "text": "is just the first comment on this issue."
+    },
+    {
+      "start": 715.16,
+      "end": 719.36,
+      "text": "So"
+    },
+    {
+      "start": 717.4,
+      "end": 722.24,
+      "text": "what SWE-bench comes down to is they"
+    },
+    {
+      "start": 719.36,
+      "end": 724.48,
+      "text": "took a lot of um actual real-life issues"
+    },
+    {
+      "start": 722.24,
+      "end": 728.0,
+      "text": "from GitHub in open-source projects and"
+    },
+    {
+      "start": 724.48,
+      "end": 730.76,
+      "text": "then they're seeing how well AI agents"
+    },
+    {
+      "start": 728.0,
+      "end": 733.08,
+      "text": "are able to resolve these."
+    },
+    {
+      "start": 730.76,
+      "end": 734.2,
+      "text": "However, if we want to do that, we're"
+    },
+    {
+      "start": 733.08,
+      "end": 738.32,
+      "text": "going to need a bit more than that,"
+    },
+    {
+      "start": 734.2,
+      "end": 740.2800000000001,
+      "text": "right? So, um let me scroll down on the"
+    },
+    {
+      "start": 738.32,
+      "end": 742.48,
+      "text": "home page here a little bit. They've"
+    },
+    {
+      "start": 740.28,
+      "end": 745.8389999999999,
+      "text": "actually defined here what all fields we"
+    },
+    {
+      "start": 742.48,
+      "end": 746.64,
+      "text": "have on the in each data item in that"
+    },
+    {
+      "start": 745.839,
+      "end": 747.72,
+      "text": "that"
+    },
+    {
+      "start": 746.64,
+      "end": 749.16,
+      "text": "that"
+    },
+    {
+      "start": 747.72,
+      "end": 752.24,
+      "text": "in their data."
+    },
+    {
+      "start": 749.16,
+      "end": 754.48,
+      "text": "Um so, we have"
+    },
+    {
+      "start": 752.24,
+      "end": 756.76,
+      "text": "for each"
+    },
+    {
+      "start": 754.48,
+      "end": 760.44,
+      "text": "task, an instance, meaning this is a"
+    },
+    {
+      "start": 756.76,
+      "end": 761.76,
+      "text": "specific issue on GitHub. Then there is"
+    },
+    {
+      "start": 760.44,
+      "end": 763.2,
+      "text": "the the"
+    },
+    {
+      "start": 761.76,
+      "end": 765.08,
+      "text": "what is frequently called the ground"
+    },
+    {
+      "start": 763.2,
+      "end": 766.44,
+      "text": "truth in the in AI circles, the gold"
+    },
+    {
+      "start": 765.08,
+      "end": 768.6,
+      "text": "patch, the one that was actually"
+    },
+    {
+      "start": 766.44,
+      "end": 771.4000000000001,
+      "text": "submitted by the actual author who ended"
+    },
+    {
+      "start": 768.6,
+      "end": 773.44,
+      "text": "up resolving this issue on GitHub."
+    },
+    {
+      "start": 771.4,
+      "end": 775.0,
+      "text": "The the repo itself, the base commit,"
+    },
+    {
+      "start": 773.44,
+      "end": 776.6400000000001,
+      "text": "meaning the the starting point where the"
+    },
+    {
+      "start": 775.0,
+      "end": 779.32,
+      "text": "agent's going to start trying to fix"
+    },
+    {
+      "start": 776.64,
+      "end": 781.64,
+      "text": "this, the very text we just looked at,"
+    },
+    {
+      "start": 779.32,
+      "end": 784.32,
+      "text": "but also um there's going to be a test"
+    },
+    {
+      "start": 781.64,
+      "end": 786.48,
+      "text": "patch, which are additional tests that"
+    },
+    {
+      "start": 784.32,
+      "end": 790.88,
+      "text": "were contributed by the final solution's"
+    },
+    {
+      "start": 786.48,
+      "end": 793.88,
+      "text": "PR. So, um in this case, if we go to"
+    },
+    {
+      "start": 790.88,
+      "end": 793.88,
+      "text": "uh 1606"
+    },
+    {
+      "start": 794.2,
+      "end": 797.72,
+      "text": "and we look at the file change, we see"
+    },
+    {
+      "start": 796.44,
+      "end": 799.6400000000001,
+      "text": "among other things that there were tests"
+    },
+    {
+      "start": 797.72,
+      "end": 802.32,
+      "text": "that were being added here."
+    },
+    {
+      "start": 799.64,
+      "end": 804.72,
+      "text": "And these are then also in SWE-bench to"
+    },
+    {
+      "start": 802.32,
+      "end": 805.9200000000001,
+      "text": "make sure that we can verify um after"
+    },
+    {
+      "start": 804.72,
+      "end": 807.6800000000001,
+      "text": "the model has done its thing whether or"
+    },
+    {
+      "start": 805.92,
+      "end": 810.0799999999999,
+      "text": "not it actually solved the problem that"
+    },
+    {
+      "start": 807.68,
+      "end": 812.76,
+      "text": "it was supposed to be solving."
+    },
+    {
+      "start": 810.08,
+      "end": 815.48,
+      "text": "Do I understand correctly that the model"
+    },
+    {
+      "start": 812.76,
+      "end": 817.68,
+      "text": "will um look at the problem description,"
+    },
+    {
+      "start": 815.48,
+      "end": 820.88,
+      "text": "will try to solve this"
+    },
+    {
+      "start": 817.68,
+      "end": 823.4399999999999,
+      "text": "and then the the model does not see uh"
+    },
+    {
+      "start": 820.88,
+      "end": 825.56,
+      "text": "the agent does not see the tests, right?"
+    },
+    {
+      "start": 823.44,
+      "end": 827.5600000000001,
+      "text": "So, once the problem is solved, once the"
+    },
+    {
+      "start": 825.56,
+      "end": 830.16,
+      "text": "code is there, we run this test to"
+    },
+    {
+      "start": 827.56,
+      "end": 831.28,
+      "text": "actually confirm that the solution"
+    },
+    {
+      "start": 830.16,
+      "end": 832.24,
+      "text": "works."
+    },
+    {
+      "start": 831.28,
+      "end": 834.56,
+      "text": "Yeah."
+    },
+    {
+      "start": 832.24,
+      "end": 837.08,
+      "text": "Okay. And then like if all tests pass,"
+    },
+    {
+      "start": 834.56,
+      "end": 838.8,
+      "text": "we get one for this instance, right? If"
+    },
+    {
+      "start": 837.08,
+      "end": 841.0400000000001,
+      "text": "one of them fails, we get a zero or how"
+    },
+    {
+      "start": 838.8,
+      "end": 842.5999999999999,
+      "text": "does it work? Correct. And I'm already"
+    },
+    {
+      "start": 841.04,
+      "end": 844.48,
+      "text": "going to the to the next part that we're"
+    },
+    {
+      "start": 842.6,
+      "end": 846.36,
+      "text": "going to go into because like yeah, of"
+    },
+    {
+      "start": 844.48,
+      "end": 848.0,
+      "text": "course we have our data set here and our"
+    },
+    {
+      "start": 846.36,
+      "end": 851.0,
+      "text": "data set is basically a big table."
+    },
+    {
+      "start": 848.0,
+      "end": 853.0,
+      "text": "That's all that it is. So, to get from"
+    },
+    {
+      "start": 851.0,
+      "end": 854.44,
+      "text": "this big table to the point that we have"
+    },
+    {
+      "start": 853.0,
+      "end": 856.36,
+      "text": "something that we can actually work with"
+    },
+    {
+      "start": 854.44,
+      "end": 858.48,
+      "text": "and and verify and get a percentage out"
+    },
+    {
+      "start": 856.36,
+      "end": 859.839,
+      "text": "of, we need the harness and the harness"
+    }
+  ]
+}

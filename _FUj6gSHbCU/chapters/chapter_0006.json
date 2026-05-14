@@ -1,0 +1,593 @@
+{
+  "chapter": {
+    "index": 6,
+    "start": 1160.6,
+    "end": 1405.32,
+    "title": "Scaling gotchas: cost, retries, caching and prebuilt images",
+    "summary": "Practical problems when naively running hundreds of tasks: token/model cost, flaky network/dep downloads, and why caching and prebuilding task images are essential for reliability and speed.",
+    "text": "there are some problems we'll run into. So, let's have a have a look here at how that would work. So >> [snorts] >> moving forward we in order to evaluate our AI agent, we need to start by building our own AI agents because it makes no sense to start an evaluation run on an AI agent that doesn't work for things that we can verify in a deterministic fashion. So, your old checkout, compile, test, package, and build flow does not go away. It needs to be there. You want to make sure that this gets done. Um if you build your agent and there are simple command line flags that are broken, you don't want to be spending the money on an eval. And now I already said spending the money on an eval. So, as to be e bench, they have the full version, the light version, and then we actually frequently do subsets of the light version because the full version is 2300 issues. Running these 2300 issues through an evaluation where we use um leading models is going to cost us a couple of thousand dollars. So, you really want to make sure that um you don't do that every commit. Um that that gets you questions even in fairly large organizations. Let's just say it like that. If you're doing this at a smaller scale, there's still something to be quite mindful of. Like doing a uh thorough evaluation of your agent is going to burn through a lot of AI tokens, and that's going to cost you a lot of money. Um it is like we're going to be using a lot of cloud resources during this run, but their cost pales in comparison to the cost of the actual AI model that we're calling out to. So, the doing it all in one go um and doing it in this somewhat of a naive way where for each task uh we basically call out to the harness where we call out to the harness, \"Okay, please first of all get me the environment ready, pull the dependencies, then um do the the AI step, like actually invoke the agents and at that point verify, and then getting it together. It would work. However, what you're going to see is first of all, at that scale because we're spinning up 2300 environments, things like uh pip are fairly reliable, but at a scale of 2300 environments, it's going to fail one or two times with an error that is basically network errors. Um, we're running this fully in AWS, but even there we are seeing that if if we run a full rebuild of these environments, some of them will fail for an in essence network reasons. Another thing is if you do this every time, you're redownloading everything every time and um so first of all, PyPI is a community effort and they're not going to be super happy with you if you're going to pulling uh gigabytes of packages over and over and over again for you to test your AI agent. So, uh it would be good to cache this. It's something that helps make PyPI work going forward. It's also something that makes it a lot more reliable for you because now if you have everything cached, there's no longer this risk of um dependencies not coming in because of network problems, and you speed things up quite a bit. If you need to download everything from scratch, it takes a very long time. Um we've seen that if you run all the evaluations one after the other, and that's actually with caching the the dependencies, it takes about 25 hours. If you need to also download all the dependencies, that adds I think another 10 minutes, 15 minutes per task to that. So, at that point you're at many hours. Like it it takes a very long time. Um you're going to get reliability issues, and you're basically not being a good neighbor to some of the internet resources out there that are being nice enough to make all these packages available to you. So, let's change that. First of all, let's prepare the task environments in advance. So, what we want to do here is",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 1160.6,
+      "end": 1164.1999999999998,
+      "text": "there are some problems we'll run into."
+    },
+    {
+      "start": 1162.32,
+      "end": 1165.913,
+      "text": "So, let's have a have a look here at how"
+    },
+    {
+      "start": 1164.2,
+      "end": 1166.4,
+      "text": "that would work. So"
+    },
+    {
+      "start": 1165.913,
+      "end": 1168.2,
+      "text": ">> [snorts]"
+    },
+    {
+      "start": 1166.4,
+      "end": 1169.88,
+      "text": ">> moving forward"
+    },
+    {
+      "start": 1168.2,
+      "end": 1172.28,
+      "text": "we"
+    },
+    {
+      "start": 1169.88,
+      "end": 1173.679,
+      "text": "in order to evaluate our AI agent, we"
+    },
+    {
+      "start": 1172.28,
+      "end": 1175.32,
+      "text": "need to start by building our own AI"
+    },
+    {
+      "start": 1173.679,
+      "end": 1177.0400000000002,
+      "text": "agents because it makes no sense to"
+    },
+    {
+      "start": 1175.32,
+      "end": 1178.9189999999999,
+      "text": "start an evaluation run on an AI agent"
+    },
+    {
+      "start": 1177.04,
+      "end": 1182.3999999999999,
+      "text": "that doesn't work for things that we can"
+    },
+    {
+      "start": 1178.919,
+      "end": 1184.64,
+      "text": "verify in a deterministic fashion. So,"
+    },
+    {
+      "start": 1182.4,
+      "end": 1187.44,
+      "text": "your old checkout, compile, test,"
+    },
+    {
+      "start": 1184.64,
+      "end": 1189.0,
+      "text": "package, and build flow does not go"
+    },
+    {
+      "start": 1187.44,
+      "end": 1191.96,
+      "text": "away. It needs to be there. You want to"
+    },
+    {
+      "start": 1189.0,
+      "end": 1193.64,
+      "text": "make sure that this gets done. Um if you"
+    },
+    {
+      "start": 1191.96,
+      "end": 1196.04,
+      "text": "build your agent and there are simple"
+    },
+    {
+      "start": 1193.64,
+      "end": 1197.4,
+      "text": "command line flags that are broken,"
+    },
+    {
+      "start": 1196.04,
+      "end": 1199.08,
+      "text": "you don't want to be spending the money"
+    },
+    {
+      "start": 1197.4,
+      "end": 1200.4,
+      "text": "on an eval."
+    },
+    {
+      "start": 1199.08,
+      "end": 1201.84,
+      "text": "And"
+    },
+    {
+      "start": 1200.4,
+      "end": 1204.68,
+      "text": "now I already said spending the money on"
+    },
+    {
+      "start": 1201.84,
+      "end": 1206.52,
+      "text": "an eval. So, as to be e bench,"
+    },
+    {
+      "start": 1204.68,
+      "end": 1207.96,
+      "text": "they have the full version, the light"
+    },
+    {
+      "start": 1206.52,
+      "end": 1210.08,
+      "text": "version, and then we actually frequently"
+    },
+    {
+      "start": 1207.96,
+      "end": 1213.24,
+      "text": "do subsets of the light version because"
+    },
+    {
+      "start": 1210.08,
+      "end": 1216.84,
+      "text": "the full version is 2300 issues."
+    },
+    {
+      "start": 1213.24,
+      "end": 1219.8,
+      "text": "Running these 2300 issues through an"
+    },
+    {
+      "start": 1216.84,
+      "end": 1222.48,
+      "text": "evaluation where we use um leading"
+    },
+    {
+      "start": 1219.8,
+      "end": 1224.3999999999999,
+      "text": "models is going to cost us a couple of"
+    },
+    {
+      "start": 1222.48,
+      "end": 1227.2,
+      "text": "thousand dollars."
+    },
+    {
+      "start": 1224.4,
+      "end": 1230.52,
+      "text": "So, you really want to make sure that um"
+    },
+    {
+      "start": 1227.2,
+      "end": 1232.52,
+      "text": "you don't do that every commit. Um"
+    },
+    {
+      "start": 1230.52,
+      "end": 1233.92,
+      "text": "that that gets you questions even in"
+    },
+    {
+      "start": 1232.52,
+      "end": 1235.48,
+      "text": "fairly large organizations. Let's just"
+    },
+    {
+      "start": 1233.92,
+      "end": 1236.6000000000001,
+      "text": "say it like that. If you're doing this"
+    },
+    {
+      "start": 1235.48,
+      "end": 1238.16,
+      "text": "at a smaller scale, there's still"
+    },
+    {
+      "start": 1236.6,
+      "end": 1240.6799999999998,
+      "text": "something to be quite mindful of. Like"
+    },
+    {
+      "start": 1238.16,
+      "end": 1242.5600000000002,
+      "text": "doing a uh thorough evaluation of your"
+    },
+    {
+      "start": 1240.68,
+      "end": 1244.0,
+      "text": "agent is going to burn through a lot of"
+    },
+    {
+      "start": 1242.56,
+      "end": 1245.44,
+      "text": "AI tokens, and that's going to cost you"
+    },
+    {
+      "start": 1244.0,
+      "end": 1246.76,
+      "text": "a lot of money."
+    },
+    {
+      "start": 1245.44,
+      "end": 1249.0,
+      "text": "Um"
+    },
+    {
+      "start": 1246.76,
+      "end": 1251.32,
+      "text": "it is like we're going to be using a lot"
+    },
+    {
+      "start": 1249.0,
+      "end": 1253.52,
+      "text": "of cloud resources during this run, but"
+    },
+    {
+      "start": 1251.32,
+      "end": 1255.04,
+      "text": "their cost pales in comparison to the"
+    },
+    {
+      "start": 1253.52,
+      "end": 1257.72,
+      "text": "cost of the actual AI model that we're"
+    },
+    {
+      "start": 1255.04,
+      "end": 1257.72,
+      "text": "calling out to."
+    },
+    {
+      "start": 1258.24,
+      "end": 1262.76,
+      "text": "So,"
+    },
+    {
+      "start": 1260.12,
+      "end": 1265.52,
+      "text": "the"
+    },
+    {
+      "start": 1262.76,
+      "end": 1267.28,
+      "text": "doing it all in one go um and doing it"
+    },
+    {
+      "start": 1265.52,
+      "end": 1270.2,
+      "text": "in this somewhat of a naive way where"
+    },
+    {
+      "start": 1267.28,
+      "end": 1271.32,
+      "text": "for each task uh we basically call out"
+    },
+    {
+      "start": 1270.2,
+      "end": 1273.64,
+      "text": "to the harness where we call out to the"
+    },
+    {
+      "start": 1271.32,
+      "end": 1275.4399999999998,
+      "text": "harness, \"Okay, please first of all get"
+    },
+    {
+      "start": 1273.64,
+      "end": 1277.68,
+      "text": "me the environment ready, pull the"
+    },
+    {
+      "start": 1275.44,
+      "end": 1280.44,
+      "text": "dependencies, then um"
+    },
+    {
+      "start": 1277.68,
+      "end": 1282.64,
+      "text": "do the the AI"
+    },
+    {
+      "start": 1280.44,
+      "end": 1284.44,
+      "text": "step, like actually invoke the agents"
+    },
+    {
+      "start": 1282.64,
+      "end": 1285.92,
+      "text": "and at that point verify, and then"
+    },
+    {
+      "start": 1284.44,
+      "end": 1288.56,
+      "text": "getting it together."
+    },
+    {
+      "start": 1285.92,
+      "end": 1290.4,
+      "text": "It would work. However, what you're"
+    },
+    {
+      "start": 1288.56,
+      "end": 1292.1599999999999,
+      "text": "going to see is first of all, at that"
+    },
+    {
+      "start": 1290.4,
+      "end": 1295.0800000000002,
+      "text": "scale because we're spinning up 2300"
+    },
+    {
+      "start": 1292.16,
+      "end": 1296.88,
+      "text": "environments, things like uh pip are"
+    },
+    {
+      "start": 1295.08,
+      "end": 1298.84,
+      "text": "fairly reliable,"
+    },
+    {
+      "start": 1296.88,
+      "end": 1300.6000000000001,
+      "text": "but at a scale of 2300 environments,"
+    },
+    {
+      "start": 1298.84,
+      "end": 1303.0,
+      "text": "it's going to fail one or two times with"
+    },
+    {
+      "start": 1300.6,
+      "end": 1304.3999999999999,
+      "text": "an error that is"
+    },
+    {
+      "start": 1303.0,
+      "end": 1305.92,
+      "text": "basically"
+    },
+    {
+      "start": 1304.4,
+      "end": 1308.2800000000002,
+      "text": "network errors."
+    },
+    {
+      "start": 1305.92,
+      "end": 1310.48,
+      "text": "Um, we're running this fully in AWS, but"
+    },
+    {
+      "start": 1308.28,
+      "end": 1312.68,
+      "text": "even there we are seeing that if if we"
+    },
+    {
+      "start": 1310.48,
+      "end": 1314.92,
+      "text": "run a full rebuild of these"
+    },
+    {
+      "start": 1312.68,
+      "end": 1317.2,
+      "text": "environments, some of them will fail for"
+    },
+    {
+      "start": 1314.92,
+      "end": 1318.8000000000002,
+      "text": "an in essence network reasons."
+    },
+    {
+      "start": 1317.2,
+      "end": 1319.96,
+      "text": "Another thing is if you do this every"
+    },
+    {
+      "start": 1318.8,
+      "end": 1321.8799999999999,
+      "text": "time,"
+    },
+    {
+      "start": 1319.96,
+      "end": 1324.88,
+      "text": "you're redownloading everything every"
+    },
+    {
+      "start": 1321.88,
+      "end": 1327.0400000000002,
+      "text": "time and um so"
+    },
+    {
+      "start": 1324.88,
+      "end": 1328.2800000000002,
+      "text": "first of all, PyPI is a community effort"
+    },
+    {
+      "start": 1327.04,
+      "end": 1330.48,
+      "text": "and they're not going to be super happy"
+    },
+    {
+      "start": 1328.28,
+      "end": 1333.12,
+      "text": "with you if you're going to pulling uh"
+    },
+    {
+      "start": 1330.48,
+      "end": 1334.88,
+      "text": "gigabytes of packages over and over and"
+    },
+    {
+      "start": 1333.12,
+      "end": 1337.56,
+      "text": "over again for you to test your AI"
+    },
+    {
+      "start": 1334.88,
+      "end": 1340.7600000000002,
+      "text": "agent. So, uh it would be"
+    },
+    {
+      "start": 1337.56,
+      "end": 1343.1599999999999,
+      "text": "good to cache this. It's something that"
+    },
+    {
+      "start": 1340.76,
+      "end": 1344.64,
+      "text": "helps make PyPI work going forward. It's"
+    },
+    {
+      "start": 1343.16,
+      "end": 1346.44,
+      "text": "also something that makes it a lot more"
+    },
+    {
+      "start": 1344.64,
+      "end": 1348.0800000000002,
+      "text": "reliable for you because now if you have"
+    },
+    {
+      "start": 1346.44,
+      "end": 1350.3200000000002,
+      "text": "everything cached, there's no longer"
+    },
+    {
+      "start": 1348.08,
+      "end": 1352.6789999999999,
+      "text": "this risk of um dependencies not coming"
+    },
+    {
+      "start": 1350.32,
+      "end": 1355.12,
+      "text": "in because of network problems,"
+    },
+    {
+      "start": 1352.679,
+      "end": 1356.88,
+      "text": "and you speed things up quite a bit."
+    },
+    {
+      "start": 1355.12,
+      "end": 1360.36,
+      "text": "If you need to download everything from"
+    },
+    {
+      "start": 1356.88,
+      "end": 1362.6000000000001,
+      "text": "scratch, it takes a very long time. Um"
+    },
+    {
+      "start": 1360.36,
+      "end": 1364.52,
+      "text": "we've seen that if you run all the"
+    },
+    {
+      "start": 1362.6,
+      "end": 1367.76,
+      "text": "evaluations one after the other, and"
+    },
+    {
+      "start": 1364.52,
+      "end": 1370.04,
+      "text": "that's actually with caching the"
+    },
+    {
+      "start": 1367.76,
+      "end": 1373.48,
+      "text": "the dependencies, it takes about 25"
+    },
+    {
+      "start": 1370.04,
+      "end": 1374.84,
+      "text": "hours. If you need to also download all"
+    },
+    {
+      "start": 1373.48,
+      "end": 1376.4,
+      "text": "the dependencies, that adds I think"
+    },
+    {
+      "start": 1374.84,
+      "end": 1378.9199999999998,
+      "text": "another"
+    },
+    {
+      "start": 1376.4,
+      "end": 1381.6000000000001,
+      "text": "10 minutes, 15 minutes per task to that."
+    },
+    {
+      "start": 1378.92,
+      "end": 1384.04,
+      "text": "So, at that point you're at"
+    },
+    {
+      "start": 1381.6,
+      "end": 1385.08,
+      "text": "many hours. Like it it takes a very long"
+    },
+    {
+      "start": 1384.04,
+      "end": 1386.56,
+      "text": "time."
+    },
+    {
+      "start": 1385.08,
+      "end": 1389.28,
+      "text": "Um you're going to get reliability"
+    },
+    {
+      "start": 1386.56,
+      "end": 1391.24,
+      "text": "issues, and you're basically not being a"
+    },
+    {
+      "start": 1389.28,
+      "end": 1394.12,
+      "text": "good neighbor to some of the internet"
+    },
+    {
+      "start": 1391.24,
+      "end": 1396.6,
+      "text": "resources out there that are"
+    },
+    {
+      "start": 1394.12,
+      "end": 1399.4399999999998,
+      "text": "being nice enough to make all these"
+    },
+    {
+      "start": 1396.6,
+      "end": 1402.3999999999999,
+      "text": "packages available to you."
+    },
+    {
+      "start": 1399.44,
+      "end": 1403.96,
+      "text": "So, let's change that. First of all,"
+    },
+    {
+      "start": 1402.4,
+      "end": 1405.3200000000002,
+      "text": "let's prepare the task environments in"
+    },
+    {
+      "start": 1403.96,
+      "end": 1407.52,
+      "text": "advance. So, what we want to do here is"
+    }
+  ]
+}

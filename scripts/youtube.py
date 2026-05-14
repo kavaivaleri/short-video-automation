@@ -131,8 +131,8 @@ def _build_proxy_url() -> Optional[str]:
 
 def create_api() -> YouTubeTranscriptApi:
     """Create YouTubeTranscriptApi instance, with proxy if Oxylabs credentials are set."""
-    # Load .env from the project root (where main.py lives)
-    load_dotenv(Path(__file__).resolve().parent / ".env")
+    project_root = Path(__file__).resolve().parent.parent
+    load_dotenv(project_root / ".env")
     proxy_url = _build_proxy_url()
 
     if proxy_url:

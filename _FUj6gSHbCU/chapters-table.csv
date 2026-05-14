@@ -1,0 +1,207 @@
+chapter,start,end,title,social_post
+chapter_0001,00:00:00,00:01:46,"Intro: workshop, speakers, and agenda",
+chapter_0002,00:01:46,00:05:37,Demo project: a small Go service and manual testing,"A practical pattern for small Go services: build a minimal executable, package it into a tiny runtime container, and expose a simple HTTP endpoint that tools like Prometheus can scrape.
+
+In this demo, the service pulls metrics from a Synology device and makes them available at a /metrics endpoint. The key design choice is using Go for a small utility like this, because it compiles into a single binary that is easy to ship and run in a minimal container. That keeps the runtime surface area small, which is useful when the service handles infrastructure or backup-related data.
+
+A second useful takeaway is how to test the endpoint quickly without setting up a full test suite first. Many IDEs let you create a scratch HTTP request file, send a request to localhost, and inspect the response directly. That is a fast way to verify that your service is responding correctly before you add more formal tests.
+
+If you are building a small internal tool, start by making the endpoint easy to call and the deployment as small as possible. Then validate it with a simple manual request, and add unit tests when the behavior starts to grow.
+
+Watch the full video for the implementation details."
+chapter_0003,00:05:37,00:08:18,"AI agents, Juni, and why unit tests don't fit","AI agents sit between the user and the model.
+
+They do more than call an LLM. They can shape prompts, expose tools, read model responses, and decide when to execute actions. That means the quality of an agent depends on both the model and the harness around it.
+
+That also explains why classic unit tests often fail for AI systems. The arrange-act-assert pattern assumes a stable input-output relationship. With language models, the same prompt can produce slightly different outputs each time. So a single expected answer is usually not a reliable way to judge whether a change made the agent better.
+
+A more useful approach is to evaluate the system in a broader way:
+- test behavior, not one exact response
+- compare runs across the same task
+- use benchmarks or task-based evaluation when possible
+
+Practical takeaway: if you're building an AI agent, don't measure it like a normal function. Measure whether it completes the task better and more consistently over multiple runs.
+
+Watch the full video for the deeper explanation."
+chapter_0004,00:08:18,00:14:18,What SWE-bench is: real GitHub issues as tasks,"A useful way to understand SWE-bench is as ""unit testing for software agents"".
+
+The core idea is simple: each task starts from a real GitHub issue, a repo at a specific commit, and a known fix from the original PR. The agent only gets the issue description and the codebase state. It has to make a change that resolves the bug. After that, the benchmark runs tests to check whether the fix actually works.
+
+That structure matters because it turns a vague ""can an AI fix code?"" question into something reproducible and measurable. SWE-bench includes the issue text, the repository, the base commit, the gold patch, and extra test patches so evaluation can be done consistently across models.
+
+Practical takeaway: when you evaluate an AI coding tool, ask what it can verify automatically. Real progress comes from tasks with a clear starting state, a known target, and tests that confirm the result.
+
+Watch the full video for the walkthrough of how SWE-bench is built."
+chapter_0005,00:14:18,00:19:20,Evaluation workflow and the SWE‑bench harness,"A useful way to think about agent evaluation is to map it to the same basic structure as unit testing: arrange, act, assert.
+
+For SWE-bench-style workflows, that means:
+
+1. Arrange the environment so the task is reproducible
+2. Act by running the agent on the task
+3. Assert by checking the result against tests or expected behavior
+
+This matters because agent outputs are not one fixed answer. They need to be judged by whether they actually resolve the issue and avoid regressions. In software tasks, test suites make that easier: you can verify what failed before, what should pass after, and whether anything important broke along the way.
+
+A practical takeaway: when designing your own agent benchmark, define the environment, the invocation step, and the grading rule before you run anything. If those three pieces are clear, your evaluation will be much easier to trust.
+
+Watch the full video for the SWE-bench harness details."
+chapter_0006,00:19:20,00:23:25,"Scaling gotchas: cost, retries, caching and prebuilt images","When you scale agent evaluations, the hidden costs are often not in the infrastructure. They are in the model calls, repeated downloads, and flaky setup steps.
+
+A practical pattern is to separate ""verify the code"" from ""run the evaluation"". Keep the normal checkout, build, and test flow in place so you can catch broken flags or failing builds before spending tokens on an eval.
+
+Then make the evaluation itself more reliable by prebuilding task environments and caching dependencies. At large scale, redownloading packages for every task can slow runs down, trigger network-related failures, and waste bandwidth. Caching also makes repeated runs much more stable.
+
+Takeaway: before you scale an evaluation, ask which steps can be prepared once instead of repeated for every task. That usually saves both time and money.
+
+Watch the full video for the implementation details."
+chapter_0007,00:23:25,00:29:22,"Designing evaluation runs: slicing, CI reuse and TeamCity benefits","When you evaluate AI systems, treat the pipeline like a test suite, but not a deterministic one.
+
+A useful pattern is:
+1. Bake and cache anything that changes slowly, such as task images or environments.
+2. Start with a deterministic slice of the benchmark, not the full set.
+3. Run that small subset on every commit.
+4. Reserve the full run for release checks.
+5. Reuse cached work and dependencies so you do not repeat what already passed.
+
+This matters because AI evals are expensive and can vary from run to run even on the same input. Small slices help you iterate quickly, while cached artifacts and dependency-based CI let you keep feedback loops short. In a system like TeamCity, parallel dependencies and reusable build chains make that workflow much easier to manage.
+
+Practical takeaway: build your eval pipeline so the fast path is a small, repeatable slice, and the slow path is the full benchmark only when you need it.
+
+Watch the full video for the implementation details."
+chapter_0008,00:29:22,00:34:02,Live demo: preparing task images and kicking off evaluations,"A practical pattern for large-scale evals is to split the workflow into three parts: arrange, act, and assert.
+
+In this demo, the ""arrange"" step prepares the data and builds per-task Docker images. Those images are stored as artifacts so they can be reused instead of rebuilt every time. The ""act"" step spins up cloud instances, pulls the right image, runs the task, and shuts the instance down after it finishes. The ""assert"" step uses the benchmark code to grade the result.
+
+That separation matters because it makes the evaluation easier to scale and easier to manage. Preparation happens once, execution happens per task, and grading stays isolated from both.
+
+One practical takeaway: if you are designing an automated benchmark or agent eval pipeline, treat the environment setup as a first-class artifact. Cache what you can, run each task in an isolated container or instance, and make sure cleanup is part of the workflow.
+
+Watch the full video for the live demo and configuration details."
+chapter_0009,00:34:02,00:43:56,TeamCity config as code: Kotlin DSL and repo layout,"A useful pattern in TeamCity is to treat CI configuration like code, not like a set of manual UI settings.
+
+In this setup, the TeamCity project, build types, task definitions, and artifact handling are all defined in Kotlin DSL and kept in version control. That gives you a few practical benefits:
+
+- build definitions are reviewable like normal code
+- changes are versioned and reproducible
+- task environments can be generated consistently from shared templates
+- cached artifacts can be reused instead of being re-downloaded every time
+
+One important detail is the separation between the CI system's success state and the task result. A build can fail because of infrastructure issues, like network or provisioning problems, while still allowing the underlying AI task to be tagged separately as a good or bad solution. That keeps operational failures distinct from evaluation outcomes.
+
+A practical takeaway: if your CI pipeline has repeatable jobs or benchmark runs, define the job structure in code and cache shared inputs as artifacts. It makes the system easier to update, inspect, and reproduce.
+
+Watch the full video for the repo layout and the Kotlin DSL implementation."
+chapter_0010,00:43:56,00:49:51,How images and task environments are built and cached,"A useful pattern for agent benchmarks is to package each task as a ready-to-run image.
+
+The workflow is:
+
+1. Build a base grader image with the repo checked out at a known good commit.
+2. Add task-specific metadata into the image, such as the issue description and hints.
+3. Save the image as a tar archive so it can be loaded quickly later.
+4. At run time, load the image, start the container, and execute the agent inside it.
+5. Run the harness afterward to produce a structured evaluation report.
+
+This setup keeps task execution reproducible and fast. The important idea is that the environment is prepared before the agent runs, so the benchmark can focus on the actual task rather than rebuilding everything every time.
+
+Practical takeaway: when designing automated evaluations, separate ""environment preparation"" from ""agent execution"". Prebuilding and caching the environment can make repeated runs much easier to manage.
+
+Watch the full video for the implementation details."
+chapter_0011,00:49:51,00:55:42,"Running the agent (Juni), formatting outputs and grading","When you run an agent workflow at scale, the main job is not just ""did it finish?"" It is making the execution state easy to interpret and safe to run concurrently.
+
+A useful pattern from this setup is to treat the build result as a status signal for the whole session:
+- if the agent finishes cleanly, mark it as ""solution generated""
+- if the run breaks or the system cannot tell what happened, mark it as a failure
+- if the output is meant to be graded later, post-process it into the expected benchmark format before handing it to the harness
+
+That separation matters because agent execution and benchmark grading are different steps. The agent produces output, then another step normalizes that output, and only then does the harness score it. If you mix those responsibilities, failures become harder to diagnose.
+
+Another practical piece is controlling concurrency. When the workflow depends on an external service like an LLM provider or another shared API, limit how many builds can hit it at once. A shared resource or quota keeps the pipeline from overwhelming the dependency and makes large batch runs more stable.
+
+Practical takeaway: design your pipeline so that ""agent run"", ""format conversion"", and ""grading"" are separate stages, and add concurrency limits anywhere an external dependency can become a bottleneck.
+
+Watch the full video for the implementation details."
+chapter_0012,00:55:42,01:01:14,"Tagging builds, interpreting results and concurrency controls","When you run evaluation tasks in parallel, the main trick is to keep each task isolated while still reusing the expensive setup work.
+
+A practical pattern is:
+1. Start from a known good base environment
+2. Recreate the task-specific repo state for each run
+3. Run the agent or model
+4. Capture the result in the build logs
+5. Evaluate each task separately
+
+That isolation matters because small changes in dependencies, repo state, or previous runs can distort the result. A Docker container alone is not enough if the task requires a fresh state each time. You may still need a separate environment per task so the benchmark stays trustworthy.
+
+The other useful idea here is concurrency control. If your external calls go to services like model providers or Hugging Face, use shared quotas or resource limits so you do not overwhelm the service or your own pipeline. Parallelism can save a lot of time, but only if the environment is reproducible and the calls are managed carefully.
+
+Practical takeaway: optimize for parallel execution, but always reset to a known good state before each task. That is what keeps results comparable.
+
+Watch the full video for the implementation details."
+chapter_0013,01:01:14,01:05:48,"Parallel vs sequential runs, timing, and reuse trade-offs","When you evaluate an agent on SWE-bench, the main lesson is that individual task results are not enough. You need an aggregate view across a fixed slice of tasks to understand whether the agent is actually improving.
+
+A good evaluation setup has two parts:
+
+1. Run tasks on a deterministic subset
+   - This gives you fast, repeatable feedback during development.
+   - If the slice stays the same, changes in score are easier to interpret.
+
+2. Re-run the full suite before making important decisions
+   - Small samples are useful for iteration.
+   - They are not enough for a reliable assessment of overall performance.
+
+The practical takeaway: use a stable task slice for day-to-day development, but treat the full benchmark run as the final check before you trust the result.
+
+This is especially important in agent evaluation, where per-task behavior can vary a lot and timing can affect outcomes. Watch the full video for the complete workflow."
+chapter_0014,01:05:48,01:08:50,"Dataset coverage, language scope and model leakage concerns","A useful lesson from benchmark work: the dataset itself is part of the experiment.
+
+If a benchmark stays fixed for too long, models can end up learning the benchmark rather than the underlying task. That creates two problems:
+
+1. Data leakage risk, when a model has already seen solutions or near-duplicates
+2. Overfitting to a specific dataset, where results look strong but do not reflect real-world generalization
+
+That is why benchmark coverage matters. A dataset that only covers one language or one type of task gives you a narrow signal. In the case of software engineering benchmarks, a suite that is mostly Python tells you something useful, but not everything about model performance across languages and environments.
+
+The practical takeaway: when you evaluate a model, ask two questions before trusting the score:
+- What does this benchmark actually cover?
+- Could the model have seen these tasks, or similar ones, before?
+
+Good evaluation is not just about running tests. It is about making sure the tests still measure something meaningful.
+
+Watch the full video for the wider context."
+chapter_0015,01:08:50,01:13:06,Aggregating results and visualizing success rates in TeamCity,"When you evaluate AI systems, a single result is not enough.
+
+AI outputs are stochastic, so one run can look great and the next one can fail for no obvious reason. That means a success rate is more useful than a pass/fail snapshot. It tells you whether the system is generally behaving well across repeated runs, not just whether one execution happened to work.
+
+A practical way to use this in TeamCity is to collect JSON results from repeated runs, calculate the success rate, and feed that metric back into TeamCity as a chart or dashboard tile. That lets you track how performance changes over time, across runs, or across slices of your evaluation set.
+
+The key takeaway: look for patterns, not isolated outcomes. If a metric dips once, investigate. If it drops repeatedly, you likely have a real regression.
+
+Watch the full video to see how the reporting and visualization setup works in practice."
+chapter_0016,01:13:06,01:16:49,Interpreting evaluation outcomes and model selection,"When you change a model or add a skill, a quick test run is not enough to tell you what changed.
+
+Language models are stochastic, so a single answer can look better or worse just by chance. If you compare versions with only a few prompts, you may be measuring noise instead of real improvement.
+
+A better approach is to evaluate the same task in a controlled way before and after the change.
+
+A simple eval setup follows this pattern:
+1. Arrange: prepare the context the model would need in a real case
+2. Act: ask the task you want to measure
+3. Assert: check for the output you expect
+
+For a custom skill, that means building your own small dataset of realistic cases. Then run the same evaluation with and without the skill, or with different models, and compare the results on the same tasks.
+
+The key takeaway: if you want to know whether a model swap or skill actually helped, make the test repeatable and compare like with like.
+
+Watch the full video for the complete eval workflow."
+chapter_0017,01:16:49,01:21:06,Applying SWE‑bench ideas to your own agent or skill,"If you want to apply SWE-bench ideas to your own agent or skill, the core move is simple: keep the evaluation flow, but replace the benchmark content.
+
+Use the same arrange, act, assert pattern:
+- Arrange: prepare the environment and inputs
+- Act: run your agent or model
+- Assert: verify the output against a known expected result
+
+What changes is the dataset. SWE-bench is built around GitHub issues, but if you are testing something else, you need cases that match your real use case. For a voice transcription assistant, that might mean collecting voice messages and comparing the transcript output to a known good reference. For a customer support workflow, it could mean testing whether the agent produces the right response in a specific scenario.
+
+The practical takeaway: do not start by changing the pipeline. Start by collecting representative real cases, then define what ""correct"" means for your domain, and plug that into the same evaluation flow.
+
+That gives you a fair way to compare versions of your agent and see whether changes actually help. Watch the full video for the implementation details."
+chapter_0018,01:21:06,01:27:19,"Getting started: TeamCity, Juni, Air, and next steps",

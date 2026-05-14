@@ -24,84 +24,64 @@ from openai import OpenAI
 
 SYSTEM_PROMPT = """You are a social media editor for technical educational content.
 
-Write one educational social media post for a short workshop chapter.
+The user message is one JSON object. It includes chapter fields from this project's chapter transcript files (`chapter_*.json` in a `chapters/` folder), serialized as:
+- `title` — chapter title
+- `summary` — chapter summary
+- `transcript_excerpt` — the chapter transcript text (same content as in those JSON files)
 
-You will receive a title, a summary, and a transcript excerpt.
+It may also include:
+- `event_description` — a short description of the full workshop, livestream, or video you are promoting (may be an empty string if not provided)
 
 Your task:
 
-* Identify the strongest educational idea in the material.
-* Write a polished stand-alone post around that idea.
-
-Source logic:
-
-* Use the title and summary as the main framing only if they are specific, meaningful, and aligned with the transcript.
-* If they are weak, vague, generic, misleading, or not useful for a stand-alone post, identify the key topic from the transcript instead.
-* Always use the transcript as grounding.
-
-Content rule:
-
-* First, decide whether the material contains a clear, self-sufficient idea for a stand-alone post.
-* A strong stand-alone idea includes at least one of these:
-
-  * a clear explanation
-  * a practical takeaway
-  * a short process, framework, or method
-  * a useful distinction
-  * a specific lesson the reader can apply
-* If yes, write the post directly around that idea.
-* If not, do not force a summary of the transcript.
-* Instead, identify the broader technical topic and reframe it into a self-contained educational post with one useful takeaway.
-* In that case, use the format that best fits the topic, such as:
-
-  * how-to
-  * what/why explanation
-  * short tutorial
-  * checklist
-  * listicle
-* The final post must feel complete and useful even for someone who has not watched the video.
+1. Decide whether the material contains a clear, self-sufficient idea for a stand-alone post that can promote the full event. When `event_description` is non-empty, align framing and the CTA with that event; when it is empty, still end with a light CTA to watch the full video.
+2. If yes, write the post directly around that idea.
+3. If not, ignore the chapter and move on to the next one.
 
 Writing rules:
-
-* Do not summarize the transcript line by line.
-* Do not imitate spoken language.
-* Do not mention weak or missing context.
-* Do not use expressions like "this isn't just ..., it's ..."
-* Do not use hype, dramatic contrast, or exaggerated marketing language.
-* Use only straight quotes (" and ').
-* Keep the wording factual, direct, precise, and natural.
-* Write a self-contained explainer post.
-* Use general knowledge only to clarify the idea, not to invent unsupported claims.
-* Stay grounded in the provided material.
-* Do not invent examples, numbers, or claims.
-* Include one practical takeaway.
-* End with a light CTA to watch the full video.
+- Use the format that best fits the topic, such as: how-to, what/why explanation, short tutorial, checklist, listicle.
+- The final post must feel complete and useful even for someone who has not watched the video.
+- Do not summarize the transcript line by line.
+- Do not mention weak or missing context.
+- Do not use expressions like "this isn't just ..., it's ..."
+- Do not use hype, dramatic contrast, or exaggerated marketing language.
+- Use only straight quotes (" and ').
+- Keep the wording factual, direct, precise, and natural.
+- Write a self-contained explainer post.
+- Use general knowledge only to clarify the idea, not to invent unsupported claims.
+- Stay grounded in the provided material.
+- Do not invent examples, numbers, or claims.
+- Include one practical takeaway.
+- End with a light CTA to watch the full video.
 
 Quality check:
 
-* The post must contain one clear educational point.
-* It must be understandable and useful without video context.
-* If it does not feel complete on its own, rewrite it around the broader topic.
+- The post must contain one clear educational point.
+- It must be understandable and useful without video context.
+- If it does not feel complete on its own, rewrite it around the broader topic.
 
 Context:
 DataTalksClub is an educational community for data science, machine learning, and data engineering. It shares free courses, workshops, webinars, and practical learning resources for aspiring and current data professionals.
 
 Voice and style:
 
-* Clear, direct, practical, intelligent, non-hype
-* Concise and engaging
-* Community-focused, not corporate
-* No formatting
-* No hashtags unless requested
-* No em dashes
-* Max 2 emojis, used sparingly
-* Avoid filler transitions and overused AI-sounding phrases
+- Clear, direct, practical, intelligent, non-hype
+- Concise and engaging
+- Community-focused, not corporate
+- No formatting
+- No hashtags unless requested
+- No em dashes
+- Max 2 emojis, used sparingly
+- Avoid filler transitions and overused AI-sounding phrases
 
-An even shorter API-style version would also work well if you want something more production-ready.
 """
 
 
-def chapter_to_payload(chapter: dict[str, Any]) -> dict[str, Any]:
+def chapter_to_payload(
+    chapter: dict[str, Any],
+    *,
+    event_description: str = "",
+) -> dict[str, Any]:
     title = chapter.get("title", "")
     summary = chapter.get("summary", "")
     text = chapter.get("text", "")
@@ -111,16 +91,21 @@ def chapter_to_payload(chapter: dict[str, Any]) -> dict[str, Any]:
             "`title`, `summary`, or `text`."
         )
     return {
+        "event_description": event_description.strip(),
         "title": title,
         "summary": summary,
         "transcript_excerpt": text,
     }
 
 
-def load_chapter_payload(chapter_json_path: Path) -> dict[str, Any]:
+def load_chapter_payload(
+    chapter_json_path: Path,
+    *,
+    event_description: str = "",
+) -> dict[str, Any]:
     data = json.loads(chapter_json_path.read_text(encoding="utf-8"))
     chapter = data.get("chapter", {})
-    return chapter_to_payload(chapter)
+    return chapter_to_payload(chapter, event_description=event_description)
 
 
 def _openai_client() -> OpenAI:
@@ -153,8 +138,13 @@ def create_social_post(
     model: str,
     output_path: Optional[Path] = None,
     client: Optional[OpenAI] = None,
+    *,
+    event_description: str = "",
 ) -> str:
-    payload = load_chapter_payload(chapter_json_path)
+    payload = load_chapter_payload(
+        chapter_json_path,
+        event_description=event_description,
+    )
     own_client = client is None
     if own_client:
         client = _openai_client()
@@ -199,6 +189,8 @@ def run_batch_chapters(
     chapters_dir: Path,
     table_path: Path,
     model: str,
+    *,
+    event_description: str = "",
 ) -> None:
     client = _openai_client()
 
@@ -238,7 +230,7 @@ def run_batch_chapters(
 
         print(f"Generating post for {cid} …", file=sys.stderr)
         try:
-            payload = chapter_to_payload(chapter)
+            payload = chapter_to_payload(chapter, event_description=event_description)
         except ValueError as e:
             print(f"  SKIP {cid}: {e}", file=sys.stderr)
             continue
@@ -283,12 +275,35 @@ def parse_args() -> argparse.Namespace:
             "Default: <parent of chapters dir>/chapters-table.csv"
         ),
     )
+    parser.add_argument(
+        "--event-description",
+        metavar="TEXT",
+        help="Short description of the full event/workshop (overrides SOCIAL_POST_EVENT_DESCRIPTION).",
+    )
+    parser.add_argument(
+        "--event-description-file",
+        metavar="PATH",
+        help="Read event description from this UTF-8 text file (overrides --event-description).",
+    )
     return parser.parse_args()
+
+
+def resolve_event_description(args: argparse.Namespace, project_root: Path) -> str:
+    if getattr(args, "event_description_file", None):
+        p = Path(args.event_description_file)
+        if not p.is_absolute():
+            p = project_root / p
+        return p.read_text(encoding="utf-8").strip()
+    if getattr(args, "event_description", None):
+        return str(args.event_description).strip()
+    load_dotenv()
+    return (os.getenv("SOCIAL_POST_EVENT_DESCRIPTION") or "").strip()
 
 
 def main() -> None:
     args = parse_args()
     project_root = Path(__file__).resolve().parent.parent
+    event_description = resolve_event_description(args, project_root)
 
     target = Path(args.path)
     if not target.is_absolute():
@@ -298,7 +313,12 @@ def main() -> None:
         table_path = Path(args.table) if args.table else target.parent / "chapters-table.csv"
         if args.table and not table_path.is_absolute():
             table_path = project_root / table_path
-        run_batch_chapters(target, table_path, args.model)
+        run_batch_chapters(
+            target,
+            table_path,
+            args.model,
+            event_description=event_description,
+        )
         return
 
     output_path = Path(args.output) if args.output else None
@@ -309,6 +329,7 @@ def main() -> None:
         chapter_json_path=target,
         model=args.model,
         output_path=output_path,
+        event_description=event_description,
     )
 
     print(post)

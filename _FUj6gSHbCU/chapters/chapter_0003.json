@@ -1,0 +1,403 @@
+{
+  "chapter": {
+    "index": 3,
+    "start": 337.64,
+    "end": 498.64,
+    "title": "AI agents, Juni, and why unit tests don't fit",
+    "summary": "Overview of AI agents (Juni) and how they wrap models and tools. Explains why classical unit-test arrange-act-assert fails for LMs due to stochastic outputs and introduces the need for different evaluation approaches.",
+    "text": "going to go and open Juni, which is JetBrains' AI agent and I'm going to ask please write some tests. Exclamation point. Now Very important. Exclamation mark. Exclamation mark very important. Very [snorts] important. That's how the AI agent knows that I'm being serious. And now Juni does this, it goes and makes a plan and it's going to figure out like what is in my repo, how to appropriately write these tests. It's doing all kinds of things and it creates this file and it's if we just let it keep going, it'll start running it. Eventually it'll start figuring out exactly it's asking me right now to run the the tests. So let's give Juni access there to do that. It does all these cool things, right? But now you might be thinking like how do we build Juni? Because Juni in the end if I actually go to the Juni settings, which let's see. Um models. Juni is able to use various models and in the end it just calls out to them. Every AI agent will in the end talk to the model just like you would in a chat. Like it has a lot of stuff around it like the harness where it's able to shape its requests in specific ways and read the responses in specific ways. So if you're using also a tool enabled model, at that point the model can ask back to you have a specific tool be executed. And so as the developer of the agent, this piece of software that sits between the user and the model, you need to decide what tools you want to make available, what how do I want to shape my prompts and how do I get this all going? But this brings me to the next question because if I do this and I start making specific tools available to my AI agent and I start tweaking the prompt in a specific way, how do I then make sure that this is actually better? Because okay, we just saw that this happened if I did this, but if I stop this and I run exactly the same thing again, we'll see a slightly different result. So the classic approach that we're actually doing right here with the unit testing where we put in a known input and then check it against a known output does not work with AI. Because AI is by design slightly random. By design it will always do something slightly different and by therefore we're not sure if if if the next time we try this, it's going to do something slightly different and if that's actually something that's better or worse. However, of course you want to be able to do such a thing. So that's why um there's some smart people out there who actually created a benchmark SWE bench",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 337.64,
+      "end": 342.12,
+      "text": "going to go and open Juni, which is"
+    },
+    {
+      "start": 339.76,
+      "end": 344.8,
+      "text": "JetBrains' AI agent and I'm going to ask"
+    },
+    {
+      "start": 342.12,
+      "end": 346.68,
+      "text": "please write some"
+    },
+    {
+      "start": 344.8,
+      "end": 348.56,
+      "text": "tests."
+    },
+    {
+      "start": 346.68,
+      "end": 350.8,
+      "text": "Exclamation point."
+    },
+    {
+      "start": 348.56,
+      "end": 352.52,
+      "text": "Now Very important."
+    },
+    {
+      "start": 350.8,
+      "end": 354.32,
+      "text": "Exclamation mark. Exclamation mark very"
+    },
+    {
+      "start": 352.52,
+      "end": 356.4,
+      "text": "important. Very [snorts] important."
+    },
+    {
+      "start": 354.32,
+      "end": 358.2,
+      "text": "That's how the AI agent knows that I'm"
+    },
+    {
+      "start": 356.4,
+      "end": 360.28,
+      "text": "being serious. And now Juni does this,"
+    },
+    {
+      "start": 358.2,
+      "end": 363.08,
+      "text": "it goes and makes a plan and it's going"
+    },
+    {
+      "start": 360.28,
+      "end": 366.35999999999996,
+      "text": "to figure out like what is in my repo,"
+    },
+    {
+      "start": 363.08,
+      "end": 367.4,
+      "text": "how to appropriately write these tests."
+    },
+    {
+      "start": 366.36,
+      "end": 369.96000000000004,
+      "text": "It's doing all kinds of things and it"
+    },
+    {
+      "start": 367.4,
+      "end": 371.44,
+      "text": "creates this file and it's if we just"
+    },
+    {
+      "start": 369.96,
+      "end": 373.52,
+      "text": "let it keep going, it'll start running"
+    },
+    {
+      "start": 371.44,
+      "end": 375.12,
+      "text": "it. Eventually it'll start figuring out"
+    },
+    {
+      "start": 373.52,
+      "end": 377.84,
+      "text": "exactly it's asking me right now to run"
+    },
+    {
+      "start": 375.12,
+      "end": 379.72,
+      "text": "the the tests. So let's give Juni access"
+    },
+    {
+      "start": 377.84,
+      "end": 382.56,
+      "text": "there to do that."
+    },
+    {
+      "start": 379.72,
+      "end": 384.20000000000005,
+      "text": "It does all these cool things, right?"
+    },
+    {
+      "start": 382.56,
+      "end": 386.56,
+      "text": "But now you might be thinking like how"
+    },
+    {
+      "start": 384.2,
+      "end": 387.68,
+      "text": "do we build Juni? Because Juni in the"
+    },
+    {
+      "start": 386.56,
+      "end": 390.52,
+      "text": "end"
+    },
+    {
+      "start": 387.68,
+      "end": 392.96,
+      "text": "if I actually go to the Juni settings,"
+    },
+    {
+      "start": 390.52,
+      "end": 395.64,
+      "text": "which"
+    },
+    {
+      "start": 392.96,
+      "end": 396.79999999999995,
+      "text": "let's see."
+    },
+    {
+      "start": 395.64,
+      "end": 399.36,
+      "text": "Um"
+    },
+    {
+      "start": 396.8,
+      "end": 400.84000000000003,
+      "text": "models. Juni is able to use various"
+    },
+    {
+      "start": 399.36,
+      "end": 402.28000000000003,
+      "text": "models and in the end it just calls out"
+    },
+    {
+      "start": 400.84,
+      "end": 404.2,
+      "text": "to them."
+    },
+    {
+      "start": 402.28,
+      "end": 406.67999999999995,
+      "text": "Every AI agent will in the end talk to"
+    },
+    {
+      "start": 404.2,
+      "end": 409.64,
+      "text": "the model just like you would in a chat."
+    },
+    {
+      "start": 406.68,
+      "end": 412.44,
+      "text": "Like it has a lot of"
+    },
+    {
+      "start": 409.64,
+      "end": 415.03999999999996,
+      "text": "stuff around it like"
+    },
+    {
+      "start": 412.44,
+      "end": 416.96,
+      "text": "the harness where it's able to"
+    },
+    {
+      "start": 415.04,
+      "end": 418.68,
+      "text": "shape its requests in specific ways and"
+    },
+    {
+      "start": 416.96,
+      "end": 420.28,
+      "text": "read the responses in specific ways. So"
+    },
+    {
+      "start": 418.68,
+      "end": 421.88,
+      "text": "if you're using also a tool enabled"
+    },
+    {
+      "start": 420.28,
+      "end": 423.23999999999995,
+      "text": "model, at that point the model can ask"
+    },
+    {
+      "start": 421.88,
+      "end": 426.24,
+      "text": "back to you have a specific tool be"
+    },
+    {
+      "start": 423.24,
+      "end": 428.0,
+      "text": "executed. And so as the developer of the"
+    },
+    {
+      "start": 426.24,
+      "end": 430.64,
+      "text": "agent, this piece of software that sits"
+    },
+    {
+      "start": 428.0,
+      "end": 432.28,
+      "text": "between the user and the model,"
+    },
+    {
+      "start": 430.64,
+      "end": 434.15999999999997,
+      "text": "you need to decide what tools you want"
+    },
+    {
+      "start": 432.28,
+      "end": 435.76,
+      "text": "to make available, what"
+    },
+    {
+      "start": 434.16,
+      "end": 438.40000000000003,
+      "text": "how do I want to shape my prompts and"
+    },
+    {
+      "start": 435.76,
+      "end": 439.84,
+      "text": "how do I get this all going?"
+    },
+    {
+      "start": 438.4,
+      "end": 442.0,
+      "text": "But this brings me to the next question"
+    },
+    {
+      "start": 439.84,
+      "end": 444.64,
+      "text": "because if I do this and I start making"
+    },
+    {
+      "start": 442.0,
+      "end": 446.2,
+      "text": "specific tools available to my AI agent"
+    },
+    {
+      "start": 444.64,
+      "end": 447.47999999999996,
+      "text": "and I start tweaking the prompt in a"
+    },
+    {
+      "start": 446.2,
+      "end": 448.84,
+      "text": "specific way,"
+    },
+    {
+      "start": 447.48,
+      "end": 451.8,
+      "text": "how do I then make sure that this is"
+    },
+    {
+      "start": 448.84,
+      "end": 453.59999999999997,
+      "text": "actually better? Because okay, we just"
+    },
+    {
+      "start": 451.8,
+      "end": 456.24,
+      "text": "saw that this happened if I did this,"
+    },
+    {
+      "start": 453.6,
+      "end": 458.04,
+      "text": "but if I stop this and I run exactly the"
+    },
+    {
+      "start": 456.24,
+      "end": 460.16,
+      "text": "same thing again,"
+    },
+    {
+      "start": 458.04,
+      "end": 461.48,
+      "text": "we'll see a slightly different result."
+    },
+    {
+      "start": 460.16,
+      "end": 463.16,
+      "text": "So the classic approach that we're"
+    },
+    {
+      "start": 461.48,
+      "end": 466.16,
+      "text": "actually doing right here with the unit"
+    },
+    {
+      "start": 463.16,
+      "end": 468.12,
+      "text": "testing where we put in a known input"
+    },
+    {
+      "start": 466.16,
+      "end": 469.84000000000003,
+      "text": "and then check it against a known output"
+    },
+    {
+      "start": 468.12,
+      "end": 471.76,
+      "text": "does not work with AI."
+    },
+    {
+      "start": 469.84,
+      "end": 475.67999999999995,
+      "text": "Because"
+    },
+    {
+      "start": 471.76,
+      "end": 477.15999999999997,
+      "text": "AI is by design slightly random. By"
+    },
+    {
+      "start": 475.68,
+      "end": 478.96,
+      "text": "design it will always do something"
+    },
+    {
+      "start": 477.16,
+      "end": 481.56,
+      "text": "slightly different and by therefore"
+    },
+    {
+      "start": 478.96,
+      "end": 483.52,
+      "text": "we're not sure if"
+    },
+    {
+      "start": 481.56,
+      "end": 485.16,
+      "text": "if if the next time we try this, it's"
+    },
+    {
+      "start": 483.52,
+      "end": 486.76,
+      "text": "going to do something slightly different"
+    },
+    {
+      "start": 485.16,
+      "end": 488.92,
+      "text": "and if that's actually something that's"
+    },
+    {
+      "start": 486.76,
+      "end": 490.68,
+      "text": "better or worse."
+    },
+    {
+      "start": 488.92,
+      "end": 493.8,
+      "text": "However, of course you want to be able"
+    },
+    {
+      "start": 490.68,
+      "end": 495.16,
+      "text": "to do such a thing. So that's why"
+    },
+    {
+      "start": 493.8,
+      "end": 496.56,
+      "text": "um"
+    },
+    {
+      "start": 495.16,
+      "end": 498.64000000000004,
+      "text": "there's some smart people out there who"
+    },
+    {
+      "start": 496.56,
+      "end": 500.96,
+      "text": "actually created a benchmark SWE bench"
+    }
+  ]
+}

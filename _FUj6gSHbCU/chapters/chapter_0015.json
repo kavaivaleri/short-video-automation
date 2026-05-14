@@ -1,0 +1,613 @@
+{
+  "chapter": {
+    "index": 15,
+    "start": 4130.04,
+    "end": 4386.4,
+    "title": "Aggregating results and visualizing success rates in TeamCity",
+    "summary": "Collecting JSON reports, calculating success metrics, feeding statistics into TeamCity and creating charts/dashboard tiles to track success rate over runs and slices.",
+    "text": "And we see that the one that we literally just executed did Oh, that's why we're only seeing two, is it? It must be here. Okay. Oh, I think I know what happened. I defined it in the UI, and then they called them the assault, got to apply it again. Um yeah. Anyway, so what we're seeing is that just now we run ran this build, and we got this exactly the same 70% result that we got yesterday. Which is nice, and very much a coincidence. Like, please do not look at a evaluation of this size and take this as gospel. So, we have the slightly larger 30 task set here and despite it usually being around that same 70% number yesterday, we ran it once and we got 10% out of it. AI is stochastic. Like everything is possible. It can do something the one time and something the other time. So, a single failure on your evaluation should not immediately tell you like, okay, this I just broke everything completely. It should just be an indicator to you something might have broken. I may want to look at this a bit more. If you see this three times in a row, you've broken something and now you know where you broken it, but if you see it just once, then AI going to AI. A success rate in this case it means that the session ended abruptly, right? So, it did not exit with zero code, right? No, this this actually means specifically that like it um we got one error, but for many of the Well, actually we got a couple of errors, but for many of the tasks, we're just seeing that it was a bad solution. I see. It happens. Like I see success So, in this case, success rate means good solution. Yeah. Okay, got it. And yeah, AI is AI. AI is stochastic and that's something that you need to always have in the back of your head while you're building an AI system. Um AI can do fantastic things. It can do wonderful things, but it will surprise you every step of the way. Mhm. Uh you probably used a lot of coding. You probably used model out, right? Cuz I I saw some model equals auto or like automatic selection of models. Yeah, I think you need to >> don't remember seeing that you kind of pinned the model that you use in >> Exactly, we're not pinning this here. You would need to provide it Yeah. >> maybe like a small model was used. Let's start Juni for a second here. Um We have Juni on the command line now. So, we will be able to inspect it here, but I'm just really interested That's Claude Opus. What model is that? That's what it says here and low effort, but I think if I run it on the command line straight from the with the task parameter, I'm not sure what it uses by default. I think Yeah, so you can definitely provide the model and the effort level and that'll make a huge difference in what it does, of course. So, Cuz maybe it used high code instead of Opus. Exactly. Um I think in the IDEs right now we are using Cuz I think in your Go example, it was auto, automatic selection of model. Yes. Actually, let's go to Go where I have Juni configured. Let's see. So, [snorts] here the default was actually Gemini flash. It's not a bad model. It's okay. Exactly, it's a model that has a great price performance ratio. Um but of course it's going to do something quite different from uh Claude Opus. Yeah. >> So, if we were to want to see a different result by switching those tags, you would see something different entirely. And this is again, I think a good point to note that what we were looking at earlier is a stripped-down version of our actual eval pipeline in the demo environment. I'm sure that the prod environment they have all of this worked out and they're looking at how these models compare against each other because that's a large part of what you're doing when you're working on an AI agent. There's also in TeamCity, we've added some AI features to TeamCity and at some point we changed from I think one of the GPT-5 models to another GPT-5 model and we wanted to understand the impact and at that point the evaluation really is what",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 4130.04,
+      "end": 4134.6,
+      "text": "And we see that"
+    },
+    {
+      "start": 4132.2,
+      "end": 4135.839,
+      "text": "the one that we literally just executed"
+    },
+    {
+      "start": 4134.6,
+      "end": 4137.319,
+      "text": "did Oh, that's why we're only seeing"
+    },
+    {
+      "start": 4135.839,
+      "end": 4140.3189999999995,
+      "text": "two, is it?"
+    },
+    {
+      "start": 4137.319,
+      "end": 4140.319,
+      "text": "It must be here."
+    },
+    {
+      "start": 4142.28,
+      "end": 4144.759,
+      "text": "Okay."
+    },
+    {
+      "start": 4143.68,
+      "end": 4146.04,
+      "text": "Oh, I think I know what happened. I"
+    },
+    {
+      "start": 4144.759,
+      "end": 4147.2,
+      "text": "defined it in the UI, and then they"
+    },
+    {
+      "start": 4146.04,
+      "end": 4149.759,
+      "text": "called them the assault, got to apply it"
+    },
+    {
+      "start": 4147.2,
+      "end": 4151.92,
+      "text": "again. Um yeah. Anyway, so what we're"
+    },
+    {
+      "start": 4149.759,
+      "end": 4153.719,
+      "text": "seeing is that just now we run ran this"
+    },
+    {
+      "start": 4151.92,
+      "end": 4157.2,
+      "text": "build, and we got this exactly the same"
+    },
+    {
+      "start": 4153.719,
+      "end": 4158.92,
+      "text": "70% result that we got yesterday."
+    },
+    {
+      "start": 4157.2,
+      "end": 4162.04,
+      "text": "Which is nice, and very much a"
+    },
+    {
+      "start": 4158.92,
+      "end": 4164.319,
+      "text": "coincidence. Like, please do not look at"
+    },
+    {
+      "start": 4162.04,
+      "end": 4167.0,
+      "text": "a evaluation of this size and take this"
+    },
+    {
+      "start": 4164.319,
+      "end": 4170.200000000001,
+      "text": "as gospel. So, we have the slightly"
+    },
+    {
+      "start": 4167.0,
+      "end": 4172.2,
+      "text": "larger 30 task set here and despite it"
+    },
+    {
+      "start": 4170.2,
+      "end": 4174.16,
+      "text": "usually being around that same 70%"
+    },
+    {
+      "start": 4172.2,
+      "end": 4176.44,
+      "text": "number yesterday, we ran it once and we"
+    },
+    {
+      "start": 4174.16,
+      "end": 4179.16,
+      "text": "got 10% out of it."
+    },
+    {
+      "start": 4176.44,
+      "end": 4180.919999999999,
+      "text": "AI is stochastic. Like"
+    },
+    {
+      "start": 4179.16,
+      "end": 4182.08,
+      "text": "everything is possible. It can do"
+    },
+    {
+      "start": 4180.92,
+      "end": 4184.12,
+      "text": "something the one time and something the"
+    },
+    {
+      "start": 4182.08,
+      "end": 4185.6,
+      "text": "other time. So, a single failure on your"
+    },
+    {
+      "start": 4184.12,
+      "end": 4186.88,
+      "text": "evaluation should not immediately tell"
+    },
+    {
+      "start": 4185.6,
+      "end": 4188.4800000000005,
+      "text": "you like, okay, this I just broke"
+    },
+    {
+      "start": 4186.88,
+      "end": 4190.2,
+      "text": "everything completely. It should just be"
+    },
+    {
+      "start": 4188.48,
+      "end": 4192.4,
+      "text": "an indicator to you"
+    },
+    {
+      "start": 4190.2,
+      "end": 4194.08,
+      "text": "something might have broken. I may want"
+    },
+    {
+      "start": 4192.4,
+      "end": 4195.92,
+      "text": "to look at this a bit more. If you see"
+    },
+    {
+      "start": 4194.08,
+      "end": 4196.88,
+      "text": "this three times in a row, you've broken"
+    },
+    {
+      "start": 4195.92,
+      "end": 4198.76,
+      "text": "something and now you know where you"
+    },
+    {
+      "start": 4196.88,
+      "end": 4199.92,
+      "text": "broken it, but if you see it just once,"
+    },
+    {
+      "start": 4198.76,
+      "end": 4201.8,
+      "text": "then"
+    },
+    {
+      "start": 4199.92,
+      "end": 4203.76,
+      "text": "AI going to AI."
+    },
+    {
+      "start": 4201.8,
+      "end": 4206.96,
+      "text": "A success rate in this case it means"
+    },
+    {
+      "start": 4203.76,
+      "end": 4209.08,
+      "text": "that the session ended abruptly, right?"
+    },
+    {
+      "start": 4206.96,
+      "end": 4212.64,
+      "text": "So, it did not exit with"
+    },
+    {
+      "start": 4209.08,
+      "end": 4215.4,
+      "text": "zero code, right? No, this this actually"
+    },
+    {
+      "start": 4212.64,
+      "end": 4218.08,
+      "text": "means specifically that like it um"
+    },
+    {
+      "start": 4215.4,
+      "end": 4218.879999999999,
+      "text": "we got one error, but for many of the"
+    },
+    {
+      "start": 4218.08,
+      "end": 4220.92,
+      "text": "Well, actually we got a couple of"
+    },
+    {
+      "start": 4218.88,
+      "end": 4222.52,
+      "text": "errors, but for many of the tasks, we're"
+    },
+    {
+      "start": 4220.92,
+      "end": 4224.32,
+      "text": "just seeing that it was a bad solution."
+    },
+    {
+      "start": 4222.52,
+      "end": 4227.160000000001,
+      "text": "I see."
+    },
+    {
+      "start": 4224.32,
+      "end": 4229.16,
+      "text": "It happens. Like I see success So, in"
+    },
+    {
+      "start": 4227.16,
+      "end": 4230.5199999999995,
+      "text": "this case, success rate means good"
+    },
+    {
+      "start": 4229.16,
+      "end": 4234.08,
+      "text": "solution."
+    },
+    {
+      "start": 4230.52,
+      "end": 4236.88,
+      "text": "Yeah. Okay, got it."
+    },
+    {
+      "start": 4234.08,
+      "end": 4238.0,
+      "text": "And yeah, AI is AI. AI is stochastic and"
+    },
+    {
+      "start": 4236.88,
+      "end": 4238.92,
+      "text": "that's something that you need to always"
+    },
+    {
+      "start": 4238.0,
+      "end": 4240.76,
+      "text": "have in the back of your head while"
+    },
+    {
+      "start": 4238.92,
+      "end": 4243.56,
+      "text": "you're building an AI system."
+    },
+    {
+      "start": 4240.76,
+      "end": 4245.84,
+      "text": "Um AI can do fantastic things. It can do"
+    },
+    {
+      "start": 4243.56,
+      "end": 4247.4800000000005,
+      "text": "wonderful things, but"
+    },
+    {
+      "start": 4245.84,
+      "end": 4251.28,
+      "text": "it will surprise you every step of the"
+    },
+    {
+      "start": 4247.48,
+      "end": 4252.36,
+      "text": "way. Mhm. Uh you probably used a lot of"
+    },
+    {
+      "start": 4251.28,
+      "end": 4255.759999999999,
+      "text": "coding."
+    },
+    {
+      "start": 4252.36,
+      "end": 4259.759999999999,
+      "text": "You probably used model out, right?"
+    },
+    {
+      "start": 4255.76,
+      "end": 4263.24,
+      "text": "Cuz I I saw some model equals auto or"
+    },
+    {
+      "start": 4259.76,
+      "end": 4264.4800000000005,
+      "text": "like automatic selection of models."
+    },
+    {
+      "start": 4263.24,
+      "end": 4267.32,
+      "text": "Yeah, I think you need to"
+    },
+    {
+      "start": 4264.48,
+      "end": 4269.719999999999,
+      "text": ">> don't remember seeing that you kind of"
+    },
+    {
+      "start": 4267.32,
+      "end": 4271.44,
+      "text": "pinned the model that you use in"
+    },
+    {
+      "start": 4269.72,
+      "end": 4272.6,
+      "text": ">> Exactly, we're not pinning this here."
+    },
+    {
+      "start": 4271.44,
+      "end": 4273.919999999999,
+      "text": "You would need to"
+    },
+    {
+      "start": 4272.6,
+      "end": 4276.08,
+      "text": "provide it Yeah."
+    },
+    {
+      "start": 4273.92,
+      "end": 4280.0,
+      "text": ">> maybe like a small model was used."
+    },
+    {
+      "start": 4276.08,
+      "end": 4281.92,
+      "text": "Let's start Juni for a second here. Um"
+    },
+    {
+      "start": 4280.0,
+      "end": 4284.04,
+      "text": "We have Juni on the command line now."
+    },
+    {
+      "start": 4281.92,
+      "end": 4285.64,
+      "text": "So, we will be able to inspect it here,"
+    },
+    {
+      "start": 4284.04,
+      "end": 4289.5199999999995,
+      "text": "but I'm just really interested"
+    },
+    {
+      "start": 4285.64,
+      "end": 4289.52,
+      "text": "That's Claude Opus. What model is that?"
+    },
+    {
+      "start": 4290.6,
+      "end": 4294.6,
+      "text": "That's what it says here and low effort,"
+    },
+    {
+      "start": 4292.64,
+      "end": 4298.0,
+      "text": "but I think if I run it on the command"
+    },
+    {
+      "start": 4294.6,
+      "end": 4299.96,
+      "text": "line straight from the"
+    },
+    {
+      "start": 4298.0,
+      "end": 4302.04,
+      "text": "with the task parameter, I'm not sure"
+    },
+    {
+      "start": 4299.96,
+      "end": 4304.12,
+      "text": "what it uses by default. I think Yeah,"
+    },
+    {
+      "start": 4302.04,
+      "end": 4306.12,
+      "text": "so you can definitely provide the model"
+    },
+    {
+      "start": 4304.12,
+      "end": 4307.36,
+      "text": "and the effort level and that'll make a"
+    },
+    {
+      "start": 4306.12,
+      "end": 4308.4,
+      "text": "huge difference in what it does, of"
+    },
+    {
+      "start": 4307.36,
+      "end": 4309.639999999999,
+      "text": "course."
+    },
+    {
+      "start": 4308.4,
+      "end": 4312.5599999999995,
+      "text": "So,"
+    },
+    {
+      "start": 4309.64,
+      "end": 4314.76,
+      "text": "Cuz maybe it used high code instead of"
+    },
+    {
+      "start": 4312.56,
+      "end": 4317.68,
+      "text": "Opus."
+    },
+    {
+      "start": 4314.76,
+      "end": 4318.88,
+      "text": "Exactly. Um I think in the IDEs right"
+    },
+    {
+      "start": 4317.68,
+      "end": 4322.12,
+      "text": "now"
+    },
+    {
+      "start": 4318.88,
+      "end": 4324.24,
+      "text": "we are using"
+    },
+    {
+      "start": 4322.12,
+      "end": 4327.72,
+      "text": "Cuz I think in your Go example, it was"
+    },
+    {
+      "start": 4324.24,
+      "end": 4330.12,
+      "text": "auto, automatic selection of model."
+    },
+    {
+      "start": 4327.72,
+      "end": 4333.68,
+      "text": "Yes. Actually, let's go to Go where I"
+    },
+    {
+      "start": 4330.12,
+      "end": 4333.68,
+      "text": "have Juni configured."
+    },
+    {
+      "start": 4334.4,
+      "end": 4339.28,
+      "text": "Let's see. So, [snorts] here the default"
+    },
+    {
+      "start": 4336.56,
+      "end": 4341.400000000001,
+      "text": "was actually Gemini flash. It's not a"
+    },
+    {
+      "start": 4339.28,
+      "end": 4342.92,
+      "text": "bad model. It's okay."
+    },
+    {
+      "start": 4341.4,
+      "end": 4345.759999999999,
+      "text": "Exactly, it's a model that has a great"
+    },
+    {
+      "start": 4342.92,
+      "end": 4346.88,
+      "text": "price performance ratio. Um but of"
+    },
+    {
+      "start": 4345.76,
+      "end": 4349.76,
+      "text": "course it's going to do something quite"
+    },
+    {
+      "start": 4346.88,
+      "end": 4351.4800000000005,
+      "text": "different from uh Claude Opus. Yeah."
+    },
+    {
+      "start": 4349.76,
+      "end": 4352.88,
+      "text": ">> So, if we were to want to see a"
+    },
+    {
+      "start": 4351.48,
+      "end": 4354.0,
+      "text": "different result by"
+    },
+    {
+      "start": 4352.88,
+      "end": 4355.92,
+      "text": "switching those tags, you would see"
+    },
+    {
+      "start": 4354.0,
+      "end": 4357.84,
+      "text": "something different entirely. And this"
+    },
+    {
+      "start": 4355.92,
+      "end": 4360.2,
+      "text": "is again, I think a good point to note"
+    },
+    {
+      "start": 4357.84,
+      "end": 4362.400000000001,
+      "text": "that what we were looking at earlier is"
+    },
+    {
+      "start": 4360.2,
+      "end": 4364.88,
+      "text": "a stripped-down version of our actual"
+    },
+    {
+      "start": 4362.4,
+      "end": 4366.5199999999995,
+      "text": "eval pipeline in the demo environment."
+    },
+    {
+      "start": 4364.88,
+      "end": 4368.24,
+      "text": "I'm sure that the prod environment they"
+    },
+    {
+      "start": 4366.52,
+      "end": 4369.96,
+      "text": "have all of this worked out and they're"
+    },
+    {
+      "start": 4368.24,
+      "end": 4371.48,
+      "text": "looking at how these models compare"
+    },
+    {
+      "start": 4369.96,
+      "end": 4372.8,
+      "text": "against each other because that's a"
+    },
+    {
+      "start": 4371.48,
+      "end": 4375.24,
+      "text": "large part of what you're doing when"
+    },
+    {
+      "start": 4372.8,
+      "end": 4376.88,
+      "text": "you're working on an AI agent. There's"
+    },
+    {
+      "start": 4375.24,
+      "end": 4379.4,
+      "text": "also in TeamCity, we've added some AI"
+    },
+    {
+      "start": 4376.88,
+      "end": 4382.08,
+      "text": "features to TeamCity and at some point"
+    },
+    {
+      "start": 4379.4,
+      "end": 4383.759999999999,
+      "text": "we changed from I think one of the GPT-5"
+    },
+    {
+      "start": 4382.08,
+      "end": 4384.96,
+      "text": "models to another GPT-5 model and we"
+    },
+    {
+      "start": 4383.76,
+      "end": 4386.400000000001,
+      "text": "wanted to understand the impact and at"
+    },
+    {
+      "start": 4384.96,
+      "end": 4387.92,
+      "text": "that point the evaluation really is what"
+    }
+  ]
+}

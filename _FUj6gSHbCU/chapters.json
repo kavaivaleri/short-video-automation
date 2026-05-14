@@ -1,0 +1,112 @@
+{
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "Intro: workshop, speakers, and agenda",
+      "summary": "Host and guest introductions, workshop housekeeping (live chat, repo link) and a quick agenda before the demo begins.",
+      "standalone_post_candidate": "no"
+    },
+    {
+      "start": 106.72,
+      "title": "Demo project: a small Go service and manual testing",
+      "summary": "Ernest shows a compact Go utility that exposes Synology metrics to Prometheus, explains packaging choices (small runtime container) and demonstrates quick manual HTTP testing from the IDE.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 337.64,
+      "title": "AI agents, Juni, and why unit tests don't fit",
+      "summary": "Overview of AI agents (Juni) and how they wrap models and tools. Explains why classical unit-test arrange-act-assert fails for LMs due to stochastic outputs and introduces the need for different evaluation approaches.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 498.64,
+      "title": "What SWE-bench is: real GitHub issues as tasks",
+      "summary": "Walkthrough of the SWE-bench dataset: how it uses real GitHub issues, the associated PR (gold patch), hints, and test patches to create reproducible software-fixing tasks.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 858.48,
+      "title": "Evaluation workflow and the SWE‑bench harness",
+      "summary": "Maps the arrange/act/assert model to agent evaluation: prepare environment, invoke agent, and verify with tests. Covers how the SWE‑bench harness automates these steps and the grading considerations.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 1160.6,
+      "title": "Scaling gotchas: cost, retries, caching and prebuilt images",
+      "summary": "Practical problems when naively running hundreds of tasks: token/model cost, flaky network/dep downloads, and why caching and prebuilding task images are essential for reliability and speed.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 1405.32,
+      "title": "Designing evaluation runs: slicing, CI reuse and TeamCity benefits",
+      "summary": "Strategies to reduce cost and iterate fast: pick deterministic slices, run small subsets frequently, reuse cached artifacts. Introduces TeamCity features that help (parallelism, dependency graph, debugging terminals).",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 1762.48,
+      "title": "Live demo: preparing task images and kicking off evaluations",
+      "summary": "Shows the demo environment: how SWE‑bench images and per-task Docker images are prepared, stored as artifacts, and used to run agent evaluations at scale on cloud instances.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 2042.64,
+      "title": "TeamCity config as code: Kotlin DSL and repo layout",
+      "summary": "Explains the TeamCity configuration-as-code approach using Kotlin DSL: projects, build types, artifact rules and how the repo stores task definitions and cached artifacts.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 2636.8,
+      "title": "How images and task environments are built and cached",
+      "summary": "Detailed steps for creating base grader images and per-task environments, packaging images as tar archives for fast reuse, and embedding task metadata (issue.md, hints) into images for the agent.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 2991.68,
+      "title": "Running the agent (Juni), formatting outputs and grading",
+      "summary": "Walkthrough of the execution phase: start container, invoke Juni (or another agent), post-process agent output into SWE‑bench format, run the harness to grade, and write JSON reports.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 3342.84,
+      "title": "Tagging builds, interpreting results and concurrency controls",
+      "summary": "How the pipeline tags TeamCity builds (good/bad solutions), aggregates per-task outcomes, and uses shared resources/quotas to limit concurrent calls to external services (e.g., Hugging Face or LM providers).",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 3674.2,
+      "title": "Parallel vs sequential runs, timing, and reuse trade-offs",
+      "summary": "Discussion of runtime behaviour: per-task variability, why high parallelism matters, when sequential runs are viable, and why full environment reset or isolated images are required for faithful evaluation.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 3948.96,
+      "title": "Dataset coverage, language scope and model leakage concerns",
+      "summary": "Notes on SWE‑bench composition (mostly Python tasks in this suite), the risk of models seeing solutions (data leakage), and why benchmarks must evolve to avoid overfitting to fixed datasets.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 4130.04,
+      "title": "Aggregating results and visualizing success rates in TeamCity",
+      "summary": "Collecting JSON reports, calculating success metrics, feeding statistics into TeamCity and creating charts/dashboard tiles to track success rate over runs and slices.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 4386.4,
+      "title": "Interpreting evaluation outcomes and model selection",
+      "summary": "Why single-run metrics can be noisy (LM stochasticity), how to compare models (effort levels, different LM choices), and why controlled, repeatable evaluations are vital when swapping models.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 4609.12,
+      "title": "Applying SWE‑bench ideas to your own agent or skill",
+      "summary": "Guidance for building a custom benchmark: collect real user cases, define arrange/act/assert for your domain (e.g., customer support or voice transcription), and reuse the same pipeline pattern for fair comparisons.",
+      "standalone_post_candidate": "yes"
+    },
+    {
+      "start": 4866.84,
+      "title": "Getting started: TeamCity, Juni, Air, and next steps",
+      "summary": "Where to obtain TeamCity (on‑prem/cloud/free tier limits), how to try Juni (IDE/CLI/GitHub integrations) and JetBrains Air preview, plus contact pointers and closing remarks.",
+      "standalone_post_candidate": "no"
+    }
+  ]
+}

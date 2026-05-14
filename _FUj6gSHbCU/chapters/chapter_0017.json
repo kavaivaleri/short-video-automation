@@ -1,0 +1,658 @@
+{
+  "chapter": {
+    "index": 17,
+    "start": 4609.12,
+    "end": 4866.84,
+    "title": "Applying SWE‑bench ideas to your own agent or skill",
+    "summary": "Guidance for building a custom benchmark: collect real user cases, define arrange/act/assert for your domain (e.g., customer support or voice transcription), and reuse the same pipeline pattern for fair comparisons.",
+    "text": "Maybe formatting solution cuz this is specific to SB bench, right? But most of the So, you what you showed the flow stays the same as Yeah. So, some of the changes you need to do is instead of using SB bench, you prepare the image at the beginning and to verify at the end, you just replace that with I guess some Python scripting to understand, okay, this is how I set up my environment and this is how I verify my answer and then yeah, build your own data set. Mhm. And if I use Codex, I think I can just run this run {underscore} codex.sh. That is convenient that you provided there. Yeah. Exactly. This we all have here and this is nice and easy to work with. Mhm. But yeah, if you want to at that point see how it works with your skill or not, you would still need to tweak all of the the data set because right now everything is set up for verifying whether or not it can solve GitHub issues and unless your skill is specifically around solving GitHub issues, you're likely going to want to completely change this data set and have something which is more tailored to what you're actually trying to to deliver. So, in my case, I have Telegram assistant that I give it some voice messages. So, then it transcribes these voice messages and is producing some text based on that. So, for me it could be like I just go through this and then I see, okay, this is the text I expect. Like how similar it is to like whatever. But for me the next thing, okay, now I understand how I do this. So, I understand which things I replace. Uh but how do I run it? How do I get an instance of TeamCity to actually run it? And let's say I'm in I'm not working at a company. I'm just an individual. Um I have a private project. So, how do I get TeamCity instance? Excellent question. So, you go to jetbrains.com/teamcity and then um what you can do, you can First of all, you need to decide do I want to run this on prem or in the cloud? Mhm. If you're saying I'm testing my Telegram bot, it is very much doable to do this on prem. Like if you have like a Mac mini or Raspberry Pi or something similar sitting around. Okay, Raspberry Pi might get a little So, in my case, I have a server that I run. So, I can connect to through SSH to the server. So, this is on prem. >> Exactly. Perfect. In that case, um you can choose to go on premises here. If you click start a free 30-day trial, you actually get it free forever with up to three build agents. Meaning, you cannot run 300 tasks in parallel, but you can run three in parallel. Okay. >> And at that point, you can work with Yeah. And then you can build this data set where you have exactly like you're saying, um, the voice messages, then you're you're invoking the AI, and then you're verifying against the known good transcripts, um, of the voice message that you're testing. Mhm. You can also work with TeamCity in the cloud. In that case, you get a 14-day trial, uh, and after that you would need to pay. So, if you have a server and you're doing this for private purposes, then I'd recommend going for the on-premises option. Um, if not, we're of course happy to uh host an instance for you. But, um, yeah. Purely preference. Okay. That's cool. Um, and as a company, how do I get Is it the same, but I guess like So, this on-premise free free forever does it apply only for me running personal projects or if I run a startup, it also applies for me? It is for anybody who wants to run up to three agents. So, um >> That's basically the limitation there. We also have a limit of up to 100 build configurations, which might actually become an issue with what we were looking at earlier if you have uh a build configuration per task. Um but yeah, if you're a company, then um there This is how you start, and then once you run into limitations, you can uh I mean, get to request a demo, right? This is how I do this as a company. I I see button here. Like try free and request demo. >> But, if you're already thinking if you've watched what you just see now and you're thinking I want to do exactly that, then I just say just get started, download it. And then if you have any questions, by all means you can request a demo, and our wonderful um, CSE team will have a conversation about how to help you move along with this. So, if anyone who's watching this have questions for you personally, what's the",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 4609.12,
+      "end": 4614.28,
+      "text": "Maybe formatting solution cuz this is"
+    },
+    {
+      "start": 4610.52,
+      "end": 4615.64,
+      "text": "specific to SB bench, right?"
+    },
+    {
+      "start": 4614.28,
+      "end": 4617.5599999999995,
+      "text": "But most of the So, you what you showed"
+    },
+    {
+      "start": 4615.64,
+      "end": 4619.84,
+      "text": "the flow stays the same as"
+    },
+    {
+      "start": 4617.56,
+      "end": 4621.68,
+      "text": "Yeah. So, some of the changes you need"
+    },
+    {
+      "start": 4619.84,
+      "end": 4623.56,
+      "text": "to do is instead of using SB bench, you"
+    },
+    {
+      "start": 4621.68,
+      "end": 4625.200000000001,
+      "text": "prepare the image at the beginning and"
+    },
+    {
+      "start": 4623.56,
+      "end": 4627.56,
+      "text": "to verify at the end, you just replace"
+    },
+    {
+      "start": 4625.2,
+      "end": 4629.4,
+      "text": "that with I guess some Python scripting"
+    },
+    {
+      "start": 4627.56,
+      "end": 4630.92,
+      "text": "to understand, okay, this is how I set"
+    },
+    {
+      "start": 4629.4,
+      "end": 4633.24,
+      "text": "up my environment and this is how I"
+    },
+    {
+      "start": 4630.92,
+      "end": 4634.4800000000005,
+      "text": "verify my answer and then yeah, build"
+    },
+    {
+      "start": 4633.24,
+      "end": 4636.599999999999,
+      "text": "your own data set."
+    },
+    {
+      "start": 4634.48,
+      "end": 4641.5199999999995,
+      "text": "Mhm. And if I use Codex, I think I can"
+    },
+    {
+      "start": 4636.6,
+      "end": 4643.0,
+      "text": "just run this run {underscore} codex.sh."
+    },
+    {
+      "start": 4641.52,
+      "end": 4644.160000000001,
+      "text": "That is convenient that you provided"
+    },
+    {
+      "start": 4643.0,
+      "end": 4645.28,
+      "text": "there."
+    },
+    {
+      "start": 4644.16,
+      "end": 4647.24,
+      "text": "Yeah."
+    },
+    {
+      "start": 4645.28,
+      "end": 4650.08,
+      "text": "Exactly. This we all have here and this"
+    },
+    {
+      "start": 4647.24,
+      "end": 4652.28,
+      "text": "is nice and easy to work with. Mhm."
+    },
+    {
+      "start": 4650.08,
+      "end": 4653.6,
+      "text": "But yeah, if you want to at that point"
+    },
+    {
+      "start": 4652.28,
+      "end": 4655.16,
+      "text": "see how it works with your skill or not,"
+    },
+    {
+      "start": 4653.6,
+      "end": 4657.0,
+      "text": "you would still need to tweak all of the"
+    },
+    {
+      "start": 4655.16,
+      "end": 4658.76,
+      "text": "the data set because right now"
+    },
+    {
+      "start": 4657.0,
+      "end": 4660.36,
+      "text": "everything is set up for verifying"
+    },
+    {
+      "start": 4658.76,
+      "end": 4662.8,
+      "text": "whether or not it can solve GitHub"
+    },
+    {
+      "start": 4660.36,
+      "end": 4664.44,
+      "text": "issues and unless your skill is"
+    },
+    {
+      "start": 4662.8,
+      "end": 4667.12,
+      "text": "specifically around solving GitHub"
+    },
+    {
+      "start": 4664.44,
+      "end": 4668.5599999999995,
+      "text": "issues, you're likely going to want to"
+    },
+    {
+      "start": 4667.12,
+      "end": 4670.599999999999,
+      "text": "completely change this data set and have"
+    },
+    {
+      "start": 4668.56,
+      "end": 4672.92,
+      "text": "something which is more tailored to what"
+    },
+    {
+      "start": 4670.6,
+      "end": 4675.04,
+      "text": "you're actually trying to to deliver."
+    },
+    {
+      "start": 4672.92,
+      "end": 4677.719,
+      "text": "So, in my case, I have"
+    },
+    {
+      "start": 4675.04,
+      "end": 4680.24,
+      "text": "Telegram assistant that I give it some"
+    },
+    {
+      "start": 4677.719,
+      "end": 4682.32,
+      "text": "voice messages. So, then it transcribes"
+    },
+    {
+      "start": 4680.24,
+      "end": 4684.96,
+      "text": "these voice messages and is producing"
+    },
+    {
+      "start": 4682.32,
+      "end": 4687.04,
+      "text": "some text based on that. So, for me it"
+    },
+    {
+      "start": 4684.96,
+      "end": 4688.68,
+      "text": "could be like I just go through this and"
+    },
+    {
+      "start": 4687.04,
+      "end": 4692.56,
+      "text": "then I see, okay, this is the text I"
+    },
+    {
+      "start": 4688.68,
+      "end": 4694.96,
+      "text": "expect. Like how similar it is to"
+    },
+    {
+      "start": 4692.56,
+      "end": 4696.719,
+      "text": "like whatever. But for me the next"
+    },
+    {
+      "start": 4694.96,
+      "end": 4699.12,
+      "text": "thing, okay, now I understand how I do"
+    },
+    {
+      "start": 4696.719,
+      "end": 4700.32,
+      "text": "this. So, I understand which things I"
+    },
+    {
+      "start": 4699.12,
+      "end": 4702.92,
+      "text": "replace."
+    },
+    {
+      "start": 4700.32,
+      "end": 4705.2,
+      "text": "Uh but how do I run it? How do I get an"
+    },
+    {
+      "start": 4702.92,
+      "end": 4707.64,
+      "text": "instance of TeamCity to actually run it?"
+    },
+    {
+      "start": 4705.2,
+      "end": 4710.2,
+      "text": "And let's say I'm in I'm not working at"
+    },
+    {
+      "start": 4707.64,
+      "end": 4713.240000000001,
+      "text": "a company. I'm just an individual. Um I"
+    },
+    {
+      "start": 4710.2,
+      "end": 4714.76,
+      "text": "have a private project. So, how do I get"
+    },
+    {
+      "start": 4713.24,
+      "end": 4716.44,
+      "text": "TeamCity"
+    },
+    {
+      "start": 4714.76,
+      "end": 4717.76,
+      "text": "instance?"
+    },
+    {
+      "start": 4716.44,
+      "end": 4720.919999999999,
+      "text": "Excellent question. So, you go to"
+    },
+    {
+      "start": 4717.76,
+      "end": 4722.92,
+      "text": "jetbrains.com/teamcity and then um what"
+    },
+    {
+      "start": 4720.92,
+      "end": 4724.24,
+      "text": "you can do, you can First of all, you"
+    },
+    {
+      "start": 4722.92,
+      "end": 4726.56,
+      "text": "need to decide do I want to run this on"
+    },
+    {
+      "start": 4724.24,
+      "end": 4728.48,
+      "text": "prem or in the cloud? Mhm."
+    },
+    {
+      "start": 4726.56,
+      "end": 4729.400000000001,
+      "text": "If you're saying I'm testing my Telegram"
+    },
+    {
+      "start": 4728.48,
+      "end": 4730.919999999999,
+      "text": "bot,"
+    },
+    {
+      "start": 4729.4,
+      "end": 4733.48,
+      "text": "it is very much doable to do this on"
+    },
+    {
+      "start": 4730.92,
+      "end": 4735.08,
+      "text": "prem. Like if you have like a Mac mini"
+    },
+    {
+      "start": 4733.48,
+      "end": 4736.639999999999,
+      "text": "or Raspberry Pi or something similar"
+    },
+    {
+      "start": 4735.08,
+      "end": 4739.8,
+      "text": "sitting around. Okay, Raspberry Pi might"
+    },
+    {
+      "start": 4736.64,
+      "end": 4742.0,
+      "text": "get a little So, in my case, I have"
+    },
+    {
+      "start": 4739.8,
+      "end": 4742.84,
+      "text": "a server that I run. So, I can connect"
+    },
+    {
+      "start": 4742.0,
+      "end": 4745.12,
+      "text": "to"
+    },
+    {
+      "start": 4742.84,
+      "end": 4745.719,
+      "text": "through SSH to the server. So, this is"
+    },
+    {
+      "start": 4745.12,
+      "end": 4746.76,
+      "text": "on prem."
+    },
+    {
+      "start": 4745.719,
+      "end": 4748.719,
+      "text": ">> Exactly."
+    },
+    {
+      "start": 4746.76,
+      "end": 4750.2,
+      "text": "Perfect. In that case, um you can choose"
+    },
+    {
+      "start": 4748.719,
+      "end": 4752.24,
+      "text": "to go on premises here. If you click"
+    },
+    {
+      "start": 4750.2,
+      "end": 4754.44,
+      "text": "start a free 30-day trial, you actually"
+    },
+    {
+      "start": 4752.24,
+      "end": 4756.639999999999,
+      "text": "get it free forever with up to three"
+    },
+    {
+      "start": 4754.44,
+      "end": 4758.36,
+      "text": "build agents. Meaning, you cannot run"
+    },
+    {
+      "start": 4756.64,
+      "end": 4759.96,
+      "text": "300 tasks in parallel, but you can run"
+    },
+    {
+      "start": 4758.36,
+      "end": 4762.12,
+      "text": "three in parallel. Okay."
+    },
+    {
+      "start": 4759.96,
+      "end": 4763.12,
+      "text": ">> And at that point, you can work with"
+    },
+    {
+      "start": 4762.12,
+      "end": 4764.48,
+      "text": "Yeah."
+    },
+    {
+      "start": 4763.12,
+      "end": 4765.76,
+      "text": "And then you can build this data set"
+    },
+    {
+      "start": 4764.48,
+      "end": 4768.32,
+      "text": "where you have exactly like you're"
+    },
+    {
+      "start": 4765.76,
+      "end": 4769.96,
+      "text": "saying, um, the voice messages, then"
+    },
+    {
+      "start": 4768.32,
+      "end": 4771.679999999999,
+      "text": "you're you're invoking the AI, and then"
+    },
+    {
+      "start": 4769.96,
+      "end": 4774.6,
+      "text": "you're verifying against the known good"
+    },
+    {
+      "start": 4771.68,
+      "end": 4776.08,
+      "text": "transcripts, um, of the voice message"
+    },
+    {
+      "start": 4774.6,
+      "end": 4778.52,
+      "text": "that you're testing."
+    },
+    {
+      "start": 4776.08,
+      "end": 4780.08,
+      "text": "Mhm. You can also work with TeamCity in"
+    },
+    {
+      "start": 4778.52,
+      "end": 4781.92,
+      "text": "the cloud. In that case, you get a"
+    },
+    {
+      "start": 4780.08,
+      "end": 4783.6,
+      "text": "14-day trial, uh, and after that you"
+    },
+    {
+      "start": 4781.92,
+      "end": 4784.88,
+      "text": "would need to pay. So, if you have a"
+    },
+    {
+      "start": 4783.6,
+      "end": 4787.08,
+      "text": "server and you're doing this for private"
+    },
+    {
+      "start": 4784.88,
+      "end": 4788.72,
+      "text": "purposes, then I'd recommend going for"
+    },
+    {
+      "start": 4787.08,
+      "end": 4790.64,
+      "text": "the on-premises option."
+    },
+    {
+      "start": 4788.72,
+      "end": 4792.64,
+      "text": "Um, if not, we're of course happy to uh"
+    },
+    {
+      "start": 4790.64,
+      "end": 4793.96,
+      "text": "host an instance for you."
+    },
+    {
+      "start": 4792.64,
+      "end": 4796.08,
+      "text": "But, um, yeah."
+    },
+    {
+      "start": 4793.96,
+      "end": 4797.8,
+      "text": "Purely preference."
+    },
+    {
+      "start": 4796.08,
+      "end": 4800.04,
+      "text": "Okay."
+    },
+    {
+      "start": 4797.8,
+      "end": 4801.96,
+      "text": "That's cool. Um, and as a company, how"
+    },
+    {
+      "start": 4800.04,
+      "end": 4804.8,
+      "text": "do I get Is it the same, but I guess"
+    },
+    {
+      "start": 4801.96,
+      "end": 4808.0,
+      "text": "like So, this on-premise free free"
+    },
+    {
+      "start": 4804.8,
+      "end": 4810.88,
+      "text": "forever does it apply only for me"
+    },
+    {
+      "start": 4808.0,
+      "end": 4813.64,
+      "text": "running personal projects or if I run a"
+    },
+    {
+      "start": 4810.88,
+      "end": 4815.4800000000005,
+      "text": "startup, it also applies for me?"
+    },
+    {
+      "start": 4813.64,
+      "end": 4818.280000000001,
+      "text": "It is for anybody who wants to run up to"
+    },
+    {
+      "start": 4815.48,
+      "end": 4820.36,
+      "text": "three agents. So, um"
+    },
+    {
+      "start": 4818.28,
+      "end": 4821.88,
+      "text": ">> That's basically the limitation there."
+    },
+    {
+      "start": 4820.36,
+      "end": 4824.4,
+      "text": "We also have a limit of up to 100 build"
+    },
+    {
+      "start": 4821.88,
+      "end": 4826.12,
+      "text": "configurations, which might actually"
+    },
+    {
+      "start": 4824.4,
+      "end": 4827.5599999999995,
+      "text": "become an issue with what we were"
+    },
+    {
+      "start": 4826.12,
+      "end": 4830.36,
+      "text": "looking at earlier if you have uh a"
+    },
+    {
+      "start": 4827.56,
+      "end": 4833.6,
+      "text": "build configuration per task. Um but"
+    },
+    {
+      "start": 4830.36,
+      "end": 4835.5199999999995,
+      "text": "yeah, if you're a company, then um there"
+    },
+    {
+      "start": 4833.6,
+      "end": 4837.84,
+      "text": "This is how you start, and then once you"
+    },
+    {
+      "start": 4835.52,
+      "end": 4839.64,
+      "text": "run into limitations, you can uh"
+    },
+    {
+      "start": 4837.84,
+      "end": 4842.6,
+      "text": "I mean, get to request a demo, right?"
+    },
+    {
+      "start": 4839.64,
+      "end": 4844.280000000001,
+      "text": "This is how I do this as a company."
+    },
+    {
+      "start": 4842.6,
+      "end": 4846.84,
+      "text": "I I see button here."
+    },
+    {
+      "start": 4844.28,
+      "end": 4848.599999999999,
+      "text": "Like try free and request demo."
+    },
+    {
+      "start": 4846.84,
+      "end": 4850.12,
+      "text": ">> But, if you're already thinking if"
+    },
+    {
+      "start": 4848.6,
+      "end": 4851.160000000001,
+      "text": "you've watched what you just see now and"
+    },
+    {
+      "start": 4850.12,
+      "end": 4852.72,
+      "text": "you're thinking I want to do exactly"
+    },
+    {
+      "start": 4851.16,
+      "end": 4853.8,
+      "text": "that, then I just say just get started,"
+    },
+    {
+      "start": 4852.72,
+      "end": 4855.08,
+      "text": "download it. And then if you have any"
+    },
+    {
+      "start": 4853.8,
+      "end": 4857.52,
+      "text": "questions, by all means you can request"
+    },
+    {
+      "start": 4855.08,
+      "end": 4860.44,
+      "text": "a demo, and our wonderful"
+    },
+    {
+      "start": 4857.52,
+      "end": 4862.320000000001,
+      "text": "um, CSE team will have a conversation"
+    },
+    {
+      "start": 4860.44,
+      "end": 4863.4,
+      "text": "about how to help you move along with"
+    },
+    {
+      "start": 4862.32,
+      "end": 4865.36,
+      "text": "this."
+    },
+    {
+      "start": 4863.4,
+      "end": 4866.839999999999,
+      "text": "So, if anyone who's watching this have"
+    },
+    {
+      "start": 4865.36,
+      "end": 4869.759999999999,
+      "text": "questions for you personally, what's the"
+    }
+  ]
+}

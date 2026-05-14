@@ -1,0 +1,633 @@
+{
+  "chapter": {
+    "index": 13,
+    "start": 3674.2,
+    "end": 3948.96,
+    "title": "Parallel vs sequential runs, timing, and reuse trade-offs",
+    "summary": "Discussion of runtime behaviour: per-task variability, why high parallelism matters, when sequential runs are viable, and why full environment reset or isolated images are required for faithful evaluation.",
+    "text": "Got it. So, it looks like so far we got one bad solution. I just saw another one earlier as well. Um Are all these tasks um all these issues for Python projects? Or we have different cuz I see Django, it's Python. Uh do we have some known Python things? Let's have a look. So, on Hugging Face, we can go to Data Studio, and we can look at the full test run database. So, we have AstroPy, we have Django, that's all Python. Yeah, AstroPy name kind of suggests it. Well, Django is a big complex project, so it makes sense in close PyTest, scikit-learn, it looks like a lot Python. Sphinx, SymPy, this is all Python. Everything's Python in here. I'm actually wondering if the SWE bench uh the the verified if that's bigger than only Python. Let's uh learn together for a second. No, it's a multilingual. Okay, no, they have a specific multilingual that does multiple languages. But would that mean that the rest is only Python? Yep, 12 of the Python repositories. So, there we go. So, SWE bench, the if you're looking at anything but multilingual, is actually not just verifying whether or not the data AI agent can write software, it's specifically verifying whether or not it can write Python. Nice observation. We were preparing this whole thing, and I was very aware that some of the ones that we're looking at were Python repos, but I did not at any point realize that it's only Python repos in there. Yeah, it just looked like that, huh? Cuz I imagine that writing C++ code is more complex than writing Python. Absolutely. At least if you ask me, I'll be able to write Python for you, but C++, >> [laughter] >> Oh, you can do Go, right? Already, not quite That's it's not the same thing. >> [laughter] >> Right. Templates, right? But you have CLion, right? Yeah, yeah. Uh and so, I've um it's a team that I know people on, and I know that they told me that like Yeah, CLion they I think they ran a campaign at some point about um saving your leg because of saving your foot because, you know, C++ has so many different ways of shooting yourself in the foot. Yeah, so I did a bit of uh development in very little, not a lot, but I needed to make my Python code faster, and for that I used C. >> [snorts] >> And the only environment that worked for me was CLion. I couldn't get anything else to work. And this was one of Yeah, and that was um that there is a catch cuz CLion was uh one of those um IDEs where, like unlike Python, you didn't have a community version back then. So, I had to buy it for a whole year. Well, it Thank you, sir. >> [laughter] >> It made total sense for me back then cuz like nothing else worked. Yeah. Mhm. Good. So, um We're close to to finishing, right? We are quite close to finishing. Yeah, so so far we're at the point where we have solutions that were executed. The one thing that's left is um how do we go from individual solutions to having an overview of how our agent is doing in general because right now we've seen in detail how we get to the point that uh we run a task, we evaluate it. But then, if I go back to this overview here, we had this nice success rate with a percentage. How do we do that? Well, this is where TeamCity customization helps us. So, in the end, each of these slices of um tasks that we have, and we're actually using a bit of uh code here to generate those. These are we're we're deterministically picking a slice out of this uh out of SWE bench, which means that we're testing on a specific subset of them. In these small amounts where it's consistent to get quick feedback on our development. But of course, you and I'll show you an example of this in a second, you really want to run the full suite um before making real big decisions about anything.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 3674.2,
+      "end": 3678.24,
+      "text": "Got it. So, it looks like so far we got"
+    },
+    {
+      "start": 3676.52,
+      "end": 3680.2,
+      "text": "one bad solution. I just saw another one"
+    },
+    {
+      "start": 3678.24,
+      "end": 3683.56,
+      "text": "earlier as well."
+    },
+    {
+      "start": 3680.2,
+      "end": 3685.48,
+      "text": "Um Are all these tasks um all these"
+    },
+    {
+      "start": 3683.56,
+      "end": 3688.32,
+      "text": "issues for Python projects? Or we have"
+    },
+    {
+      "start": 3685.48,
+      "end": 3691.4,
+      "text": "different cuz I see Django, it's Python."
+    },
+    {
+      "start": 3688.32,
+      "end": 3694.1600000000003,
+      "text": "Uh do we have some known Python things?"
+    },
+    {
+      "start": 3691.4,
+      "end": 3696.1600000000003,
+      "text": "Let's have a look. So, on Hugging Face,"
+    },
+    {
+      "start": 3694.16,
+      "end": 3699.44,
+      "text": "we can go to Data Studio, and we can"
+    },
+    {
+      "start": 3696.16,
+      "end": 3701.0,
+      "text": "look at the full test run database."
+    },
+    {
+      "start": 3699.44,
+      "end": 3703.12,
+      "text": "So, we have AstroPy, we have Django,"
+    },
+    {
+      "start": 3701.0,
+      "end": 3706.16,
+      "text": "that's all Python."
+    },
+    {
+      "start": 3703.12,
+      "end": 3708.24,
+      "text": "Yeah, AstroPy name kind of suggests it."
+    },
+    {
+      "start": 3706.16,
+      "end": 3711.16,
+      "text": "Well, Django is a big complex project,"
+    },
+    {
+      "start": 3708.24,
+      "end": 3711.16,
+      "text": "so it makes sense in close"
+    },
+    {
+      "start": 3713.16,
+      "end": 3718.2,
+      "text": "PyTest, scikit-learn, it looks like a"
+    },
+    {
+      "start": 3715.48,
+      "end": 3718.2,
+      "text": "lot Python."
+    },
+    {
+      "start": 3718.4,
+      "end": 3724.0,
+      "text": "Sphinx, SymPy, this is all Python."
+    },
+    {
+      "start": 3721.04,
+      "end": 3724.0,
+      "text": "Everything's Python in here."
+    },
+    {
+      "start": 3724.48,
+      "end": 3727.8,
+      "text": "I'm actually wondering if the SWE bench"
+    },
+    {
+      "start": 3726.96,
+      "end": 3729.84,
+      "text": "uh"
+    },
+    {
+      "start": 3727.8,
+      "end": 3732.7200000000003,
+      "text": "the the verified if that's bigger than"
+    },
+    {
+      "start": 3729.84,
+      "end": 3732.7200000000003,
+      "text": "only Python."
+    },
+    {
+      "start": 3733.08,
+      "end": 3737.56,
+      "text": "Let's uh learn together for a second."
+    },
+    {
+      "start": 3743.8,
+      "end": 3747.1200000000003,
+      "text": "No, it's a multilingual. Okay, no, they"
+    },
+    {
+      "start": 3745.6,
+      "end": 3748.56,
+      "text": "have a specific multilingual that does"
+    },
+    {
+      "start": 3747.12,
+      "end": 3750.92,
+      "text": "multiple languages."
+    },
+    {
+      "start": 3748.56,
+      "end": 3753.96,
+      "text": "But would that mean that the rest is"
+    },
+    {
+      "start": 3750.92,
+      "end": 3753.96,
+      "text": "only Python?"
+    },
+    {
+      "start": 3756.2,
+      "end": 3762.12,
+      "text": "Yep, 12 of the Python repositories. So,"
+    },
+    {
+      "start": 3759.28,
+      "end": 3763.5600000000004,
+      "text": "there we go. So, SWE bench, the"
+    },
+    {
+      "start": 3762.12,
+      "end": 3765.2799999999997,
+      "text": "if you're looking at anything but"
+    },
+    {
+      "start": 3763.56,
+      "end": 3767.16,
+      "text": "multilingual, is actually not just"
+    },
+    {
+      "start": 3765.28,
+      "end": 3768.76,
+      "text": "verifying whether or not the data AI"
+    },
+    {
+      "start": 3767.16,
+      "end": 3769.92,
+      "text": "agent can write software, it's"
+    },
+    {
+      "start": 3768.76,
+      "end": 3772.0800000000004,
+      "text": "specifically verifying whether or not it"
+    },
+    {
+      "start": 3769.92,
+      "end": 3773.76,
+      "text": "can write Python."
+    },
+    {
+      "start": 3772.08,
+      "end": 3775.3199999999997,
+      "text": "Nice observation."
+    },
+    {
+      "start": 3773.76,
+      "end": 3776.6000000000004,
+      "text": "We were preparing this whole thing, and"
+    },
+    {
+      "start": 3775.32,
+      "end": 3777.96,
+      "text": "I was very aware that some of the ones"
+    },
+    {
+      "start": 3776.6,
+      "end": 3779.2,
+      "text": "that we're looking at were Python repos,"
+    },
+    {
+      "start": 3777.96,
+      "end": 3781.2,
+      "text": "but I did not at any point realize that"
+    },
+    {
+      "start": 3779.2,
+      "end": 3783.12,
+      "text": "it's only Python repos in there. Yeah,"
+    },
+    {
+      "start": 3781.2,
+      "end": 3786.08,
+      "text": "it just looked like that, huh?"
+    },
+    {
+      "start": 3783.12,
+      "end": 3791.4,
+      "text": "Cuz I imagine that writing C++ code is"
+    },
+    {
+      "start": 3786.08,
+      "end": 3791.4,
+      "text": "more complex than writing Python."
+    },
+    {
+      "start": 3791.76,
+      "end": 3795.0,
+      "text": "Absolutely. At least if you ask me, I'll"
+    },
+    {
+      "start": 3793.64,
+      "end": 3796.423,
+      "text": "be able to write Python for you, but"
+    },
+    {
+      "start": 3795.0,
+      "end": 3796.8,
+      "text": "C++,"
+    },
+    {
+      "start": 3796.423,
+      "end": 3799.6,
+      "text": ">> [laughter]"
+    },
+    {
+      "start": 3796.8,
+      "end": 3802.318,
+      "text": ">> Oh, you can do Go, right? Already, not"
+    },
+    {
+      "start": 3799.6,
+      "end": 3802.88,
+      "text": "quite That's it's not the same thing."
+    },
+    {
+      "start": 3802.318,
+      "end": 3803.76,
+      "text": ">> [laughter]"
+    },
+    {
+      "start": 3802.88,
+      "end": 3805.7200000000003,
+      "text": ">> Right."
+    },
+    {
+      "start": 3803.76,
+      "end": 3808.36,
+      "text": "Templates, right?"
+    },
+    {
+      "start": 3805.72,
+      "end": 3809.9599999999996,
+      "text": "But you have CLion, right?"
+    },
+    {
+      "start": 3808.36,
+      "end": 3812.44,
+      "text": "Yeah, yeah."
+    },
+    {
+      "start": 3809.96,
+      "end": 3814.44,
+      "text": "Uh and so, I've um"
+    },
+    {
+      "start": 3812.44,
+      "end": 3816.68,
+      "text": "it's a team that I know people on, and I"
+    },
+    {
+      "start": 3814.44,
+      "end": 3820.04,
+      "text": "know that"
+    },
+    {
+      "start": 3816.68,
+      "end": 3822.16,
+      "text": "they told me that like"
+    },
+    {
+      "start": 3820.04,
+      "end": 3823.88,
+      "text": "Yeah, CLion"
+    },
+    {
+      "start": 3822.16,
+      "end": 3825.52,
+      "text": "they I think they ran a campaign at some"
+    },
+    {
+      "start": 3823.88,
+      "end": 3829.6,
+      "text": "point about um"
+    },
+    {
+      "start": 3825.52,
+      "end": 3831.7599999999998,
+      "text": "saving your leg because"
+    },
+    {
+      "start": 3829.6,
+      "end": 3833.24,
+      "text": "of saving your foot because, you know,"
+    },
+    {
+      "start": 3831.76,
+      "end": 3835.4,
+      "text": "C++ has so many different ways of"
+    },
+    {
+      "start": 3833.24,
+      "end": 3837.68,
+      "text": "shooting yourself in the foot."
+    },
+    {
+      "start": 3835.4,
+      "end": 3840.1600000000003,
+      "text": "Yeah, so I did a bit of uh"
+    },
+    {
+      "start": 3837.68,
+      "end": 3842.3999999999996,
+      "text": "development in very little, not a lot,"
+    },
+    {
+      "start": 3840.16,
+      "end": 3844.894,
+      "text": "but I needed to make my Python code"
+    },
+    {
+      "start": 3842.4,
+      "end": 3845.08,
+      "text": "faster, and for that I used C."
+    },
+    {
+      "start": 3844.894,
+      "end": 3847.3999999999996,
+      "text": ">> [snorts]"
+    },
+    {
+      "start": 3845.08,
+      "end": 3850.92,
+      "text": ">> And the only environment that worked for"
+    },
+    {
+      "start": 3847.4,
+      "end": 3852.56,
+      "text": "me was CLion. I couldn't get anything"
+    },
+    {
+      "start": 3850.92,
+      "end": 3854.6,
+      "text": "else to work."
+    },
+    {
+      "start": 3852.56,
+      "end": 3856.32,
+      "text": "And this was one of"
+    },
+    {
+      "start": 3854.6,
+      "end": 3861.2799999999997,
+      "text": "Yeah, and that was um that there is a"
+    },
+    {
+      "start": 3856.32,
+      "end": 3863.6800000000003,
+      "text": "catch cuz CLion was uh one of those um"
+    },
+    {
+      "start": 3861.28,
+      "end": 3864.88,
+      "text": "IDEs where, like unlike Python, you"
+    },
+    {
+      "start": 3863.68,
+      "end": 3866.3199999999997,
+      "text": "didn't have a community version back"
+    },
+    {
+      "start": 3864.88,
+      "end": 3869.56,
+      "text": "then."
+    },
+    {
+      "start": 3866.32,
+      "end": 3871.094,
+      "text": "So, I had to buy it for a whole year."
+    },
+    {
+      "start": 3869.56,
+      "end": 3871.96,
+      "text": "Well, it Thank you, sir."
+    },
+    {
+      "start": 3871.094,
+      "end": 3874.0,
+      "text": ">> [laughter]"
+    },
+    {
+      "start": 3871.96,
+      "end": 3876.12,
+      "text": ">> It made total sense for me back then cuz"
+    },
+    {
+      "start": 3874.0,
+      "end": 3878.2,
+      "text": "like nothing else worked."
+    },
+    {
+      "start": 3876.12,
+      "end": 3880.4,
+      "text": "Yeah."
+    },
+    {
+      "start": 3878.2,
+      "end": 3881.48,
+      "text": "Mhm."
+    },
+    {
+      "start": 3880.4,
+      "end": 3882.6,
+      "text": "Good."
+    },
+    {
+      "start": 3881.48,
+      "end": 3883.44,
+      "text": "So,"
+    },
+    {
+      "start": 3882.6,
+      "end": 3885.08,
+      "text": "um"
+    },
+    {
+      "start": 3883.44,
+      "end": 3886.68,
+      "text": "We're close to"
+    },
+    {
+      "start": 3885.08,
+      "end": 3888.4,
+      "text": "to finishing, right?"
+    },
+    {
+      "start": 3886.68,
+      "end": 3890.12,
+      "text": "We are quite close to finishing. Yeah,"
+    },
+    {
+      "start": 3888.4,
+      "end": 3892.88,
+      "text": "so so far we're at the point where we"
+    },
+    {
+      "start": 3890.12,
+      "end": 3895.6,
+      "text": "have solutions that were executed. The"
+    },
+    {
+      "start": 3892.88,
+      "end": 3897.359,
+      "text": "one thing that's left is um"
+    },
+    {
+      "start": 3895.6,
+      "end": 3899.96,
+      "text": "how do we go from individual solutions"
+    },
+    {
+      "start": 3897.359,
+      "end": 3902.16,
+      "text": "to having an overview of how our agent"
+    },
+    {
+      "start": 3899.96,
+      "end": 3904.12,
+      "text": "is doing in general because right now"
+    },
+    {
+      "start": 3902.16,
+      "end": 3906.359,
+      "text": "we've seen in detail how we get to the"
+    },
+    {
+      "start": 3904.12,
+      "end": 3908.64,
+      "text": "point that uh we run a task, we evaluate"
+    },
+    {
+      "start": 3906.359,
+      "end": 3910.48,
+      "text": "it. But then, if I go back to this"
+    },
+    {
+      "start": 3908.64,
+      "end": 3912.64,
+      "text": "overview here, we had this nice success"
+    },
+    {
+      "start": 3910.48,
+      "end": 3914.44,
+      "text": "rate with a percentage."
+    },
+    {
+      "start": 3912.64,
+      "end": 3916.3199999999997,
+      "text": "How do we do that?"
+    },
+    {
+      "start": 3914.44,
+      "end": 3919.84,
+      "text": "Well, this is where TeamCity"
+    },
+    {
+      "start": 3916.32,
+      "end": 3922.52,
+      "text": "customization helps us. So, in the end,"
+    },
+    {
+      "start": 3919.84,
+      "end": 3923.8,
+      "text": "each of these slices of um"
+    },
+    {
+      "start": 3922.52,
+      "end": 3926.16,
+      "text": "tasks that we have, and we're actually"
+    },
+    {
+      "start": 3923.8,
+      "end": 3927.6400000000003,
+      "text": "using a bit of uh code here to generate"
+    },
+    {
+      "start": 3926.16,
+      "end": 3929.64,
+      "text": "those. These are we're we're"
+    },
+    {
+      "start": 3927.64,
+      "end": 3932.3199999999997,
+      "text": "deterministically picking a slice out of"
+    },
+    {
+      "start": 3929.64,
+      "end": 3934.52,
+      "text": "this uh out of SWE bench, which means"
+    },
+    {
+      "start": 3932.32,
+      "end": 3935.44,
+      "text": "that we're testing on a specific subset"
+    },
+    {
+      "start": 3934.52,
+      "end": 3937.359,
+      "text": "of them."
+    },
+    {
+      "start": 3935.44,
+      "end": 3939.48,
+      "text": "In these small amounts where it's"
+    },
+    {
+      "start": 3937.359,
+      "end": 3942.2799999999997,
+      "text": "consistent to get quick feedback on our"
+    },
+    {
+      "start": 3939.48,
+      "end": 3943.44,
+      "text": "development. But of course, you and I'll"
+    },
+    {
+      "start": 3942.28,
+      "end": 3945.44,
+      "text": "show you an example of this in a second,"
+    },
+    {
+      "start": 3943.44,
+      "end": 3947.28,
+      "text": "you really want to run the full suite um"
+    },
+    {
+      "start": 3945.44,
+      "end": 3948.96,
+      "text": "before making real big decisions about"
+    },
+    {
+      "start": 3947.28,
+      "end": 3949.92,
+      "text": "anything."
+    }
+  ]
+}

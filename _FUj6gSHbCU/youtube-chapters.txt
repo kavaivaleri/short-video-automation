@@ -1,0 +1,37 @@
+00:00:00 Intro: workshop, speakers, and agenda
+00:01:46 Demo project: a small Go service and manual testing
+00:05:37 AI agents, Juni, and why unit tests don't fit
+00:08:18 What SWE-bench is: real GitHub issues as tasks
+00:14:18 Evaluation workflow and the SWE‑bench harness
+00:19:20 Scaling gotchas: cost, retries, caching and prebuilt images
+00:23:25 Designing evaluation runs: slicing, CI reuse and TeamCity benefits
+00:29:22 Live demo: preparing task images and kicking off evaluations
+00:34:02 TeamCity config as code: Kotlin DSL and repo layout
+00:43:56 How images and task environments are built and cached
+00:49:51 Running the agent (Juni), formatting outputs and grading
+00:55:42 Tagging builds, interpreting results and concurrency controls
+01:01:14 Parallel vs sequential runs, timing, and reuse trade-offs
+01:05:48 Dataset coverage, language scope and model leakage concerns
+01:08:50 Aggregating results and visualizing success rates in TeamCity
+01:13:06 Interpreting evaluation outcomes and model selection
+01:16:49 Applying SWE‑bench ideas to your own agent or skill
+01:21:06 Getting started: TeamCity, Juni, Air, and next steps
+
+https://www.youtube.com/watch?v=
+Commands:
+ffmpeg -ss 00:01:46 -to 00:05:37 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0002.mp4
+ffmpeg -ss 00:05:37 -to 00:08:18 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0003.mp4
+ffmpeg -ss 00:08:18 -to 00:14:18 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0004.mp4
+ffmpeg -ss 00:14:18 -to 00:19:20 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0005.mp4
+ffmpeg -ss 00:19:20 -to 00:23:25 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0006.mp4
+ffmpeg -ss 00:23:25 -to 00:29:22 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0007.mp4
+ffmpeg -ss 00:29:22 -to 00:34:02 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0008.mp4
+ffmpeg -ss 00:34:02 -to 00:43:56 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0009.mp4
+ffmpeg -ss 00:43:56 -to 00:49:51 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0010.mp4
+ffmpeg -ss 00:49:51 -to 00:55:42 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0011.mp4
+ffmpeg -ss 00:55:42 -to 01:01:14 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0012.mp4
+ffmpeg -ss 01:01:14 -to 01:05:48 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0013.mp4
+ffmpeg -ss 01:05:48 -to 01:08:50 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0014.mp4
+ffmpeg -ss 01:08:50 -to 01:13:06 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0015.mp4
+ffmpeg -ss 01:13:06 -to 01:16:49 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0016.mp4
+ffmpeg -ss 01:16:49 -to 01:21:06 -i '/Users/valeria/Downloads/Evaluating AI Coding Agents with TeamCity and SWE-bench - Ernst Haagsman.mp4' -c copy chapter_0017.mp4

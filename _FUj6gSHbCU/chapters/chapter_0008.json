@@ -1,0 +1,713 @@
+{
+  "chapter": {
+    "index": 8,
+    "start": 1762.48,
+    "end": 2042.64,
+    "title": "Live demo: preparing task images and kicking off evaluations",
+    "summary": "Shows the demo environment: how SWE‑bench images and per-task Docker images are prepared, stored as artifacts, and used to run agent evaluations at scale on cloud instances.",
+    "text": "for junior, um first of all, it's important to have a to highlight that we're on a demo environment right now. So, this is not the prod junior environment. This is just something that we use to show how this works, and [snorts] that's why for example, we don't have the full run available here, and there's a couple of other things that are not here. This might not be fully up to date. Um this is something that we prepared specifically to be able to show this um on occasions just like this. Um But I cannot access if I go there and try to log in, will I be able to do that? Sadly, no. But if you want to recreate it, that's why we shared the repo. So, this repo is available here. This is the full configuration that we're going to go through right about now. And um if you'd like to try this, there is something that I'd be worrying about. So, you can easily get TeamCity installed. Um however, this spins up many AWS instances, so you would need to have an AWS account where you can do that. And secondly, it's going to cost you some money to be able to run it at that scale. If you're interested in this, by all means send me an email and I'll get you connected with somebody who can help you get get started. Um but uh yeah, for now let's just have a look at how this works. Good. So, let's again follow the the structure of a unit test here. So, we want to arrange, then we want to act, then we want to assert. The way this works here is we have our SVE eventual light that we're going to cache inside of TeamCity's artifact storage for us to be able to quickly reuse it. Um we're actually downloading the data set as one of the first steps. Then we're creating these base images which are used in the assert step where it does the grading. So, these are this contains the SVE bench executable itself, which is a bit of Python code um which checks these things out. Um but then for the arrange step, this is where we have a lot more volume here. So, if we go in here, uh we see that okay, it's it's will eventually do all the scrolling. But we have our 300 tasks here and therefore the 300 Docker images that we've created for one each for each of these tasks. These then get used if we actually run um an evaluation. So, if you run the evaluation, I can actually go in here and um run the evaluation. We can see how that goes. Um we'll see that it will start. What we actually see here is that like what we're seeing here. So, we're 10th in the queue. And what why are we 10th in the queue? Well, if we go to our dependencies and look at the chain view, we'll see that this actually created 10 tasks that are running simultaneously. For each of these tasks, what's happening in the background right now is an AWS instance is being created. Uh this Docker image is being pulled from our internal artifact storage, which is in this case S3. Um then Genie will be executed to run the task. And after that, uh this task is complete. Uh the AWS instance will be terminated and uh we're going to collect the results and see what the result of the total benchmark invocation was. Just a quick question. Um curious like it you probably use um how do you call these instances that are not on-demand instances, but uh I forgot the word. Like when you pay less, right? So, um or you you provision on-demand instances or you use ECS or you use plain EC2 like how does it work? So, let's have a actually have a look into this. So, this is currently um starting. We are using full EC2 instances here, not ECS. Um whether or not these are spot instances, I'm actually not sure. Yeah, right. Spot instances. I'm just curious cuz like if you want to um create an EC2 instance and destroy, you have to be very careful with this process, right? So, if you run it through ECS or it will do a batch or whatever, it takes care of kind of killing uh the task the the resources behind the task once the task is over. But here you have to be very careful with managing resources, right? Uh that um you know, that you don't accidentally leave something running. So, that's actually a nice thing about TeamCity is we have these cloud profiles built in where it handles this for you. So, let's actually go into the configuration for a second.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 1762.48,
+      "end": 1766.88,
+      "text": "for junior, um first of all, it's"
+    },
+    {
+      "start": 1765.28,
+      "end": 1768.08,
+      "text": "important to have a"
+    },
+    {
+      "start": 1766.88,
+      "end": 1769.5200000000002,
+      "text": "to highlight that we're on a demo"
+    },
+    {
+      "start": 1768.08,
+      "end": 1771.8799999999999,
+      "text": "environment right now. So, this is not"
+    },
+    {
+      "start": 1769.52,
+      "end": 1774.1589999999999,
+      "text": "the prod junior environment. This is"
+    },
+    {
+      "start": 1771.88,
+      "end": 1776.88,
+      "text": "just something that we use to show how"
+    },
+    {
+      "start": 1774.159,
+      "end": 1778.6000000000001,
+      "text": "this works, and [snorts] that's why for"
+    },
+    {
+      "start": 1776.88,
+      "end": 1780.159,
+      "text": "example, we don't have the full run"
+    },
+    {
+      "start": 1778.6,
+      "end": 1781.1999999999998,
+      "text": "available here, and there's a couple of"
+    },
+    {
+      "start": 1780.159,
+      "end": 1784.159,
+      "text": "other things that are not here. This"
+    },
+    {
+      "start": 1781.2,
+      "end": 1785.4,
+      "text": "might not be fully up to date. Um this"
+    },
+    {
+      "start": 1784.159,
+      "end": 1787.3200000000002,
+      "text": "is something that we prepared"
+    },
+    {
+      "start": 1785.4,
+      "end": 1789.52,
+      "text": "specifically to be able to show this um"
+    },
+    {
+      "start": 1787.32,
+      "end": 1790.28,
+      "text": "on occasions just like this."
+    },
+    {
+      "start": 1789.52,
+      "end": 1791.2,
+      "text": "Um"
+    },
+    {
+      "start": 1790.28,
+      "end": 1794.56,
+      "text": "But"
+    },
+    {
+      "start": 1791.2,
+      "end": 1797.16,
+      "text": "I cannot access if I go there and try to"
+    },
+    {
+      "start": 1794.56,
+      "end": 1799.24,
+      "text": "log in, will I be able to do that?"
+    },
+    {
+      "start": 1797.16,
+      "end": 1800.3600000000001,
+      "text": "Sadly, no. But if you want to recreate"
+    },
+    {
+      "start": 1799.24,
+      "end": 1801.8,
+      "text": "it,"
+    },
+    {
+      "start": 1800.36,
+      "end": 1803.6799999999998,
+      "text": "that's why we shared the repo. So, this"
+    },
+    {
+      "start": 1801.8,
+      "end": 1805.44,
+      "text": "repo is available here. This is the full"
+    },
+    {
+      "start": 1803.68,
+      "end": 1807.16,
+      "text": "configuration that we're going to go"
+    },
+    {
+      "start": 1805.44,
+      "end": 1808.16,
+      "text": "through right about now."
+    },
+    {
+      "start": 1807.16,
+      "end": 1810.0800000000002,
+      "text": "And"
+    },
+    {
+      "start": 1808.16,
+      "end": 1811.68,
+      "text": "um"
+    },
+    {
+      "start": 1810.08,
+      "end": 1812.8,
+      "text": "if you'd like to try this, there is"
+    },
+    {
+      "start": 1811.68,
+      "end": 1814.48,
+      "text": "something that I'd be worrying about."
+    },
+    {
+      "start": 1812.8,
+      "end": 1815.72,
+      "text": "So, you can easily get TeamCity"
+    },
+    {
+      "start": 1814.48,
+      "end": 1818.28,
+      "text": "installed."
+    },
+    {
+      "start": 1815.72,
+      "end": 1821.44,
+      "text": "Um however,"
+    },
+    {
+      "start": 1818.28,
+      "end": 1822.68,
+      "text": "this spins up many AWS instances, so you"
+    },
+    {
+      "start": 1821.44,
+      "end": 1823.92,
+      "text": "would need to have an AWS account where"
+    },
+    {
+      "start": 1822.68,
+      "end": 1825.44,
+      "text": "you can do that. And secondly, it's"
+    },
+    {
+      "start": 1823.92,
+      "end": 1827.52,
+      "text": "going to cost you"
+    },
+    {
+      "start": 1825.44,
+      "end": 1829.8,
+      "text": "some money to be able to run it at that"
+    },
+    {
+      "start": 1827.52,
+      "end": 1831.32,
+      "text": "scale."
+    },
+    {
+      "start": 1829.8,
+      "end": 1832.96,
+      "text": "If you're interested in this, by all"
+    },
+    {
+      "start": 1831.32,
+      "end": 1834.24,
+      "text": "means send me an email and I'll get you"
+    },
+    {
+      "start": 1832.96,
+      "end": 1835.8,
+      "text": "connected with somebody who can help you"
+    },
+    {
+      "start": 1834.24,
+      "end": 1836.76,
+      "text": "get get started."
+    },
+    {
+      "start": 1835.8,
+      "end": 1838.76,
+      "text": "Um"
+    },
+    {
+      "start": 1836.76,
+      "end": 1839.92,
+      "text": "but uh yeah,"
+    },
+    {
+      "start": 1838.76,
+      "end": 1842.24,
+      "text": "for now let's just have a look at how"
+    },
+    {
+      "start": 1839.92,
+      "end": 1843.16,
+      "text": "this works."
+    },
+    {
+      "start": 1842.24,
+      "end": 1845.48,
+      "text": "Good."
+    },
+    {
+      "start": 1843.16,
+      "end": 1848.1200000000001,
+      "text": "So,"
+    },
+    {
+      "start": 1845.48,
+      "end": 1849.8,
+      "text": "let's again follow the the structure of"
+    },
+    {
+      "start": 1848.12,
+      "end": 1851.0,
+      "text": "a unit test here. So, we want to"
+    },
+    {
+      "start": 1849.8,
+      "end": 1852.6,
+      "text": "arrange, then we want to act, then we"
+    },
+    {
+      "start": 1851.0,
+      "end": 1854.16,
+      "text": "want to assert."
+    },
+    {
+      "start": 1852.6,
+      "end": 1855.52,
+      "text": "The way this works here is we have our"
+    },
+    {
+      "start": 1854.16,
+      "end": 1857.16,
+      "text": "SVE eventual light that we're going to"
+    },
+    {
+      "start": 1855.52,
+      "end": 1859.04,
+      "text": "cache inside of TeamCity's artifact"
+    },
+    {
+      "start": 1857.16,
+      "end": 1860.28,
+      "text": "storage for us to be able to quickly"
+    },
+    {
+      "start": 1859.04,
+      "end": 1861.3999999999999,
+      "text": "reuse it."
+    },
+    {
+      "start": 1860.28,
+      "end": 1863.04,
+      "text": "Um"
+    },
+    {
+      "start": 1861.4,
+      "end": 1864.64,
+      "text": "we're actually downloading the data set"
+    },
+    {
+      "start": 1863.04,
+      "end": 1866.1599999999999,
+      "text": "as one of the first steps. Then we're"
+    },
+    {
+      "start": 1864.64,
+      "end": 1868.68,
+      "text": "creating these base images which are"
+    },
+    {
+      "start": 1866.16,
+      "end": 1870.6000000000001,
+      "text": "used in the assert step where it does"
+    },
+    {
+      "start": 1868.68,
+      "end": 1872.92,
+      "text": "the grading. So, these are this contains"
+    },
+    {
+      "start": 1870.6,
+      "end": 1876.12,
+      "text": "the SVE bench executable itself, which"
+    },
+    {
+      "start": 1872.92,
+      "end": 1877.52,
+      "text": "is a bit of Python code um which checks"
+    },
+    {
+      "start": 1876.12,
+      "end": 1879.1999999999998,
+      "text": "these things out."
+    },
+    {
+      "start": 1877.52,
+      "end": 1880.6399999999999,
+      "text": "Um but then"
+    },
+    {
+      "start": 1879.2,
+      "end": 1883.1200000000001,
+      "text": "for the arrange step, this is where we"
+    },
+    {
+      "start": 1880.64,
+      "end": 1886.0,
+      "text": "have a lot more volume here. So,"
+    },
+    {
+      "start": 1883.12,
+      "end": 1887.28,
+      "text": "if we go in here, uh we see that okay,"
+    },
+    {
+      "start": 1886.0,
+      "end": 1890.0,
+      "text": "it's it's"
+    },
+    {
+      "start": 1887.28,
+      "end": 1892.76,
+      "text": "will eventually do all the scrolling."
+    },
+    {
+      "start": 1890.0,
+      "end": 1894.56,
+      "text": "But we have our 300 tasks here and"
+    },
+    {
+      "start": 1892.76,
+      "end": 1896.56,
+      "text": "therefore the 300 Docker images that"
+    },
+    {
+      "start": 1894.56,
+      "end": 1898.6799999999998,
+      "text": "we've created for one each for each of"
+    },
+    {
+      "start": 1896.56,
+      "end": 1901.32,
+      "text": "these tasks."
+    },
+    {
+      "start": 1898.68,
+      "end": 1903.2,
+      "text": "These then get used if we actually run"
+    },
+    {
+      "start": 1901.32,
+      "end": 1905.12,
+      "text": "um an evaluation. So, if you run the"
+    },
+    {
+      "start": 1903.2,
+      "end": 1907.64,
+      "text": "evaluation, I can actually go in here"
+    },
+    {
+      "start": 1905.12,
+      "end": 1907.6399999999999,
+      "text": "and"
+    },
+    {
+      "start": 1909.68,
+      "end": 1914.28,
+      "text": "um run the evaluation."
+    },
+    {
+      "start": 1912.16,
+      "end": 1916.44,
+      "text": "We can see how that goes."
+    },
+    {
+      "start": 1914.28,
+      "end": 1920.6789999999999,
+      "text": "Um"
+    },
+    {
+      "start": 1916.44,
+      "end": 1920.679,
+      "text": "we'll see that it will start."
+    },
+    {
+      "start": 1921.16,
+      "end": 1923.96,
+      "text": "What we actually see here is that like"
+    },
+    {
+      "start": 1922.72,
+      "end": 1925.48,
+      "text": "what we're seeing here. So, we're 10th"
+    },
+    {
+      "start": 1923.96,
+      "end": 1926.8,
+      "text": "in the queue. And what why are we 10th"
+    },
+    {
+      "start": 1925.48,
+      "end": 1929.3600000000001,
+      "text": "in the queue? Well, if we go to our"
+    },
+    {
+      "start": 1926.8,
+      "end": 1932.32,
+      "text": "dependencies and look at the chain view,"
+    },
+    {
+      "start": 1929.36,
+      "end": 1933.7199999999998,
+      "text": "we'll see that this actually created 10"
+    },
+    {
+      "start": 1932.32,
+      "end": 1935.84,
+      "text": "tasks"
+    },
+    {
+      "start": 1933.72,
+      "end": 1937.4,
+      "text": "that are running simultaneously. For"
+    },
+    {
+      "start": 1935.84,
+      "end": 1939.8,
+      "text": "each of these tasks, what's happening in"
+    },
+    {
+      "start": 1937.4,
+      "end": 1941.4,
+      "text": "the background right now is an AWS"
+    },
+    {
+      "start": 1939.8,
+      "end": 1942.84,
+      "text": "instance is being created."
+    },
+    {
+      "start": 1941.4,
+      "end": 1944.3200000000002,
+      "text": "Uh this Docker image is being pulled"
+    },
+    {
+      "start": 1942.84,
+      "end": 1948.1999999999998,
+      "text": "from our internal artifact storage,"
+    },
+    {
+      "start": 1944.32,
+      "end": 1950.76,
+      "text": "which is in this case S3. Um then Genie"
+    },
+    {
+      "start": 1948.2,
+      "end": 1954.2,
+      "text": "will be executed to run the task. And"
+    },
+    {
+      "start": 1950.76,
+      "end": 1956.8799999999999,
+      "text": "after that, uh this task is complete. Uh"
+    },
+    {
+      "start": 1954.2,
+      "end": 1958.96,
+      "text": "the AWS instance will be terminated and"
+    },
+    {
+      "start": 1956.88,
+      "end": 1960.3200000000002,
+      "text": "uh we're going to collect the results"
+    },
+    {
+      "start": 1958.96,
+      "end": 1962.52,
+      "text": "and see what the result of the total"
+    },
+    {
+      "start": 1960.32,
+      "end": 1964.08,
+      "text": "benchmark invocation was."
+    },
+    {
+      "start": 1962.52,
+      "end": 1968.76,
+      "text": "Just a quick question. Um"
+    },
+    {
+      "start": 1964.08,
+      "end": 1968.76,
+      "text": "curious like it you probably use um"
+    },
+    {
+      "start": 1968.92,
+      "end": 1974.679,
+      "text": "how do you call these instances that are"
+    },
+    {
+      "start": 1971.16,
+      "end": 1976.28,
+      "text": "not on-demand instances, but uh"
+    },
+    {
+      "start": 1974.679,
+      "end": 1979.6000000000001,
+      "text": "I forgot the word. Like when you pay"
+    },
+    {
+      "start": 1976.28,
+      "end": 1982.72,
+      "text": "less, right? So, um or you you provision"
+    },
+    {
+      "start": 1979.6,
+      "end": 1986.8,
+      "text": "on-demand instances or you use ECS or"
+    },
+    {
+      "start": 1982.72,
+      "end": 1987.96,
+      "text": "you use plain EC2 like how does it work?"
+    },
+    {
+      "start": 1986.8,
+      "end": 1990.08,
+      "text": "So, let's have a actually have a look"
+    },
+    {
+      "start": 1987.96,
+      "end": 1990.679,
+      "text": "into this. So, this is currently"
+    },
+    {
+      "start": 1990.08,
+      "end": 1993.6789999999999,
+      "text": "um"
+    },
+    {
+      "start": 1990.679,
+      "end": 1993.679,
+      "text": "starting."
+    },
+    {
+      "start": 1994.12,
+      "end": 1997.2399999999998,
+      "text": "We"
+    },
+    {
+      "start": 1995.0,
+      "end": 1998.64,
+      "text": "are using full EC2 instances here, not"
+    },
+    {
+      "start": 1997.24,
+      "end": 1999.84,
+      "text": "ECS."
+    },
+    {
+      "start": 1998.64,
+      "end": 2001.8400000000001,
+      "text": "Um whether or not these are spot"
+    },
+    {
+      "start": 1999.84,
+      "end": 2003.76,
+      "text": "instances, I'm actually not sure. Yeah,"
+    },
+    {
+      "start": 2001.84,
+      "end": 2005.48,
+      "text": "right. Spot instances. I'm just curious"
+    },
+    {
+      "start": 2003.76,
+      "end": 2007.4,
+      "text": "cuz like if you want to"
+    },
+    {
+      "start": 2005.48,
+      "end": 2010.679,
+      "text": "um"
+    },
+    {
+      "start": 2007.4,
+      "end": 2013.2800000000002,
+      "text": "create an EC2 instance and destroy, you"
+    },
+    {
+      "start": 2010.679,
+      "end": 2014.6000000000001,
+      "text": "have to be very careful with this"
+    },
+    {
+      "start": 2013.28,
+      "end": 2016.8,
+      "text": "process, right? So, if you run it"
+    },
+    {
+      "start": 2014.6,
+      "end": 2019.1999999999998,
+      "text": "through ECS or it will do a batch or"
+    },
+    {
+      "start": 2016.8,
+      "end": 2021.12,
+      "text": "whatever, it takes care of kind of"
+    },
+    {
+      "start": 2019.2,
+      "end": 2023.04,
+      "text": "killing uh"
+    },
+    {
+      "start": 2021.12,
+      "end": 2025.4799999999998,
+      "text": "the task the the resources behind the"
+    },
+    {
+      "start": 2023.04,
+      "end": 2026.8,
+      "text": "task once the task is over. But here you"
+    },
+    {
+      "start": 2025.48,
+      "end": 2029.8,
+      "text": "have to be very careful with managing"
+    },
+    {
+      "start": 2026.8,
+      "end": 2031.0,
+      "text": "resources, right? Uh that um"
+    },
+    {
+      "start": 2029.8,
+      "end": 2033.3999999999999,
+      "text": "you know, that you don't accidentally"
+    },
+    {
+      "start": 2031.0,
+      "end": 2034.84,
+      "text": "leave something running."
+    },
+    {
+      "start": 2033.4,
+      "end": 2036.88,
+      "text": "So, that's actually a nice thing about"
+    },
+    {
+      "start": 2034.84,
+      "end": 2039.72,
+      "text": "TeamCity is we have these cloud profiles"
+    },
+    {
+      "start": 2036.88,
+      "end": 2040.8400000000001,
+      "text": "built in where it handles this for you."
+    },
+    {
+      "start": 2039.72,
+      "end": 2042.64,
+      "text": "So, let's actually go into the"
+    },
+    {
+      "start": 2040.84,
+      "end": 2043.8,
+      "text": "configuration for a second."
+    }
+  ]
+}

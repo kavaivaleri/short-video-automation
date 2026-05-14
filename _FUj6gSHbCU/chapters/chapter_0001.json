@@ -1,0 +1,253 @@
+{
+  "chapter": {
+    "index": 1,
+    "start": 0.0,
+    "end": 106.72,
+    "title": "Intro: workshop, speakers, and agenda",
+    "summary": "Host and guest introductions, workshop housekeeping (live chat, repo link) and a quick agenda before the demo begins.",
+    "text": "Today we are going to talk about SWE bench. So for me I have heard this thing so many times. So every time a new model is released and you harness is released, you see that that somebody is coming up with a claim now we are the best on this benchmark. But I never really knew what is behind this benchmark. I just see that this term is thrown around quite often. People are sharing charts where they are beating other you know, models. So today I'm I'm really excited to finally know what is behind this benchmark. So that's why we have Ernest today. Ernest is going to tell us about this benchmark and how we can measure or how JetBrains can measure the models and we will learn quite a few things. So I'm really excited about this. It's nice to have you here. Hi. And I'm excited to be here. Thank you for that intro. So yeah, hi. I'm Ernest. I'm a product manager for TeamCity at JetBrains. I've been at JetBrains for quite a while and actually I initially started at JetBrains in the PyCharm team. So I've been to many PyCons over the years. These days they don't invite me there anymore, but uh I'm [snorts] well familiar with the space and I'm happy to be here and be talking about data for a bit and specifically yes, so as you mentioned SWE bench is a term that gets thrown around a lot and at JetBrains we build our own AI agents. So we actually use it to make sure that we are performing well on it and we're developing in the right direction. So let me take you on a tour of how that is done and I will do my best to give some context in the meantime around how these same concepts could apply to an AI agent that you might be building. So with that said, I promised we'd have",
+    "standalone_post_candidate": "no"
+  },
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.12,
+      "text": "Today we are going to talk about SWE"
+    },
+    {
+      "start": 2.64,
+      "end": 7.720000000000001,
+      "text": "bench. So for me I have heard this thing"
+    },
+    {
+      "start": 5.12,
+      "end": 10.440000000000001,
+      "text": "so many times. So every time a new model"
+    },
+    {
+      "start": 7.72,
+      "end": 11.84,
+      "text": "is released and you harness is released,"
+    },
+    {
+      "start": 10.44,
+      "end": 13.64,
+      "text": "you see that"
+    },
+    {
+      "start": 11.84,
+      "end": 16.8,
+      "text": "that somebody is coming up with a claim"
+    },
+    {
+      "start": 13.64,
+      "end": 19.72,
+      "text": "now we are the best on this benchmark."
+    },
+    {
+      "start": 16.8,
+      "end": 21.32,
+      "text": "But I never really knew what is behind"
+    },
+    {
+      "start": 19.72,
+      "end": 23.72,
+      "text": "this benchmark. I just see that this"
+    },
+    {
+      "start": 21.32,
+      "end": 25.84,
+      "text": "term is thrown around quite often."
+    },
+    {
+      "start": 23.72,
+      "end": 28.119999999999997,
+      "text": "People are sharing charts where they are"
+    },
+    {
+      "start": 25.84,
+      "end": 29.4,
+      "text": "beating other"
+    },
+    {
+      "start": 28.12,
+      "end": 31.8,
+      "text": "you know, models."
+    },
+    {
+      "start": 29.4,
+      "end": 33.8,
+      "text": "So today I'm I'm really excited to"
+    },
+    {
+      "start": 31.8,
+      "end": 35.96,
+      "text": "finally know what is behind this"
+    },
+    {
+      "start": 33.8,
+      "end": 36.879999999999995,
+      "text": "benchmark. So that's why we have Ernest"
+    },
+    {
+      "start": 35.96,
+      "end": 39.08,
+      "text": "today."
+    },
+    {
+      "start": 36.88,
+      "end": 43.68,
+      "text": "Ernest is going to tell us about this"
+    },
+    {
+      "start": 39.08,
+      "end": 45.92,
+      "text": "benchmark and how we can measure or how"
+    },
+    {
+      "start": 43.68,
+      "end": 48.76,
+      "text": "JetBrains can measure"
+    },
+    {
+      "start": 45.92,
+      "end": 50.0,
+      "text": "the models and we will learn quite a few"
+    },
+    {
+      "start": 48.76,
+      "end": 52.48,
+      "text": "things. So I'm really excited about"
+    },
+    {
+      "start": 50.0,
+      "end": 54.32,
+      "text": "this. It's nice to have you here."
+    },
+    {
+      "start": 52.48,
+      "end": 56.31999999999999,
+      "text": "Hi. And I'm excited to be here. Thank"
+    },
+    {
+      "start": 54.32,
+      "end": 58.0,
+      "text": "you for that intro. So yeah, hi. I'm"
+    },
+    {
+      "start": 56.32,
+      "end": 59.68,
+      "text": "Ernest. I'm a product manager for"
+    },
+    {
+      "start": 58.0,
+      "end": 61.16,
+      "text": "TeamCity at JetBrains. I've been at"
+    },
+    {
+      "start": 59.68,
+      "end": 63.56,
+      "text": "JetBrains for quite a while and actually"
+    },
+    {
+      "start": 61.16,
+      "end": 65.23899999999999,
+      "text": "I initially started at JetBrains in the"
+    },
+    {
+      "start": 63.56,
+      "end": 66.88,
+      "text": "PyCharm team. So I've been to many"
+    },
+    {
+      "start": 65.239,
+      "end": 70.0,
+      "text": "PyCons over the years. These days they"
+    },
+    {
+      "start": 66.88,
+      "end": 71.03999999999999,
+      "text": "don't invite me there anymore, but uh"
+    },
+    {
+      "start": 70.0,
+      "end": 72.88,
+      "text": "I'm [snorts]"
+    },
+    {
+      "start": 71.04,
+      "end": 75.4,
+      "text": "well familiar with the space and I'm"
+    },
+    {
+      "start": 72.88,
+      "end": 78.72,
+      "text": "happy to be here and be talking about"
+    },
+    {
+      "start": 75.4,
+      "end": 81.04,
+      "text": "data for a bit and specifically yes, so"
+    },
+    {
+      "start": 78.72,
+      "end": 83.24,
+      "text": "as you mentioned SWE bench is a term"
+    },
+    {
+      "start": 81.04,
+      "end": 85.56,
+      "text": "that gets thrown around a lot and at"
+    },
+    {
+      "start": 83.24,
+      "end": 88.72,
+      "text": "JetBrains we build our own AI agents. So"
+    },
+    {
+      "start": 85.56,
+      "end": 90.04,
+      "text": "we actually use it to make sure that we"
+    },
+    {
+      "start": 88.72,
+      "end": 92.03999999999999,
+      "text": "are performing well on it and we're"
+    },
+    {
+      "start": 90.04,
+      "end": 94.04,
+      "text": "developing in the right direction."
+    },
+    {
+      "start": 92.04,
+      "end": 96.64,
+      "text": "So let me take you on a tour of how that"
+    },
+    {
+      "start": 94.04,
+      "end": 99.68,
+      "text": "is done and I will do my best to give"
+    },
+    {
+      "start": 96.64,
+      "end": 102.08,
+      "text": "some context in the meantime around how"
+    },
+    {
+      "start": 99.68,
+      "end": 104.56,
+      "text": "these same concepts could apply to an AI"
+    },
+    {
+      "start": 102.08,
+      "end": 106.72,
+      "text": "agent that you might be building."
+    },
+    {
+      "start": 104.56,
+      "end": 109.32000000000001,
+      "text": "So with that said, I promised we'd have"
+    }
+  ]
+}

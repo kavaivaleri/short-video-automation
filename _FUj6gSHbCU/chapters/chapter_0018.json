@@ -1,0 +1,988 @@
+{
+  "chapter": {
+    "index": 18,
+    "start": 4866.84,
+    "end": 5239.48,
+    "title": "Getting started: TeamCity, Juni, Air, and next steps",
+    "summary": "Where to obtain TeamCity (on‑prem/cloud/free tier limits), how to try Juni (IDE/CLI/GitHub integrations) and JetBrains Air preview, plus contact pointers and closing remarks.",
+    "text": "best way for them to reach out? The best way to reach out to me? Um, that is a good question. Um, I'm definitely on LinkedIn. I'm not really active on Twitter at this point in time. Um So, LinkedIn is the way. LinkedIn would probably be the easiest way to reach me. Yeah. Mhm. Are there people with the same first last name on LinkedIn as you? Um, there is somebody with my name, and I assume he's on LinkedIn. >> Oh, Ernst is a common name, right? Um, not really. No, okay. >> It's uh Definitely for people my age, it's not that common. Yeah, so that's that's a different generation. Yeah, okay. No, but so there is somebody else with my name, but he's an architect, and um, like actual building architect, not software architect. So, if you see somebody with my name who does that for a living, then that's not me. But, if you see somebody who works for JetBrains, then you found me. Okay. So, there is only one person with your first last name at JetBrains. Yeah. That's convenient. >> [laughter] >> Um, I don't know. I I don't have any questions. You answered all my questions and even more. Um, I don't see questions in chat. Um, Sergey actually took care of some of them, so thanks, Sergey. Um, is there anything else you want to mention before we wrap it up? I'd like to uh thank you for hosting me. I'd like to thank the viewers for staying with me till the end. Thank you. >> And I hope that, um, yeah, all your AI adventures will be successful, and you'll be able to figure out how it works with evaluation. It's a very important skill to uh to have when you're working with AI, and I think that like today we've gone through the basics of how this works. So, um I wish everybody all the best with evaluating the wonderful AI software that that you're building. Okay. Yeah, thank you. Maybe you can tell us also about Juni. How do we check it out? Absolutely. So, for Juni, um there are a couple of things you can do. If you're in the IDE, if you're using uh JetBrains IDEs, you can just click the Juni button and get started. I don't think I have it installed in my IntelliJ, but I do have it installed in GoLand. So, we saw this here, it's available. If you also go to our AI chat and you have AI assistant enabled, um Juni is one of the agents that's available right here. Um I think this version also mention if you have an AI subscription through JetBrains, you get access to Juni, but you also get access to Claude agent and Codex right away. And through the chat, all major models. The cool thing about Juni is that it's not only available in the IDE, it's now also available on the CLI. We saw this earlier for a little bit. >> run it, right? Exactly. But, so this is something where I think we must have had this for a long time, specifically for working with evaluation, but now it's also a terminal client, which lets you actually do coding from the terminal. So, if that's something that you're interested in doing, Juni can help you there. Beyond that, it's available in GitLab and GitHub. And in JetBrains Air, which is our all new agentic development environment, uh where we're reinventing what software coding looks like. Um, if you haven't seen it yet, >> Absolutely. Sadly, I cannot show this in action because it's not yet available for Windows. And um I don't know. It wouldn't work on Windows anyway. >> week now. I have a Windows, too. So, they need to fix it, right? >> Yeah. At least two people on this planet use Windows. They [snorts] told me last week that it would be a few weeks and then we'll have a Windows version, at least internally for testing. So, soon I might be able to try this out. But, yeah, Air is uh a completely reinvented software development environment where we are going AI agent first. So, rather than showing you your code and having you navigate around and write your code yourself, um, you get this interface where we show you all the tasks that you currently have running. You can run multiple tasks simultaneously, and it will ask you whether or not you want to run this in the same environment, meaning your locally checked out Git tree, or if you want to create a new Git work tree, or if you want to run it inside of a Docker container. All available there. This is also currently available for free. So, um in this preview, just go to air.dev, click the big button, and try it out if you're macOS. If you're on Windows or Linux, then you'll need to join the >> even work for Linux. What? Why? Why not Linux? Okay. Well, like does it So, because I'm experimenting right now with agents, and what I find out that specification-driven development works really well for agents. Is this something that is built in? Like, do they have like a task tracker here, or do I need to have maybe YouTrack for that, or So, this is the fact of a task tracker. Like, you create a new task, it gives you a like a a large screen where you can start writing and specify exactly what you want to get started with it. Um yeah. And we'll of course give it a go. >> A lot of cool new things are coming down the line. Like, the Air team is uh working hard on driving this forward and making more cool things as we >> Like Windows support? Windows support and Linux support, I know for a fact that both of those things are in progress. So, I can see that they say exactly that near the button. Yeah. Okay, Ernst, thanks a lot. Um, it was lovely session, and I see already some people saying thank you and saying that the session was excellent. I can only um, plus one to that. So, thanks a lot. Um, I learned a lot of new things today, and I'm pretty sure everyone who joined the session, too. So, I want to thank you for that. And uh yeah, I don't know what else to say. Well, thank you so much for hosting me. I really appreciate that. And thank you all for watching today. Um, it's been an absolute pleasure for me to go through this this journey and to uh yeah, hopefully welcome some people into the world of AI evaluations. Okay. Well, thanks everyone. And yeah, see you around. And when I'm in Munich, maybe yeah, we'll get a chance to chat. Absolutely. We have a nice beer garden nearby, so looking forward. Yeah.",
+    "standalone_post_candidate": "no"
+  },
+  "segments": [
+    {
+      "start": 4866.84,
+      "end": 4871.84,
+      "text": "best way for them to reach out?"
+    },
+    {
+      "start": 4869.76,
+      "end": 4873.96,
+      "text": "The best way to reach out to me?"
+    },
+    {
+      "start": 4871.84,
+      "end": 4875.360000000001,
+      "text": "Um, that is a good question. Um, I'm"
+    },
+    {
+      "start": 4873.96,
+      "end": 4877.6,
+      "text": "definitely on LinkedIn. I'm not really"
+    },
+    {
+      "start": 4875.36,
+      "end": 4880.44,
+      "text": "active on Twitter at this point in time."
+    },
+    {
+      "start": 4877.6,
+      "end": 4881.64,
+      "text": "Um So, LinkedIn is the way."
+    },
+    {
+      "start": 4880.44,
+      "end": 4883.36,
+      "text": "LinkedIn would probably be the easiest"
+    },
+    {
+      "start": 4881.64,
+      "end": 4884.96,
+      "text": "way to reach me. Yeah. Mhm."
+    },
+    {
+      "start": 4883.36,
+      "end": 4887.5599999999995,
+      "text": "Are there people with the same first"
+    },
+    {
+      "start": 4884.96,
+      "end": 4889.6,
+      "text": "last name on LinkedIn as you?"
+    },
+    {
+      "start": 4887.56,
+      "end": 4892.160000000001,
+      "text": "Um, there"
+    },
+    {
+      "start": 4889.6,
+      "end": 4892.88,
+      "text": "is somebody with my name, and I assume"
+    },
+    {
+      "start": 4892.16,
+      "end": 4896.599999999999,
+      "text": "he's on LinkedIn."
+    },
+    {
+      "start": 4892.88,
+      "end": 4898.32,
+      "text": ">> Oh, Ernst is a common name, right?"
+    },
+    {
+      "start": 4896.6,
+      "end": 4898.88,
+      "text": "Um, not really."
+    },
+    {
+      "start": 4898.32,
+      "end": 4900.48,
+      "text": "No, okay."
+    },
+    {
+      "start": 4898.88,
+      "end": 4901.96,
+      "text": ">> It's uh"
+    },
+    {
+      "start": 4900.48,
+      "end": 4904.5599999999995,
+      "text": "Definitely for people my age, it's not"
+    },
+    {
+      "start": 4901.96,
+      "end": 4904.56,
+      "text": "that common."
+    },
+    {
+      "start": 4905.0,
+      "end": 4909.16,
+      "text": "Yeah, so that's that's a different"
+    },
+    {
+      "start": 4906.48,
+      "end": 4910.919999999999,
+      "text": "generation. Yeah, okay."
+    },
+    {
+      "start": 4909.16,
+      "end": 4913.88,
+      "text": "No, but so there is somebody else with"
+    },
+    {
+      "start": 4910.92,
+      "end": 4915.36,
+      "text": "my name, but he's an architect, and um,"
+    },
+    {
+      "start": 4913.88,
+      "end": 4917.64,
+      "text": "like actual building architect, not"
+    },
+    {
+      "start": 4915.36,
+      "end": 4919.4,
+      "text": "software architect. So, if you see"
+    },
+    {
+      "start": 4917.64,
+      "end": 4921.08,
+      "text": "somebody with my name who does that for"
+    },
+    {
+      "start": 4919.4,
+      "end": 4921.879999999999,
+      "text": "a living, then that's not me. But, if"
+    },
+    {
+      "start": 4921.08,
+      "end": 4923.44,
+      "text": "you see somebody who works for"
+    },
+    {
+      "start": 4921.88,
+      "end": 4925.12,
+      "text": "JetBrains, then you found me."
+    },
+    {
+      "start": 4923.44,
+      "end": 4928.28,
+      "text": "Okay. So, there is only one person with"
+    },
+    {
+      "start": 4925.12,
+      "end": 4929.08,
+      "text": "your first last name at JetBrains."
+    },
+    {
+      "start": 4928.28,
+      "end": 4931.552,
+      "text": "Yeah."
+    },
+    {
+      "start": 4929.08,
+      "end": 4932.32,
+      "text": "That's convenient."
+    },
+    {
+      "start": 4931.552,
+      "end": 4934.48,
+      "text": ">> [laughter]"
+    },
+    {
+      "start": 4932.32,
+      "end": 4936.4,
+      "text": ">> Um, I don't know. I I don't have any"
+    },
+    {
+      "start": 4934.48,
+      "end": 4937.719999999999,
+      "text": "questions. You answered all my questions"
+    },
+    {
+      "start": 4936.4,
+      "end": 4940.0,
+      "text": "and even more."
+    },
+    {
+      "start": 4937.72,
+      "end": 4942.6,
+      "text": "Um, I don't see questions in chat."
+    },
+    {
+      "start": 4940.0,
+      "end": 4944.48,
+      "text": "Um, Sergey actually took care of some of"
+    },
+    {
+      "start": 4942.6,
+      "end": 4945.64,
+      "text": "them, so thanks, Sergey."
+    },
+    {
+      "start": 4944.48,
+      "end": 4948.5199999999995,
+      "text": "Um, is there anything else you want to"
+    },
+    {
+      "start": 4945.64,
+      "end": 4951.0,
+      "text": "mention before we wrap it up?"
+    },
+    {
+      "start": 4948.52,
+      "end": 4952.8,
+      "text": "I'd like to uh thank you for hosting me."
+    },
+    {
+      "start": 4951.0,
+      "end": 4955.2,
+      "text": "I'd like to thank the viewers for"
+    },
+    {
+      "start": 4952.8,
+      "end": 4955.56,
+      "text": "staying with me till the end."
+    },
+    {
+      "start": 4955.2,
+      "end": 4958.84,
+      "text": "Thank you."
+    },
+    {
+      "start": 4955.56,
+      "end": 4960.320000000001,
+      "text": ">> And I hope that, um, yeah, all your AI"
+    },
+    {
+      "start": 4958.84,
+      "end": 4961.56,
+      "text": "adventures will be successful, and"
+    },
+    {
+      "start": 4960.32,
+      "end": 4962.759999999999,
+      "text": "you'll be able to figure out how it"
+    },
+    {
+      "start": 4961.56,
+      "end": 4965.200000000001,
+      "text": "works with"
+    },
+    {
+      "start": 4962.76,
+      "end": 4967.04,
+      "text": "evaluation. It's a very important skill"
+    },
+    {
+      "start": 4965.2,
+      "end": 4968.84,
+      "text": "to uh to have when you're working with"
+    },
+    {
+      "start": 4967.04,
+      "end": 4970.12,
+      "text": "AI, and I think that like today we've"
+    },
+    {
+      "start": 4968.84,
+      "end": 4972.64,
+      "text": "gone through the basics of how this"
+    },
+    {
+      "start": 4970.12,
+      "end": 4975.44,
+      "text": "works. So, um I wish everybody all the"
+    },
+    {
+      "start": 4972.64,
+      "end": 4977.240000000001,
+      "text": "best with evaluating the wonderful AI"
+    },
+    {
+      "start": 4975.44,
+      "end": 4978.879999999999,
+      "text": "software that that you're building."
+    },
+    {
+      "start": 4977.24,
+      "end": 4982.679999999999,
+      "text": "Okay. Yeah, thank you. Maybe you can"
+    },
+    {
+      "start": 4978.88,
+      "end": 4984.4400000000005,
+      "text": "tell us also about Juni. How do we"
+    },
+    {
+      "start": 4982.68,
+      "end": 4987.08,
+      "text": "check it out?"
+    },
+    {
+      "start": 4984.44,
+      "end": 4988.24,
+      "text": "Absolutely. So, for Juni, um"
+    },
+    {
+      "start": 4987.08,
+      "end": 4991.04,
+      "text": "there are a couple of things you can do."
+    },
+    {
+      "start": 4988.24,
+      "end": 4992.5599999999995,
+      "text": "If you're in the IDE, if you're using uh"
+    },
+    {
+      "start": 4991.04,
+      "end": 4994.88,
+      "text": "JetBrains IDEs, you can just click the"
+    },
+    {
+      "start": 4992.56,
+      "end": 4997.6,
+      "text": "Juni button and get started."
+    },
+    {
+      "start": 4994.88,
+      "end": 4998.96,
+      "text": "I don't think I have it installed in my"
+    },
+    {
+      "start": 4997.6,
+      "end": 5001.160000000001,
+      "text": "IntelliJ, but I do have it installed in"
+    },
+    {
+      "start": 4998.96,
+      "end": 5003.52,
+      "text": "GoLand. So, we saw this here, it's"
+    },
+    {
+      "start": 5001.16,
+      "end": 5005.68,
+      "text": "available. If you also go to our AI chat"
+    },
+    {
+      "start": 5003.52,
+      "end": 5007.080000000001,
+      "text": "and you have AI assistant enabled, um"
+    },
+    {
+      "start": 5005.68,
+      "end": 5009.92,
+      "text": "Juni is one of the agents that's"
+    },
+    {
+      "start": 5007.08,
+      "end": 5011.28,
+      "text": "available right here."
+    },
+    {
+      "start": 5009.92,
+      "end": 5012.84,
+      "text": "Um"
+    },
+    {
+      "start": 5011.28,
+      "end": 5013.92,
+      "text": "I think this version also mention if you"
+    },
+    {
+      "start": 5012.84,
+      "end": 5015.84,
+      "text": "have an AI subscription through"
+    },
+    {
+      "start": 5013.92,
+      "end": 5017.64,
+      "text": "JetBrains, you get access to Juni, but"
+    },
+    {
+      "start": 5015.84,
+      "end": 5019.68,
+      "text": "you also get access to Claude agent and"
+    },
+    {
+      "start": 5017.64,
+      "end": 5022.280000000001,
+      "text": "Codex right away."
+    },
+    {
+      "start": 5019.68,
+      "end": 5023.8,
+      "text": "And through the chat, all major models."
+    },
+    {
+      "start": 5022.28,
+      "end": 5025.44,
+      "text": "The cool thing about Juni is that it's"
+    },
+    {
+      "start": 5023.8,
+      "end": 5027.12,
+      "text": "not only available in the IDE, it's now"
+    },
+    {
+      "start": 5025.44,
+      "end": 5028.4,
+      "text": "also available on the CLI. We saw this"
+    },
+    {
+      "start": 5027.12,
+      "end": 5030.12,
+      "text": "earlier for a little bit."
+    },
+    {
+      "start": 5028.4,
+      "end": 5033.12,
+      "text": ">> run it, right?"
+    },
+    {
+      "start": 5030.12,
+      "end": 5035.4,
+      "text": "Exactly. But, so this is something where"
+    },
+    {
+      "start": 5033.12,
+      "end": 5037.4,
+      "text": "I think we must have had this for a long"
+    },
+    {
+      "start": 5035.4,
+      "end": 5039.799999999999,
+      "text": "time, specifically for working with"
+    },
+    {
+      "start": 5037.4,
+      "end": 5042.0,
+      "text": "evaluation, but now it's also a terminal"
+    },
+    {
+      "start": 5039.8,
+      "end": 5043.28,
+      "text": "client, which lets you actually do"
+    },
+    {
+      "start": 5042.0,
+      "end": 5044.08,
+      "text": "coding from the terminal. So, if that's"
+    },
+    {
+      "start": 5043.28,
+      "end": 5046.679999999999,
+      "text": "something that you're interested in"
+    },
+    {
+      "start": 5044.08,
+      "end": 5048.4,
+      "text": "doing, Juni can help you there."
+    },
+    {
+      "start": 5046.68,
+      "end": 5050.320000000001,
+      "text": "Beyond that, it's available in GitLab"
+    },
+    {
+      "start": 5048.4,
+      "end": 5052.639999999999,
+      "text": "and GitHub."
+    },
+    {
+      "start": 5050.32,
+      "end": 5054.799999999999,
+      "text": "And in JetBrains Air, which is our all"
+    },
+    {
+      "start": 5052.64,
+      "end": 5056.72,
+      "text": "new agentic development environment, uh"
+    },
+    {
+      "start": 5054.8,
+      "end": 5058.360000000001,
+      "text": "where we're reinventing what software"
+    },
+    {
+      "start": 5056.72,
+      "end": 5059.68,
+      "text": "coding looks like. Um, if you haven't"
+    },
+    {
+      "start": 5058.36,
+      "end": 5062.5599999999995,
+      "text": "seen it yet,"
+    },
+    {
+      "start": 5059.68,
+      "end": 5062.56,
+      "text": ">> Absolutely."
+    },
+    {
+      "start": 5062.92,
+      "end": 5065.4400000000005,
+      "text": "Sadly, I cannot show this in action"
+    },
+    {
+      "start": 5064.4,
+      "end": 5066.48,
+      "text": "because it's not yet available for"
+    },
+    {
+      "start": 5065.44,
+      "end": 5068.32,
+      "text": "Windows."
+    },
+    {
+      "start": 5066.48,
+      "end": 5069.2,
+      "text": "And um"
+    },
+    {
+      "start": 5068.32,
+      "end": 5069.719999999999,
+      "text": "I don't know. It wouldn't work on"
+    },
+    {
+      "start": 5069.2,
+      "end": 5071.4,
+      "text": "Windows anyway."
+    },
+    {
+      "start": 5069.72,
+      "end": 5072.88,
+      "text": ">> week now."
+    },
+    {
+      "start": 5071.4,
+      "end": 5073.5199999999995,
+      "text": "I have a Windows, too. So, they need to"
+    },
+    {
+      "start": 5072.88,
+      "end": 5074.24,
+      "text": "fix it, right?"
+    },
+    {
+      "start": 5073.52,
+      "end": 5075.88,
+      "text": ">> Yeah."
+    },
+    {
+      "start": 5074.24,
+      "end": 5078.679999999999,
+      "text": "At least two people"
+    },
+    {
+      "start": 5075.88,
+      "end": 5080.400000000001,
+      "text": "on this planet use Windows."
+    },
+    {
+      "start": 5078.68,
+      "end": 5081.72,
+      "text": "They [snorts] told me last week that it"
+    },
+    {
+      "start": 5080.4,
+      "end": 5083.4,
+      "text": "would be a few weeks and then we'll have"
+    },
+    {
+      "start": 5081.72,
+      "end": 5085.84,
+      "text": "a Windows version, at least internally"
+    },
+    {
+      "start": 5083.4,
+      "end": 5087.2,
+      "text": "for testing. So, soon I might be able to"
+    },
+    {
+      "start": 5085.84,
+      "end": 5089.4800000000005,
+      "text": "try this out."
+    },
+    {
+      "start": 5087.2,
+      "end": 5091.32,
+      "text": "But, yeah, Air is uh a completely"
+    },
+    {
+      "start": 5089.48,
+      "end": 5093.799999999999,
+      "text": "reinvented software development"
+    },
+    {
+      "start": 5091.32,
+      "end": 5096.92,
+      "text": "environment where we are"
+    },
+    {
+      "start": 5093.8,
+      "end": 5098.76,
+      "text": "going AI agent first. So, rather than"
+    },
+    {
+      "start": 5096.92,
+      "end": 5099.8,
+      "text": "showing you your code and having you"
+    },
+    {
+      "start": 5098.76,
+      "end": 5102.4400000000005,
+      "text": "navigate around and write your code"
+    },
+    {
+      "start": 5099.8,
+      "end": 5104.56,
+      "text": "yourself, um, you get this interface"
+    },
+    {
+      "start": 5102.44,
+      "end": 5106.44,
+      "text": "where we show you all the tasks that you"
+    },
+    {
+      "start": 5104.56,
+      "end": 5108.360000000001,
+      "text": "currently have running. You can run"
+    },
+    {
+      "start": 5106.44,
+      "end": 5109.4,
+      "text": "multiple tasks simultaneously, and it"
+    },
+    {
+      "start": 5108.36,
+      "end": 5111.12,
+      "text": "will ask you whether or not you want to"
+    },
+    {
+      "start": 5109.4,
+      "end": 5112.48,
+      "text": "run this in the same environment,"
+    },
+    {
+      "start": 5111.12,
+      "end": 5114.08,
+      "text": "meaning your locally checked out Git"
+    },
+    {
+      "start": 5112.48,
+      "end": 5115.24,
+      "text": "tree, or if you want to create a new Git"
+    },
+    {
+      "start": 5114.08,
+      "end": 5117.04,
+      "text": "work tree, or if you want to run it"
+    },
+    {
+      "start": 5115.24,
+      "end": 5119.44,
+      "text": "inside of a Docker container."
+    },
+    {
+      "start": 5117.04,
+      "end": 5122.12,
+      "text": "All available there. This is also"
+    },
+    {
+      "start": 5119.44,
+      "end": 5125.0,
+      "text": "currently available for free. So, um in"
+    },
+    {
+      "start": 5122.12,
+      "end": 5126.36,
+      "text": "this preview, just go to air.dev, click"
+    },
+    {
+      "start": 5125.0,
+      "end": 5128.12,
+      "text": "the big button, and try it out if you're"
+    },
+    {
+      "start": 5126.36,
+      "end": 5129.839999999999,
+      "text": "macOS. If you're on Windows or Linux,"
+    },
+    {
+      "start": 5128.12,
+      "end": 5133.24,
+      "text": "then you'll need to join the"
+    },
+    {
+      "start": 5129.84,
+      "end": 5135.4800000000005,
+      "text": ">> even work for Linux. What? Why? Why not"
+    },
+    {
+      "start": 5133.24,
+      "end": 5136.92,
+      "text": "Linux? Okay. Well, like does it"
+    },
+    {
+      "start": 5135.48,
+      "end": 5138.48,
+      "text": "So, because I'm"
+    },
+    {
+      "start": 5136.92,
+      "end": 5140.32,
+      "text": "experimenting right now with agents, and"
+    },
+    {
+      "start": 5138.48,
+      "end": 5142.4,
+      "text": "what I find out that"
+    },
+    {
+      "start": 5140.32,
+      "end": 5143.639999999999,
+      "text": "specification-driven development works"
+    },
+    {
+      "start": 5142.4,
+      "end": 5145.04,
+      "text": "really well for agents. Is this"
+    },
+    {
+      "start": 5143.64,
+      "end": 5146.4400000000005,
+      "text": "something that"
+    },
+    {
+      "start": 5145.04,
+      "end": 5149.6,
+      "text": "is built in? Like, do they have like a"
+    },
+    {
+      "start": 5146.44,
+      "end": 5151.919999999999,
+      "text": "task tracker here, or do I need to have"
+    },
+    {
+      "start": 5149.6,
+      "end": 5153.84,
+      "text": "maybe YouTrack for that, or"
+    },
+    {
+      "start": 5151.92,
+      "end": 5155.92,
+      "text": "So, this is the fact of a task tracker."
+    },
+    {
+      "start": 5153.84,
+      "end": 5157.96,
+      "text": "Like, you create a new task, it gives"
+    },
+    {
+      "start": 5155.92,
+      "end": 5160.16,
+      "text": "you a like a a large screen where you"
+    },
+    {
+      "start": 5157.96,
+      "end": 5162.36,
+      "text": "can start writing and specify exactly"
+    },
+    {
+      "start": 5160.16,
+      "end": 5163.72,
+      "text": "what you want to get started with it."
+    },
+    {
+      "start": 5162.36,
+      "end": 5164.5199999999995,
+      "text": "Um"
+    },
+    {
+      "start": 5163.72,
+      "end": 5166.12,
+      "text": "yeah."
+    },
+    {
+      "start": 5164.52,
+      "end": 5166.88,
+      "text": "And we'll of course"
+    },
+    {
+      "start": 5166.12,
+      "end": 5168.64,
+      "text": "give it a go."
+    },
+    {
+      "start": 5166.88,
+      "end": 5170.64,
+      "text": ">> A lot of cool new things are coming down"
+    },
+    {
+      "start": 5168.64,
+      "end": 5172.4400000000005,
+      "text": "the line. Like, the Air team is uh"
+    },
+    {
+      "start": 5170.64,
+      "end": 5174.6,
+      "text": "working hard on driving this forward and"
+    },
+    {
+      "start": 5172.44,
+      "end": 5176.599999999999,
+      "text": "making more cool things as we"
+    },
+    {
+      "start": 5174.6,
+      "end": 5178.6,
+      "text": ">> Like Windows support?"
+    },
+    {
+      "start": 5176.6,
+      "end": 5180.4400000000005,
+      "text": "Windows support and Linux support, I"
+    },
+    {
+      "start": 5178.6,
+      "end": 5183.76,
+      "text": "know for a fact that both of those"
+    },
+    {
+      "start": 5180.44,
+      "end": 5186.0,
+      "text": "things are in progress. So, I can see"
+    },
+    {
+      "start": 5183.76,
+      "end": 5187.320000000001,
+      "text": "that they say exactly that near the"
+    },
+    {
+      "start": 5186.0,
+      "end": 5188.28,
+      "text": "button."
+    },
+    {
+      "start": 5187.32,
+      "end": 5190.5199999999995,
+      "text": "Yeah."
+    },
+    {
+      "start": 5188.28,
+      "end": 5192.28,
+      "text": "Okay, Ernst, thanks a lot. Um, it was"
+    },
+    {
+      "start": 5190.52,
+      "end": 5194.92,
+      "text": "lovely session, and I see already some"
+    },
+    {
+      "start": 5192.28,
+      "end": 5197.5199999999995,
+      "text": "people saying thank you and saying that"
+    },
+    {
+      "start": 5194.92,
+      "end": 5200.0,
+      "text": "the session was excellent. I can only"
+    },
+    {
+      "start": 5197.52,
+      "end": 5202.56,
+      "text": "um, plus one to that. So, thanks a lot."
+    },
+    {
+      "start": 5200.0,
+      "end": 5203.84,
+      "text": "Um, I learned a lot of new things today,"
+    },
+    {
+      "start": 5202.56,
+      "end": 5205.64,
+      "text": "and I'm pretty sure everyone who joined"
+    },
+    {
+      "start": 5203.84,
+      "end": 5206.84,
+      "text": "the session, too. So, I want to thank"
+    },
+    {
+      "start": 5205.64,
+      "end": 5208.240000000001,
+      "text": "you for that."
+    },
+    {
+      "start": 5206.84,
+      "end": 5211.52,
+      "text": "And uh"
+    },
+    {
+      "start": 5208.24,
+      "end": 5212.88,
+      "text": "yeah, I don't know what else to say."
+    },
+    {
+      "start": 5211.52,
+      "end": 5214.56,
+      "text": "Well, thank you so much for hosting me."
+    },
+    {
+      "start": 5212.88,
+      "end": 5216.6,
+      "text": "I really appreciate that. And thank you"
+    },
+    {
+      "start": 5214.56,
+      "end": 5217.68,
+      "text": "all for watching today. Um, it's been an"
+    },
+    {
+      "start": 5216.6,
+      "end": 5220.120000000001,
+      "text": "absolute pleasure for me to go through"
+    },
+    {
+      "start": 5217.68,
+      "end": 5222.12,
+      "text": "this this journey and to uh yeah,"
+    },
+    {
+      "start": 5220.12,
+      "end": 5224.12,
+      "text": "hopefully welcome some people into the"
+    },
+    {
+      "start": 5222.12,
+      "end": 5226.48,
+      "text": "world of AI evaluations."
+    },
+    {
+      "start": 5224.12,
+      "end": 5228.96,
+      "text": "Okay. Well, thanks everyone."
+    },
+    {
+      "start": 5226.48,
+      "end": 5231.599999999999,
+      "text": "And yeah, see you around. And when I'm"
+    },
+    {
+      "start": 5228.96,
+      "end": 5233.28,
+      "text": "in Munich, maybe yeah, we'll get a"
+    },
+    {
+      "start": 5231.6,
+      "end": 5235.320000000001,
+      "text": "chance to chat."
+    },
+    {
+      "start": 5233.28,
+      "end": 5237.24,
+      "text": "Absolutely. We have a nice beer garden"
+    },
+    {
+      "start": 5235.32,
+      "end": 5239.48,
+      "text": "nearby, so looking forward."
+    },
+    {
+      "start": 5237.24,
+      "end": 5239.48,
+      "text": "Yeah."
+    }
+  ]
+}

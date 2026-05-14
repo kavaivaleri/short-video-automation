@@ -1,0 +1,588 @@
+{
+  "chapter": {
+    "index": 2,
+    "start": 106.72,
+    "end": 337.64,
+    "title": "Demo project: a small Go service and manual testing",
+    "summary": "Ernest shows a compact Go utility that exposes Synology metrics to Prometheus, explains packaging choices (small runtime container) and demonstrates quick manual HTTP testing from the IDE.",
+    "text": "go at the beginning. So let's go. And before you go with go, I just want to quickly interject and say that if you have any questions during today's workshop, feel free to use live chat. So if it's something very relevant to what Ernest is discussing right now, I will politely interrupt him and ask, but if it's not maybe we we wait till like a logical pause in our workshop or maybe some of these questions I'll ask at the end. But please use the live chat for asking questions. Also at the very beginning of this live chat, there is a link that I shared. So this is this link will maybe you'll show it again. So I'll add it to this live chat one more time. So you can open open this same link already, but then soon we'll hear an explanation of what is in this link. So that's all for me. So the floor is now yours. Please continue. Excellent. Yeah, so the repo you shared, we'll get back to that later on. But before that, let's have some go. All right. So I'm going to share my screen. Here we go. I made everything nice and big so everything can everybody can see what's going on. Let me move things around a bit so I can myself see what I'm doing. Yeah. So we start out with go and this here is a small little project that I was working on last weekend for personal usage. I have a Synology NAS device sitting in my home and I have some more in my immediate family that I'm responsible for dealing with and so one of the things that I'm doing doing is making sure that they back up to each other. And to make sure that it keeps working and we don't have an issue where it stops working for a week and I don't notice. Which never happened before. But it did. I actually set up Prometheus and Grafana to monitor it for me, but this required me to build a little bit of code to actually take the data out of the Synology box and make it accessible to Prometheus, which is what we're looking at here. So we have a bit of code which I can run and I I wish that I had a more graphically exciting demo, but this is what I've actually been working on. So I decided that it would be an appropriate example to look at. Why did you use go? I saw for little executables like that, I quite like go because I ended up packaging it into like let me show you this here. Literally oh here's to Alpine. Um I don't think I need to pull. Okay, now I'm not authorized right now. In any case, I ended up using basically a from scratch container as a runtime container, which just reduces the the attack surface I get nervous about devices that hold a lot of data that is sensitive to me. So I want to make sure that there's the absolute minimum in there. And go lets me do that, which I think is really nice. So I have a running application and of course we can test this the manual way. So I'm going to create a scratch file. Um Let me actually do this the pointy clicky way so you can follow what I'm doing. So if you go in your JetBrains IDE to new and then scratch file, you can then ask for a type of file. So I'm going to ask for an HTTP request. And if you haven't used this before, this is a really cool feature for IDEs, but I can write an HTTP request just like that. So in this case, I'm going to get localhost 6533 metrics and then when I run that, I actually see that this is what comes back as an HTTP request. Now you can test your code like this, but this isn't wonderful. We want unit tests. Unit tests are great, but you know, as somebody doing this just for fun, I was lazy and I didn't do this. So what do we do in this day and age? Well, we ask our AI agent, right? So I'm",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 106.72,
+      "end": 111.32,
+      "text": "go at the beginning. So let's go."
+    },
+    {
+      "start": 109.32,
+      "end": 113.08,
+      "text": "And before you go with go, I just want"
+    },
+    {
+      "start": 111.32,
+      "end": 115.6,
+      "text": "to quickly interject and say that if you"
+    },
+    {
+      "start": 113.08,
+      "end": 117.96,
+      "text": "have any questions during today's"
+    },
+    {
+      "start": 115.6,
+      "end": 120.28,
+      "text": "workshop, feel free to use live chat. So"
+    },
+    {
+      "start": 117.96,
+      "end": 123.16,
+      "text": "if it's something very relevant to what"
+    },
+    {
+      "start": 120.28,
+      "end": 124.88,
+      "text": "Ernest is discussing right now, I will"
+    },
+    {
+      "start": 123.16,
+      "end": 128.24,
+      "text": "politely interrupt him"
+    },
+    {
+      "start": 124.88,
+      "end": 130.96,
+      "text": "and ask, but if it's not maybe we we"
+    },
+    {
+      "start": 128.24,
+      "end": 133.32000000000002,
+      "text": "wait till like a logical pause"
+    },
+    {
+      "start": 130.96,
+      "end": 135.52,
+      "text": "in our workshop or maybe some of these"
+    },
+    {
+      "start": 133.32,
+      "end": 136.92,
+      "text": "questions I'll ask at the end. But"
+    },
+    {
+      "start": 135.52,
+      "end": 139.28,
+      "text": "please use the live chat for asking"
+    },
+    {
+      "start": 136.92,
+      "end": 140.76,
+      "text": "questions. Also at the very beginning of"
+    },
+    {
+      "start": 139.28,
+      "end": 142.44,
+      "text": "this live chat,"
+    },
+    {
+      "start": 140.76,
+      "end": 143.28,
+      "text": "there is a link that I shared. So this"
+    },
+    {
+      "start": 142.44,
+      "end": 145.4,
+      "text": "is"
+    },
+    {
+      "start": 143.28,
+      "end": 148.16,
+      "text": "this link will maybe you'll show it"
+    },
+    {
+      "start": 145.4,
+      "end": 150.32,
+      "text": "again. So I'll add it to this live chat"
+    },
+    {
+      "start": 148.16,
+      "end": 153.12,
+      "text": "one more time. So you can open open this"
+    },
+    {
+      "start": 150.32,
+      "end": 155.04,
+      "text": "same link already, but then soon we'll"
+    },
+    {
+      "start": 153.12,
+      "end": 157.32,
+      "text": "hear an explanation of what is in this"
+    },
+    {
+      "start": 155.04,
+      "end": 160.32,
+      "text": "link. So that's all for me. So the floor"
+    },
+    {
+      "start": 157.32,
+      "end": 162.48,
+      "text": "is now yours. Please continue."
+    },
+    {
+      "start": 160.32,
+      "end": 164.12,
+      "text": "Excellent. Yeah, so the repo you shared,"
+    },
+    {
+      "start": 162.48,
+      "end": 165.64,
+      "text": "we'll get back to that later on. But"
+    },
+    {
+      "start": 164.12,
+      "end": 166.92000000000002,
+      "text": "before that, let's"
+    },
+    {
+      "start": 165.64,
+      "end": 167.83999999999997,
+      "text": "have some go."
+    },
+    {
+      "start": 166.92,
+      "end": 169.79999999999998,
+      "text": "All right. So I'm going to share my"
+    },
+    {
+      "start": 167.84,
+      "end": 171.8,
+      "text": "screen."
+    },
+    {
+      "start": 169.8,
+      "end": 173.28,
+      "text": "Here we go. I made everything nice and"
+    },
+    {
+      "start": 171.8,
+      "end": 175.08,
+      "text": "big so everything can everybody can see"
+    },
+    {
+      "start": 173.28,
+      "end": 177.4,
+      "text": "what's going on. Let me move things"
+    },
+    {
+      "start": 175.08,
+      "end": 178.72,
+      "text": "around a bit so I can myself see what"
+    },
+    {
+      "start": 177.4,
+      "end": 182.16,
+      "text": "I'm doing."
+    },
+    {
+      "start": 178.72,
+      "end": 182.84,
+      "text": "Yeah. So we start out with go"
+    },
+    {
+      "start": 182.16,
+      "end": 184.48,
+      "text": "and"
+    },
+    {
+      "start": 182.84,
+      "end": 186.84,
+      "text": "this here is a small little project that"
+    },
+    {
+      "start": 184.48,
+      "end": 188.2,
+      "text": "I was working on last weekend for"
+    },
+    {
+      "start": 186.84,
+      "end": 192.36,
+      "text": "personal usage."
+    },
+    {
+      "start": 188.2,
+      "end": 194.76,
+      "text": "I have a Synology NAS device sitting in"
+    },
+    {
+      "start": 192.36,
+      "end": 196.32000000000002,
+      "text": "my home and I have some more in my"
+    },
+    {
+      "start": 194.76,
+      "end": 197.48,
+      "text": "immediate family that I'm responsible"
+    },
+    {
+      "start": 196.32,
+      "end": 199.4,
+      "text": "for dealing with and so one of the"
+    },
+    {
+      "start": 197.48,
+      "end": 201.35999999999999,
+      "text": "things that I'm doing doing is making"
+    },
+    {
+      "start": 199.4,
+      "end": 203.36,
+      "text": "sure that they back up to each other."
+    },
+    {
+      "start": 201.36,
+      "end": 204.36,
+      "text": "And to make sure that it keeps working"
+    },
+    {
+      "start": 203.36,
+      "end": 205.64000000000001,
+      "text": "and we don't have an issue where it"
+    },
+    {
+      "start": 204.36,
+      "end": 206.8,
+      "text": "stops working for a week and I don't"
+    },
+    {
+      "start": 205.64,
+      "end": 208.2,
+      "text": "notice."
+    },
+    {
+      "start": 206.8,
+      "end": 210.04000000000002,
+      "text": "Which"
+    },
+    {
+      "start": 208.2,
+      "end": 212.48,
+      "text": "never happened before."
+    },
+    {
+      "start": 210.04,
+      "end": 212.48,
+      "text": "But it did."
+    },
+    {
+      "start": 212.68,
+      "end": 217.0,
+      "text": "I actually set up Prometheus and Grafana"
+    },
+    {
+      "start": 215.04,
+      "end": 218.95999999999998,
+      "text": "to monitor it for me, but this required"
+    },
+    {
+      "start": 217.0,
+      "end": 220.28,
+      "text": "me to build a little bit of code to"
+    },
+    {
+      "start": 218.96,
+      "end": 221.8,
+      "text": "actually take the data out of the"
+    },
+    {
+      "start": 220.28,
+      "end": 223.04,
+      "text": "Synology box and make it accessible to"
+    },
+    {
+      "start": 221.8,
+      "end": 224.52,
+      "text": "Prometheus, which is what we're looking"
+    },
+    {
+      "start": 223.04,
+      "end": 228.32,
+      "text": "at here."
+    },
+    {
+      "start": 224.52,
+      "end": 230.56,
+      "text": "So we have a bit of code which I can run"
+    },
+    {
+      "start": 228.32,
+      "end": 233.04,
+      "text": "and I I wish that I had a more"
+    },
+    {
+      "start": 230.56,
+      "end": 235.16,
+      "text": "graphically exciting demo, but this is"
+    },
+    {
+      "start": 233.04,
+      "end": 236.76,
+      "text": "what I've actually been working on. So I"
+    },
+    {
+      "start": 235.16,
+      "end": 238.4,
+      "text": "decided that it would be an appropriate"
+    },
+    {
+      "start": 236.76,
+      "end": 241.39999999999998,
+      "text": "example to look at."
+    },
+    {
+      "start": 238.4,
+      "end": 241.4,
+      "text": "Why did you use go?"
+    },
+    {
+      "start": 241.84,
+      "end": 244.52,
+      "text": "I saw"
+    },
+    {
+      "start": 242.84,
+      "end": 246.96,
+      "text": "for little executables like that, I"
+    },
+    {
+      "start": 244.52,
+      "end": 249.4,
+      "text": "quite like go because I ended up"
+    },
+    {
+      "start": 246.96,
+      "end": 251.56,
+      "text": "packaging it into like let me show you"
+    },
+    {
+      "start": 249.4,
+      "end": 252.72,
+      "text": "this here. Literally oh here's to"
+    },
+    {
+      "start": 251.56,
+      "end": 253.44,
+      "text": "Alpine."
+    },
+    {
+      "start": 252.72,
+      "end": 255.64,
+      "text": "Um"
+    },
+    {
+      "start": 253.44,
+      "end": 257.04,
+      "text": "I don't think I need to"
+    },
+    {
+      "start": 255.64,
+      "end": 259.2,
+      "text": "pull."
+    },
+    {
+      "start": 257.04,
+      "end": 260.519,
+      "text": "Okay, now I'm not authorized"
+    },
+    {
+      "start": 259.2,
+      "end": 262.71999999999997,
+      "text": "right now."
+    },
+    {
+      "start": 260.519,
+      "end": 264.48,
+      "text": "In any case, I ended up using basically"
+    },
+    {
+      "start": 262.72,
+      "end": 266.40000000000003,
+      "text": "a from scratch container as a runtime"
+    },
+    {
+      "start": 264.48,
+      "end": 267.84000000000003,
+      "text": "container, which just reduces the the"
+    },
+    {
+      "start": 266.4,
+      "end": 269.91999999999996,
+      "text": "attack surface"
+    },
+    {
+      "start": 267.84,
+      "end": 272.23999999999995,
+      "text": "I get nervous about devices that hold a"
+    },
+    {
+      "start": 269.92,
+      "end": 274.44,
+      "text": "lot of data that is sensitive to me. So"
+    },
+    {
+      "start": 272.24,
+      "end": 276.08,
+      "text": "I want to make sure that there's the"
+    },
+    {
+      "start": 274.44,
+      "end": 277.92,
+      "text": "absolute minimum in there."
+    },
+    {
+      "start": 276.08,
+      "end": 280.35999999999996,
+      "text": "And go lets me do that, which I think is"
+    },
+    {
+      "start": 277.92,
+      "end": 282.0,
+      "text": "really nice."
+    },
+    {
+      "start": 280.36,
+      "end": 283.92,
+      "text": "So I have a running application and of"
+    },
+    {
+      "start": 282.0,
+      "end": 286.52,
+      "text": "course we can test this the manual way."
+    },
+    {
+      "start": 283.92,
+      "end": 287.64000000000004,
+      "text": "So I'm going to create a scratch file."
+    },
+    {
+      "start": 286.52,
+      "end": 289.12,
+      "text": "Um"
+    },
+    {
+      "start": 287.64,
+      "end": 291.4,
+      "text": "Let me actually do this the pointy"
+    },
+    {
+      "start": 289.12,
+      "end": 293.52,
+      "text": "clicky way so you can follow what I'm"
+    },
+    {
+      "start": 291.4,
+      "end": 296.59999999999997,
+      "text": "doing. So if you go in your JetBrains"
+    },
+    {
+      "start": 293.52,
+      "end": 298.84,
+      "text": "IDE to new and then scratch file,"
+    },
+    {
+      "start": 296.6,
+      "end": 301.32000000000005,
+      "text": "you can then ask for a type of file. So"
+    },
+    {
+      "start": 298.84,
+      "end": 303.11999999999995,
+      "text": "I'm going to ask for an HTTP request."
+    },
+    {
+      "start": 301.32,
+      "end": 305.44,
+      "text": "And if you haven't used this before,"
+    },
+    {
+      "start": 303.12,
+      "end": 307.52,
+      "text": "this is a really cool feature for IDEs,"
+    },
+    {
+      "start": 305.44,
+      "end": 310.64,
+      "text": "but I can write an HTTP request just"
+    },
+    {
+      "start": 307.52,
+      "end": 314.84,
+      "text": "like that. So in this case, I'm going to"
+    },
+    {
+      "start": 310.64,
+      "end": 315.88,
+      "text": "get localhost 6533 metrics and then when"
+    },
+    {
+      "start": 314.84,
+      "end": 318.23999999999995,
+      "text": "I"
+    },
+    {
+      "start": 315.88,
+      "end": 320.8,
+      "text": "run that, I actually see that this is"
+    },
+    {
+      "start": 318.24,
+      "end": 323.16,
+      "text": "what comes back as an HTTP request."
+    },
+    {
+      "start": 320.8,
+      "end": 325.72,
+      "text": "Now you can test your code like this,"
+    },
+    {
+      "start": 323.16,
+      "end": 327.8,
+      "text": "but this isn't wonderful. We want unit"
+    },
+    {
+      "start": 325.72,
+      "end": 329.52000000000004,
+      "text": "tests. Unit tests are great, but you"
+    },
+    {
+      "start": 327.8,
+      "end": 330.52000000000004,
+      "text": "know, as somebody doing this just for"
+    },
+    {
+      "start": 329.52,
+      "end": 332.59999999999997,
+      "text": "fun,"
+    },
+    {
+      "start": 330.52,
+      "end": 333.76,
+      "text": "I was lazy and I didn't do this."
+    },
+    {
+      "start": 332.6,
+      "end": 335.96000000000004,
+      "text": "So"
+    },
+    {
+      "start": 333.76,
+      "end": 337.64,
+      "text": "what do we do in this day and age?"
+    },
+    {
+      "start": 335.96,
+      "end": 339.76,
+      "text": "Well, we ask our AI agent, right? So I'm"
+    }
+  ]
+}

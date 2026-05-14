@@ -1,0 +1,838 @@
+{
+  "chapter": {
+    "index": 10,
+    "start": 2636.8,
+    "end": 2991.68,
+    "title": "How images and task environments are built and cached",
+    "summary": "Detailed steps for creating base grader images and per-task environments, packaging images as tar archives for fast reuse, and embedding task metadata (issue.md, hints) into images for the agent.",
+    "text": "Um so, we're able to make that work. Um just side note, I had no idea you can save an image to a tar archive. That's pretty cool. It's been there since the very beginning. It's Yeah, I mean, I can but like I never thought that you could do this. That's cool. Yeah. >> [snorts] >> No, Docker Inc. did some really cool stuff, where they created like a lot of um convenient things around Docker, and well, this is one of them. I think it's something that like usually you don't think about using this, and usually just makes things more complex, um but it does allow things to move slightly faster, and at this scale we're kind of seeing that that is a benefit that we want to have. So, we've done all of this, and now we have these environments ready. So, we have one image per task, where each image So, for example, if we looked at this um this task earlier, right? We would have an image prepared, where we have the code base uh at the commit before this got merged. We have a .md file that has the issue, another .md file that has the hint, and um the environment is fully checked out and ready, so it's able to of that commit right before this got merged to build and run it. Like, what the harness does in the background is it checks out the code, gets all the dependencies, and then runs the unit tests of the repo to make sure that we're all green, that we're in a state where development can get started. Now, when we're actually starting to execute this, that means that we're going to go into um this area here, where we have the Juni tasks. And what we have in the the Juni environment is we're going to do several steps whenever we want to run a specific task. The first thing that we want to do is um let's see dependency. So, here see we're saying we depend on the base image, we depend on the task environment that we just created in this other task, and we get all this and we check it out into this environment where it's going to be running. Then, we want to make sure that Docker actually loads these images, so we have them available to us, and we can tell Docker to start running these images. And at that point, we run the agent inside of this image. So, we take the one that we created, this SVBench eval of that task image latest, which we just loaded out of this tar file, and now we're going to run the agent script. So, in this case, we're going to run Juni, which is this shell file here, and as you mentioned earlier, here this is exactly what we're doing. So, we are going to run Juni with the off key, and then give it the task straight from that .md file. Juni does his thing, it runs, and then after it completes running, um then after that, we will use a little Python script that we have to make sure that everything is uh formatted in the way that SVBench expects it for us to prepare it for it to be able to grade it. And then, Okay, where's the file rows? That's Too many files, too little pixels. >> [snorts] >> Uh oops, I think I clicked all the wrong buttons. I have floating meeting controls, so I'm going to go in here. And where were we? We were here at the point where um we're going to evaluate the solution. At that point, we're going to take SVBench and run the evaluation. To So, I think it it is fairly clear when you look at it here that we're running a Python build step, um where we're running a command that's straight from a module, so this is the same as Python {dash} m on the command line. But now, if we want to understand a bit better what's going on, because the Kotlin DSL is something where sometimes things are more obvious than other times, um here I can use another feature of the JetBrains IDE that lets me understand what's happening. So, I can use quick documentation, and now it shows me the documentation of the Python build step, but then by pressing control Q again, or the appropriate command on Mac OS, which is just shown in the bottom of the screen, um it opens this side window here, so we can actually see the full documentation, and it explains pretty explicitly what's happening here. So, in the Python build step, uh we can set up an environment and define a virtual environment. We can um say specifically which additional package we want to install, so in this case we're taking uh SVBench, making sure that we're having that installed in this environment. Um and then we're running this uh command here to understand what's going on. Now, the SVBench harness will grade the solution, and will create a what it calls a report, which is a JSON file um that contains the output of its its evaluation. Then finally, we will run another Python script. We're going to tag this build, um uh let's see, tag task execution. And now, what this does is it's going to read this JSON file that was created by SVBench, and then um it's it's going to um write to the build log this specific statement. Now, this may look funny, but what TeamCity allows you to do is it lets you basically have these specific commands that I can put in the build block, which will do a specific thing. So, what we're doing here is we're adding a build tag, which means that we're taking a specific build and tagging it. So, if you now go back to our environment here where we're",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 2636.8,
+      "end": 2642.28,
+      "text": "Um so, we're able to make that work."
+    },
+    {
+      "start": 2640.12,
+      "end": 2645.56,
+      "text": "Um just side note, I had no idea you can"
+    },
+    {
+      "start": 2642.28,
+      "end": 2647.32,
+      "text": "save an image to a tar archive."
+    },
+    {
+      "start": 2645.56,
+      "end": 2648.24,
+      "text": "That's pretty cool."
+    },
+    {
+      "start": 2647.32,
+      "end": 2651.0,
+      "text": "It's been there since the very"
+    },
+    {
+      "start": 2648.24,
+      "end": 2653.16,
+      "text": "beginning. It's Yeah, I mean, I can"
+    },
+    {
+      "start": 2651.0,
+      "end": 2655.4,
+      "text": "but like I never thought that you could"
+    },
+    {
+      "start": 2653.16,
+      "end": 2656.055,
+      "text": "do this. That's cool."
+    },
+    {
+      "start": 2655.4,
+      "end": 2656.1600000000003,
+      "text": "Yeah."
+    },
+    {
+      "start": 2656.055,
+      "end": 2657.44,
+      "text": ">> [snorts]"
+    },
+    {
+      "start": 2656.16,
+      "end": 2659.72,
+      "text": ">> No, Docker Inc. did some really cool"
+    },
+    {
+      "start": 2657.44,
+      "end": 2661.7200000000003,
+      "text": "stuff, where they created like a lot of"
+    },
+    {
+      "start": 2659.72,
+      "end": 2663.8399999999997,
+      "text": "um convenient things around Docker, and"
+    },
+    {
+      "start": 2661.72,
+      "end": 2666.2799999999997,
+      "text": "well, this is one of them. I think it's"
+    },
+    {
+      "start": 2663.84,
+      "end": 2667.6400000000003,
+      "text": "something that like usually you don't"
+    },
+    {
+      "start": 2666.28,
+      "end": 2669.6800000000003,
+      "text": "think about using this, and usually just"
+    },
+    {
+      "start": 2667.64,
+      "end": 2670.7599999999998,
+      "text": "makes things more complex, um"
+    },
+    {
+      "start": 2669.68,
+      "end": 2672.52,
+      "text": "but"
+    },
+    {
+      "start": 2670.76,
+      "end": 2674.32,
+      "text": "it does allow things to move slightly"
+    },
+    {
+      "start": 2672.52,
+      "end": 2675.56,
+      "text": "faster, and at this scale we're kind of"
+    },
+    {
+      "start": 2674.32,
+      "end": 2678.1200000000003,
+      "text": "seeing that that is a benefit that we"
+    },
+    {
+      "start": 2675.56,
+      "end": 2678.12,
+      "text": "want to have."
+    },
+    {
+      "start": 2678.6,
+      "end": 2682.08,
+      "text": "So,"
+    },
+    {
+      "start": 2680.2,
+      "end": 2683.7999999999997,
+      "text": "we've done all of this, and now we have"
+    },
+    {
+      "start": 2682.08,
+      "end": 2685.84,
+      "text": "these environments ready. So, we have"
+    },
+    {
+      "start": 2683.8,
+      "end": 2689.44,
+      "text": "one image per task, where each image So,"
+    },
+    {
+      "start": 2685.84,
+      "end": 2691.6000000000004,
+      "text": "for example, if we looked at this um"
+    },
+    {
+      "start": 2689.44,
+      "end": 2695.8,
+      "text": "this task earlier, right? We would have"
+    },
+    {
+      "start": 2691.6,
+      "end": 2697.7999999999997,
+      "text": "an image prepared, where we have the"
+    },
+    {
+      "start": 2695.8,
+      "end": 2700.96,
+      "text": "code base uh at the commit before this"
+    },
+    {
+      "start": 2697.8,
+      "end": 2702.92,
+      "text": "got merged. We have a .md file that has"
+    },
+    {
+      "start": 2700.96,
+      "end": 2703.96,
+      "text": "the issue, another .md file that has the"
+    },
+    {
+      "start": 2702.92,
+      "end": 2705.4,
+      "text": "hint,"
+    },
+    {
+      "start": 2703.96,
+      "end": 2706.84,
+      "text": "and um"
+    },
+    {
+      "start": 2705.4,
+      "end": 2709.56,
+      "text": "the environment is fully checked out and"
+    },
+    {
+      "start": 2706.84,
+      "end": 2711.56,
+      "text": "ready, so it's able to of that commit"
+    },
+    {
+      "start": 2709.56,
+      "end": 2714.7999999999997,
+      "text": "right before this got merged to build"
+    },
+    {
+      "start": 2711.56,
+      "end": 2716.08,
+      "text": "and run it. Like, what the harness does"
+    },
+    {
+      "start": 2714.8,
+      "end": 2718.5600000000004,
+      "text": "in the background is it checks out the"
+    },
+    {
+      "start": 2716.08,
+      "end": 2720.56,
+      "text": "code, gets all the dependencies, and"
+    },
+    {
+      "start": 2718.56,
+      "end": 2721.7999999999997,
+      "text": "then runs the unit tests of the repo to"
+    },
+    {
+      "start": 2720.56,
+      "end": 2723.32,
+      "text": "make sure that we're all green, that"
+    },
+    {
+      "start": 2721.8,
+      "end": 2725.96,
+      "text": "we're in a state where development can"
+    },
+    {
+      "start": 2723.32,
+      "end": 2725.96,
+      "text": "get started."
+    },
+    {
+      "start": 2728.24,
+      "end": 2730.9199999999996,
+      "text": "Now, when we're actually starting to"
+    },
+    {
+      "start": 2729.56,
+      "end": 2733.12,
+      "text": "execute this, that means that we're"
+    },
+    {
+      "start": 2730.92,
+      "end": 2734.76,
+      "text": "going to go into um"
+    },
+    {
+      "start": 2733.12,
+      "end": 2736.6,
+      "text": "this area here, where we have the Juni"
+    },
+    {
+      "start": 2734.76,
+      "end": 2739.3590000000004,
+      "text": "tasks."
+    },
+    {
+      "start": 2736.6,
+      "end": 2739.359,
+      "text": "And"
+    },
+    {
+      "start": 2739.44,
+      "end": 2745.08,
+      "text": "what we have in the the Juni"
+    },
+    {
+      "start": 2742.32,
+      "end": 2746.96,
+      "text": "environment is"
+    },
+    {
+      "start": 2745.08,
+      "end": 2748.88,
+      "text": "we're going to do several steps whenever"
+    },
+    {
+      "start": 2746.96,
+      "end": 2752.0,
+      "text": "we want to run a specific task. The"
+    },
+    {
+      "start": 2748.88,
+      "end": 2754.1600000000003,
+      "text": "first thing that we want to do is"
+    },
+    {
+      "start": 2752.0,
+      "end": 2755.56,
+      "text": "um let's see dependency. So, here see"
+    },
+    {
+      "start": 2754.16,
+      "end": 2758.0,
+      "text": "we're saying we depend on the base"
+    },
+    {
+      "start": 2755.56,
+      "end": 2760.96,
+      "text": "image, we depend on the task environment"
+    },
+    {
+      "start": 2758.0,
+      "end": 2763.04,
+      "text": "that we just created in this other task,"
+    },
+    {
+      "start": 2760.96,
+      "end": 2764.56,
+      "text": "and we get all this and we check it out"
+    },
+    {
+      "start": 2763.04,
+      "end": 2766.4,
+      "text": "into this environment where it's going"
+    },
+    {
+      "start": 2764.56,
+      "end": 2768.48,
+      "text": "to be running."
+    },
+    {
+      "start": 2766.4,
+      "end": 2770.08,
+      "text": "Then, we want to make sure that Docker"
+    },
+    {
+      "start": 2768.48,
+      "end": 2771.96,
+      "text": "actually loads these images, so we have"
+    },
+    {
+      "start": 2770.08,
+      "end": 2774.64,
+      "text": "them available to us, and we can tell"
+    },
+    {
+      "start": 2771.96,
+      "end": 2777.68,
+      "text": "Docker to start running these images."
+    },
+    {
+      "start": 2774.64,
+      "end": 2779.8799999999997,
+      "text": "And at that point, we run the agent"
+    },
+    {
+      "start": 2777.68,
+      "end": 2784.08,
+      "text": "inside of this image. So, we take the"
+    },
+    {
+      "start": 2779.88,
+      "end": 2786.44,
+      "text": "one that we created, this SVBench eval"
+    },
+    {
+      "start": 2784.08,
+      "end": 2788.44,
+      "text": "of that task image latest, which we just"
+    },
+    {
+      "start": 2786.44,
+      "end": 2790.12,
+      "text": "loaded out of this tar file, and now"
+    },
+    {
+      "start": 2788.44,
+      "end": 2792.2400000000002,
+      "text": "we're going to run the agent script. So,"
+    },
+    {
+      "start": 2790.12,
+      "end": 2794.44,
+      "text": "in this case, we're going to run Juni,"
+    },
+    {
+      "start": 2792.24,
+      "end": 2796.0,
+      "text": "which is this shell file here, and as"
+    },
+    {
+      "start": 2794.44,
+      "end": 2797.84,
+      "text": "you mentioned earlier, here this is"
+    },
+    {
+      "start": 2796.0,
+      "end": 2800.84,
+      "text": "exactly what we're doing. So, we are"
+    },
+    {
+      "start": 2797.84,
+      "end": 2802.48,
+      "text": "going to run Juni with the off key, and"
+    },
+    {
+      "start": 2800.84,
+      "end": 2804.4,
+      "text": "then"
+    },
+    {
+      "start": 2802.48,
+      "end": 2806.84,
+      "text": "give it the task straight from that .md"
+    },
+    {
+      "start": 2804.4,
+      "end": 2806.84,
+      "text": "file."
+    },
+    {
+      "start": 2807.28,
+      "end": 2814.28,
+      "text": "Juni does his thing, it runs, and then"
+    },
+    {
+      "start": 2809.76,
+      "end": 2815.7200000000003,
+      "text": "after it completes running, um"
+    },
+    {
+      "start": 2814.28,
+      "end": 2819.32,
+      "text": "then after that,"
+    },
+    {
+      "start": 2815.72,
+      "end": 2821.04,
+      "text": "we will use a little Python script that"
+    },
+    {
+      "start": 2819.32,
+      "end": 2823.2000000000003,
+      "text": "we have to make sure that everything is"
+    },
+    {
+      "start": 2821.04,
+      "end": 2825.64,
+      "text": "uh formatted in the way that SVBench"
+    },
+    {
+      "start": 2823.2,
+      "end": 2827.2799999999997,
+      "text": "expects it for us to prepare it for it"
+    },
+    {
+      "start": 2825.64,
+      "end": 2830.68,
+      "text": "to be able to grade it."
+    },
+    {
+      "start": 2827.28,
+      "end": 2830.6800000000003,
+      "text": "And then,"
+    },
+    {
+      "start": 2830.96,
+      "end": 2835.28,
+      "text": "Okay, where's the file rows?"
+    },
+    {
+      "start": 2832.72,
+      "end": 2835.2799999999997,
+      "text": "That's"
+    },
+    {
+      "start": 2836.28,
+      "end": 2839.84,
+      "text": "Too many files, too little pixels."
+    },
+    {
+      "start": 2839.457,
+      "end": 2842.56,
+      "text": ">> [snorts]"
+    },
+    {
+      "start": 2839.84,
+      "end": 2844.7200000000003,
+      "text": ">> Uh oops, I think I clicked all the wrong"
+    },
+    {
+      "start": 2842.56,
+      "end": 2845.92,
+      "text": "buttons."
+    },
+    {
+      "start": 2844.72,
+      "end": 2848.72,
+      "text": "I have floating meeting controls, so I'm"
+    },
+    {
+      "start": 2845.92,
+      "end": 2848.7200000000003,
+      "text": "going to go in here."
+    },
+    {
+      "start": 2849.04,
+      "end": 2853.2,
+      "text": "And where were we? We were here at the"
+    },
+    {
+      "start": 2851.32,
+      "end": 2854.56,
+      "text": "point where"
+    },
+    {
+      "start": 2853.2,
+      "end": 2855.8799999999997,
+      "text": "um"
+    },
+    {
+      "start": 2854.56,
+      "end": 2858.2,
+      "text": "we're going to evaluate the solution. At"
+    },
+    {
+      "start": 2855.88,
+      "end": 2861.32,
+      "text": "that point, we're going to take SVBench"
+    },
+    {
+      "start": 2858.2,
+      "end": 2861.3199999999997,
+      "text": "and run the evaluation."
+    },
+    {
+      "start": 2862.359,
+      "end": 2866.16,
+      "text": "To"
+    },
+    {
+      "start": 2864.64,
+      "end": 2867.72,
+      "text": "So,"
+    },
+    {
+      "start": 2866.16,
+      "end": 2869.3999999999996,
+      "text": "I think it it is fairly clear when you"
+    },
+    {
+      "start": 2867.72,
+      "end": 2871.3999999999996,
+      "text": "look at it here that we're running a"
+    },
+    {
+      "start": 2869.4,
+      "end": 2872.6,
+      "text": "Python build step, um where we're"
+    },
+    {
+      "start": 2871.4,
+      "end": 2874.32,
+      "text": "running a command that's straight from a"
+    },
+    {
+      "start": 2872.6,
+      "end": 2876.48,
+      "text": "module, so this is the same as Python"
+    },
+    {
+      "start": 2874.32,
+      "end": 2877.76,
+      "text": "{dash} m on the command line. But now,"
+    },
+    {
+      "start": 2876.48,
+      "end": 2880.2,
+      "text": "if we want to understand a bit better"
+    },
+    {
+      "start": 2877.76,
+      "end": 2882.48,
+      "text": "what's going on, because the Kotlin DSL"
+    },
+    {
+      "start": 2880.2,
+      "end": 2884.359,
+      "text": "is something where sometimes things are"
+    },
+    {
+      "start": 2882.48,
+      "end": 2886.56,
+      "text": "more obvious than other times,"
+    },
+    {
+      "start": 2884.359,
+      "end": 2888.16,
+      "text": "um here I can use another feature of the"
+    },
+    {
+      "start": 2886.56,
+      "end": 2889.7599999999998,
+      "text": "JetBrains IDE that lets me understand"
+    },
+    {
+      "start": 2888.16,
+      "end": 2892.04,
+      "text": "what's happening. So, I can use quick"
+    },
+    {
+      "start": 2889.76,
+      "end": 2893.48,
+      "text": "documentation, and now it shows me the"
+    },
+    {
+      "start": 2892.04,
+      "end": 2896.16,
+      "text": "documentation of the Python build step,"
+    },
+    {
+      "start": 2893.48,
+      "end": 2897.96,
+      "text": "but then by pressing control Q again, or"
+    },
+    {
+      "start": 2896.16,
+      "end": 2898.96,
+      "text": "the appropriate command on Mac OS, which"
+    },
+    {
+      "start": 2897.96,
+      "end": 2899.92,
+      "text": "is just shown in the bottom of the"
+    },
+    {
+      "start": 2898.96,
+      "end": 2902.12,
+      "text": "screen,"
+    },
+    {
+      "start": 2899.92,
+      "end": 2904.08,
+      "text": "um it opens this side window here, so we"
+    },
+    {
+      "start": 2902.12,
+      "end": 2906.359,
+      "text": "can actually see the full documentation,"
+    },
+    {
+      "start": 2904.08,
+      "end": 2908.56,
+      "text": "and it explains pretty explicitly what's"
+    },
+    {
+      "start": 2906.359,
+      "end": 2910.72,
+      "text": "happening here. So,"
+    },
+    {
+      "start": 2908.56,
+      "end": 2912.2,
+      "text": "in the Python build step, uh we can set"
+    },
+    {
+      "start": 2910.72,
+      "end": 2915.4399999999996,
+      "text": "up an environment and define a virtual"
+    },
+    {
+      "start": 2912.2,
+      "end": 2917.2799999999997,
+      "text": "environment. We can um say specifically"
+    },
+    {
+      "start": 2915.44,
+      "end": 2918.88,
+      "text": "which additional package we want to"
+    },
+    {
+      "start": 2917.28,
+      "end": 2920.88,
+      "text": "install, so in this case we're"
+    },
+    {
+      "start": 2918.88,
+      "end": 2921.96,
+      "text": "taking uh SVBench, making sure that"
+    },
+    {
+      "start": 2920.88,
+      "end": 2924.08,
+      "text": "we're having that installed in this"
+    },
+    {
+      "start": 2921.96,
+      "end": 2927.16,
+      "text": "environment."
+    },
+    {
+      "start": 2924.08,
+      "end": 2929.2,
+      "text": "Um and then we're running this uh"
+    },
+    {
+      "start": 2927.16,
+      "end": 2930.2,
+      "text": "command here to understand what's going"
+    },
+    {
+      "start": 2929.2,
+      "end": 2931.68,
+      "text": "on."
+    },
+    {
+      "start": 2930.2,
+      "end": 2934.8399999999997,
+      "text": "Now,"
+    },
+    {
+      "start": 2931.68,
+      "end": 2937.3199999999997,
+      "text": "the SVBench harness"
+    },
+    {
+      "start": 2934.84,
+      "end": 2939.48,
+      "text": "will grade the solution, and will create"
+    },
+    {
+      "start": 2937.32,
+      "end": 2941.04,
+      "text": "a what it calls a report, which is a"
+    },
+    {
+      "start": 2939.48,
+      "end": 2945.68,
+      "text": "JSON file"
+    },
+    {
+      "start": 2941.04,
+      "end": 2948.92,
+      "text": "um that contains the output of"
+    },
+    {
+      "start": 2945.68,
+      "end": 2948.9199999999996,
+      "text": "its its evaluation."
+    },
+    {
+      "start": 2949.2,
+      "end": 2954.24,
+      "text": "Then finally, we will run another Python"
+    },
+    {
+      "start": 2951.64,
+      "end": 2955.52,
+      "text": "script. We're going to tag this build,"
+    },
+    {
+      "start": 2954.24,
+      "end": 2958.3999999999996,
+      "text": "um"
+    },
+    {
+      "start": 2955.52,
+      "end": 2960.0,
+      "text": "uh let's see, tag task execution."
+    },
+    {
+      "start": 2958.4,
+      "end": 2962.04,
+      "text": "And now, what this does is it's going to"
+    },
+    {
+      "start": 2960.0,
+      "end": 2965.8,
+      "text": "read this JSON file that was created by"
+    },
+    {
+      "start": 2962.04,
+      "end": 2966.48,
+      "text": "SVBench, and then um it's it's going to"
+    },
+    {
+      "start": 2965.8,
+      "end": 2968.6000000000004,
+      "text": "um"
+    },
+    {
+      "start": 2966.48,
+      "end": 2970.8,
+      "text": "write to the build log this specific"
+    },
+    {
+      "start": 2968.6,
+      "end": 2973.52,
+      "text": "statement. Now,"
+    },
+    {
+      "start": 2970.8,
+      "end": 2975.76,
+      "text": "this may look funny, but what TeamCity"
+    },
+    {
+      "start": 2973.52,
+      "end": 2978.4,
+      "text": "allows you to do is it lets you"
+    },
+    {
+      "start": 2975.76,
+      "end": 2980.2000000000003,
+      "text": "basically have these specific commands"
+    },
+    {
+      "start": 2978.4,
+      "end": 2982.96,
+      "text": "that I can put in the build block, which"
+    },
+    {
+      "start": 2980.2,
+      "end": 2984.8799999999997,
+      "text": "will do a specific thing. So, what we're"
+    },
+    {
+      "start": 2982.96,
+      "end": 2986.16,
+      "text": "doing here is we're adding a build tag,"
+    },
+    {
+      "start": 2984.88,
+      "end": 2988.4,
+      "text": "which means that we're taking a specific"
+    },
+    {
+      "start": 2986.16,
+      "end": 2991.68,
+      "text": "build and tagging it. So, if you now go"
+    },
+    {
+      "start": 2988.4,
+      "end": 2993.44,
+      "text": "back to our environment here where we're"
+    }
+  ]
+}

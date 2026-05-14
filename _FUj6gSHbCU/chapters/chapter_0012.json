@@ -1,0 +1,853 @@
+{
+  "chapter": {
+    "index": 12,
+    "start": 3342.84,
+    "end": 3674.2,
+    "title": "Tagging builds, interpreting results and concurrency controls",
+    "summary": "How the pipeline tags TeamCity builds (good/bad solutions), aggregates per-task outcomes, and uses shared resources/quotas to limit concurrent calls to external services (e.g., Hugging Face or LM providers).",
+    "text": "Okay, that's nice. Thank you. So, now we are at the points that we've run Juni and we were able to run a single task and we understand where we are. This is still going. So, what we're seeing is that for smaller sample sizes, it still takes quite a bit of time to work. But yesterday we ran a series of 30 tasks and it took about the same amount of time. If we go in here right now, we're seeing that right now a lot of them are actually running Juni as So, you see [snorts] that some of these tasks are quicker than other tasks. Yeah, makes sense. Solving Django 11039 apparently is quite fast, whereas a >> this steps? So, these steps This is what you just described. So, like a build is a sequence of steps. So, like step six could mean like running Juni or whatever. Exactly. What we can see here is that So, loading the base image, loading the Docker image. Another cool thing that we can see here is that here at some point um run Juni, we see that we have this running Juni section here where we actually can see with time also how long this took. And the way this appeared is actually if we go back to our shell script where we run Juni, is we use these similar statements where we instruct TeamCity to open a block named running Juni and then close it after we're done, which then gives us the ability to go here and first of all expanding close this section, but also see how long it took. That's really good. With all kinds of nice little convenience features. Yeah. Um So, then step number five was uh Uh running Juni was step number four. So, for this task it took only two minutes to run, right? Which is pretty fast. Yeah. And as we can see here, like a quite a lot of work needs to be done around running Juni itself, which is why it's great that we can do this in high parallelism because if we do this one by one by one, it will take a quite a long time. So, in this case the specific task itself took over eight minutes. So, even we're doing only 10 tasks here and it's taking about half an hour it seems. Um if we would have done them one after the other, it would have taken much longer. Yeah. And this is using our caches internally. Mhm. I also imagine that some tasks are just naturally more complex, that's why they take they don't take two minutes, they can take I don't know, 15 minutes. Absolutely. And we're seeing that. What we're seeing is that even for tasks that are fairly quick to complete, we end up spending a lot of time and for example the evaluation step. But if I'm not in hurry, would it make sense for me to schedule this sequentially? Let's say there is one preparation step that I do and then run Juni on this one, run Juni on that one, run Juni on the next one and then at the end when everything is complete, it will take I don't know, maybe 90 minutes. But still like if I'm not in hurry, like it should be no problem, right? To do it this way on one machine. So, first of all, excellent question. Um you can absolutely run this on a single machine. Like if we were running this with one agent, then we would be able to do one and the next and the next and the next and we're going to get through it, no worries. However, you can s- only prepare your environment once because these environments are very specific to the task that we need. Like the environment that we need for Django issue 12125 is a different environment that we need for Django 11630. It's a very different environment that we need for Astro Pi 12907. So, in all of these cases, we need to make sure that we get this repo ready to what it looked like right before this issue got fixed in real life, then invoke Genie, and then see what happened. Mhm. Okay. So, if if we were to not fully reset things in between, um at that point you might start seeing some more interesting artifacts on how it works. I see. I see. So, just running things in Docker is not enough, right? Cuz um you will still need to do all this prep work, and the only thing that is actually that I would actually not reuse in this case is just waiting for EC2 instance, right? Yeah, I would just wait once, but everything else I would need to redo over and over again. So, it makes sense to just I might as well just run everything in parallel cuz at the end I'll be paying the same amount, right? Yeah. And so, running in Docker, in a sense, it's enough, but you need a separate Docker environment for each task. So, that that's And you need to build it, and uh yeah. Got it. >> Yeah. And if you So, if you're rebuilding each task from scratch at that point, that's going to take you a lot of time additionally where you need to first of all, um yeah, check out the repo, get all the dependencies, verify that actually works after that because that's another great way to get bad results out of the evaluation if you're giving your agent a repo where, for example, what we've actually seen is that a specific dependency became unavailable. So, you run pip install, um it would complete, but it would tell you like I couldn't find this one because it's this version is no longer there or something of that nature. And at that point, it comes back, and um the agent will not be able to complete this task. Mhm. So, you really want to make sure that you start from a known good point, then unleash the agent, and then at that point, evaluate if the agent did the correct thing.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 3342.84,
+      "end": 3350.88,
+      "text": "Okay, that's nice. Thank you."
+    },
+    {
+      "start": 3345.24,
+      "end": 3353.12,
+      "text": "So, now we are at the points that"
+    },
+    {
+      "start": 3350.88,
+      "end": 3355.4,
+      "text": "we've run Juni"
+    },
+    {
+      "start": 3353.12,
+      "end": 3358.88,
+      "text": "and we were able to run a single task"
+    },
+    {
+      "start": 3355.4,
+      "end": 3358.88,
+      "text": "and we understand where we are."
+    },
+    {
+      "start": 3359.28,
+      "end": 3363.6800000000003,
+      "text": "This is still going. So, what we're"
+    },
+    {
+      "start": 3361.08,
+      "end": 3365.64,
+      "text": "seeing is that for smaller"
+    },
+    {
+      "start": 3363.68,
+      "end": 3367.0,
+      "text": "sample sizes, it still takes quite a bit"
+    },
+    {
+      "start": 3365.64,
+      "end": 3369.16,
+      "text": "of time to work."
+    },
+    {
+      "start": 3367.0,
+      "end": 3370.6,
+      "text": "But yesterday we ran a series of 30"
+    },
+    {
+      "start": 3369.16,
+      "end": 3371.8799999999997,
+      "text": "tasks and it took about the same amount"
+    },
+    {
+      "start": 3370.6,
+      "end": 3374.88,
+      "text": "of time."
+    },
+    {
+      "start": 3371.88,
+      "end": 3376.08,
+      "text": "If we go in here right now,"
+    },
+    {
+      "start": 3374.88,
+      "end": 3377.7200000000003,
+      "text": "we're seeing that right now a lot of"
+    },
+    {
+      "start": 3376.08,
+      "end": 3379.2799999999997,
+      "text": "them are actually running Juni as So,"
+    },
+    {
+      "start": 3377.72,
+      "end": 3381.68,
+      "text": "you see [snorts] that some of these"
+    },
+    {
+      "start": 3379.28,
+      "end": 3383.1200000000003,
+      "text": "tasks are quicker than other tasks."
+    },
+    {
+      "start": 3381.68,
+      "end": 3386.24,
+      "text": "Yeah, makes sense."
+    },
+    {
+      "start": 3383.12,
+      "end": 3387.6,
+      "text": "Solving Django 11039 apparently is quite"
+    },
+    {
+      "start": 3386.24,
+      "end": 3390.12,
+      "text": "fast, whereas a"
+    },
+    {
+      "start": 3387.6,
+      "end": 3392.24,
+      "text": ">> this steps? So, these steps This is what"
+    },
+    {
+      "start": 3390.12,
+      "end": 3395.4,
+      "text": "you just described. So, like a build is"
+    },
+    {
+      "start": 3392.24,
+      "end": 3396.8399999999997,
+      "text": "a sequence of steps. So, like step six"
+    },
+    {
+      "start": 3395.4,
+      "end": 3398.52,
+      "text": "could mean like running Juni or"
+    },
+    {
+      "start": 3396.84,
+      "end": 3401.0,
+      "text": "whatever."
+    },
+    {
+      "start": 3398.52,
+      "end": 3403.2,
+      "text": "Exactly. What we can see here is that"
+    },
+    {
+      "start": 3401.0,
+      "end": 3404.68,
+      "text": "So, loading the base image, loading the"
+    },
+    {
+      "start": 3403.2,
+      "end": 3406.16,
+      "text": "Docker image."
+    },
+    {
+      "start": 3404.68,
+      "end": 3408.56,
+      "text": "Another cool thing that we can see here"
+    },
+    {
+      "start": 3406.16,
+      "end": 3409.3199999999997,
+      "text": "is that here at some point"
+    },
+    {
+      "start": 3408.56,
+      "end": 3410.92,
+      "text": "um"
+    },
+    {
+      "start": 3409.32,
+      "end": 3412.6000000000004,
+      "text": "run Juni,"
+    },
+    {
+      "start": 3410.92,
+      "end": 3413.92,
+      "text": "we see that we have this running Juni"
+    },
+    {
+      "start": 3412.6,
+      "end": 3416.2799999999997,
+      "text": "section here where we actually can see"
+    },
+    {
+      "start": 3413.92,
+      "end": 3417.64,
+      "text": "with time also how long this took. And"
+    },
+    {
+      "start": 3416.28,
+      "end": 3419.48,
+      "text": "the way this appeared is actually if we"
+    },
+    {
+      "start": 3417.64,
+      "end": 3420.8799999999997,
+      "text": "go back to our shell script where we run"
+    },
+    {
+      "start": 3419.48,
+      "end": 3422.96,
+      "text": "Juni,"
+    },
+    {
+      "start": 3420.88,
+      "end": 3425.08,
+      "text": "is we use these similar"
+    },
+    {
+      "start": 3422.96,
+      "end": 3427.0,
+      "text": "statements where we instruct TeamCity to"
+    },
+    {
+      "start": 3425.08,
+      "end": 3428.92,
+      "text": "open a block named running Juni and then"
+    },
+    {
+      "start": 3427.0,
+      "end": 3430.88,
+      "text": "close it after we're done, which then"
+    },
+    {
+      "start": 3428.92,
+      "end": 3433.2000000000003,
+      "text": "gives us the ability to go here and"
+    },
+    {
+      "start": 3430.88,
+      "end": 3435.2400000000002,
+      "text": "first of all expanding"
+    },
+    {
+      "start": 3433.2,
+      "end": 3437.3199999999997,
+      "text": "close this section, but also see how"
+    },
+    {
+      "start": 3435.24,
+      "end": 3440.56,
+      "text": "long it took."
+    },
+    {
+      "start": 3437.32,
+      "end": 3440.56,
+      "text": "That's really good."
+    },
+    {
+      "start": 3440.64,
+      "end": 3443.4,
+      "text": "With all kinds of nice little"
+    },
+    {
+      "start": 3441.44,
+      "end": 3444.4,
+      "text": "convenience features."
+    },
+    {
+      "start": 3443.4,
+      "end": 3445.56,
+      "text": "Yeah."
+    },
+    {
+      "start": 3444.4,
+      "end": 3448.12,
+      "text": "Um"
+    },
+    {
+      "start": 3445.56,
+      "end": 3449.72,
+      "text": "So, then step number five was"
+    },
+    {
+      "start": 3448.12,
+      "end": 3452.12,
+      "text": "uh"
+    },
+    {
+      "start": 3449.72,
+      "end": 3454.16,
+      "text": "Uh running Juni was step number four."
+    },
+    {
+      "start": 3452.12,
+      "end": 3456.4,
+      "text": "So, for this task it took only two"
+    },
+    {
+      "start": 3454.16,
+      "end": 3458.12,
+      "text": "minutes to run, right? Which is pretty"
+    },
+    {
+      "start": 3456.4,
+      "end": 3459.44,
+      "text": "fast."
+    },
+    {
+      "start": 3458.12,
+      "end": 3460.88,
+      "text": "Yeah."
+    },
+    {
+      "start": 3459.44,
+      "end": 3462.359,
+      "text": "And as we can see here, like a quite a"
+    },
+    {
+      "start": 3460.88,
+      "end": 3464.52,
+      "text": "lot of work needs to be done around"
+    },
+    {
+      "start": 3462.359,
+      "end": 3466.72,
+      "text": "running Juni itself,"
+    },
+    {
+      "start": 3464.52,
+      "end": 3469.16,
+      "text": "which is why it's great that we can do"
+    },
+    {
+      "start": 3466.72,
+      "end": 3471.7999999999997,
+      "text": "this in high parallelism because if we"
+    },
+    {
+      "start": 3469.16,
+      "end": 3473.2799999999997,
+      "text": "do this one by one by one, it will take"
+    },
+    {
+      "start": 3471.8,
+      "end": 3475.7200000000003,
+      "text": "a quite a long time. So, in this case"
+    },
+    {
+      "start": 3473.28,
+      "end": 3478.84,
+      "text": "the specific task itself took over eight"
+    },
+    {
+      "start": 3475.72,
+      "end": 3480.4399999999996,
+      "text": "minutes. So, even we're doing only 10"
+    },
+    {
+      "start": 3478.84,
+      "end": 3482.56,
+      "text": "tasks here and it's taking about half an"
+    },
+    {
+      "start": 3480.44,
+      "end": 3485.12,
+      "text": "hour it seems."
+    },
+    {
+      "start": 3482.56,
+      "end": 3486.48,
+      "text": "Um"
+    },
+    {
+      "start": 3485.12,
+      "end": 3488.4,
+      "text": "if we would have done them one after the"
+    },
+    {
+      "start": 3486.48,
+      "end": 3489.12,
+      "text": "other, it would have taken much longer."
+    },
+    {
+      "start": 3488.4,
+      "end": 3491.52,
+      "text": "Yeah."
+    },
+    {
+      "start": 3489.12,
+      "end": 3493.56,
+      "text": "And this is using our caches internally."
+    },
+    {
+      "start": 3491.52,
+      "end": 3496.68,
+      "text": "Mhm. I also imagine that some tasks are"
+    },
+    {
+      "start": 3493.56,
+      "end": 3498.44,
+      "text": "just naturally more complex, that's why"
+    },
+    {
+      "start": 3496.68,
+      "end": 3501.56,
+      "text": "they take they don't take two minutes,"
+    },
+    {
+      "start": 3498.44,
+      "end": 3504.359,
+      "text": "they can take I don't know, 15 minutes."
+    },
+    {
+      "start": 3501.56,
+      "end": 3505.84,
+      "text": "Absolutely. And we're seeing that."
+    },
+    {
+      "start": 3504.359,
+      "end": 3508.48,
+      "text": "What we're seeing is that even for tasks"
+    },
+    {
+      "start": 3505.84,
+      "end": 3510.96,
+      "text": "that are fairly quick to complete,"
+    },
+    {
+      "start": 3508.48,
+      "end": 3514.2400000000002,
+      "text": "we end up spending a lot of time and for"
+    },
+    {
+      "start": 3510.96,
+      "end": 3514.2400000000002,
+      "text": "example the evaluation step."
+    },
+    {
+      "start": 3514.52,
+      "end": 3519.12,
+      "text": "But if I'm not in hurry, would it make"
+    },
+    {
+      "start": 3516.68,
+      "end": 3521.04,
+      "text": "sense for me to schedule this"
+    },
+    {
+      "start": 3519.12,
+      "end": 3523.48,
+      "text": "sequentially? Let's say there is one"
+    },
+    {
+      "start": 3521.04,
+      "end": 3525.359,
+      "text": "preparation step that I do and then run"
+    },
+    {
+      "start": 3523.48,
+      "end": 3527.64,
+      "text": "Juni on this one, run Juni on that one,"
+    },
+    {
+      "start": 3525.359,
+      "end": 3529.64,
+      "text": "run Juni on the next one and then at the"
+    },
+    {
+      "start": 3527.64,
+      "end": 3531.7999999999997,
+      "text": "end when everything is complete, it will"
+    },
+    {
+      "start": 3529.64,
+      "end": 3533.0,
+      "text": "take I don't know, maybe"
+    },
+    {
+      "start": 3531.8,
+      "end": 3535.4,
+      "text": "90 minutes."
+    },
+    {
+      "start": 3533.0,
+      "end": 3537.44,
+      "text": "But still like if I'm not in hurry, like"
+    },
+    {
+      "start": 3535.4,
+      "end": 3539.96,
+      "text": "it should be no problem, right? To"
+    },
+    {
+      "start": 3537.44,
+      "end": 3541.92,
+      "text": "do it this way on one machine."
+    },
+    {
+      "start": 3539.96,
+      "end": 3543.16,
+      "text": "So, first of all, excellent question."
+    },
+    {
+      "start": 3541.92,
+      "end": 3544.56,
+      "text": "Um"
+    },
+    {
+      "start": 3543.16,
+      "end": 3545.7999999999997,
+      "text": "you can absolutely run this on a single"
+    },
+    {
+      "start": 3544.56,
+      "end": 3548.44,
+      "text": "machine. Like if we were running this"
+    },
+    {
+      "start": 3545.8,
+      "end": 3550.04,
+      "text": "with one agent, then we would be able to"
+    },
+    {
+      "start": 3548.44,
+      "end": 3551.88,
+      "text": "do one and the next and the next and the"
+    },
+    {
+      "start": 3550.04,
+      "end": 3554.8,
+      "text": "next and we're going to get through it,"
+    },
+    {
+      "start": 3551.88,
+      "end": 3556.28,
+      "text": "no worries. However, you can s-"
+    },
+    {
+      "start": 3554.8,
+      "end": 3557.44,
+      "text": "only prepare your environment once"
+    },
+    {
+      "start": 3556.28,
+      "end": 3559.92,
+      "text": "because these environments are very"
+    },
+    {
+      "start": 3557.44,
+      "end": 3562.04,
+      "text": "specific to the task that we need. Like"
+    },
+    {
+      "start": 3559.92,
+      "end": 3564.84,
+      "text": "the environment that we need for Django"
+    },
+    {
+      "start": 3562.04,
+      "end": 3566.359,
+      "text": "issue 12125 is a different environment"
+    },
+    {
+      "start": 3564.84,
+      "end": 3567.6400000000003,
+      "text": "that we need for Django 11630. It's a"
+    },
+    {
+      "start": 3566.359,
+      "end": 3569.84,
+      "text": "very different environment that we need"
+    },
+    {
+      "start": 3567.64,
+      "end": 3571.4,
+      "text": "for Astro Pi 12907."
+    },
+    {
+      "start": 3569.84,
+      "end": 3573.48,
+      "text": "So, in all of these cases, we need to"
+    },
+    {
+      "start": 3571.4,
+      "end": 3575.32,
+      "text": "make sure that we get this repo ready to"
+    },
+    {
+      "start": 3573.48,
+      "end": 3577.36,
+      "text": "what it looked like right before this"
+    },
+    {
+      "start": 3575.32,
+      "end": 3579.1600000000003,
+      "text": "issue got fixed in real life, then"
+    },
+    {
+      "start": 3577.36,
+      "end": 3580.92,
+      "text": "invoke Genie,"
+    },
+    {
+      "start": 3579.16,
+      "end": 3583.44,
+      "text": "and then see what happened."
+    },
+    {
+      "start": 3580.92,
+      "end": 3585.7200000000003,
+      "text": "Mhm. Okay. So, if if we were to not"
+    },
+    {
+      "start": 3583.44,
+      "end": 3586.84,
+      "text": "fully reset things in between, um at"
+    },
+    {
+      "start": 3585.72,
+      "end": 3588.3599999999997,
+      "text": "that point you might start seeing some"
+    },
+    {
+      "start": 3586.84,
+      "end": 3590.6000000000004,
+      "text": "more interesting artifacts on how it"
+    },
+    {
+      "start": 3588.36,
+      "end": 3592.1600000000003,
+      "text": "works. I see. I see. So, just running"
+    },
+    {
+      "start": 3590.6,
+      "end": 3594.12,
+      "text": "things in Docker is not enough, right?"
+    },
+    {
+      "start": 3592.16,
+      "end": 3596.12,
+      "text": "Cuz um you will still need to do all"
+    },
+    {
+      "start": 3594.12,
+      "end": 3598.3199999999997,
+      "text": "this prep work, and the only thing that"
+    },
+    {
+      "start": 3596.12,
+      "end": 3599.72,
+      "text": "is actually"
+    },
+    {
+      "start": 3598.32,
+      "end": 3601.52,
+      "text": "that I would actually not reuse in this"
+    },
+    {
+      "start": 3599.72,
+      "end": 3603.4399999999996,
+      "text": "case is just waiting for EC2 instance,"
+    },
+    {
+      "start": 3601.52,
+      "end": 3605.48,
+      "text": "right? Yeah, I would just wait once, but"
+    },
+    {
+      "start": 3603.44,
+      "end": 3607.52,
+      "text": "everything else I would need to redo"
+    },
+    {
+      "start": 3605.48,
+      "end": 3609.16,
+      "text": "over and over again. So, it makes sense"
+    },
+    {
+      "start": 3607.52,
+      "end": 3611.2,
+      "text": "to just I might as well just run"
+    },
+    {
+      "start": 3609.16,
+      "end": 3612.56,
+      "text": "everything in parallel cuz"
+    },
+    {
+      "start": 3611.2,
+      "end": 3614.3199999999997,
+      "text": "at the end I'll be paying the same"
+    },
+    {
+      "start": 3612.56,
+      "end": 3616.96,
+      "text": "amount, right?"
+    },
+    {
+      "start": 3614.32,
+      "end": 3618.44,
+      "text": "Yeah. And so, running in Docker, in a"
+    },
+    {
+      "start": 3616.96,
+      "end": 3620.04,
+      "text": "sense, it's enough, but you need a"
+    },
+    {
+      "start": 3618.44,
+      "end": 3622.04,
+      "text": "separate Docker environment for each"
+    },
+    {
+      "start": 3620.04,
+      "end": 3623.92,
+      "text": "task. So, that that's And you need to"
+    },
+    {
+      "start": 3622.04,
+      "end": 3625.08,
+      "text": "build it, and"
+    },
+    {
+      "start": 3623.92,
+      "end": 3625.88,
+      "text": "uh yeah. Got it."
+    },
+    {
+      "start": 3625.08,
+      "end": 3627.6,
+      "text": ">> Yeah."
+    },
+    {
+      "start": 3625.88,
+      "end": 3629.04,
+      "text": "And if you So, if you're rebuilding each"
+    },
+    {
+      "start": 3627.6,
+      "end": 3630.08,
+      "text": "task from scratch at that point, that's"
+    },
+    {
+      "start": 3629.04,
+      "end": 3631.72,
+      "text": "going to take you a lot of time"
+    },
+    {
+      "start": 3630.08,
+      "end": 3634.7599999999998,
+      "text": "additionally where you need to first of"
+    },
+    {
+      "start": 3631.72,
+      "end": 3636.56,
+      "text": "all, um yeah, check out the repo, get"
+    },
+    {
+      "start": 3634.76,
+      "end": 3638.1200000000003,
+      "text": "all the dependencies, verify that"
+    },
+    {
+      "start": 3636.56,
+      "end": 3639.7999999999997,
+      "text": "actually works after that because that's"
+    },
+    {
+      "start": 3638.12,
+      "end": 3642.16,
+      "text": "another great way to get bad results out"
+    },
+    {
+      "start": 3639.8,
+      "end": 3644.88,
+      "text": "of the evaluation if you're giving your"
+    },
+    {
+      "start": 3642.16,
+      "end": 3646.64,
+      "text": "agent a repo where, for example, what"
+    },
+    {
+      "start": 3644.88,
+      "end": 3649.04,
+      "text": "we've actually seen is that a specific"
+    },
+    {
+      "start": 3646.64,
+      "end": 3651.12,
+      "text": "dependency became unavailable. So, you"
+    },
+    {
+      "start": 3649.04,
+      "end": 3652.04,
+      "text": "run pip install, um it would complete,"
+    },
+    {
+      "start": 3651.12,
+      "end": 3654.44,
+      "text": "but it would tell you like I couldn't"
+    },
+    {
+      "start": 3652.04,
+      "end": 3655.92,
+      "text": "find this one because it's"
+    },
+    {
+      "start": 3654.44,
+      "end": 3657.56,
+      "text": "this version is no longer there or"
+    },
+    {
+      "start": 3655.92,
+      "end": 3661.6800000000003,
+      "text": "something of that nature."
+    },
+    {
+      "start": 3657.56,
+      "end": 3663.32,
+      "text": "And at that point, it comes back, and um"
+    },
+    {
+      "start": 3661.68,
+      "end": 3664.3999999999996,
+      "text": "the agent will not be able to complete"
+    },
+    {
+      "start": 3663.32,
+      "end": 3665.2000000000003,
+      "text": "this task."
+    },
+    {
+      "start": 3664.4,
+      "end": 3666.36,
+      "text": "Mhm."
+    },
+    {
+      "start": 3665.2,
+      "end": 3668.6,
+      "text": "So, you really want to make sure that"
+    },
+    {
+      "start": 3666.36,
+      "end": 3669.84,
+      "text": "you start from a known good point, then"
+    },
+    {
+      "start": 3668.6,
+      "end": 3671.7599999999998,
+      "text": "unleash the agent, and then at that"
+    },
+    {
+      "start": 3669.84,
+      "end": 3674.2000000000003,
+      "text": "point, evaluate if the agent did the"
+    },
+    {
+      "start": 3671.76,
+      "end": 3676.5200000000004,
+      "text": "correct thing."
+    }
+  ]
+}

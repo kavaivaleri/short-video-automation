@@ -1,0 +1,1418 @@
+{
+  "chapter": {
+    "index": 9,
+    "start": 2042.64,
+    "end": 2636.8,
+    "title": "TeamCity config as code: Kotlin DSL and repo layout",
+    "summary": "Explains the TeamCity configuration-as-code approach using Kotlin DSL: projects, build types, artifact rules and how the repo stores task definitions and cached artifacts.",
+    "text": "So, this is the repo that was shared earlier with uh Kotlin DSL that we're we're using in order to have this configuration as code in a way where we have it um all in version control and version we're able to work with it together. And what we see here is so, we actually have an AWS connection where we are just setting up our uh credentials for AWS. And at that point, um we are defining what we call a cloud profile where we're basically just saying like okay, we want to spin up in uh US these agents based on uh these images that we're defining here. And after they've been idle for 15 minutes, they'll get terminated automatically. So, they get created on demand and they get terminated after they're done. In this case, we have these launch templates, but I don't have access to this account, I think. And I don't know what specifically these launch templates are, so I don't know whether or not they're spot instances. I do know for a fact that we have three of them because there's one per availability zone. So, we do our best to make sure that we work with Amazon um to quickly get a lot of instances spun up that we then use to actually run these builds. So, currently the agents are coming alive and um all these tasks are being run. And so, in this case, I'm only running 10 tasks. Uh so, it doesn't look like we're that much faster. Just keep in mind that like the speed that we're seeing here for 10 tasks, it would be exactly the same if we did 50 tasks or 100 tasks. Because we spin up an instance per task. Uh then on those uh instances, things get pulled, things get run, and things get um evaluated. And at that point, it gets uh joined together. Okay, can we see what uh one particular task task instance is doing right now? Like is it pulling dependencies? Is it already uh solving the through the task? I think they're still waiting for the EC2 instances to come alive because we see the this this thing um sand clock. That's really cool. But yeah, I think in in the next couple of seconds, we'll see it come alive. Mhm. What this would look like after it's done is let's look at the run that we did recently. Um after it completes, you'll see that like these have all completed and then we have them all merged into this node. And then if I go into the list, uh we actually see that these are now marked as okay, solution was correctly generated and these are good or bad solutions. And what we see here already is that we need to deal with our CI system expecting that if something works correctly, it is marked as a success or otherwise [snorts] marked as a failure. We're actually using this to only signal whether or not something broke technically. So, we'll fail the TeamCity build if for example, there was a network failure or another kind of failure that was not related to the AI itself. If the AI worked correctly, at that point we'll mark the build as succeeded and then tag it with whether it was a good or a bad solution. Then if you go >> unit tests, right? And then seeing whether all passed or not. Yep. Um well, let's we'll dive into the actual code in a second to show how this is configured and then you'll see how this is done. But then finally, we take all those results together and we know that now we have a success rate of 70% based on um these some of these being good and some of these being bad. So, in this case, 10 solutions, three were bad, seven were good. So, we know that we have a 70% success rate. At this point, did I take the magic out of SVE bench already or is there magic left for you? I'm still curious what exactly Like I assume let's say if you use uh Genie like you used plot, you kind of probably run something like Genie minus C. I'm not minus B, minus P, whatever like like in in when you pass the prompt, right? And then you just start a session in CLI mode, right? And then it's doing something. And then once the session finishes, you run the task. Is this how it works? Yep. Probably there is more like you know, if the session ends abruptly, you probably try to like poke it first before you fail the Uh we actually So, let's dive into this for a second. So, in the end, we have this um Genie task here where uh we're configuring this all together. And now I think I need to take a bit of a bit of time to explain how our Kotlin DSL works. So, Kotlin is a language that JetBrains created. And um it is actually currently mostly used for Android development, but it also allows the creation of domain specific languages. And so, that's why we have uh TeamCity configuration done using the Kotlin domain specific language that you see here. One of the advantages that it has is that it allows us to not just define classes in code, but also the specific objects, which is quite important because in TeamCity, we're using those to um represent the projects and the builds that we see in the in the UI. So, if I go back to the UI, you see that we have this kind of folder here. In TeamCity terms, this is a project. And then a specific build here is a build type. And then if I go back to the code, we see here that if I go here, I see that we have this JetBrains Genie agent project that we named JetBrains Genie AI agent, which exactly matches what we see in the UI. Now, here we have these lists of tasks that are then turned into build types. And um we actually need to start at uh over here with SVBench, where we check it out at the beginning. We get the data set being this large table of cases, and and we download this using a bit of Python, um and then we store this using uh artifact rules into the TeamCity artifact cache, at which point it becomes available when we're uh we're no longer dependent on getting this data straight from Hugging Face or from um another source. Then, we want to start doing the base images. The base image is actually the one that um does the the grading, and this only contains SVBench. Um and then finally, for these task environments, and for each of these 300 tasks, we take our task that we have, um which we actually have to find in a um file here, where we can make sure that we control when we make changes. So, by keeping this also in our code base, we make sure that if SVBench gets updated, it's in our control when we want to follow that update versus when um they release it, to make sure that we have um uh we know at what point we're switching our evaluation from the one to the next. Um so, what we're doing here is we're defining a build type for each of these tasks, and in this case, um No, this is the wrong thing. I went the wrong way. We have a helper function here somewhere. No, let's see. So, task env, where we actually create a task env for a um for each like create a build type for each task env. That's how this works. Um so, what we're doing here is we are taking this data, and then uh we're loading the data set that we have cached inside of the TeamCity artifact cache, and then we want to extract it. Extracting here means that we're going to take some of the files that we're going to need for um the evaluation and running the task, and put it in either one of these containers. So, we want to have one container image that's ready for um the AI agent executing its um the the actual task, and then we want to have the metadata there, so that when we then later give it to SVBench to verify whether or not the task was done correctly, then it knows what it's doing. So, we're actually if we look into this for a second here, um we are taking a specific task from this data set. And then we take this data this and we um first of all give us some debugging data back to our standard output, so we can see what's happening while we're actually building these images. But then we're also taking, for example, the instance uh problem statement and creating an issue.md file that's then placed inside of the the context, so we can then later give it to the agent for it to be able to run uh this task. We have that, we have the hints file, and um that's enough for us to be able to later invoke Juni with the that context. In the task env, the next thing that we want to do is at this point we call this prepare images method on SVBench. This is what we were looking at earlier, the the harness, which has this helper function in order to get this ready. So, what it does in turn is it checks out the code base, it then also checks out all the dependencies and downloads these, and then at that point we take that image and um we save it as a tar file um instead of using a Docker registry. This is a performance optimization that we made, because we found that if we use a Docker registry, the overhead of dealing with the specific layers is actually something that becomes significant at the scale where we constantly check out the same 300 images, and this goes quite a bit faster. So, we end up in a situation where on each of the individual tasks, we need to check out both of these images, the task environment and the SVBench image that has the availability the ability to grade the result.",
+    "standalone_post_candidate": "yes"
+  },
+  "segments": [
+    {
+      "start": 2042.64,
+      "end": 2046.679,
+      "text": "So,"
+    },
+    {
+      "start": 2043.8,
+      "end": 2049.359,
+      "text": "this is the repo that was shared earlier"
+    },
+    {
+      "start": 2046.679,
+      "end": 2050.56,
+      "text": "with uh Kotlin DSL that we're we're"
+    },
+    {
+      "start": 2049.359,
+      "end": 2052.0,
+      "text": "using in order to have this"
+    },
+    {
+      "start": 2050.56,
+      "end": 2054.96,
+      "text": "configuration"
+    },
+    {
+      "start": 2052.0,
+      "end": 2057.28,
+      "text": "as code in a way where we have it um all"
+    },
+    {
+      "start": 2054.96,
+      "end": 2060.08,
+      "text": "in version control and version"
+    },
+    {
+      "start": 2057.28,
+      "end": 2061.76,
+      "text": "we're able to work with it together."
+    },
+    {
+      "start": 2060.08,
+      "end": 2063.7999999999997,
+      "text": "And what we see here is so, we actually"
+    },
+    {
+      "start": 2061.76,
+      "end": 2065.6000000000004,
+      "text": "have an AWS connection where we are just"
+    },
+    {
+      "start": 2063.8,
+      "end": 2068.04,
+      "text": "setting up our"
+    },
+    {
+      "start": 2065.6,
+      "end": 2071.399,
+      "text": "uh credentials for AWS."
+    },
+    {
+      "start": 2068.04,
+      "end": 2073.44,
+      "text": "And at that point, um we are defining"
+    },
+    {
+      "start": 2071.399,
+      "end": 2075.52,
+      "text": "what we call a cloud profile where we're"
+    },
+    {
+      "start": 2073.44,
+      "end": 2077.52,
+      "text": "basically just saying like okay, we want"
+    },
+    {
+      "start": 2075.52,
+      "end": 2079.52,
+      "text": "to spin up in"
+    },
+    {
+      "start": 2077.52,
+      "end": 2081.7599999999998,
+      "text": "uh US"
+    },
+    {
+      "start": 2079.52,
+      "end": 2083.2,
+      "text": "these agents based on uh these images"
+    },
+    {
+      "start": 2081.76,
+      "end": 2084.5200000000004,
+      "text": "that we're defining here. And after"
+    },
+    {
+      "start": 2083.2,
+      "end": 2085.919,
+      "text": "they've been idle for 15 minutes,"
+    },
+    {
+      "start": 2084.52,
+      "end": 2087.84,
+      "text": "they'll get terminated automatically."
+    },
+    {
+      "start": 2085.919,
+      "end": 2090.359,
+      "text": "So, they get created on demand and they"
+    },
+    {
+      "start": 2087.84,
+      "end": 2091.9190000000003,
+      "text": "get terminated after they're done."
+    },
+    {
+      "start": 2090.359,
+      "end": 2094.399,
+      "text": "In this case, we have these launch"
+    },
+    {
+      "start": 2091.919,
+      "end": 2096.2,
+      "text": "templates, but I don't have access to"
+    },
+    {
+      "start": 2094.399,
+      "end": 2097.72,
+      "text": "this account, I think. And I don't know"
+    },
+    {
+      "start": 2096.2,
+      "end": 2098.8399999999997,
+      "text": "what specifically these launch templates"
+    },
+    {
+      "start": 2097.72,
+      "end": 2100.72,
+      "text": "are, so I don't know whether or not"
+    },
+    {
+      "start": 2098.84,
+      "end": 2102.6000000000004,
+      "text": "they're spot instances. I do know for a"
+    },
+    {
+      "start": 2100.72,
+      "end": 2104.8799999999997,
+      "text": "fact that we have three of them because"
+    },
+    {
+      "start": 2102.6,
+      "end": 2106.2,
+      "text": "there's one per availability zone."
+    },
+    {
+      "start": 2104.88,
+      "end": 2108.0,
+      "text": "So,"
+    },
+    {
+      "start": 2106.2,
+      "end": 2110.64,
+      "text": "we do our best to make sure that we work"
+    },
+    {
+      "start": 2108.0,
+      "end": 2113.24,
+      "text": "with Amazon um to quickly get a lot of"
+    },
+    {
+      "start": 2110.64,
+      "end": 2114.8399999999997,
+      "text": "instances spun up that we then use to"
+    },
+    {
+      "start": 2113.24,
+      "end": 2117.7599999999998,
+      "text": "actually run these builds."
+    },
+    {
+      "start": 2114.84,
+      "end": 2121.0,
+      "text": "So, currently the agents are coming"
+    },
+    {
+      "start": 2117.76,
+      "end": 2122.92,
+      "text": "alive and um all these tasks are being"
+    },
+    {
+      "start": 2121.0,
+      "end": 2126.0,
+      "text": "run. And so, in this case, I'm only"
+    },
+    {
+      "start": 2122.92,
+      "end": 2127.2000000000003,
+      "text": "running 10 tasks. Uh so,"
+    },
+    {
+      "start": 2126.0,
+      "end": 2128.8,
+      "text": "it doesn't look like we're that much"
+    },
+    {
+      "start": 2127.2,
+      "end": 2130.2,
+      "text": "faster. Just keep in mind that like the"
+    },
+    {
+      "start": 2128.8,
+      "end": 2131.88,
+      "text": "speed that we're seeing here for 10"
+    },
+    {
+      "start": 2130.2,
+      "end": 2135.64,
+      "text": "tasks, it would be exactly the same if"
+    },
+    {
+      "start": 2131.88,
+      "end": 2138.359,
+      "text": "we did 50 tasks or 100 tasks."
+    },
+    {
+      "start": 2135.64,
+      "end": 2141.359,
+      "text": "Because we spin up an instance per task."
+    },
+    {
+      "start": 2138.359,
+      "end": 2143.0,
+      "text": "Uh then on those uh instances, things"
+    },
+    {
+      "start": 2141.359,
+      "end": 2144.68,
+      "text": "get pulled, things get run, and things"
+    },
+    {
+      "start": 2143.0,
+      "end": 2146.04,
+      "text": "get um"
+    },
+    {
+      "start": 2144.68,
+      "end": 2147.8399999999997,
+      "text": "evaluated."
+    },
+    {
+      "start": 2146.04,
+      "end": 2148.96,
+      "text": "And at that point, it gets uh joined"
+    },
+    {
+      "start": 2147.84,
+      "end": 2151.2400000000002,
+      "text": "together."
+    },
+    {
+      "start": 2148.96,
+      "end": 2153.56,
+      "text": "Okay, can we see what uh"
+    },
+    {
+      "start": 2151.24,
+      "end": 2154.8799999999997,
+      "text": "one particular task task instance is"
+    },
+    {
+      "start": 2153.56,
+      "end": 2157.84,
+      "text": "doing right now? Like is it pulling"
+    },
+    {
+      "start": 2154.88,
+      "end": 2160.08,
+      "text": "dependencies? Is it already"
+    },
+    {
+      "start": 2157.84,
+      "end": 2161.6400000000003,
+      "text": "uh solving the"
+    },
+    {
+      "start": 2160.08,
+      "end": 2162.92,
+      "text": "through the task?"
+    },
+    {
+      "start": 2161.64,
+      "end": 2164.64,
+      "text": "I think they're still waiting for the"
+    },
+    {
+      "start": 2162.92,
+      "end": 2166.4,
+      "text": "EC2 instances to come alive because we"
+    },
+    {
+      "start": 2164.64,
+      "end": 2169.12,
+      "text": "see the"
+    },
+    {
+      "start": 2166.4,
+      "end": 2171.7200000000003,
+      "text": "this this thing um"
+    },
+    {
+      "start": 2169.12,
+      "end": 2174.44,
+      "text": "sand clock."
+    },
+    {
+      "start": 2171.72,
+      "end": 2174.4399999999996,
+      "text": "That's really cool."
+    },
+    {
+      "start": 2175.16,
+      "end": 2179.3199999999997,
+      "text": "But yeah, I think in in the next couple"
+    },
+    {
+      "start": 2177.32,
+      "end": 2180.6400000000003,
+      "text": "of seconds, we'll see it come alive."
+    },
+    {
+      "start": 2179.32,
+      "end": 2182.3590000000004,
+      "text": "Mhm. What this would look like after"
+    },
+    {
+      "start": 2180.64,
+      "end": 2184.2799999999997,
+      "text": "it's done is let's look at the run that"
+    },
+    {
+      "start": 2182.359,
+      "end": 2186.6,
+      "text": "we did recently."
+    },
+    {
+      "start": 2184.28,
+      "end": 2188.28,
+      "text": "Um"
+    },
+    {
+      "start": 2186.6,
+      "end": 2189.56,
+      "text": "after it completes, you'll see that like"
+    },
+    {
+      "start": 2188.28,
+      "end": 2191.6800000000003,
+      "text": "these have all completed and then we"
+    },
+    {
+      "start": 2189.56,
+      "end": 2193.44,
+      "text": "have them all merged into this node. And"
+    },
+    {
+      "start": 2191.68,
+      "end": 2195.3999999999996,
+      "text": "then if I go into the list, uh we"
+    },
+    {
+      "start": 2193.44,
+      "end": 2197.12,
+      "text": "actually see that these are now marked"
+    },
+    {
+      "start": 2195.4,
+      "end": 2199.359,
+      "text": "as okay, solution was correctly"
+    },
+    {
+      "start": 2197.12,
+      "end": 2200.56,
+      "text": "generated and these are good or bad"
+    },
+    {
+      "start": 2199.359,
+      "end": 2203.16,
+      "text": "solutions."
+    },
+    {
+      "start": 2200.56,
+      "end": 2204.6,
+      "text": "And what we see here already is that we"
+    },
+    {
+      "start": 2203.16,
+      "end": 2208.24,
+      "text": "need to"
+    },
+    {
+      "start": 2204.6,
+      "end": 2210.68,
+      "text": "deal with our CI system expecting that"
+    },
+    {
+      "start": 2208.24,
+      "end": 2211.9599999999996,
+      "text": "if something works correctly, it is"
+    },
+    {
+      "start": 2210.68,
+      "end": 2213.52,
+      "text": "marked as a success or otherwise"
+    },
+    {
+      "start": 2211.96,
+      "end": 2214.96,
+      "text": "[snorts] marked as a failure. We're"
+    },
+    {
+      "start": 2213.52,
+      "end": 2216.68,
+      "text": "actually using this to only signal"
+    },
+    {
+      "start": 2214.96,
+      "end": 2218.92,
+      "text": "whether or not something broke"
+    },
+    {
+      "start": 2216.68,
+      "end": 2220.7599999999998,
+      "text": "technically. So, we'll fail the TeamCity"
+    },
+    {
+      "start": 2218.92,
+      "end": 2222.64,
+      "text": "build if for example, there was a"
+    },
+    {
+      "start": 2220.76,
+      "end": 2224.48,
+      "text": "network failure or another kind of"
+    },
+    {
+      "start": 2222.64,
+      "end": 2227.24,
+      "text": "failure that was not related to the AI"
+    },
+    {
+      "start": 2224.48,
+      "end": 2228.28,
+      "text": "itself. If the AI worked correctly, at"
+    },
+    {
+      "start": 2227.24,
+      "end": 2229.64,
+      "text": "that point we'll mark the build as"
+    },
+    {
+      "start": 2228.28,
+      "end": 2231.2000000000003,
+      "text": "succeeded"
+    },
+    {
+      "start": 2229.64,
+      "end": 2232.8399999999997,
+      "text": "and then tag it with whether it was a"
+    },
+    {
+      "start": 2231.2,
+      "end": 2233.72,
+      "text": "good or a bad solution."
+    },
+    {
+      "start": 2232.84,
+      "end": 2235.44,
+      "text": "Then if you go"
+    },
+    {
+      "start": 2233.72,
+      "end": 2237.6,
+      "text": ">> unit tests, right? And then seeing"
+    },
+    {
+      "start": 2235.44,
+      "end": 2238.44,
+      "text": "whether all passed or not."
+    },
+    {
+      "start": 2237.6,
+      "end": 2239.2799999999997,
+      "text": "Yep."
+    },
+    {
+      "start": 2238.44,
+      "end": 2241.2400000000002,
+      "text": "Um"
+    },
+    {
+      "start": 2239.28,
+      "end": 2242.6800000000003,
+      "text": "well, let's we'll dive into the actual"
+    },
+    {
+      "start": 2241.24,
+      "end": 2244.2,
+      "text": "code in a second to show how this is"
+    },
+    {
+      "start": 2242.68,
+      "end": 2246.68,
+      "text": "configured and then you'll see how this"
+    },
+    {
+      "start": 2244.2,
+      "end": 2248.56,
+      "text": "is done. But then finally, we take all"
+    },
+    {
+      "start": 2246.68,
+      "end": 2251.12,
+      "text": "those results together and we know that"
+    },
+    {
+      "start": 2248.56,
+      "end": 2253.56,
+      "text": "now we have a success rate of 70% based"
+    },
+    {
+      "start": 2251.12,
+      "end": 2254.64,
+      "text": "on um these some of these being good and"
+    },
+    {
+      "start": 2253.56,
+      "end": 2256.7599999999998,
+      "text": "some of these being bad. So, in this"
+    },
+    {
+      "start": 2254.64,
+      "end": 2258.16,
+      "text": "case, 10 solutions, three were bad,"
+    },
+    {
+      "start": 2256.76,
+      "end": 2260.7200000000003,
+      "text": "seven were good. So, we know that we"
+    },
+    {
+      "start": 2258.16,
+      "end": 2263.2,
+      "text": "have a 70% success rate."
+    },
+    {
+      "start": 2260.72,
+      "end": 2264.9599999999996,
+      "text": "At this point, did I take the magic out"
+    },
+    {
+      "start": 2263.2,
+      "end": 2267.359,
+      "text": "of SVE bench already or is there magic"
+    },
+    {
+      "start": 2264.96,
+      "end": 2269.04,
+      "text": "left for you?"
+    },
+    {
+      "start": 2267.359,
+      "end": 2271.2799999999997,
+      "text": "I'm still curious what exactly Like I"
+    },
+    {
+      "start": 2269.04,
+      "end": 2273.48,
+      "text": "assume let's say if you use"
+    },
+    {
+      "start": 2271.28,
+      "end": 2275.6000000000004,
+      "text": "uh Genie like you used plot, you kind of"
+    },
+    {
+      "start": 2273.48,
+      "end": 2278.359,
+      "text": "probably run something like Genie minus"
+    },
+    {
+      "start": 2275.6,
+      "end": 2280.8399999999997,
+      "text": "C. I'm not minus B, minus P, whatever"
+    },
+    {
+      "start": 2278.359,
+      "end": 2282.64,
+      "text": "like like in in when you pass the"
+    },
+    {
+      "start": 2280.84,
+      "end": 2284.48,
+      "text": "prompt, right? And then you just start a"
+    },
+    {
+      "start": 2282.64,
+      "end": 2286.6,
+      "text": "session in CLI mode, right? And then"
+    },
+    {
+      "start": 2284.48,
+      "end": 2288.359,
+      "text": "it's doing something. And then once the"
+    },
+    {
+      "start": 2286.6,
+      "end": 2292.08,
+      "text": "session finishes,"
+    },
+    {
+      "start": 2288.359,
+      "end": 2293.96,
+      "text": "you run the task. Is this how it works?"
+    },
+    {
+      "start": 2292.08,
+      "end": 2296.44,
+      "text": "Yep. Probably there is more like you"
+    },
+    {
+      "start": 2293.96,
+      "end": 2298.32,
+      "text": "know, if the session ends abruptly, you"
+    },
+    {
+      "start": 2296.44,
+      "end": 2301.68,
+      "text": "probably try to like poke it first"
+    },
+    {
+      "start": 2298.32,
+      "end": 2301.6800000000003,
+      "text": "before you fail the"
+    },
+    {
+      "start": 2302.08,
+      "end": 2305.6,
+      "text": "Uh we actually So,"
+    },
+    {
+      "start": 2304.44,
+      "end": 2307.2000000000003,
+      "text": "let's dive into this for a second. So,"
+    },
+    {
+      "start": 2305.6,
+      "end": 2309.24,
+      "text": "in the end, we have this um"
+    },
+    {
+      "start": 2307.2,
+      "end": 2311.72,
+      "text": "Genie task here where uh we're"
+    },
+    {
+      "start": 2309.24,
+      "end": 2313.3999999999996,
+      "text": "configuring this all together. And now I"
+    },
+    {
+      "start": 2311.72,
+      "end": 2315.4399999999996,
+      "text": "think I need to take a bit of a bit of"
+    },
+    {
+      "start": 2313.4,
+      "end": 2318.2400000000002,
+      "text": "time to explain how our Kotlin DSL"
+    },
+    {
+      "start": 2315.44,
+      "end": 2320.6,
+      "text": "works. So,"
+    },
+    {
+      "start": 2318.24,
+      "end": 2323.7599999999998,
+      "text": "Kotlin is a language that JetBrains"
+    },
+    {
+      "start": 2320.6,
+      "end": 2326.16,
+      "text": "created. And um it is actually currently"
+    },
+    {
+      "start": 2323.76,
+      "end": 2327.5600000000004,
+      "text": "mostly used for Android development, but"
+    },
+    {
+      "start": 2326.16,
+      "end": 2329.2799999999997,
+      "text": "it also allows the creation of domain"
+    },
+    {
+      "start": 2327.56,
+      "end": 2331.68,
+      "text": "specific languages. And so, that's why"
+    },
+    {
+      "start": 2329.28,
+      "end": 2333.2400000000002,
+      "text": "we have uh TeamCity configuration done"
+    },
+    {
+      "start": 2331.68,
+      "end": 2335.7999999999997,
+      "text": "using the Kotlin domain specific"
+    },
+    {
+      "start": 2333.24,
+      "end": 2337.72,
+      "text": "language that you see here. One of the"
+    },
+    {
+      "start": 2335.8,
+      "end": 2340.2000000000003,
+      "text": "advantages that it has is that it allows"
+    },
+    {
+      "start": 2337.72,
+      "end": 2342.2,
+      "text": "us to not just define classes in code,"
+    },
+    {
+      "start": 2340.2,
+      "end": 2344.16,
+      "text": "but also the specific objects, which is"
+    },
+    {
+      "start": 2342.2,
+      "end": 2346.8799999999997,
+      "text": "quite important because in TeamCity,"
+    },
+    {
+      "start": 2344.16,
+      "end": 2349.2799999999997,
+      "text": "we're using those to um"
+    },
+    {
+      "start": 2346.88,
+      "end": 2351.12,
+      "text": "represent the projects and the builds"
+    },
+    {
+      "start": 2349.28,
+      "end": 2353.92,
+      "text": "that we see in the"
+    },
+    {
+      "start": 2351.12,
+      "end": 2355.68,
+      "text": "in the UI. So, if I go back to the UI,"
+    },
+    {
+      "start": 2353.92,
+      "end": 2357.08,
+      "text": "you see that we have this kind of folder"
+    },
+    {
+      "start": 2355.68,
+      "end": 2359.56,
+      "text": "here. In TeamCity terms, this is a"
+    },
+    {
+      "start": 2357.08,
+      "end": 2361.92,
+      "text": "project. And then a specific build here"
+    },
+    {
+      "start": 2359.56,
+      "end": 2363.96,
+      "text": "is a build type."
+    },
+    {
+      "start": 2361.92,
+      "end": 2367.4,
+      "text": "And then if I go back to the code, we"
+    },
+    {
+      "start": 2363.96,
+      "end": 2368.84,
+      "text": "see here that if I go here, I see that"
+    },
+    {
+      "start": 2367.4,
+      "end": 2371.08,
+      "text": "we have this JetBrains Genie agent"
+    },
+    {
+      "start": 2368.84,
+      "end": 2374.1600000000003,
+      "text": "project that we named JetBrains Genie AI"
+    },
+    {
+      "start": 2371.08,
+      "end": 2378.12,
+      "text": "agent, which exactly matches what we see"
+    },
+    {
+      "start": 2374.16,
+      "end": 2379.56,
+      "text": "in the UI."
+    },
+    {
+      "start": 2378.12,
+      "end": 2381.92,
+      "text": "Now,"
+    },
+    {
+      "start": 2379.56,
+      "end": 2384.2,
+      "text": "here we have these lists of tasks that"
+    },
+    {
+      "start": 2381.92,
+      "end": 2386.88,
+      "text": "are then turned into build types."
+    },
+    {
+      "start": 2384.2,
+      "end": 2389.04,
+      "text": "And um"
+    },
+    {
+      "start": 2386.88,
+      "end": 2391.56,
+      "text": "we actually need to start at"
+    },
+    {
+      "start": 2389.04,
+      "end": 2394.64,
+      "text": "uh over here with SVBench, where we"
+    },
+    {
+      "start": 2391.56,
+      "end": 2397.2799999999997,
+      "text": "check it out at the beginning."
+    },
+    {
+      "start": 2394.64,
+      "end": 2400.2799999999997,
+      "text": "We get the data set being this large"
+    },
+    {
+      "start": 2397.28,
+      "end": 2402.44,
+      "text": "table of cases, and and we download this"
+    },
+    {
+      "start": 2400.28,
+      "end": 2405.0800000000004,
+      "text": "using a bit of Python, um and then we"
+    },
+    {
+      "start": 2402.44,
+      "end": 2406.96,
+      "text": "store this using uh artifact rules into"
+    },
+    {
+      "start": 2405.08,
+      "end": 2408.44,
+      "text": "the TeamCity artifact cache, at which"
+    },
+    {
+      "start": 2406.96,
+      "end": 2409.88,
+      "text": "point it becomes available when we're uh"
+    },
+    {
+      "start": 2408.44,
+      "end": 2411.84,
+      "text": "we're no longer dependent on getting"
+    },
+    {
+      "start": 2409.88,
+      "end": 2413.32,
+      "text": "this data straight from Hugging Face or"
+    },
+    {
+      "start": 2411.84,
+      "end": 2415.2400000000002,
+      "text": "from um"
+    },
+    {
+      "start": 2413.32,
+      "end": 2418.44,
+      "text": "another source."
+    },
+    {
+      "start": 2415.24,
+      "end": 2420.04,
+      "text": "Then, we want to start doing the base"
+    },
+    {
+      "start": 2418.44,
+      "end": 2421.6,
+      "text": "images. The base image is actually the"
+    },
+    {
+      "start": 2420.04,
+      "end": 2424.68,
+      "text": "one that um"
+    },
+    {
+      "start": 2421.6,
+      "end": 2426.68,
+      "text": "does the the grading, and this only"
+    },
+    {
+      "start": 2424.68,
+      "end": 2429.48,
+      "text": "contains SVBench."
+    },
+    {
+      "start": 2426.68,
+      "end": 2430.8799999999997,
+      "text": "Um and then finally, for these task"
+    },
+    {
+      "start": 2429.48,
+      "end": 2433.88,
+      "text": "environments, and for each of these 300"
+    },
+    {
+      "start": 2430.88,
+      "end": 2436.92,
+      "text": "tasks, we take our task that we have, um"
+    },
+    {
+      "start": 2433.88,
+      "end": 2438.52,
+      "text": "which we actually have to find in a um"
+    },
+    {
+      "start": 2436.92,
+      "end": 2439.4,
+      "text": "file here, where we can make sure that"
+    },
+    {
+      "start": 2438.52,
+      "end": 2441.36,
+      "text": "we"
+    },
+    {
+      "start": 2439.4,
+      "end": 2443.8,
+      "text": "control when we make changes. So, by"
+    },
+    {
+      "start": 2441.36,
+      "end": 2445.96,
+      "text": "keeping this also in our code base, we"
+    },
+    {
+      "start": 2443.8,
+      "end": 2447.6400000000003,
+      "text": "make sure that if SVBench gets updated,"
+    },
+    {
+      "start": 2445.96,
+      "end": 2450.28,
+      "text": "it's in our control when we want to"
+    },
+    {
+      "start": 2447.64,
+      "end": 2453.56,
+      "text": "follow that update versus when um they"
+    },
+    {
+      "start": 2450.28,
+      "end": 2455.48,
+      "text": "release it, to make sure that we have um"
+    },
+    {
+      "start": 2453.56,
+      "end": 2459.2799999999997,
+      "text": "uh we know at what point we're switching"
+    },
+    {
+      "start": 2455.48,
+      "end": 2461.48,
+      "text": "our evaluation from the one to the next."
+    },
+    {
+      "start": 2459.28,
+      "end": 2464.2000000000003,
+      "text": "Um so, what we're doing here is we're"
+    },
+    {
+      "start": 2461.48,
+      "end": 2465.92,
+      "text": "defining a build type for each of these"
+    },
+    {
+      "start": 2464.2,
+      "end": 2467.8399999999997,
+      "text": "tasks, and"
+    },
+    {
+      "start": 2465.92,
+      "end": 2469.88,
+      "text": "in this case,"
+    },
+    {
+      "start": 2467.84,
+      "end": 2469.88,
+      "text": "um"
+    },
+    {
+      "start": 2471.32,
+      "end": 2475.2400000000002,
+      "text": "No, this is the wrong thing. I went the"
+    },
+    {
+      "start": 2472.68,
+      "end": 2475.24,
+      "text": "wrong way."
+    },
+    {
+      "start": 2477.4,
+      "end": 2483.28,
+      "text": "We have a helper function here"
+    },
+    {
+      "start": 2479.68,
+      "end": 2486.08,
+      "text": "somewhere. No, let's see. So, task env,"
+    },
+    {
+      "start": 2483.28,
+      "end": 2486.8,
+      "text": "where we actually create a task env for"
+    },
+    {
+      "start": 2486.08,
+      "end": 2488.04,
+      "text": "a"
+    },
+    {
+      "start": 2486.8,
+      "end": 2489.96,
+      "text": "um"
+    },
+    {
+      "start": 2488.04,
+      "end": 2492.2799999999997,
+      "text": "for each like create a build type for"
+    },
+    {
+      "start": 2489.96,
+      "end": 2496.0,
+      "text": "each task env. That's how this works."
+    },
+    {
+      "start": 2492.28,
+      "end": 2498.48,
+      "text": "Um so, what we're doing here is we are"
+    },
+    {
+      "start": 2496.0,
+      "end": 2500.2,
+      "text": "taking this data, and then uh we're"
+    },
+    {
+      "start": 2498.48,
+      "end": 2502.32,
+      "text": "loading the data set that we have cached"
+    },
+    {
+      "start": 2500.2,
+      "end": 2503.7599999999998,
+      "text": "inside of the TeamCity artifact cache,"
+    },
+    {
+      "start": 2502.32,
+      "end": 2505.8,
+      "text": "and then we want to extract it."
+    },
+    {
+      "start": 2503.76,
+      "end": 2507.0800000000004,
+      "text": "Extracting here means that we're going"
+    },
+    {
+      "start": 2505.8,
+      "end": 2510.2000000000003,
+      "text": "to take some of the files that we're"
+    },
+    {
+      "start": 2507.08,
+      "end": 2512.7599999999998,
+      "text": "going to need for um the evaluation and"
+    },
+    {
+      "start": 2510.2,
+      "end": 2514.04,
+      "text": "running the task, and put it in either"
+    },
+    {
+      "start": 2512.76,
+      "end": 2515.5600000000004,
+      "text": "one of these containers. So, we want to"
+    },
+    {
+      "start": 2514.04,
+      "end": 2516.84,
+      "text": "have one container image that's ready"
+    },
+    {
+      "start": 2515.56,
+      "end": 2517.7599999999998,
+      "text": "for"
+    },
+    {
+      "start": 2516.84,
+      "end": 2522.04,
+      "text": "um"
+    },
+    {
+      "start": 2517.76,
+      "end": 2524.2400000000002,
+      "text": "the AI agent executing its um"
+    },
+    {
+      "start": 2522.04,
+      "end": 2525.84,
+      "text": "the the actual task, and then we want to"
+    },
+    {
+      "start": 2524.24,
+      "end": 2528.2799999999997,
+      "text": "have the metadata there, so that when we"
+    },
+    {
+      "start": 2525.84,
+      "end": 2529.0,
+      "text": "then later give it to SVBench to verify"
+    },
+    {
+      "start": 2528.28,
+      "end": 2530.6000000000004,
+      "text": "whether or not the task was done"
+    },
+    {
+      "start": 2529.0,
+      "end": 2532.0,
+      "text": "correctly, then it knows what it's"
+    },
+    {
+      "start": 2530.6,
+      "end": 2534.16,
+      "text": "doing."
+    },
+    {
+      "start": 2532.0,
+      "end": 2536.0,
+      "text": "So, we're actually if we look into this"
+    },
+    {
+      "start": 2534.16,
+      "end": 2540.64,
+      "text": "for a second here,"
+    },
+    {
+      "start": 2536.0,
+      "end": 2544.08,
+      "text": "um we are taking a specific"
+    },
+    {
+      "start": 2540.64,
+      "end": 2544.08,
+      "text": "task from this data set."
+    },
+    {
+      "start": 2546.68,
+      "end": 2551.52,
+      "text": "And then we take this data this and we"
+    },
+    {
+      "start": 2550.96,
+      "end": 2553.04,
+      "text": "um"
+    },
+    {
+      "start": 2551.52,
+      "end": 2554.7599999999998,
+      "text": "first of all give us some debugging data"
+    },
+    {
+      "start": 2553.04,
+      "end": 2555.72,
+      "text": "back to our standard output, so we can"
+    },
+    {
+      "start": 2554.76,
+      "end": 2557.2400000000002,
+      "text": "see what's happening while we're"
+    },
+    {
+      "start": 2555.72,
+      "end": 2559.16,
+      "text": "actually building these images. But then"
+    },
+    {
+      "start": 2557.24,
+      "end": 2560.8399999999997,
+      "text": "we're also taking, for example, the"
+    },
+    {
+      "start": 2559.16,
+      "end": 2563.6,
+      "text": "instance uh problem statement and"
+    },
+    {
+      "start": 2560.84,
+      "end": 2566.28,
+      "text": "creating an issue.md file that's then"
+    },
+    {
+      "start": 2563.6,
+      "end": 2568.12,
+      "text": "placed inside of the the context, so we"
+    },
+    {
+      "start": 2566.28,
+      "end": 2570.6400000000003,
+      "text": "can then later give it to the agent for"
+    },
+    {
+      "start": 2568.12,
+      "end": 2573.3199999999997,
+      "text": "it to be able to run uh this task. We"
+    },
+    {
+      "start": 2570.64,
+      "end": 2575.52,
+      "text": "have that, we have the hints file,"
+    },
+    {
+      "start": 2573.32,
+      "end": 2577.6800000000003,
+      "text": "and um that's enough for us to be able"
+    },
+    {
+      "start": 2575.52,
+      "end": 2579.84,
+      "text": "to later invoke Juni with the that"
+    },
+    {
+      "start": 2577.68,
+      "end": 2581.7999999999997,
+      "text": "context."
+    },
+    {
+      "start": 2579.84,
+      "end": 2583.52,
+      "text": "In the task env, the next thing that we"
+    },
+    {
+      "start": 2581.8,
+      "end": 2586.1600000000003,
+      "text": "want to do is at this point we call this"
+    },
+    {
+      "start": 2583.52,
+      "end": 2589.04,
+      "text": "prepare images method on SVBench. This"
+    },
+    {
+      "start": 2586.16,
+      "end": 2590.6,
+      "text": "is what we were looking at earlier, the"
+    },
+    {
+      "start": 2589.04,
+      "end": 2592.44,
+      "text": "the harness, which has this helper"
+    },
+    {
+      "start": 2590.6,
+      "end": 2594.7599999999998,
+      "text": "function in order to get this ready. So,"
+    },
+    {
+      "start": 2592.44,
+      "end": 2597.12,
+      "text": "what it does in turn is it checks out"
+    },
+    {
+      "start": 2594.76,
+      "end": 2598.48,
+      "text": "the code base, it then also checks out"
+    },
+    {
+      "start": 2597.12,
+      "end": 2600.7999999999997,
+      "text": "all the dependencies and downloads"
+    },
+    {
+      "start": 2598.48,
+      "end": 2602.64,
+      "text": "these, and then at that point we take"
+    },
+    {
+      "start": 2600.8,
+      "end": 2604.2400000000002,
+      "text": "that image"
+    },
+    {
+      "start": 2602.64,
+      "end": 2607.3199999999997,
+      "text": "and um"
+    },
+    {
+      "start": 2604.24,
+      "end": 2610.2799999999997,
+      "text": "we save it as a tar file um"
+    },
+    {
+      "start": 2607.32,
+      "end": 2611.8,
+      "text": "instead of using a Docker registry."
+    },
+    {
+      "start": 2610.28,
+      "end": 2613.1200000000003,
+      "text": "This is a performance optimization that"
+    },
+    {
+      "start": 2611.8,
+      "end": 2614.88,
+      "text": "we made, because we found that if we use"
+    },
+    {
+      "start": 2613.12,
+      "end": 2616.56,
+      "text": "a Docker registry, the overhead of"
+    },
+    {
+      "start": 2614.88,
+      "end": 2617.56,
+      "text": "dealing with the specific layers is"
+    },
+    {
+      "start": 2616.56,
+      "end": 2619.04,
+      "text": "actually something that becomes"
+    },
+    {
+      "start": 2617.56,
+      "end": 2620.88,
+      "text": "significant at the scale where we"
+    },
+    {
+      "start": 2619.04,
+      "end": 2622.8,
+      "text": "constantly check out the same 300"
+    },
+    {
+      "start": 2620.88,
+      "end": 2625.56,
+      "text": "images, and this goes quite a bit"
+    },
+    {
+      "start": 2622.8,
+      "end": 2627.2000000000003,
+      "text": "faster. So, we end up in a situation"
+    },
+    {
+      "start": 2625.56,
+      "end": 2628.32,
+      "text": "where on each of the individual tasks,"
+    },
+    {
+      "start": 2627.2,
+      "end": 2630.7599999999998,
+      "text": "we need to check out both of these"
+    },
+    {
+      "start": 2628.32,
+      "end": 2634.1200000000003,
+      "text": "images, the task environment and the"
+    },
+    {
+      "start": 2630.76,
+      "end": 2636.8,
+      "text": "SVBench image that has the availability"
+    },
+    {
+      "start": 2634.12,
+      "end": 2640.12,
+      "text": "the ability to grade the result."
+    }
+  ]
+}
